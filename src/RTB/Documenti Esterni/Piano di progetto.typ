@@ -724,3 +724,174 @@ In base alle ore residue calcolate al termine dello Sprint 1, il budget rimanent
   [Verificatore], [108 (-6)], [15,00 €/h], [1.620,00 € (-90,00 €)],
   [*Totale Rimanente*], [*528 (-30)*], [—], [*10.410,00 € (-720,00 €)*],
 )
+
+=== Sprint 2
+
+==== Informazioni generali e attività da svolgere
+#table(
+  columns: (35%, 65%),
+  align: (left, left),
+  [*Data di inizio*], [25/11/2026],
+  [*Data di fine prevista*], [09/12/2026],
+  [*Data di fine reale*], [In corso],
+  [*Giorni di ritardo*], [0],
+)
+
+Il secondo Sprint della fase di *Requirements and Technology Baseline* è stato inaugurato a valle della riunione interna del 24/11/2026. Dopo aver impostato l'ossatura dei principali documenti di progetto durante la prima iterazione, il team concentra ora le proprie risorse sull'approfondimento funzionale del sistema, dedicandosi in modo particolare allo studio e alla modellazione dei casi d'uso della piattaforma *SmartDashboard*.
+
+Un passaggio centrale dell'iterazione è rappresentato dall'incontro di allineamento con i referenti di *Ergon Informatica S.r.l.*, fissato per il *01/12/2026* (preceduto da una riunione interna di preparazione il 30/11/2026): l'obiettivo del gruppo è presentare una prima base solida di casi d'uso per validare le scelte interpretative e direzionare con precisione il lavoro nella seconda metà dello Sprint.
+
+Nel dettaglio, le attività pianificate per lo Sprint 2 sono:
+- chiusura formale dello Sprint 1 nel Piano di Progetto con rendicontazione del consuntivo, della retrospettiva e del preventivo a finire (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/54")[\#54]);
+- stesura e verifica del verbale interno della riunione del 24/11/2026 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/59")[\#59]);
+- impostazione della pianificazione e del preventivo per lo Sprint 2 all'interno del Piano di Progetto (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/60")[\#60]);
+- aggiornamento delle *Norme di Progetto* per formalizzare le nuove regole organizzative emerse in retrospettiva riguardanti le responsabilità del Responsabile (gestione aperture/chiusure Sprint e approvazione rilasci `x.0.0`, Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/61")[\#61]) e del Verificatore (aggiornamento diretto dei registri delle modifiche, Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/62")[\#62]);
+- individuazione e formalizzazione dei casi d'uso nell'*Analisi dei Requisiti* suddivisi per tipologia di attore: ruolo di Amministratore (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#63]), ruolo di utente _viewer_ (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/64")[\#64]) e utenti con permessi di creazione e modifica delle dashboard (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/65")[\#65]);
+- svolgimento della riunione interna di allineamento del 30/11/2026 e successivo colloquio tecnico con Ergon Informatica S.r.l. del 01/12/2026, con consolidamento dei casi d'uso e dei requisiti emersi nella seconda settimana dello Sprint.
+
+==== Diagramma di Gantt preventivo — Sprint 2
+Di seguito viene riportata la pianificazione temporale delle attività previste lungo le due settimane dello Sprint 2 (dal 25/11/2026 al 09/12/2026):
+
+#gantt-sprint(
+  "Diagramma di Gantt Preventivo — Sprint 2 (25/11/2026 – 09/12/2026)",
+  ("25/11", "26/11", "27/11", "28/11", "29/11", "30/11", "01/12", "02/12", "03/12", "04/12", "05/12", "06/12", "07/12", "08/12", "09/12"),
+  (
+    ("Stesura verbale interno 24/11 (#59)", 1, 2, rgb("#B8E986")),
+    ("Chiusura Sprint 1 nel PdP (#54)", 1, 3, rgb("#B8E986")),
+    ("Stesura inizio Sprint 2 nel PdP (#60)", 3, 6, rgb("#9013FE")),
+    ("Agg. Norme di Progetto: Resp. e Verif. (#61, #62)", 2, 6, rgb("#B8E986")),
+    ("Individuazione UC Amministratore (#63)", 2, 6, rgb("#B8E986")),
+    ("Individuazione UC Utente Viewer (#64)", 2, 6, rgb("#B8E986")),
+    ("Individuazione UC Modifica Dashboard#super[G] (#65)", 2, 6, rgb("#B8E986")),
+    ("Riunione interna prep. colloquio (30/11)", 6, 6, rgb("#9013FE")),
+    ("Incontro tecnico con Ergon (01/12)", 7, 7, rgb("#9013FE")),
+    ("Raffinamento e stesura UC post-Ergon", 8, 13, rgb("#B8E986")),
+    ("Verifica documenti e chiusura Sprint 2", 11, 15, rgb("#50E3C2")),
+  )
+)
+
+==== Rischi attesi
+Per questa seconda iterazione si evidenziano i seguenti fattori di rischio specifici:
+- *RO2 (Ambiguità nell'interpretazione dei requisiti di capitolato)*: entrando nel merito della modellazione dei casi d'uso per i diversi profili utente e per l'interazione con l'assistente AI, potrebbero emergere dubbi sull'esatto perimetro funzionale atteso da Ergon Informatica S.r.l., rendendo fondamentale il confronto del 01/12/2026 per evitare rilavorazioni;
+- *RO3 (Assegnazione non ottimale delle risorse nel team)*: la concentrazione di quattro membri sul ruolo di Analista e di un solo membro sul ruolo di Verificatore richiede una sincronizzazione costante affinché la produzione dei casi d'uso nella seconda settimana non generi un collo di bottiglia in fase di revisione finale;
+- *RO1 (Sottostima o sovrastima dell'impegno orario)*: l'approfondimento puntuale dei flussi principali e alternativi dei casi d'uso potrebbe richiedere un impegno analitico superiore alle ore preventivate qualora dall'incontro con il proponente emergano scenari più articolati del previsto;
+- *RP1 (Impegni universitari e sessioni d'esame)*: l'avvicinarsi delle prove intermedie e delle scadenze didattiche degli altri insegnamenti potrebbe ridurre la disponibilità per sessioni sincrone di brainstorming, rendendo necessaria una chiara ripartizione asincrona delle task.
+
+==== Preventivo
+In accordo con la rotazione bisettimanale dei ruoli deliberata nella riunione del 24/11/2026, per lo Sprint 2 l'impegno complessivo è stato incrementato a *32 ore produttive*, così suddivise:
+- *Responsabile* (Pietro Giulio Bassi): *4 ore* dedicate al coordinamento dello Sprint, all'organizzazione dell'incontro con Ergon e alla supervisione dei rilasci;
+- *Analista* (DaXin Chen, Davide Loparco, Marco Giacon, Roberto Piovesan): *22 ore* complessive (6 ore per DaXin Chen, Davide Loparco e Marco Giacon; 4 ore per Roberto Piovesan) focalizzate sull'individuazione e stesura dei casi d'uso e sull'aggiornamento normativo;
+- *Verificatore* (Mattia Cadamuro): *6 ore* dedicate alla revisione sistematica dei verbali, dei nuovi casi d'uso e degli aggiornamenti documentali, calibrate sulla base dell'esperienza maturata nello Sprint 1.
+
+Nessuna ora è ancora allocata ai ruoli di Amministratore, Progettista e Programmatore, poiché le attività rimangono focalizzate sull'analisi funzionale e sul consolidamento normativo.
+
+#table(
+  columns: (28%, 10%, 10%, 10%, 10%, 11%, 10%, 11%),
+  align: (left, center, center, center, center, center, center, center),
+  table.header([*Componente*], [*Resp.*], [*Amm.*], [*Anal.*], [*Prog.*], [*Progr.*], [*Verif.*], [*Totale*]),
+  [Pietro Giulio Bassi], [4], [—], [—], [—], [—], [—], [4],
+  [Roberto Piovesan], [—], [—], [4], [—], [—], [—], [4],
+  [Marco Giacon], [—], [—], [6], [—], [—], [—], [6],
+  [DaXin Chen], [—], [—], [6], [—], [—], [—], [6],
+  [Mattia Cadamuro], [—], [—], [—], [—], [—], [6], [6],
+  [Davide Loparco], [—], [—], [6], [—], [—], [—], [6],
+  [*Totale Ore*], [*4*], [*0*], [*22*], [*0*], [*0*], [*6*], [*32*],
+)
+
+Il costo totale preventivato per lo Sprint 2 ammonta a *760,00 €*, così ripartito per ruolo:
+- *Responsabile*: 4 ore × 30,00 €/h = 120,00 €
+- *Amministratore*: 0 ore × 20,00 €/h = 0,00 €
+- *Analista*: 22 ore × 25,00 €/h = 550,00 €
+- *Progettista*: 0 ore × 25,00 €/h = 0,00 €
+- *Programmatore*: 0 ore × 15,00 €/h = 0,00 €
+- *Verificatore*: 6 ore × 15,00 €/h = 90,00 €
+
+===== Grafico della Suddivisione Oraria Preventiva per Ruolo — Sprint 2
+Di seguito viene illustrata la distribuzione visiva delle ore preventivate per lo Sprint 2 ($32h$ complessive):
+
+#align(center)[
+  #block(
+    fill: rgb("#f8f9fa"),
+    inset: 14pt,
+    radius: 6pt,
+    stroke: 0.5pt + luma(200),
+    [
+      #grid(
+        columns: (1fr, auto),
+        align: (left, right),
+        [*Distribuzione Ore Ruoli (Preventivo) — Sprint 2*], [*Totale: 100%*]
+      )
+      #v(6pt)
+      #stack(
+        dir: ltr,
+        rect(width: 68.75%, height: 12pt, fill: rgb("#B8E986")), // Analista (22h)
+        rect(width: 18.75%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (6h)
+        rect(width: 12.50%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (4h)
+      )
+      #v(10pt)
+      #grid(
+        columns: (1fr, 1fr),
+        gutter: 15pt,
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 22h (68.75%) \
+            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 6h (18.75%) \
+            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 4h (12.50%)
+          ]
+        ],
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0h (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 0h (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 0h (0.0%)
+          ]
+        ]
+      )
+    ]
+  )
+]
+
+===== Grafico della Distribuzione dei Costi Preventivi — Sprint 2
+Di seguito viene illustrata la ripartizione percentuale dei costi preventivati per lo Sprint 2 ($760,00€$ complessivi):
+
+#align(center)[
+  #block(
+    fill: rgb("#f8f9fa"),
+    inset: 14pt,
+    radius: 6pt,
+    stroke: 0.5pt + luma(200),
+    [
+      #grid(
+        columns: (1fr, auto),
+        align: (left, right),
+        [*Distribuzione Costi per Ruolo (Preventivo) — Sprint 2*], [*Totale: 100%*]
+      )
+      #v(6pt)
+      #stack(
+        dir: ltr,
+        rect(width: 72.37%, height: 12pt, fill: rgb("#B8E986")), // Analista (550,00 €)
+        rect(width: 15.79%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (120,00 €)
+        rect(width: 11.84%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (90,00 €)
+      )
+      #v(10pt)
+      #grid(
+        columns: (1fr, 1fr),
+        gutter: 15pt,
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 550,00 € (72.37%) \
+            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 120,00 € (15.79%) \
+            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 90,00 € (11.84%)
+          ]
+        ],
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0,00 € (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 0,00 € (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 0,00 € (0.0%)
+          ]
+        ]
+      )
+    ]
+  )
+]

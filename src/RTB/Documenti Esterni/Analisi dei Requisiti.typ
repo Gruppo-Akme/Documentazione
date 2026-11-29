@@ -150,7 +150,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC1 — Autenticazione utente <uc1>
 
 #figure(
-  image("/src/assets/diagrammi/uc1_autenticazione.svg", width: 95%),
+  image("/src/shared/diagrammi/uc1_autenticazione.svg", width: 95%),
   caption: [UC1, UC1.1, UC1.2, UC2, UC3 — Autenticazione utente],
 ) <fig:uc1_autenticazione>
 
@@ -227,7 +227,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC4 — Autenticazione a due fattori (2FA) <uc4>
 
 #figure(
-  image("/src/assets/diagrammi/uc4_2fa.svg", width: 95%),
+  image("/src/shared/diagrammi/uc4_2fa.svg", width: 95%),
   caption: [UC4, UC5, UC6, UC7 — Autenticazione a due fattori (2FA)],
 ) <fig:uc4_2fa>
 
@@ -287,7 +287,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC8 — Impostazione prima password <uc8>
 
 #figure(
-  image("/src/assets/diagrammi/uc8_impostazione_password.svg", width: 92%),
+  image("/src/shared/diagrammi/uc8_impostazione_password.svg", width: 92%),
   caption: [UC8, UC8.1, UC8.2 — Impostazione prima password],
 ) <fig:uc8_impostazione_password>
 
@@ -337,7 +337,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC9 — Richiesta recupero password dimenticata <uc9>
 
 #figure(
-  image("/src/assets/diagrammi/uc9_recupero_password.svg", width: 94%),
+  image("/src/shared/diagrammi/uc9_recupero_password.svg", width: 94%),
   caption: [UC9, UC9.1, UC10 — Richiesta recupero password dimenticata],
 ) <fig:uc9_recupero_password>
 
@@ -381,7 +381,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC11 — Reimpostazione password dimenticata <uc11>
 
 #figure(
-  image("/src/assets/diagrammi/uc11_reimpostazione_password.svg", width: 95%),
+  image("/src/shared/diagrammi/uc11_reimpostazione_password.svg", width: 95%),
   caption: [UC11, UC11.1, UC11.2, UC12, UC13, UC14 — Reimpostazione password dimenticata],
 ) <fig:uc11_reimpostazione_password>
 
@@ -480,7 +480,7 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 ==== UC16 — Disconnessione (Logout) <uc16>
 
 #figure(
-  image("/src/assets/diagrammi/uc16_uc20_profilo.svg", width: 92%),
+  image("/src/shared/diagrammi/uc16_uc20_profilo.svg", width: 92%),
   caption: [UC16, UC19, UC20 — Gestione sessione, profilo e tema dell'interfaccia],
 ) <fig:uc16_uc20_profilo>
 
@@ -497,7 +497,7 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 ==== UC17 — Modifica password <uc17>
 
 #figure(
-  image("/src/assets/diagrammi/uc17_modifica_password.svg", width: 95%),
+  image("/src/shared/diagrammi/uc17_modifica_password.svg", width: 95%),
   caption: [UC17, UC17.1, UC11.1, UC12, UC13, UC18 — Modifica password],
 ) <fig:uc17_modifica_password>
 

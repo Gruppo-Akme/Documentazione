@@ -568,3 +568,431 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
   1. L'Utente seleziona l'opzione di cambio tema nell'intestazione o nelle impostazioni dell'interfaccia.
   2. Il sistema applica immediatamente il tema scelto (chiaro o scuro) a tutti i componenti visivi.
   3. Il sistema persiste la preferenza associata al profilo dell'Utente.
+
+#colbreak()
+
+  === Attore principale — Visualizzatore (Viewer) <sec:uc_visualizzatore>
+
+Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, esplorazione dati, filtraggio, esportazione e interrogazione in sola lettura dell'assistente AI. Anche i ruoli *Creatore* e *Amministratore di Sistema* ereditano tali capacità di consultazione.
+
+==== UC21 — Consultazione lista delle dashboard accessibili <uc21>
+
+#figure(
+  image("/src/shared/diagrammi/uc21_uc25_lista_dashboard.svg", width: 95%),
+  caption: [UC21, UC22, UC22.1, UC22.2, UC22.3, UC23, UC24, UC25 — Consultazione e gestione della lista dashboard],
+) <fig:uc21_uc25_lista_dashboard>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema con ruolo *Visualizzatore*, *Creatore* o *Amministratore di Sistema*.
+- *Post-condizioni*:
+  - Il sistema mostra l'elenco aggiornato delle dashboard salvate accessibili all'Utente.
+- *Scenario principale*:
+  1. L'Utente accede alla sezione principale dedicata all'elenco delle dashboard.
+  2. Il sistema recupera dal server le dashboard visibili per il profilo dell'Utente e le visualizza in elenco (@uc22).
+- *Scenari alternativi*:
+  - L'Utente filtra l'elenco tramite ricerca per titolo (@uc23).
+  - L'Utente modifica il criterio di ordinamento dell'elenco (@uc24).
+  - Non sono presenti dashboard salvate o accessibili all'Utente (@uc25).
+- *Inclusioni*:
+  - @uc22
+- *Estensioni*:
+  - @uc23
+  - @uc24
+  - @uc25
+
+==== UC22 — Visualizzazione singola dashboard in lista <uc22>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc21).
+  - È disponibile almeno una dashboard visibile per l'Utente.
+- *Post-condizioni*:
+  - L'Utente visualizza le informazioni sintetiche identificative della singola dashboard nell'elenco.
+- *Scenario principale*:
+  1. Il sistema renderizza l'elemento riepilogativo della dashboard mostrando il titolo (@uc22_1), la data di ultimo aggiornamento (@uc22_2) e il numero di widget contenuti (@uc22_3).
+- *Inclusioni*:
+  - @uc22_1
+  - @uc22_2
+  - @uc22_3
+
+===== UC22.1 — Visualizzazione titolo dashboard <uc22_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - La dashboard è presente nell'elenco delle dashboard accessibili.
+- *Post-condizioni*:
+  - Il sistema mostra il nome identificativo assegnato alla dashboard.
+- *Scenario principale*:
+  1. Il sistema visualizza il titolo della dashboard all'interno della scheda o riga dell'elenco.
+
+===== UC22.2 — Visualizzazione data ultimo aggiornamento <uc22_2>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - La dashboard è presente nell'elenco delle dashboard accessibili.
+- *Post-condizioni*:
+  - Il sistema mostra data e ora dell'ultima modifica salvata per la dashboard.
+- *Scenario principale*:
+  1. Il sistema visualizza il riferimento temporale dell'ultimo salvataggio della dashboard.
+
+===== UC22.3 — Visualizzazione numero widget contenuti <uc22_3>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - La dashboard è presente nell'elenco delle dashboard accessibili.
+- *Post-condizioni*:
+  - Il sistema mostra il conteggio totale dei widget configurati nella dashboard.
+- *Scenario principale*:
+  1. Il sistema visualizza il numero di widget presenti all'interno della dashboard.
+
+==== UC23 — Ricerca dashboard per titolo <uc23>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc21).
+- *Post-condizioni*:
+  - L'elenco visualizzato viene filtrato mostrando esclusivamente le dashboard il cui titolo corrisponde ai criteri inseriti.
+- *Scenario principale*:
+  1. L'Utente digita una parola chiave o una sottostringa nell'apposito campo di ricerca.
+  2. Il sistema aggiorna dinamicamente l'elenco mostrando solo le dashboard pertinenti.
+
+==== UC24 — Ordinamento lista dashboard <uc24>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc21).
+- *Post-condizioni*:
+  - L'elenco delle dashboard viene riordinato secondo il criterio selezionato dall'Utente.
+- *Scenario principale*:
+  1. L'Utente seleziona il criterio di ordinamento desiderato (ordine alfabetico per titolo oppure ordine cronologico per data di ultimo aggiornamento).
+  2. Il sistema ridispone gli elementi dell'elenco coerentemente con l'ordinamento scelto.
+
+==== UC25 — Visualizzazione stato lista dashboard vuota <uc25>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente accede all'elenco delle dashboard (@uc21) ma non esistono ancora dashboard salvate o associate al proprio profilo.
+- *Post-condizioni*:
+  - Il sistema mostra una schermata informativa che segnala l'assenza di dashboard disponibili.
+- *Scenario principale*:
+  1. Il sistema verifica l'assenza di dashboard visibili per l'Utente.
+  2. L'Utente visualizza un messaggio informativo dedicato allo stato vuoto.
+
+==== UC26 — Visualizzazione dashboard in modalità consultazione <uc26>
+
+#figure(
+  image("/src/shared/diagrammi/uc26_uc28_uc38_consultazione_dashboard.svg", width: 95%),
+  caption: [UC26, UC27, UC28, UC38 — Visualizzazione, aggiornamento ed errore di caricamento dashboard],
+) <fig:uc26_uc28_uc38_consultazione_dashboard>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha selezionato una dashboard dall'elenco (@uc21).
+- *Post-condizioni*:
+  - Il sistema renderizza la dashboard in modalità di sola lettura con tutti i widget configurati popolati dai dati del Data Warehouse#super[G].
+- *Scenario principale*:
+  1. L'Utente seleziona una dashboard dall'elenco per aprirla.
+  2. Il sistema carica il layout della dashboard e interroga le API backend per ottenere i dati aggiornati di ciascun widget (vendite, margini, spedizioni, stato magazzino).
+  3. L'Utente visualizza la dashboard completa in sola lettura.
+- *Scenari alternativi*:
+  - L'Utente consulta la dashboard da un dispositivo mobile (@uc27).
+  - L'Utente richiede l'aggiornamento manuale dei dati (@uc28).
+  - L'interrogazione ai dati di uno specifico widget fallisce o va in timeout (@uc38).
+- *Estensioni*:
+  - @uc27
+  - @uc28
+  - @uc38
+
+==== UC27 — Consultazione dashboard da dispositivo mobile <uc27>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente accede alla piattaforma tramite browser di uno smartphone o tablet ed è autenticato nel sistema.
+- *Post-condizioni*:
+  - Il sistema presenta l'interfaccia mobile adattiva in sola lettura ottimizzata per schermi ridotti.
+- *Scenario principale*:
+  1. L'Utente apre una dashboard salvata dal proprio dispositivo mobile (@uc26).
+  2. Il sistema adatta automaticamente la disposizione dei widget in un layout verticale *responsive* ottimizzato per la consultazione da mobile.
+
+==== UC28 — Aggiornamento manuale dati dashboard (Refresh) <uc28>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Tutti i widget della dashboard vengono ricaricati con i dati più recenti presenti nel Data Warehouse#super[G].
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di aggiornamento manuale (*Refresh*) nella barra degli strumenti della dashboard.
+  2. Il sistema invia una nuova richiesta di interrogazione per tutti i widget attivi e aggiorna le visualizzazioni.
+
+==== UC29 — Visualizzazione widget Scheda KPI <uc29>
+
+#figure(
+  image("/src/shared/diagrammi/uc29_uc32_widget_kpi_grafici.svg", width: 95%),
+  caption: [UC29, UC29.1, UC29.2, UC30, UC30.1, UC31, UC31.1, UC32, UC32.1 — Visualizzazione widget KPI e grafici standard],
+) <fig:uc29_uc32_widget_kpi_grafici>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Scheda KPI*.
+- *Post-condizioni*:
+  - L'Utente visualizza l'indicatore sintetico di prestazione e, qualora abilitato sul widget, lo scostamento rispetto al periodo precedente.
+- *Scenario principale*:
+  1. Il sistema renderizza il widget *Scheda KPI* mostrando il titolo dell'indicatore e il valore sintetico principale (@uc29_1).
+- *Scenari alternativi*:
+  - Se il confronto temporale è abilitato sulla scheda KPI, il sistema mostra anche lo scostamento rispetto al periodo precedente (@uc29_2).
+- *Inclusioni*:
+  - @uc29_1
+- *Estensioni*:
+  - @uc29_2
+
+===== UC29.1 — Visualizzazione valore sintetico KPI <uc29_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Il widget *Scheda KPI* ha caricato correttamente i dati dal Data Warehouse#super[G].
+- *Post-condizioni*:
+  - Il sistema mostra il valore aggregato formattato secondo l'unità di misura configurata (es. valuta, quantità, giorni).
+- *Scenario principale*:
+  1. Il sistema visualizza in evidenza il valore numerico sintetico dell'indicatore (es. fatturato totale, ordini evasi, tempi medi di consegna).
+
+===== UC29.2 — Visualizzazione variazione rispetto al periodo precedente <uc29_2>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Il widget *Scheda KPI* (@uc29) ha il confronto temporale abilitato e dispone dei dati del periodo di riferimento.
+- *Post-condizioni*:
+  - Il sistema mostra lo scostamento percentuale positivo o negativo rispetto al periodo precedente.
+- *Scenario principale*:
+  1. Il sistema visualizza la variazione percentuale corredata da un indicatore visivo di tendenza (crescita o calo).
+
+==== UC30 — Visualizzazione widget Grafico a barre <uc30>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Grafico a barre*.
+- *Post-condizioni*:
+  - L'Utente visualizza il confronto tra categorie o periodi mediante barre proporzionali ai valori delle metriche.
+- *Scenario principale*:
+  1. Il sistema renderizza il grafico a barre con assi, etichette e serie configurate.
+- *Scenari alternativi*:
+  - L'Utente ispeziona i valori puntuali delle singole barre tramite tooltip (@uc30_1).
+- *Estensioni*:
+  - @uc30_1
+
+===== UC30.1 — Ispezione valori tramite tooltip su grafico a barre <uc30_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Un widget *Grafico a barre* (@uc30) è visualizzato nella dashboard.
+- *Post-condizioni*:
+  - Il sistema mostra un riquadro informativo (*tooltip*) contenente la categoria e il valore numerico esatto della barra selezionata.
+- *Scenario principale*:
+  1. L'Utente posiziona il puntatore (o tocca da dispositivo mobile) su una barra del grafico.
+  2. Il sistema visualizza il tooltip con i dettagli numerici corrispondenti.
+
+==== UC31 — Visualizzazione widget Grafico a linee <uc31>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Grafico a linee*.
+- *Post-condizioni*:
+  - L'Utente visualizza l'andamento temporale di una o più serie di dati (es. fatturato mensile, tempi di percorrenza).
+- *Scenario principale*:
+  1. Il sistema renderizza il grafico a linee tracciando l'evoluzione delle metriche lungo l'asse temporale.
+- *Scenari alternativi*:
+  - L'Utente ispeziona i singoli punti della serie tramite tooltip (@uc31_1).
+- *Estensioni*:
+  - @uc31_1
+
+===== UC31.1 — Ispezione punti temporali tramite tooltip <uc31_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Un widget *Grafico a linee* (@uc31) è visualizzato nella dashboard.
+- *Post-condizioni*:
+  - Il sistema mostra un tooltip con l'istante temporale e il valore esatto delle serie in quel punto.
+- *Scenario principale*:
+  1. L'Utente posiziona il cursore in corrispondenza di un punto lungo la linea del grafico.
+  2. Il sistema visualizza il tooltip con il riferimento temporale e i relativi valori.
+
+==== UC32 — Visualizzazione widget Grafico a torta <uc32>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Grafico a torta* (o ad anello).
+- *Post-condizioni*:
+  - L'Utente visualizza la ripartizione percentuale di una misura suddivisa per categorie.
+- *Scenario principale*:
+  1. Il sistema renderizza il grafico a torta suddividendo il totale in settori proporzionali ai valori di ciascuna categoria.
+  2. L'Utente consulta la legenda e le quote percentuali associate (@uc32_1).
+- *Inclusioni*:
+  - @uc32_1
+
+===== UC32.1 — Visualizzazione legenda e percentuali <uc32_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Un widget *Grafico a torta* (@uc32) è visualizzato nella dashboard.
+- *Post-condizioni*:
+  - L'Utente legge le associazioni tra colori, etichette di categoria e relativo peso percentuale.
+- *Scenario principale*:
+  1. Il sistema mostra la legenda del grafico e le percentuali (o i valori al passaggio del cursore) per ogni settore.
+
+==== UC33 — Visualizzazione widget Indicatore a quadrante (Gauge) <uc33>
+
+#figure(
+  image("/src/shared/diagrammi/uc33_uc37_widget_avanzati.svg", width: 95%),
+  caption: [UC33, UC34, UC34.1, UC34.2, UC35, UC35.1, UC36, UC36.1, UC37 — Visualizzazione widget avanzati e modalità focus],
+) <fig:uc33_uc37_widget_avanzati>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Indicatore a quadrante (Gauge)*.
+- *Post-condizioni*:
+  - L'Utente visualizza il grado di raggiungimento di un valore target rispetto alle soglie configurate.
+- *Scenario principale*:
+  1. Il sistema renderizza l'indicatore a quadrante mostrando il valore attuale, l'intervallo di riferimento e le fasce di soglia.
+
+==== UC34 — Visualizzazione widget Tabella standard <uc34>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Tabella standard*.
+- *Post-condizioni*:
+  - L'Utente visualizza i dati analitici organizzati in righe e colonne.
+- *Scenario principale*:
+  1. Il sistema renderizza la tabella con intestazioni di colonna e record restituiti dal Data Warehouse#super[G].
+- *Scenari alternativi*:
+  - L'Utente ordina i record cliccando sull'intestazione di una colonna (@uc34_1).
+  - L'Utente naviga tra le pagine dei record restituiti nella tabella (@uc34_2).
+- *Estensioni*:
+  - @uc34_1
+  - @uc34_2
+
+===== UC34.1 — Ordinamento colonne tabella <uc34_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Un widget *Tabella standard* (@uc34) è visualizzato nella dashboard.
+- *Post-condizioni*:
+  - Le righe della tabella vengono ordinate in senso crescente o decrescente rispetto alla colonna selezionata.
+- *Scenario principale*:
+  1. L'Utente clicca sull'intestazione della colonna desiderata.
+  2. Il sistema riordina i record visualizzati alternando l'ordinamento ascendente e discendente.
+
+===== UC34.2 — Paginazione tabella <uc34_2>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Un widget *Tabella standard* (@uc34) contiene un numero di record superiore al limite visualizzabile in una singola pagina.
+- *Post-condizioni*:
+  - Il sistema visualizza la pagina di record richiesta dall'Utente.
+- *Scenario principale*:
+  1. L'Utente utilizza i controlli di paginazione in calce alla tabella per spostarsi alla pagina successiva, precedente o specifica.
+  2. Il sistema aggiorna il sottoinsieme di righe visualizzate.
+
+==== UC35 — Visualizzazione widget Tabella pivot <uc35>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Tabella pivot*.
+- *Post-condizioni*:
+  - L'Utente visualizza una matrice multidimensionale con aggregazioni incrociate su righe, colonne e totali.
+- *Scenario principale*:
+  1. Il sistema renderizza la tabella pivot calcolando i valori aggregati all'incrocio delle dimensioni configurate.
+- *Scenari alternativi*:
+  - L'Utente espande o comprime i raggruppamenti gerarchici della tabella pivot (@uc35_1).
+- *Estensioni*:
+  - @uc35_1
+
+===== UC35.1 — Espansione e compressione livelli pivot <uc35_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Un widget *Tabella pivot* (@uc35) con dimensioni gerarchiche è visualizzato nella dashboard.
+- *Post-condizioni*:
+  - Il livello di dettaglio delle righe o colonne della tabella pivot viene espanso o compresso.
+- *Scenario principale*:
+  1. L'Utente clicca sul controllo di espansione/compressione accanto a un raggruppamento gerarchico.
+  2. Il sistema mostra o nasconde i sottolivelli corrispondenti ricalcolando la vista.
+
+==== UC36 — Visualizzazione widget Mappa geografica <uc36>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Mappa geografica*.
+- *Post-condizioni*:
+  - L'Utente visualizza la distribuzione territoriale delle metriche (regioni, province o aree di consegna) su mappa interattiva.
+- *Scenario principale*:
+  1. Il sistema renderizza la mappa geografica colorando o marcando le aree territoriali in base all'intensità della metrica.
+- *Scenari alternativi*:
+  - L'Utente ispeziona i valori associati a una specifica area territoriale (@uc36_1).
+- *Estensioni*:
+  - @uc36_1
+
+===== UC36.1 — Ispezione area geografica su mappa <uc36_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - Un widget *Mappa geografica* (@uc36) è visualizzato nella dashboard.
+- *Post-condizioni*:
+  - Il sistema mostra il nome dell'area territoriale e il valore numerico della metrica corrispondente.
+- *Scenario principale*:
+  1. L'Utente posiziona il cursore o seleziona una regione, provincia o punto di consegna sulla mappa.
+  2. Il sistema visualizza il tooltip con i dettagli dell'area selezionata.
+
+==== UC37 — Visualizzazione widget a schermo intero (Focus) <uc37>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget.
+- *Post-condizioni*:
+  - Il widget selezionato viene ingrandito temporaneamente a tutto schermo per agevolarne l'analisi dettagliata.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di espansione a schermo intero (*Focus*) sull'intestazione di un widget.
+  2. Il sistema apre il widget in modalità modale a tutto schermo mantenendone l'interattività.
+  3. L'Utente può chiudere la vista *Focus* per tornare alla griglia completa della dashboard.
+
+==== UC38 — Errore caricamento dati di un widget <uc38>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) e l'interrogazione ai dati di uno specifico widget fallisce o va in timeout.
+- *Post-condizioni*:
+  - Il sistema mostra un messaggio di errore circoscritto esclusivamente al widget interessato, garantendo la normale fruizione di tutti gli altri widget della dashboard (@uc26).
+- *Scenario principale*:
+  1. Il backend rileva un errore o un timeout durante l'esecuzione della query per un singolo widget della dashboard.
+  2. Il sistema visualizza un avviso informativo all'interno del riquadro del widget fallito senza bloccare il caricamento del resto della dashboard.
+
+==== UC39 — Applicazione filtri trasversali alla dashboard <uc39>
+
+#figure(
+  image("/src/shared/diagrammi/uc39_uc40_filtri.svg", width: 92%),
+  caption: [UC39, UC40 — Applicazione di filtri trasversali alla dashboard],
+) <fig:uc39_uc40_filtri>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Tutti i widget compatibili della dashboard vengono aggiornati dinamicamente in base ai criteri di filtro selezionati.
+- *Scenario principale*:
+  1. L'Utente interagisce con la barra dei filtri globali della dashboard.
+  2. L'Utente imposta uno o più criteri di filtraggio (es. intervallo temporale @uc40).
+  3. Il sistema propaga i filtri a tutti i widget compatibili e ne aggiorna le visualizzazioni.
+- *Estensioni*:
+  - @uc40
+
+==== UC40 — Filtro trasversale per intervallo temporale <uc40>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) e intende filtrarne i dati per periodo (@uc39).
+- *Post-condizioni*:
+  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi all'intervallo temporale selezionato.
+- *Scenario principale*:
+  1. L'Utente apre il selettore temporale nella barra dei filtri della dashboard.
+  2. L'Utente sceglie un periodo predefinito (es. anno corrente, ultimo trimestre, ultimo mese) oppure specifica una data di inizio e una data di fine personalizzate.
+  3. Il sistema applica il filtro temporale e aggiorna tutti i widget della dashboard.

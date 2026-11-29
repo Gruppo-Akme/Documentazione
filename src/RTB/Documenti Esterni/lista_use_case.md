@@ -55,7 +55,7 @@ Elenco completo di **152 casi d'uso principali** (con relativi sottocasi) indivi
 
 > Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, esplorazione dati, filtraggio, esportazione e interrogazione in sola lettura dell'assistente AI. Anche *Creatore* e *Amministratore* ereditano tali capacità di consultazione.
 
-- **UC21 — Consultazione lista delle dashboard accessibili** *(corrisponde a UC5 già presente)*: L'utente visualizza l'elenco delle dashboard salvate accessibili al proprio profilo.
+- **UC21 — Consultazione lista delle dashboard accessibili**: L'utente visualizza l'elenco delle dashboard salvate accessibili al proprio profilo.
 - **UC22 — Visualizzazione singola dashboard in lista**: L'utente legge le informazioni sintetiche di ciascuna dashboard nell'elenco.
   - **UC22.1 — Visualizzazione titolo dashboard**: Il sistema mostra il nome identificativo della dashboard.
   - **UC22.2 — Visualizzazione data ultimo aggiornamento**: Il sistema mostra data e ora dell'ultima modifica salvata.
@@ -63,29 +63,29 @@ Elenco completo di **152 casi d'uso principali** (con relativi sottocasi) indivi
 - **UC23 — Ricerca dashboard per titolo**: L'utente filtra l'elenco delle dashboard digitando una parola chiave.
 - **UC24 — Ordinamento lista dashboard**: L'utente ordina l'elenco delle dashboard per titolo o per data di ultimo aggiornamento.
 - **UC25 — Visualizzazione stato lista dashboard vuota**: Il sistema mostra un messaggio informativo se non sono ancora disponibili dashboard da consultare.
-- **UC26 — Visualizzazione dashboard in modalità consultazione** *(corrisponde a UC6 già presente)*: L'utente apre una dashboard in sola lettura visualizzando tutti i widget popolati dal Data Warehouse (es. vendite, margini, spedizioni, stato magazzino).
-- **UC27 — Consultazione dashboard da dispositivo mobile**: L'utente accede da smartphone o tablet alla versione mobile dedicata alla sola consultazione delle dashboard salvate.
-- **UC28 — Aggiornamento manuale dati dashboard (Refresh)**: L'utente richiede il ricaricamento immediato dei dati della dashboard corrente dal Data Warehouse.
+- **UC26 — Visualizzazione dashboard in modalità consultazione** *(corrisponde a UC6 già presente; esteso da UC27, UC28 e UC38)*: L'utente apre una dashboard in sola lettura visualizzando tutti i widget popolati dal Data Warehouse (es. vendite, margini, spedizioni, stato magazzino).
+- **UC27 — Consultazione dashboard da dispositivo mobile** *(estende UC26)*: L'utente accede da smartphone o tablet alla versione mobile dedicata alla sola consultazione delle dashboard salvate.
+- **UC28 — Aggiornamento manuale dati dashboard (Refresh)** *(estende UC26)*: L'utente richiede il ricaricamento immediato dei dati della dashboard corrente dal Data Warehouse.
 - **UC29 — Visualizzazione widget Scheda KPI**: L'utente legge su una scheda KPI l'indicatore di sintesi principale (es. fatturato totale, ordini evasi, tempi medi di consegna).
-  - **UC29.1 — Visualizzazione valore sintetico KPI**: Il sistema mostra il valore aggregato formattato.
-  - **UC29.2 — Visualizzazione variazione rispetto al periodo precedente**: Il sistema mostra lo scostamento percentuale positivo o negativo rispetto al periodo di confronto.
+  - **UC29.1 — Visualizzazione valore sintetico KPI** *(incluso in UC29)*: Il sistema mostra il valore aggregato formattato.
+  - **UC29.2 — Visualizzazione variazione rispetto al periodo precedente** *(estende UC29)*: Qualora il confronto temporale sia abilitato sul widget, il sistema mostra lo scostamento percentuale positivo o negativo rispetto al periodo di confronto.
 - **UC30 — Visualizzazione widget Grafico a barre**: L'utente visualizza dati categorici o temporali confrontati tramite grafico a barre.
-  - **UC30.1 — Ispezione valori tramite tooltip su grafico a barre**: L'utente passa il cursore sulle barre per leggere i valori esatti.
+  - **UC30.1 — Ispezione valori tramite tooltip su grafico a barre** *(estende UC30)*: L'utente passa il cursore sulle barre per leggere i valori esatti.
 - **UC31 — Visualizzazione widget Grafico a linee**: L'utente visualizza l'andamento temporale di una o più serie di dati (es. fatturato mensile, tempi di percorrenza) tramite grafico a linee.
-  - **UC31.1 — Ispezione punti temporali tramite tooltip**: L'utente legge il valore puntuale di ciascun istante temporale sul grafico.
+  - **UC31.1 — Ispezione punti temporali tramite tooltip** *(estende UC31)*: L'utente legge il valore puntuale di ciascun istante temporale sul grafico.
 - **UC32 — Visualizzazione widget Grafico a torta**: L'utente visualizza la ripartizione percentuale di una misura per categoria tramite grafico a torta o ad anello.
-  - **UC32.1 — Visualizzazione legenda e percentuali**: L'utente consulta le etichette di categoria e il peso percentuale di ogni fetta.
+  - **UC32.1 — Visualizzazione legenda e percentuali** *(incluso in UC32)*: L'utente consulta le etichette di categoria e il peso percentuale di ogni fetta.
 - **UC33 — Visualizzazione widget Indicatore a quadrante (Gauge)**: L'utente visualizza il livello di raggiungimento di un obiettivo rispetto a soglie configurate.
 - **UC34 — Visualizzazione widget Tabella standard**: L'utente consulta i dati analitici in forma tabellare.
-  - **UC34.1 — Ordinamento colonne tabella**: L'utente ordina le righe in senso crescente o decrescente cliccando sull'intestazione di colonna.
-  - **UC34.2 — Paginazione tabella**: L'utente naviga tra le pagine dei record restituiti nella tabella.
+  - **UC34.1 — Ordinamento colonne tabella** *(estende UC34)*: L'utente ordina le righe in senso crescente o decrescente cliccando sull'intestazione di colonna.
+  - **UC34.2 — Paginazione tabella** *(estende UC34)*: L'utente naviga tra le pagine dei record restituiti nella tabella.
 - **UC35 — Visualizzazione widget Tabella pivot**: L'utente consulta aggregazioni multidimensionali incrociate su righe e colonne.
-  - **UC35.1 — Espansione e compressione livelli pivot**: L'utente espande o comprime i raggruppamenti gerarchici nella tabella pivot.
+  - **UC35.1 — Espansione e compressione livelli pivot** *(estende UC35)*: L'utente espande o comprime i raggruppamenti gerarchici nella tabella pivot.
 - **UC36 — Visualizzazione widget Mappa geografica**: L'utente visualizza la distribuzione territoriale dei dati (regioni, province o aree di consegna) su mappa interattiva.
-  - **UC36.1 — Ispezione area geografica su mappa**: L'utente visualizza i valori associati a una specifica area tramite tooltip o selezione.
+  - **UC36.1 — Ispezione area geografica su mappa** *(estende UC36)*: L'utente visualizza i valori associati a una specifica area tramite tooltip o selezione.
 - **UC37 — Visualizzazione widget a schermo intero (Focus)**: L'utente espande temporaneamente un singolo widget a tutto schermo per osservarne i dettagli.
-- **UC38 — Errore caricamento dati di un widget**: Il sistema mostra un messaggio di errore circoscritto al singolo widget se l'interrogazione fallisce, senza bloccare il resto della dashboard.
-- **UC39 — Applicazione filtri trasversali alla dashboard** *(corrisponde a UC7 già presente)*: L'utente applica filtri globali che aggiornano dinamicamente tutti i widget compatibili della dashboard.
+- **UC38 — Errore caricamento dati di un widget** *(estende UC26)*: Durante la consultazione della dashboard, il sistema mostra un messaggio di errore circoscritto al singolo widget se la relativa interrogazione fallisce o va in timeout, senza bloccare il resto della dashboard.
+- **UC39 — Applicazione filtri trasversali alla dashboard**: L'utente applica filtri globali che aggiornano dinamicamente tutti i widget compatibili della dashboard.
 - **UC40 — Filtro trasversale per intervallo temporale**: L'utente seleziona un periodo di analisi (es. anno, trimestre, mese o date personalizzate).
 - **UC41 — Intervallo temporale non valido**: Il sistema segnala un errore se la data di inizio selezionata è successiva alla data di fine.
 - **UC42 — Filtro trasversale per area geografica**: L'utente filtra tutti i widget della dashboard per area geografica, regione o provincia.

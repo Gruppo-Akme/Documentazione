@@ -1059,7 +1059,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Post-condizioni*:
   - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati commerciali o di consegna associati all'agente, cliente o vettore logistico selezionato.
 - *Scenario principale*:
-  1. L'Utente seleziona il filtro *Agente* nella barra dei filtri globali della dashboard.
+  1. L'Utente seleziona il filtro *Agente#super[G]* nella barra dei filtri globali della dashboard.
   2. L'Utente sceglie uno o più agenti, clienti o vettori logistici di interesse.
   3. Il sistema aggiorna tutti i widget della dashboard visualizzando i dati filtrati per i soggetti selezionati.
 - *Estensioni*:

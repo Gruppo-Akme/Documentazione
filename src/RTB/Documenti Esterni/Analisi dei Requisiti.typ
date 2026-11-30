@@ -969,30 +969,338 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC39 — Applicazione filtri trasversali alla dashboard <uc39>
 
 #figure(
-  image("/src/shared/diagrammi/uc39_uc40_filtri.svg", width: 92%),
-  caption: [UC39, UC40 — Applicazione di filtri trasversali alla dashboard],
+  image("/src/shared/diagrammi/uc39_41_filtri_intervallo.svg", width: 95%),
+  caption: [UC39, UC40, UC41, UC48 — Applicazione di filtri trasversali alla dashboard],
 ) <fig:uc39_uc40_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc26).
 - *Post-condizioni*:
-  - Tutti i widget compatibili della dashboard vengono aggiornati dinamicamente in base ai criteri di filtro selezionati.
+  - Tutti i widget compatibili della dashboard vengono aggiornati dinamicamente
+    in base ai criteri di filtro selezionati.
 - *Scenario principale*:
   1. L'Utente interagisce con la barra dei filtri globali della dashboard.
   2. L'Utente imposta uno o più criteri di filtraggio (es. intervallo temporale @uc40).
   3. Il sistema propaga i filtri a tutti i widget compatibili e ne aggiorna le visualizzazioni.
 - *Estensioni*:
-  - @uc40
+  - @uc40 — Filtro trasversale per intervallo temporale
 
 ==== UC40 — Filtro trasversale per intervallo temporale <uc40>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc26) e intende filtrarne i dati per periodo (@uc39).
+  - L'Utente sta consultando una dashboard (@uc26) e intende filtrarne i dati
+    per periodo tramite la barra dei filtri globali (@uc39).
 - *Post-condizioni*:
-  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi all'intervallo temporale selezionato.
+  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati
+    relativi all'intervallo temporale selezionato.
 - *Scenario principale*:
   1. L'Utente apre il selettore temporale nella barra dei filtri della dashboard.
-  2. L'Utente sceglie un periodo predefinito (es. anno corrente, ultimo trimestre, ultimo mese) oppure specifica una data di inizio e una data di fine personalizzate.
+  2. L'Utente sceglie un periodo predefinito (es. anno corrente, ultimo trimestre,
+     ultimo mese) oppure specifica una data di inizio e una data di fine personalizzate.
   3. Il sistema applica il filtro temporale e aggiorna tutti i widget della dashboard.
+- *Estensioni*:
+  - @uc41 — Intervallo temporale non valido
+  - @uc48 — Nessun dato disponibile per i filtri selezionati
+
+==== UC41 — Intervallo temporale non valido <uc41>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta impostando un filtro temporale (@uc40).
+  - La data di inizio selezionata è cronologicamente successiva alla data di fine.
+- *Post-condizioni*:
+  - Il sistema impedisce l'applicazione del filtro non valido.
+  - I widget della dashboard mantengono i dati visualizzati in precedenza.
+- *Scenario principale*:
+  1. L'Utente specifica una data di inizio successiva alla data di fine.
+  2. Il sistema rileva l'incoerenza dell'intervallo temporale e blocca l'aggiornamento.
+  3. Il sistema mostra un messaggio di errore che segnala l'intervallo non valido.
+
+==== UC42 — Filtro trasversale per area geografica <uc42>
+
+#figure(
+  image("/src/shared/diagrammi/uc42_44_filtri_dimensionali.svg", width: 95%),
+  caption: [UC42, UC43, UC44, UC48 — Filtri trasversali dimensionali],
+) <fig:uc42_44_filtri_dimensionali>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi all'area geografica, regione o provincia selezionata.
+- *Scenario principale*:
+  1. L'Utente seleziona il filtro *Area* nella barra dei filtri globali della dashboard.
+  2. L'Utente sceglie una o più aree geografiche, regioni o province disponibili.
+  3. Il sistema aggiorna in modo coordinato tutti i widget della dashboard in base alla selezione geografica.
+- *Estensioni*:
+  - @uc48 — Nessun dato disponibile per i filtri selezionati
+
+==== UC43 — Filtro trasversale per linea di prodotto <uc43>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi alla linea o categoria di prodotto selezionata.
+- *Scenario principale*:
+  1. L'Utente seleziona il filtro *Linea prodotto* nella barra dei filtri globali della dashboard.
+  2. L'Utente sceglie una o più linee o categorie di prodotto di interesse.
+  3. Il sistema aggiorna tutti i widget della dashboard filtrando le metriche per le linee di prodotto selezionate.
+- *Estensioni*:
+  - @uc48 — Nessun dato disponibile per i filtri selezionati
+
+==== UC44 — Filtro trasversale per agente o vettore logistico <uc44>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati commerciali o di consegna associati all'agente, cliente o vettore logistico selezionato.
+- *Scenario principale*:
+  1. L'Utente seleziona il filtro *Agente* nella barra dei filtri globali della dashboard.
+  2. L'Utente sceglie uno o più agenti, clienti o vettori logistici di interesse.
+  3. Il sistema aggiorna tutti i widget della dashboard visualizzando i dati filtrati per i soggetti selezionati.
+- *Estensioni*:
+  - @uc48 — Nessun dato disponibile per i filtri selezionati
+
+==== UC45 — Combinazione multipla di filtri trasversali <uc45>
+
+#figure(
+  image("/src/shared/diagrammi/uc45_47_gestione_filtri.svg", width: 95%),
+  caption: [UC45, UC46, UC47, UC41, UC48 — Combinazione e gestione filtri attivi],
+) <fig:uc45_47_gestione_filtri>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Tutti i criteri di filtro vengono applicati simultaneamente in intersezione logica sull'intera dashboard; tutti i widget mostrano esclusivamente i dati che soddisfano congiuntamente i filtri attivi.
+- *Scenario principale*:
+  1. L'Utente imposta più criteri trasversali combinati (es. @uc40, @uc42, @uc43, @uc44).
+  2. Il sistema combina i filtri attivi ed esegue l'interrogazione verso il Data Warehouse#super[G].
+  3. Il sistema aggiorna tutti i widget della dashboard con i dati risultanti dall'intersezione dei filtri.
+- *Estensioni*:
+  - @uc41 — Intervallo temporale non valido
+  - @uc48 — Nessun dato disponibile per i filtri selezionati
+
+==== UC46 — Rimozione singolo filtro trasversale <uc46>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) su cui è attivo almeno un filtro trasversale.
+- *Post-condizioni*:
+  - Il singolo criterio di filtro rimosso viene riportato al valore predefinito; gli altri filtri eventualmente attivi restano invariati e tutti i widget vengono ricalcolati di conseguenza.
+- *Scenario principale*:
+  1. L'Utente individua nella barra dei filtri il criterio singolo da disattivare.
+  2. L'Utente rimuove o deseleziona il singolo filtro mantenendo invariati gli altri criteri attivi.
+  3. Il sistema aggiorna i widget della dashboard applicando esclusivamente i filtri ancora attivi.
+
+==== UC47 — Reset completo dei filtri trasversali <uc47>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) con uno o più filtri trasversali modificati rispetto ai valori predefiniti.
+- *Post-condizioni*:
+  - Tutti i filtri trasversali vengono ripristinati ai rispettivi valori predefiniti e tutti i widget si aggiornano di conseguenza.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di ripristino completo dei filtri nella barra dei filtri globali.
+  2. Il sistema reimposta simultaneamente tutti i filtri ai valori predefiniti della dashboard.
+  3. Il sistema aggiorna tutti i widget della dashboard.
+
+==== UC48 — Nessun dato disponibile per i filtri selezionati <uc48>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha applicato un filtro temporale (@uc40).
+  - L'intervallo temporale selezionato non restituisce alcun record dal Data Warehouse.
+- *Post-condizioni*:
+  - Il sistema mostra uno stato informativo nei widget senza generare errori bloccanti.
+  - La barra dei filtri rimane attiva per consentire modifiche.
+- *Scenario principale*:
+  1. Il sistema interroga il Data Warehouse con il filtro temporale selezionato
+     e rileva l'assenza di record corrispondenti.
+  2. Il sistema mostra nei widget un messaggio informativo che segnala
+     l'assenza di dati per il periodo selezionato.
+  3. L'Utente può modificare o rimuovere il filtro applicato.
+
+  ==== UC49 — Esplorazione dei dati tramite drill-down <uc49>
+
+#figure(
+  image("/src/shared/diagrammi/uc49_50_drill_down_up.svg", width: 95%),
+  caption: [UC49, UC50 — Esplorazione dati tramite drill-down e drill-up],
+) <fig:uc49_50_drill_down_up>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget con dimensioni gerarchiche esplorabili (es. *Anno* → *Trimestre* → *Mese*, *Area geografica* → *Regione* → *Provincia*, *Linea prodotto* → *Articolo*).
+- *Post-condizioni*:
+  - Il widget mostra i dati al livello di dettaglio gerarchico immediatamente inferiore per l'elemento selezionato; il sistema rende visibile il riferimento al livello corrente per consentire la successiva risalita (@uc50).
+- *Scenario principale*:
+  1. L'Utente interagisce con un elemento di un widget (es. barra di un grafico, riga di una tabella pivot o area su mappa).
+  2. Il sistema individua il livello gerarchico successivo associato all'elemento e interroga il Data Warehouse#super[G] per i dati di dettaglio.
+  3. Il widget si aggiorna mostrando i valori al livello gerarchico inferiore.
+
+==== UC50 — Risalita gerarchica tramite drill-up <uc50>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha precedentemente eseguito almeno un'operazione di drill-down (@uc49) su un widget della dashboard corrente.
+- *Post-condizioni*:
+  - Il widget torna a visualizzare il livello di aggregazione gerarchica precedente.
+- *Scenario principale*:
+  1. L'Utente seleziona il controllo di risalita nel widget (es. pulsante *Drill-up* o livello superiore nel percorso di navigazione).
+  2. Il sistema recupera i dati aggregati del livello gerarchico superiore.
+  3. Il widget si aggiorna ripristinando la vista al livello di aggregazione precedente.
+
+==== UC51 — Esportazione dashboard in PDF <uc51>
+
+#figure(
+  image("/src/shared/diagrammi/uc51_54_esportazione.svg", width: 95%),
+  caption: [UC51, UC52, UC53, UC54 — Esportazione contenuti e dati],
+) <fig:uc51_54_esportazione>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Il sistema genera un file `.pdf` che preserva layout, widget e stato dei filtri della dashboard corrente e ne avvia il download sul dispositivo dell'utente.
+- *Scenario principale*:
+  1. L'Utente seleziona l'opzione di esportazione *PDF* nella barra superiore della dashboard.
+  2. Il sistema elabora la vista corrente della dashboard, comprensiva di layout, visualizzazioni e filtri attivi.
+  3. Il sistema genera il documento PDF e lo fornisce per il download all'Utente.
+- *Estensioni*:
+  - @uc54 — Errore durante l'esportazione
+
+==== UC52 — Esportazione dati dashboard in Excel <uc52>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - Il sistema genera un file `.xlsx` contenente i dati sottostanti ai widget della dashboard, coerenti con i filtri attivi, e ne avvia il download.
+- *Scenario principale*:
+  1. L'Utente seleziona l'opzione di esportazione *Excel* nella barra superiore della dashboard.
+  2. Il sistema raccoglie dal backend i dati sottostanti ai widget filtrati secondo lo stato corrente.
+  3. Il sistema genera il file `.xlsx` e ne avvia il download sul dispositivo dell'Utente.
+- *Estensioni*:
+  - @uc54 — Errore durante l'esportazione
+
+==== UC53 — Esportazione dati singolo widget <uc53>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget popolato.
+- *Post-condizioni*:
+  - Il sistema genera un file `.xlsx` o `.csv` contenente i dati specifici del widget selezionato, rispettando i filtri e l'eventuale livello di drill-down attivo, e ne avvia il download.
+- *Scenario principale*:
+  1. L'Utente apre il menu opzioni di un singolo widget (es. tabella, tabella pivot o grafico).
+  2. L'Utente seleziona la funzione di esportazione scegliendo il formato Excel (`.xlsx`) oppure CSV (`.csv`).
+  3. Il sistema estrae i dati del singolo widget, genera il file nel formato richiesto e avvia il download.
+- *Estensioni*:
+  - @uc54 — Errore durante l'esportazione
+
+==== UC54 — Errore durante l'esportazione <uc54>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha avviato un'esportazione (@uc51, @uc52 o @uc53).
+  - Si è verificato un errore durante la generazione o il download del file.
+- *Post-condizioni*:
+  - L'esportazione viene interrotta in modo sicuro senza alterare lo stato della dashboard in consultazione.
+  - Il sistema mostra una notifica di errore all'Utente.
+- *Scenario principale*:
+  1. Il sistema rileva l'impossibilità di generare o trasferire correttamente il file di esportazione.
+  2. Il sistema interrompe la procedura e mostra una notifica di errore all'Utente.
+
+==== UC55 — Visualizzazione data ultimo aggiornamento Data Warehouse <uc55>
+
+#figure(
+  image("/src/shared/diagrammi/uc55_56_stato_dashboard.svg", width: 95%),
+  caption: [UC55, UC56 — Stato dati del Data Warehouse e stato vuoto widget],
+) <fig:uc55_56_stato_dashboard>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
+- *Post-condizioni*:
+  - L'Utente visualizza nell'intestazione della dashboard il timestamp dell'ultima sincronizzazione completata dei dati dall'ERP#super[G] verso il Data Warehouse#super[G].
+- *Scenario principale*:
+  1. L'Utente accede alla vista di consultazione di una dashboard.
+  2. Il sistema legge i metadati dell'ultima esecuzione ETL#super[G] completata e mostra nell'intestazione della dashboard il riferimento temporale dell'ultimo aggiornamento.
+  3. L'Utente verifica l'aggiornamento dei dati consultati.
+
+==== UC56 — Visualizzazione stato vuoto su widget privo di dati <uc56>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget configurato per il quale non sono ancora presenti dati nel Data Warehouse#super[G].
+- *Post-condizioni*:
+  - Il widget privo di dati mostra un avviso grafico pulito (_empty state_) al posto di un riquadro vuoto o di un errore tecnico; i restanti widget della dashboard vengono renderizzati regolarmente.
+- *Scenario principale*:
+  1. Il sistema carica i dati dei widget della dashboard e rileva che per un widget configurato non sono disponibili dati.
+  2. Il sistema visualizza nel riquadro del widget interessato un'indicazione grafica chiara dell'assenza di dati.
+
+==== UC57 — Salvataggio combinazione filtri preferita <uc57>
+
+#figure(
+  image("/src/shared/diagrammi/uc57_58_filtri_salvati.svg", width: 95%),
+  caption: [UC57, UC58, UC48 — Salvataggio e applicazione filtri preferiti],
+) <fig:uc57_58_filtri_salvati>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) e ha selezionato almeno un filtro trasversale.
+- *Post-condizioni*:
+  - La combinazione corrente di filtri trasversali viene salvata lato server, associata all'account dell'Utente e alla dashboard corrente.
+- *Scenario principale*:
+  1. L'Utente imposta i criteri desiderati nella barra dei filtri globali.
+  2. L'Utente seleziona l'opzione di salvataggio della combinazione di filtri e le assegna un nome identificativo.
+  3. Il sistema salva la configurazione dei filtri lato server e conferma l'operazione all'Utente.
+
+==== UC58 — Applicazione combinazione filtri salvata <uc58>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) per la quale dispone di almeno una combinazione di filtri salvata (@uc57).
+- *Post-condizioni*:
+  - Tutti i criteri inclusi nella combinazione salvata vengono applicati alla barra dei filtri globali e tutti i widget della dashboard vengono aggiornati di conseguenza.
+- *Scenario principale*:
+  1. L'Utente apre l'elenco delle combinazioni di filtri preferite nella barra dei filtri della dashboard.
+  2. L'Utente seleziona con un clic la combinazione salvata desiderata.
+  3. Il sistema imposta i criteri di filtro salvati e aggiorna tutti i widget della dashboard.
+- *Estensioni*:
+  - @uc48 — Nessun dato disponibile per i filtri selezionati
+
+==== UC59 — Consultazione insight automatici sulla dashboard <uc59>
+
+#figure(
+  image("/src/shared/diagrammi/uc59_60_assistente_ai.svg", width: 95%),
+  caption: [UC59, UC60 — Assistente AI in modalità consultazione],
+) <fig:uc59_60_assistente_ai>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) con dati disponibili.
+  - Il layer AI#super[G] ha generato gli insight automatici sui dati visualizzati nella dashboard corrente.
+- *Post-condizioni*:
+  - L'Utente legge nel riquadro dedicato i riassunti narrativi generati automaticamente dall'AI riguardo ad anomalie, scostamenti significativi, tendenze e stagionalità.
+- *Scenario principale*:
+  1. L'Utente apre o aggiorna la dashboard in modalità consultazione.
+  2. Il sistema e il layer AI analizzano i dati visualizzati, producendo riassunti narrativi con controlli di coerenza.
+  3. L'Utente consulta nel riquadro degli _Insight automatici_ le segnalazioni su anomalie, scostamenti, tendenze e stagionalità.
+
+==== UC60 — Richiesta spiegazione contestuale su un KPI o grafico <uc60>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) con almeno un KPI#super[G] o grafico visualizzato.
+  - Il pannello conversazionale dell'Assistente AI è disponibile in modalità consultazione.
+- *Post-condizioni*:
+  - L'Utente riceve nel pannello conversazionale una spiegazione contestuale basata sui dati sottostanti al KPI o al grafico indicato; la configurazione e i widget della dashboard restano inalterati.
+- *Scenario principale*:
+  1. L'Utente osserva un fenomeno o valore di interesse su un KPI o grafico della dashboard (es. un calo delle vendite o uno scostamento del margine).
+  2. L'Utente apre il pannello dell'Assistente AI e formula in linguaggio naturale una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
+  3. Il sistema elabora la richiesta tramite il layer AI operando esclusivamente sui dati e metadati della piattaforma e ne verifica la coerenza.
+  4. L'Assistente AI mostra la spiegazione contestuale nel pannello conversazionale senza modificare la dashboard.

@@ -95,7 +95,7 @@ Elenco completo di **152 casi d'uso principali** (con relativi sottocasi) indivi
 - **UC46 — Rimozione singolo filtro trasversale**: L'utente disattiva un singolo criterio di filtro mantenendo attivi gli altri.
 - **UC47 — Reset completo dei filtri trasversali**: L'utente ripristina tutti i filtri della dashboard ai valori predefiniti.
 - **UC48 — Nessun dato disponibile per i filtri selezionati**: Il sistema mostra uno stato informativo nei widget quando la combinazione di filtri non restituisce record.
-- **UC49 — Esplorazione dei dati tramite drill-down** *(corrisponde a UC8 già presente)*: L'utente interagisce con un elemento di un widget per scendere a un livello di dettaglio gerarchico inferiore.
+- **UC49 — Esplorazione dei dati tramite drill-down**: L'utente interagisce con un elemento di un widget per scendere a un livello di dettaglio gerarchico inferiore.
 - **UC50 — Risalita gerarchica tramite drill-up**: L'utente risale al livello di aggregazione precedente dopo aver eseguito un *drill-down*.
 - **UC51 — Esportazione dashboard in PDF**: L'utente esporta e scarica la dashboard corrente in formato PDF mantenendo layout e visualizzazioni.
 - **UC52 — Esportazione dati dashboard in Excel**: L'utente esporta i dati sottostanti ai widget della dashboard in un file `.xlsx`.

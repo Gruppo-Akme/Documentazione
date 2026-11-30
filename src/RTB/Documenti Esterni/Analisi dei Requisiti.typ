@@ -3,9 +3,11 @@
 #show: report.with(
   titolo: "Analisi dei Requisiti",
   stato: "In verifica",
-  versione: "0.1.0",
+  versione: "0.2.0",
   tipo-documento: "Documento Esterno",
+  indice-depth: 5,
   registro-modifiche: (
+    ("0.2.0", "30/11/2026", "Daxin Chen", "Mattia Cadamuro", "Stesura dei casi d'uso UC1–UC20 e relativi diagrammi UML (allineamento al Verbale Esterno 16/11/2026)."),
     ("0.1.0", "23/11/2026", "Pietro Giulio Bassi", "DaXin Chen", "Prima stesura del documento: introduzione, casi d'uso e requisiti."),
   ),
 )

@@ -7,14 +7,14 @@
   ora-inizio: "17:00",
   ora-fine: "17:40",
   registro-modifiche: (
-    ("0.1.0", "02/12/2026", "Davide Loparco", "", "Prima stesura del documento"),
+    ("0.1.0", "02/12/2026", "Davide Loparco", "Mattia Cadamuro", "Prima stesura del documento"),
   ),
-
 
 odg: (
     "Presentazione degli use case individuati",
     "Richiesta e discussione del dataset per i test",
   ),
+
 partecipanti: (
   "Gianluca Carlesso (Ergon Informatica S.r.l. - Referente Aziendale Proponente)",
   "Pietro Giulio Bassi",
@@ -29,6 +29,7 @@ distribuzione: (
     "Prof. Vardanega Tullio",
     "Ergon Informatica S.r.l.",
   ),
+  
   verificatore-interno: "Pietro Giulio Bassi",
   left-signature: "blank.png",
   verificatore-esterno: "Gianluca Carlesso",
@@ -62,8 +63,8 @@ Il gruppo ha presentato i casi d'uso individuati nelle ultime due settimane di l
 
 === Feedback del Proponente
 I casi d'uso proposti sono stati accolti positivamente, con qualche accorgimento sui seguenti punti:
-- UC29 - Visualizzazione widget Scheda KPI: Spesso il grafico a barre e il grafico a linee vengono visualizzati insieme, motivo per cui ha senso semplificare lo schema UML incorporando i due casi;
-- I filtri devono essere dinamici: bisogna pensare ad un widget generico che possa essere associato ad un dataset, in modo che i filtri vengano generati in base al tipo di dati associati.
+- UC29 - Visualizzazione widget Scheda KPI: spesso il grafico a barre e il grafico a linee vengono visualizzati insieme, motivo per cui ha senso semplificare lo schema UML incorporando i due casi;
+- I filtri devono essere dinamici: bisogna pensare a un widget generico che possa essere associato a un dataset, in modo che i filtri vengano generati in base al tipo di dati associati.
 
 == Richiesta dataset
 In seguito alla richiesta da parte del team, durante la videoconferenza è stato illustrato il dataset (ricevuto successivamente dal team via mail una volta conclusa la chiamata).

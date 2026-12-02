@@ -7,6 +7,7 @@
   ora-inizio: "17:00",
   ora-fine: "17:40",
   registro-modifiche: (
+    ("1.0.0", "02/12/2026", "Pietro Giulio Bassi", "-", "Rilascio ufficilale documento"),
     ("0.1.0", "02/12/2026", "Davide Loparco", "Mattia Cadamuro", "Prima stesura del documento"),
   ),
 

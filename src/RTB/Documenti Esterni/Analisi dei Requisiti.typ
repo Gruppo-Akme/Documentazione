@@ -1924,3 +1924,36 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema nasconde temporaneamente la libreria dei widget e le maniglie di modifica, rendendo attivi i filtri trasversali e le interazioni di consultazione.
   3. L'Utente verifica l'impaginazione e il comportamento interattivo dei widget.
   4. L'Utente chiude la modalità anteprima per tornare all'ambiente di modifica.
+
+  ==== UC85 — Salvataggio configurazione dashboard lato server <uc85>
+
+#figure(
+  image("/src/shared/diagrammi/uc85-salvataggio.dashboard-server.drawio.svg", width: 65%),
+  caption: [UC85, UC85.1 — Salvataggio configurazione dashboard lato server],
+) <fig:uc85_salvataggio_configurazione_dashboard>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc62) e ha apportato una o più modifiche alla dashboard.
+- *Post-condizioni*:
+  - La configurazione completa della dashboard (titolo, layout, posizioni, dimensioni, impostazioni dei widget e filtri predefiniti) viene persistita lato server e risulta disponibile alle successive aperture.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Salva* nella barra degli strumenti dell'editor.
+  2. Il sistema serializza lo stato corrente della dashboard e lo invia alle API di backend.
+  3. Il backend valida e salva la configurazione nel database applicativo, aggiornando la data di ultima modifica.
+  4. Il sistema mostra una notifica di avvenuto salvataggio e azzera l'indicatore di modifiche non salvate.
+- *Scenari alternativi*:
+  - Si verifica un errore di rete o di salvataggio lato server (@uc85_1).
+- *Estensioni*:
+  - @uc85_1
+
+===== UC85.1 — Errore durante il salvataggio della dashboard <uc85_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha avviato il salvataggio della dashboard (@uc85), ma si verifica un errore di comunicazione o di validazione lato server.
+- *Post-condizioni*:
+  - Le modifiche non vengono perse sul client e l'indicatore di modifiche non salvate rimane attivo.
+- *Scenario principale*:
+  1. Il sistema rileva il fallimento della richiesta di salvataggio verso le API backend.
+  2. Il sistema mostra una notifica di errore all'Utente mantenendo intatto lo stato corrente nell'editor.

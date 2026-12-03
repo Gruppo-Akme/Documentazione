@@ -1848,7 +1848,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC81 — Configurazione livello geografico per mappa <uc81>
 
 #figure(
-    image("/src/shared/diagrammi/uc81-configurazione-livello-geografico-mappa.drawio.svg", width: 94%),
+    image("/src/shared/diagrammi/uc81-configurazione-livello-geografico-mappa.drawio.svg", width: 70%),
     caption: [UC81 - Configurazione livello geografico per mappa],
   ) <fig:uc81-configurazione-livello-geografico-mappa>
 

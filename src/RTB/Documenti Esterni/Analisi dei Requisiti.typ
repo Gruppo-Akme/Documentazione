@@ -1347,7 +1347,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso; 
   3. Il sistema annulla l'operazione e mantiene l'utente nella vista dell'elenco delle dashboard.
 
-==== UC62 — Passaggio alla modalità costruzione/modifica (Edit)
+==== UC62 — Passaggio alla modalità costruzione/modifica (Edit) <uc62>
 
   #figure(
     image("/src/shared/diagrammi/uc62_passaggio_modalita_costruzione_modifica.svg", width: 94%),
@@ -1777,4 +1777,123 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     2. Il sistema segnala all'utente che il confronto temporale non è disponibile per la sorgente selezionata;
     3. Il sistema interrompe UC79 lasciando la scheda KPI invariata.
 
-    ==== UC81 — Configurazione righe, colonne e valori per tabella pivot <uc81>
+    ==== UC80 — Configurazione righe, colonne e valori per tabella pivot <uc80>
+
+  #figure(
+    image("/src/shared/diagrammi/uc80-configurazione-tabella-pivot.drawio.svg", width: 94%),
+    caption: [UC80 - Configurazione righe, colonne e valori per tabella pivot],
+  ) <fig:uc80-configurazione-tabella-pivot>
+
+  - *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Tabella pivot* sulla griglia con una sorgente dati associata (@uc73).
+- *Post-condizioni*:
+  - La tabella pivot mostra la matrice multidimensionale con le dimensioni assegnate agli assi di riga/colonna e le misure aggregate nelle celle.
+- *Scenario principale*:
+  1. L'Utente apre la sezione di configurazione strutturale del widget *Tabella pivot*.
+  2. L'Utente associa una o più dimensioni analitiche all'asse delle *Righe* (@uc80_1).
+  3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc80_2).
+  4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc80_3).
+  5. Il sistema calcola le aggregazioni incrociate e i totali parziali/generali, aggiornando l'anteprima della tabella pivot.
+- *Scenari alternativi*:
+  - La configurazione della tabella pivot risulta incompleta (assenza di metriche o dimensioni) (@uc80_4).
+- *Inclusioni*:
+  - @uc80_1
+  - @uc80_2
+  - @uc80_3
+- *Estensioni*:
+  - @uc80_4
+
+===== UC80.1 — Associazione dimensioni alle righe <uc80_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta configurando una *Tabella pivot* (@uc80).
+- *Post-condizioni*:
+  - Le dimensioni selezionate sono assegnate all'asse delle righe della tabella pivot.
+- *Scenario principale*:
+  1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. area geografica, linea di prodotto) e le assegna all'area *Righe*.
+
+===== UC80.2 — Associazione dimensioni alle colonne <uc80_2>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta configurando una *Tabella pivot* (@uc80).
+- *Post-condizioni*:
+  - Le dimensioni selezionate sono assegnate all'asse delle colonne della tabella pivot.
+- *Scenario principale*:
+  1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. anno, trimestre) e le assegna all'area *Colonne*.
+
+===== UC80.3 — Configurazione metriche e aggregazioni nelle celle <uc80_3>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta configurando una *Tabella pivot* (@uc80).
+- *Post-condizioni*:
+  - Almeno una metrica con la relativa funzione di aggregazione è associata ai valori delle celle della tabella pivot.
+- *Scenario principale*:
+  1. L'Utente seleziona una o più misure numeriche e ne imposta la funzione di aggregazione (es. somma, media, conteggio) nell'area *Valori*.
+
+===== UC80.4 — Configurazione tabella pivot incompleta <uc80_4>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta configurando una *Tabella pivot* (@uc80) senza aver specificato almeno una metrica o una dimensione di raggruppamento.
+- *Post-condizioni*:
+  - Il sistema non esegue l'interrogazione analitica e segnala i campi obbligatori mancanti.
+- *Scenario principale*:
+  1. Il sistema rileva che mancano le metriche o le dimensioni necessarie per costruire la matrice pivot.
+  2. Il sistema mostra un messaggio indicativo nell'anteprima del widget invitando a completare la configurazione.
+
+==== UC81 — Configurazione livello geografico per mappa <uc81>
+
+#figure(
+    image("/src/shared/diagrammi/uc81-configurazione-livello-geografico-mappa.drawio.svg", width: 94%),
+    caption: [UC81 - Configurazione livello geografico per mappa],
+  ) <fig:uc81-configurazione-livello-geografico-mappa>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Mappa geografica* sulla griglia con una sorgente dati associata (@uc73).
+- *Post-condizioni*:
+  - Il widget *Mappa geografica* visualizza i dati aggregati secondo la granularità territoriale selezionata (nazione, regione o provincia).
+- *Scenario principale*:
+  1. L'Utente apre il pannello di configurazione del widget *Mappa geografica*.
+  2. L'Utente seleziona l'attributo geografico della sorgente dati da mappare.
+  3. L'Utente imposta il livello di granularità territoriale desiderato (*Nazione*, *Regione* o *Provincia*).
+  4. Il sistema aggrega la metrica configurata al livello geografico scelto e aggiorna la resa visiva della mappa.
+- *Scenari alternativi*:
+  - La sorgente dati selezionata non contiene attributi geografici compatibili (@uc81_1).
+- *Estensioni*:
+  - @uc81_1
+
+===== UC81.1 — Sorgente dati priva di attributi geografici compatibili <uc81_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta configurando un widget *Mappa geografica* (@uc81) su una sorgente dati priva di dimensioni territoriali riconosciute.
+- *Post-condizioni*:
+  - La mappa non viene popolata e il sistema notifica l'incompatibilità della sorgente dati.
+- *Scenario principale*:
+  1. Il sistema rileva che la sorgente dati non dispone di campi geografici mappabili.
+  2. Il sistema mostra un messaggio di avviso all'interno del pannello di configurazione del widget.
+
+  ==== UC82 — Duplicazione widget sul canvas <uc82>
+
+#figure(
+  image("/src/shared/diagrammi/uc82-duplicazione-widget.drawio.svg", width: 55%),
+  caption: [UC82 — Duplicazione widget sul canvas],
+) <fig:uc82_duplicazione_widget_canvas>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc62) e sulla griglia è presente almeno un widget configurato.
+- *Post-condizioni*:
+  - Un nuovo widget identico per tipologia, sorgente dati, metriche, dimensioni, filtri locali e stile viene aggiunto sulla griglia della stessa dashboard.
+- *Scenario principale*:
+  1. L'Utente apre il menu contestuale di un widget presente sulla griglia.
+  2. L'Utente seleziona il comando di duplicazione (*Duplica widget*).
+  3. Il sistema clona la configurazione completa del widget e inserisce la copia sulla griglia in una posizione libera adiacente.
+  4. Il sistema adatta il layout della griglia reattiva (@uc72).
+- *Inclusioni*:
+  - @uc72

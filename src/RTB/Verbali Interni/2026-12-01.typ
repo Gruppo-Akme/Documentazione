@@ -3,11 +3,12 @@
 #show: report.with(
   titolo: "Verbale interno 01/12/2026",
   stato: "Bozza",
-  versione: "0.1.0",
+  versione: "0.2.0",
   ora-inizio: "18:00",
   ora-fine: "19:00",
   registro-modifiche: (
-    ("0.1.0", "2/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Prima stesura del documento")
+    ("0.2.0", "3/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Correzioni ortografiche"),
+    ("0.1.0", "2/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Prima stesura del documento"),
   ),
   odg: (
     "Conclusioni della riunione esterna con Ergon",

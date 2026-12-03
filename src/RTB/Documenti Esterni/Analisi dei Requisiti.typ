@@ -7,6 +7,8 @@
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
+    ("0.3.1", "03/12/2026", "Marco Giacon", "-", "Aggiunta diagrammi UML UC61-UC79 e correzioni generali"),
+    ("0.3.0", "01/12/2026", "Marco Giacon", "-", "Stesura UC61-UC79"),
     ("0.2.0", "30/11/2026", "Daxin Chen", "Mattia Cadamuro", "Stesura dei casi d'uso UC1–UC20 e relativi diagrammi UML (allineamento al Verbale Esterno 16/11/2026)."),
     ("0.1.0", "23/11/2026", "Pietro Giulio Bassi", "DaXin Chen", "Prima stesura del documento: introduzione, casi d'uso e requisiti."),
   ),
@@ -1306,3 +1308,471 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente apre il pannello dell'Assistente AI e formula in linguaggio naturale una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
   3. Il sistema elabora la richiesta tramite il layer AI operando esclusivamente sui dati e metadati della piattaforma e ne verifica la coerenza.
   4. L'Assistente AI mostra la spiegazione contestuale nel pannello conversazionale senza modificare la dashboard.
+
+==== UC61: Creazione di una nuova dashboard self-service
+
+  #figure(
+    image("/src/shared/diagrammi/uc61_creazione_dashboard.svg", width: 94%),
+    caption: [UC61 - Creazione di una nuova dashboard self-service],
+  ) <fig:uc61_creazione_dashboard>
+
+  - *Attore primario:* Utente autenticato.
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e si trova nella vista di gestione / elenco delle dashboard.
+  - *Post-condizioni:* Viene inizializzata una nuova dashboard vuota associata all'account dell'utente e l'interfaccia passa automaticamente alla modalità di costruzione / modifica.
+  - *Scenario principale:*
+    1. L'utente seleziona il comando per la creazione di una nuova dashboard;
+    2. Il sistema mostra una maschera d'inserimento richiedendo il titolo identificativo della dashboard e una descrizione opzionale;
+    3. L'utente inserisce il titolo desiderato per la dashboard e conferma l'operazione;
+    4. Il sistema genera un identificatore univoco per la dashboard e ne inizializza lo schema di configurazione;
+    5. Il sistema reindirizza l'utente al canvas della nuova dashboard, attivando la modalità di costruzione / modifica e predisponendo la griglia reattiva e la libreria dei widget.
+  - *Scenari alternativi:*
+    - Titolo della dashboard mancante, non valido o già in uso per lo stesso utente (@uc61.1)
+    - Errore di inizializzazione o di comunicazione con le API di backend (@uc61.2)
+
+===== UC61.1: Titolo della dashboard mancante, non valido o già in uso per lo stesso utente <uc61.1>
+  - *Attore primario:* Utente autenticato.
+  - *Pre-condizioni:* L'utente è autenticato, ha lasciato il campo titolo vuoto e ha confermato la creazione della nuova dashboard.
+  - *Post-condizioni:* La nuova dashboard non viene inizializzata, il sistema evidenzia l'errore nella maschera d'inserimento mantenendo i dati precedentemente digitati.
+  - *Scenario principale:*
+    1. Il sistema rileva che il campo del titolo è vuoto, errato o viola il vincolo di unicità tra le dashboard dell'utente;
+    2. Il sistema mostra un messaggio di errore esplicativo nella maschera d'inserimento;
+    3. Il sistema mantiene aperta la maschera permettendo all'utente di inserire un titolo valido senza perdere i dati già digitati.
+
+===== UC61.2: Errore di inizializzazione o di comunicazione con le API di backend <uc61.2>
+  - *Attore primario:* Utente autenticato.
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e ha confermato la creazione di una nuova dashboard nella maschera d'inserimento. 
+  - *Post-condizioni:* La nuova dashboard non viene inizializzata, il sistema notifica l'errore all'utente e mantiene la vista dell'elenco delle dashboard.
+  - *Scenario principale:*
+  1. Il sistema rileva un errore di rete o un fallimento nella creazione della risorsa lato server; 
+  2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso; 
+  3. Il sistema annulla l'operazione e mantiene l'utente nella vista dell'elenco delle dashboard.
+
+==== UC62: Passaggio alla modalità costruzione/modifica (Edit)
+
+  #figure(
+    image("/src/shared/diagrammi/uc62_passaggio_modalita_costruzione_modifica.svg", width: 94%),
+    caption: [UC62 - Passaggio alla modalità costruzione/modifica (Edit)],
+  ) <fig:uc62_passaggio_modalita_costruzione_modifica>
+
+  - *Attore primario:* Utente autenticato. 
+  - *Pre-condizioni:* L'utente è autenticato e si trova nella vista di consultazione (sola lettura) di una dashboard esistente.  
+  - *Post-condizioni:* L'interfaccia commuta in modalità di costruzione / modifica, abilitando la griglia reattiva sul canvas, la libreria dei widget e i comandi per la gestione del layout.
+  - *Scenario principale:* 
+    1. L'utente seleziona il pulsante per attivare la modalità di modifica (es. "Edit" / "Modifica" nella barra degli strumenti della dashboard); 
+    2. Il sistema attiva l'ambiente di composizione, rendendo visibili sulla griglia reattiva le maniglie di trascinamento e ridimensionamento sui widget presenti; 
+    3. Il sistema apre il pannello laterale contenente il catalogo/libreria dei widget disponibili per l'inserimento; 
+    4. Il sistema abilita i comandi di gestione della dashboard (pulsanti di salvataggio, Undo/Redo e l'Assistente AI in modalità designer).
+  - *Scenario alternativo*
+    - L'utente non dispone dei permessi di modifica sulla dashboard selezionata (es. vista condivisa in sola lettura) (@uc62.1)
+    - Errore nell'inizializzazione dell'ambiente di modifica o nel caricamento della libreria widget (@uc62.2)
+
+===== UC62.1: L'utente non dispone dei permessi di modifica sulla dashboard selezionata <uc62.1>
+  - *Attore primario:* Utente autenticato. 
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e seleziona il comando di modifica per una dashboard per la quale non possiede i permessi di scrittura. 
+  - *Post-condizioni:* L'interfaccia non commuta in modalità di modifica e la dashboard rimane fruibile esclusivamente in sola lettura. 
+  - *Scenario principale:* 
+    1. Il sistema rileva che l'utente non possiede i permessi di scrittura sulla dashboard selezionata; 
+    2. Il sistema mantiene disabilitato o non mostra il pulsante di modifica nella barra degli strumenti; 
+    3. Il sistema notifica all'utente che la dashboard è fruibile esclusivamente in modalità di consultazione.
+
+===== UC62.2: Errore nell'inizializzazione dell'ambiente di modifica <uc62.2>
+
+  - *Attore primario: * Utente autenticato. 
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e ha richiesto l'attivazione della modalità di modifica su una dashboard. 
+  - *Post-condizioni:* L'ambiente di composizione non viene inizializzato; il sistema notifica l'errore e mantiene la dashboard nella vista di consultazione. 
+  - *Scenario principale:* 
+    1. Il sistema rileva un errore nel caricamento dei componenti grafici o nell'inizializzazione della griglia reattiva e della libreria dei widget; 
+    2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso; 
+    3. Il sistema annulla l'operazione mantenendo la dashboard nello stato di consultazione (sola lettura).
+
+==== UC63: Rinomina dashboard
+
+  #figure(
+    image("/src/shared/diagrammi/uc63_rinomina_dashboard.svg", width: 94%),
+    caption: [UC63 - Rinomina dashboard],
+  ) <fig:uc63_rinomina_dashboard>
+
+  - *Attore primario:* Utente autenticato (Creatore). 
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e si trova nella vista di gestione / elenco delle dashboard oppure in modalità di costruzione / modifica di una dashboard esistente. 
+  - *Post-condizioni:* Il titolo della dashboard viene aggiornato nel sistema e persistito nel database relazionale lato server. 
+  - *Scenario principale:* 
+    1. L'utente seleziona il comando per la rinomina della dashboard (es. cliccando sul titolo o sull'icona di modifica); 
+    2. Il sistema rende editabile il campo di testo contenente il titolo identificativo della dashboard; 
+    3. L'utente inserisce il nuovo titolo desiderato e conferma l'operazione; 
+    4. Il sistema convalida il titolo inserito ed invia la richiesta di aggiornamento alle API di backend; 
+    5. Il sistema aggiorna il titolo della dashboard nell'interfaccia e notifica l'avvenuto salvataggio all'utente. 
+  - *Estensioni:* 
+    - Titolo della dashboard mancante, non valido o già in uso per lo stesso utente (@uc63.1).
+    - Errore di comunicazione con le API di backend o fallimento del salvataggio lato server (@uc63.2).
+
+===== UC63.1: Titolo della dashboard mancante, non valido o già in uso <uc63.1>
+  - *Attore primario:* Utente autenticato.
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e sta effettuando la modifica del titolo di una dashboard (UC63). 
+  - *Post-condizioni:* Il titolo della dashboard non viene aggiornato; il sistema evidenzia l'errore nell'interfaccia mantenendo il titolo precedente. 
+  - *Scenario principale:* 
+    1. Il sistema rileva che il nuovo titolo inserito è vuoto o viola il vincolo di unicità tra le dashboard dell'utente; 
+    2. Il sistema mostra un messaggio di errore esplicativo in corrispondenza del campo di testo; 
+    3. Il sistema mantiene aperto il campo di inserimento, consentendo all'utente di inserire un nuovo titolo valido o di annullare l'operazione.
+
+===== UC63.2: Errore di comunicazione con le API di backend durante la rinomina <uc63.2>
+  - *Attore primario:* Utente autenticato. 
+  - *Pre-condizioni:* L'utente è autenticato e ha confermato l'inserimento di un nuovo titolo per la dashboard (UC63). 
+  - *Post-condizioni:* Il titolo della dashboard non viene aggiornato lato server; il sistema notifica l'errore all'utente e ripristina il titolo precedente nell'interfaccia.
+  - *Scenario principale:* 
+    1. Il sistema rileva un errore di rete o un fallimento nel salvataggio della risorsa lato server; 
+    2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso; 
+    3. Il sistema annulla l'operazione di rinomina e ripristina il titolo originario della dashboard.
+
+==== UC64: Duplicazione dashboard esistente
+
+  #figure(
+    image("/src/shared/diagrammi/uc64_duplicazione_dashboard.svg", width: 94%),
+    caption: [UC63 - Duplicazione dashboard esistente],
+  ) <fig:uc64_duplicazione_dashboard>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e si trova nella vista di gestione / elenco delle dashboard oppure visualizza una propria dashboard salvata.
+  - *Post-condizioni:* Esiste una nuova dashboard indipendente, associata all'account dell'utente, con la stessa struttura di layout e la stessa configurazione dei widget della dashboard originale.
+  - *Scenario principale:*
+    1. L'utente seleziona il comando per la duplicazione della dashboard desiderata (es. pulsante "Duplica" / "Crea una copia");
+    2. Il sistema crea una copia della dashboard, comprensiva di layout, posizioni, dimensioni e impostazioni dei widget;
+    3. Il sistema assegna alla copia il titolo "Copia di [Titolo Originale]";
+    4. Il sistema salva la nuova dashboard;
+    5. Il sistema notifica l'avvenuta duplicazione e rende disponibile la nuova dashboard nell'elenco (oppure vi reindirizza l'utente).
+  - *Estensioni:*
+    - Al passo 3, il titolo generato è già in uso per un'altra dashboard dello stesso utente (@uc64.1).
+
+===== UC64.1: Risoluzione automatica del conflitto di titolo <uc64.1>
+  - *Attore primario:* Utente autenticato.
+  - *Pre-condizioni:* L'utente sta duplicando una dashboard (UC64) e il titolo generato dal sistema è già in uso per un'altra sua dashboard.
+  - *Post-condizioni:* La nuova dashboard ha un titolo diverso da quello di tutte le altre dashboard dell'utente.
+  - *Scenario principale:*
+    1. Il sistema rileva che il titolo generato coincide con quello di un'altra dashboard dell'utente;
+    2. Il sistema aggiunge al titolo un numero progressivo tra parentesi (es. "Copia di [Titolo Originale] (1)"), incrementandolo finché il titolo risulta univoco;
+    3. Il sistema restituisce il controllo a UC64, che prosegue dal passo 4 con il titolo risolto.
+
+==== UC65: Eliminazione dashboard <uc65>
+
+  #figure(
+    image("/src/shared/diagrammi/uc65_eliminazione_dashboard.svg", width: 94%),
+    caption: [UC65 - Eliminazione dashboard],
+  ) <fig:uc65_eliminazione_dashboard>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e si trova nella vista di gestione / elenco delle dashboard oppure visualizza una propria dashboard salvata.
+  - *Post-condizioni:* La dashboard è eliminata definitivamente dal sistema e non compare più nell'elenco delle dashboard dell'utente.
+  - *Scenario principale:*
+    1. L'utente seleziona il comando di eliminazione della dashboard desiderata (es. pulsante "Elimina" / icona a cestino);
+    2. Il sistema richiede la conferma dell'operazione (@uc65.1);
+    3. L'utente conferma l'eliminazione;
+    4. Il sistema elimina la dashboard;
+    5. Il sistema rimuove la dashboard dall'elenco e mostra un messaggio di conferma dell'avvenuta eliminazione.
+  - *Inclusioni:*
+    - Conferma eliminazione dashboard (@uc65.1).
+  - *Scenari alternativi:*
+    - Al passo 3, l'utente annulla l'operazione: il sistema non modifica la dashboard e termina il caso d'uso (@uc65.1.1).
+    
+===== UC65.1: Conferma eliminazione dashboard <uc65.1>
+  - *Attore primario:* Utente autenticato.
+  - *Pre-condizioni:* L'utente è autenticato e ha selezionato il comando di eliminazione per una propria dashboard salvata (UC65).
+  - *Post-condizioni:* Il sistema ha acquisito la conferma esplicita dell'utente all'eliminazione della dashboard.
+  - *Scenario principale:*
+    1. Il sistema mostra una finestra di dialogo di avviso che richiede conferma esplicita prima di eliminare la dashboard;
+    2. L'utente seleziona il pulsante di conferma (es. "Elimina definitivamente");
+    3. Il sistema registra la conferma e restituisce il controllo a UC65.
+  - *Estensioni:*
+    - L'utente annulla l'operazione di eliminazione (@uc65.1.1).
+
+====== UC65.1.1: Annullamento eliminazione dashboard <uc65.1.1>
+  - *Attore primario:* Utente autenticato.
+  - *Pre-condizioni:* L'utente è autenticato e si trova nella finestra di dialogo di conferma dell'eliminazione (@uc65.1).
+  - *Post-condizioni:* Nessuna modifica è apportata alla dashboard; la finestra di dialogo è chiusa.
+  - *Scenario principale:*
+    1. L'utente seleziona il pulsante di annullamento (es. "Annulla") o chiude la finestra di dialogo;
+    2. Il sistema chiude la finestra senza modificare la dashboard;
+    3. Il sistema interrompe UC65 e la dashboard resta invariata nell'elenco.
+
+==== UC66: Composizione e personalizzazione widget tramite drag & drop <uc66>
+
+  #figure(
+    image("/src/shared/diagrammi/uc66_composizione_personalizzazione_widget_drag&drop.drawio.svg", width: 94%),
+    caption: [UC66, UC67, UC69, UC73, UC74, UC75, UC76, UC77, UC78, UC79 - Composizione e personalizzazione widget tramite drag & drop],
+  ) <fig:uc66_composizione_personalizzazione_widget_drag_drop>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato presso il sistema e ha aperto l'editor di una propria dashboard.
+  - *Post-condizioni:* La dashboard contiene uno o più widget posizionati sulla griglia e configurati secondo le scelte dell'utente.
+  - *Scenario principale:*
+    1. L'utente consulta la libreria dei widget (@uc67);
+    2. L'utente trascina un widget dalla libreria sulla griglia (@uc69);
+    3. L'utente seleziona la sorgente dati del widget (@uc73);
+    4. L'utente configura le metriche e le relative aggregazioni (@uc74);
+    5. L'utente configura le dimensioni di raggruppamento (@uc75);
+    6. Il sistema mostra il widget configurato nella griglia.
+  - *Inclusioni:*
+    - Consultazione libreria dei widget (@uc67);
+    - Aggiunta widget tramite drag & drop sul canvas (@uc69);
+    - Selezione tabella/cubo dati dal catalogo metadati (@uc73);
+    - Configurazione metriche e funzioni di aggregazione (@uc74);
+    - Configurazione dimensioni di raggruppamento (@uc75).
+  - *Estensioni:*
+    - L'utente riposiziona un widget sulla griglia (@uc72);
+    - L'utente imposta filtri locali sul widget (@uc76);
+    - L'utente personalizza titolo e descrizione del widget (@uc77);
+    - L'utente personalizza stile e formattazione del widget (@uc78);
+    - L'utente configura il confronto temporale su una scheda KPI (@uc79).
+
+==== UC67: Consultazione libreria dei widget <uc67>
+
+  #figure(
+    image("/src/shared/diagrammi/uc67_consultazione_libreria_widget.svg", width: 94%),
+    caption: [UC67 - Consultazione libreria dei widget],
+  ) <fig:uc67_consultazione_libreria_widget>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e si trova nell'editor di una propria dashboard.
+  - *Post-condizioni:* L'utente visualizza l'elenco dei widget disponibili nella libreria.
+  - *Scenario principale:*
+    1. L'utente apre il pannello laterale della libreria dei widget;
+    2. Il sistema mostra i widget disponibili, raggruppati per tipologia (es. scheda KPI, grafico a barre, grafico a linee, tabella);
+    3. L'utente scorre il catalogo per esaminare i widget.
+  - *Estensioni:*
+    - L'utente cerca o filtra i widget nella libreria (@uc68).
+
+==== UC68: Ricerca o filtraggio widget nella libreria <uc68>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e sta visualizzando la libreria dei widget (@uc67).
+  - *Post-condizioni:* La libreria mostra solo i widget che corrispondono ai criteri indicati dall'utente.
+  - *Scenario principale:*
+    1. L'utente inserisce un testo di ricerca oppure seleziona una tipologia di widget;
+    2. Il sistema aggiorna l'elenco mostrando solo i widget corrispondenti.
+  - *Scenari alternativi:*
+    - Nessun widget corrisponde ai criteri: il sistema mostra un messaggio che indica l'assenza di risultati.
+
+==== UC69: Aggiunta widget tramite drag & drop sul canvas <uc69>
+
+  #figure(
+    image("/src/shared/diagrammi/uc69_aggiunta_widget_tramite_drag&drop.svg", width: 94%),
+    caption: [UC69 - Aggiunta widget tramite drag & drop sul canvas],
+  ) <fig:uc69_aggiunta_widget_tramite_drag_drop>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato, si trova nell'editor di una propria dashboard e sta visualizzando la libreria dei widget (@uc67).
+  - *Post-condizioni:* Un nuovo widget, non ancora configurato, è presente sulla griglia nella posizione di rilascio.
+  - *Scenario principale:*
+    1. L'utente seleziona un widget dalla libreria e lo trascina sulla griglia;
+    2. Il sistema evidenzia l'area in cui il widget può essere rilasciato;
+    3. L'utente rilascia il widget nell'area evidenziata;
+    4. Il sistema inserisce il widget nella griglia;
+    5. Il sistema adatta il layout agli altri widget presenti (@uc72).
+  - *Inclusioni:*
+    - Adattamento automatico layout su griglia reattiva (@uc72).
+  - *Scenari alternativi:*
+    - Al passo 3, l'utente rilascia il widget fuori dalla griglia (@uc69.1).
+
+  ===== UC69.1: Rilascio del widget fuori dalla griglia <uc69.1>
+    - *Attore primario:* Utente autenticato (Creatore).
+    - *Pre-condizioni:* L'utente sta trascinando un widget dalla libreria verso la griglia durante l'aggiunta di un widget (@uc69).
+    - *Post-condizioni:* Nessun widget viene aggiunto e la dashboard resta invariata.
+    - *Scenario principale:*
+      1. Il sistema rileva che il widget è stato rilasciato fuori dall'area della griglia;
+      2. Il sistema annulla l'operazione di inserimento;
+      3. Il sistema restituisce il controllo a UC69, lasciando la dashboard invariata.
+
+==== UC70: Riposizionamento widget sulla griglia <uc70>
+
+  #figure(
+    image("/src/shared/diagrammi/uc70_riposizionamento_widget_sulla_griglia.svg", width: 94%),
+    caption: [UC70 - Riposizionamento widget sulla griglia],
+  ) <fig:uc70_riposizionamento_widget_sulla_griglia_reattiva>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e nella griglia della dashboard è presente almeno un widget.
+  - *Post-condizioni:* Il widget selezionato si trova nella nuova posizione scelta dall'utente.
+  - *Scenario principale:*
+    1. L'utente seleziona un widget presente sulla griglia e lo trascina;
+    2. Il sistema mostra un'anteprima della nuova posizione;
+    3. L'utente rilascia il widget;
+    4. Il sistema aggiorna la posizione del widget;
+    5. Il sistema adatta il layout agli altri widget presenti (@uc72).
+  - *Inclusioni:*
+    - Adattamento automatico layout su griglia reattiva (@uc72).
+  - *Scenari alternativi:*
+    - Al passo 3, l'utente rilascia il widget in una posizione non valida (@uc70.1).
+
+===== UC70.1: Rilascio del widget in una posizione non valida <uc70.1>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente sta trascinando un widget già presente sulla griglia durante il riposizionamento (@uc70).
+  - *Post-condizioni:* Il widget torna nella posizione originale e la dashboard resta invariata.
+  - *Scenario principale:*
+    1. Il sistema rileva che il widget è stato rilasciato in una posizione non valida;
+    2. Il sistema annulla il riposizionamento e riporta il widget nella posizione originale;
+    3. Il sistema restituisce il controllo a UC70.
+
+==== UC71: Ridimensionamento widget sulla griglia <uc71>
+
+  #figure(
+    image("/src/shared/diagrammi/uc71_ridimensionamento_widget.svg", width: 94%),
+    caption: [UC71 - Ridimensionamento widget sulla griglia],
+  ) <fig:uc71_ridimensionamento_widget>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e nella griglia della dashboard è presente almeno un widget.
+  - *Post-condizioni:* Il widget selezionato ha la larghezza e l'altezza scelte dall'utente.
+  - *Scenario principale:*
+    1. L'utente seleziona un widget e trascina uno dei suoi bordi o angoli;
+    2. Il sistema mostra un'anteprima delle nuove dimensioni;
+    3. L'utente rilascia il controllo di ridimensionamento;
+    4. Il sistema aggiorna larghezza e altezza del widget;
+    5. Il sistema adatta il layout agli altri widget presenti (@uc72).
+  - *Inclusioni:*
+    - Adattamento automatico layout su griglia reattiva (@uc72).
+  - *Scenari alternativi:*
+    - Al passo 3, le dimensioni richieste superano i limiti minimo o massimo consentiti (@uc71.1).
+
+  ===== UC71.1: Dimensioni del widget fuori dai limiti consentiti <uc71.1>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente sta ridimensionando un widget presente sulla griglia (@uc71) e le dimensioni richieste superano il limite minimo o massimo consentito.
+  - *Post-condizioni:* Il widget assume la dimensione del limite consentito più vicino a quella richiesta.
+  - *Scenario principale:*
+    1. Il sistema rileva che le dimensioni richieste superano il limite minimo o massimo consentito;
+    2. Il sistema applica al widget il limite più vicino alle dimensioni richieste;
+    3. Il sistema restituisce il controllo a UC71, che prosegue dal passo 4 con le dimensioni risolte.
+
+==== UC72: Adattamento automatico layout su griglia reattiva <uc72>
+
+  #figure(
+    image("/src/shared/diagrammi/uc72_adattamento_automatico_su_griglia_reattiva.svg", width: 94%),
+    caption: [UC72 - Adattamento automatico layout su griglia reattiva],
+  ) <fig:uc72_adattamento_automatico_su_griglia_reattiva>
+
+  - *Attore primario:* Utente autenticato (creatore).
+  - *Pre-condizioni:* La dashboard contiene almeno un widget sulla griglia e si è verificato un evento che modifica il layout (aggiunta, spostamento o ridimensionamento di un widget, oppure cambio di risoluzione dello schermo).
+  - *Post-condizioni:* I widget sono disposti sulla griglia senza sovrapposizioni e nel rispetto dei vincoli del layout reattivo.
+  - *Scenario principale:*
+    1. Il sistema rileva l'evento che modifica il layout;
+    2. Il sistema ricalcola la posizione dei widget interessati;
+    3. Il sistema aggiorna la visualizzazione della griglia.
+
+==== UC73: Selezione tabella/cubo dati dal catalogo metadati <uc73>
+
+  #figure(
+    image("/src/shared/diagrammi/uc73_selezione_tabella_cubo_dati_da_metadati.svg", width: 94%),
+    caption: [UC73 - Selezione tabelle/cubo dati dal catalogo metadati],
+  ) <fig:uc73_selezione_tabella_cubo_dati_da_metadati>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e ha selezionato un widget presente sulla griglia.
+  - *Post-condizioni:* Il widget è associato alla sorgente dati scelta e le relative metriche e dimensioni sono disponibili per la configurazione.
+  - *Scenario principale:*
+    1. L'utente apre la sezione di configurazione dei dati del widget;
+    2. Il sistema mostra il catalogo delle sorgenti del Data Warehouse (es. vendite, ordini, spedizioni, magazzino);
+    3. L'utente seleziona la sorgente da associare al widget;
+    4. Il sistema associa la sorgente al widget e rende disponibili le sue metriche e dimensioni.
+    - *Scenari alternativi:*
+      - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc73.1).
+
+===== UC73.1: Cambio di sorgente dati con configurazione già presente <uc73.1>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente sta selezionando la sorgente dati di un widget (@uc73) e il widget ha già una sorgente associata.
+  - *Post-condizioni:* Il widget è associato alla nuova sorgente e non contiene più metriche, dimensioni e filtri incompatibili con essa.
+  - *Scenario principale:*
+    1. Il sistema rileva che il widget ha già una sorgente dati associata e che l'utente ne ha scelta un'altra;
+    2. Il sistema rimuove dal widget le metriche, le dimensioni e i filtri non compatibili con la nuova sorgente;
+    3. Il sistema restituisce il controllo a UC73, che prosegue dal passo 4 con la nuova sorgente.
+
+==== UC74: Configurazione metriche e funzioni di aggregazione <uc74>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e ha associato una sorgente dati al widget (@uc73).
+  - *Post-condizioni:* Il widget ha almeno una metrica con la relativa funzione di aggregazione.
+  - *Scenario principale:*
+    1. Il sistema mostra le misure numeriche disponibili nella sorgente (es. fatturato netto, margine, tempi di sosta);
+    2. L'utente seleziona una o più misure;
+    3. Per ciascuna misura, l'utente sceglie la funzione di aggregazione (es. somma, media, conteggio, minimo, massimo);
+    4. Il sistema registra la configurazione e aggiorna l'anteprima del widget.
+
+==== UC75: Configurazione dimensioni di raggruppamento <uc75>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e ha associato una sorgente dati al widget (@uc73).
+  - *Post-condizioni:* Il widget ha le dimensioni analitiche scelte dall'utente associate ai propri assi o alle proprie categorie.
+  - *Scenario principale:*
+    1. Il sistema mostra le dimensioni analitiche disponibili nella sorgente (es. mese, regione, articolo, agente);
+    2. L'utente seleziona una o più dimensioni;
+    3. L'utente assegna ciascuna dimensione a un asse o a una categoria del widget, ove previsto dalla tipologia;
+    4. Il sistema registra la configurazione e aggiorna l'anteprima del widget.
+
+==== UC76: Configurazione filtri locali del widget <uc76>
+
+  #figure(
+    image("/src/shared/diagrammi/uc76_configurazione_filtri_locali_widget.svg", width: 94%),
+    caption: [UC76 - Configurazione filtri locali del widget],
+  ) <fig:uc76_configurazione_filtri_locali_widget>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e ha associato una sorgente dati al widget (@uc73).
+  - *Post-condizioni:* Il widget applica le condizioni di filtro impostate dall'utente; gli altri widget della dashboard non sono influenzati.
+  - *Scenario principale:*
+    1. L'utente apre la sezione dei filtri del widget;
+    2. L'utente seleziona il campo su cui filtrare;
+    3. L'utente sceglie l'operatore di confronto e il valore;
+    4. L'utente conferma il filtro;
+    5. Il sistema applica il filtro al widget e aggiorna l'anteprima.
+  - *Scenari alternativi:*
+    - Al passo 4, il valore inserito non è valido per il campo scelto (@uc76.1).
+  ===== UC76.1: Valore del filtro non valido per il campo scelto <uc76.1>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente sta configurando un filtro locale del widget (@uc76) e ha confermato un valore non valido per il campo scelto.
+  - *Post-condizioni:* Il filtro non viene applicato; il widget resta invariato.
+  - *Scenario principale:*
+    1. Il sistema rileva che il valore inserito non è valido per il campo scelto;
+    2. Il sistema segnala l'errore con un messaggio esplicativo in corrispondenza del valore inserito;
+    3. Il sistema mantiene aperta la sezione dei filtri, permettendo all'utente di correggere il valore o di annullare l'operazione.
+
+==== UC77: Personalizzazione titolo e descrizione del widget <uc77>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e ha selezionato un widget presente sulla griglia.
+  - *Post-condizioni:* Il widget mostra il titolo e l'eventuale sottotitolo indicati dall'utente.
+  - *Scenario principale:*
+    1. L'utente apre la sezione di personalizzazione dell'intestazione del widget;
+    2. L'utente inserisce o modifica il titolo;
+    3. L'utente inserisce o modifica, facoltativamente, il sottotitolo esplicativo;
+    4. Il sistema aggiorna l'intestazione del widget.
+
+==== UC78: Personalizzazione stile e formattazione widget <uc78>
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato e ha selezionato un widget presente sulla griglia.
+  - *Post-condizioni:* Il widget è visualizzato con lo stile e la formattazione scelti dall'utente.
+  - *Scenario principale:*
+    1. L'utente apre la sezione di stile del widget;
+    2. L'utente imposta i colori del widget;
+    3. L'utente sceglie l'unità di misura (es. valuta, percentuale, ore/giorni) e il numero di decimali;
+    4. L'utente definisce le eventuali soglie visive (es. colore diverso oltre un valore limite);
+    5. Il sistema aggiorna l'aspetto del widget.
+
+==== UC79: Configurazione confronto temporale su scheda KPI <uc79>
+
+  #figure(
+    image("/src/shared/diagrammi/uc79_conf_confronto_temporale_scheda_KPI.svg", width: 94%),
+    caption: [UC79 - Configurazione confronto temporale su scheda KPI],
+  ) <fig:uc79_conf_confronto_temporale_scheda_KPI>
+
+  - *Attore primario:* Utente autenticato (Creatore).
+  - *Pre-condizioni:* L'utente è autenticato, ha selezionato una scheda KPI e ha configurato almeno una metrica (@uc74).
+  - *Post-condizioni:* La scheda KPI mostra la variazione della metrica rispetto al periodo di confronto scelto.
+  - *Scenario principale:*
+    1. L'utente abilita il confronto temporale sulla scheda KPI;
+    2. L'utente sceglie il periodo di confronto (es. periodo precedente);
+    3. Il sistema calcola la variazione rispetto al periodo di confronto;
+    4. Il sistema mostra la variazione sulla scheda KPI.
+  - *Scenari alternativi:*
+    - Al passo 1, la sorgente dati non dispone di una dimensione temporale (@uc79.1).
+
+  ===== UC79.1: Sorgente dati priva di dimensione temporale <uc79.1>
+    - *Attore primario:* Utente autenticato (Creatore).
+    - *Pre-condizioni:* L'utente sta configurando il confronto temporale di una scheda KPI (@uc79) e la sorgente dati associata al widget non dispone di una dimensione temporale.
+    - *Post-condizioni:* Il confronto temporale non viene abilitato e la scheda KPI resta invariata.
+    - *Scenario principale:*
+    1. Il sistema rileva che la sorgente dati del widget non dispone di una dimensione temporale;
+    2. Il sistema segnala all'utente che il confronto temporale non è disponibile per la sorgente selezionata;
+    3. Il sistema interrompe UC79 lasciando la scheda KPI invariata.

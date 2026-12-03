@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="565" viewBox="0 0 840 565">
+  <defs>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="565" fill="#ffffff" />
+  <rect x="145" y="15" width="675" height="535" fill="none" stroke="#000000" stroke-width="1.3" />
+  <text x="482.5" y="33" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#000000">Piattaforma SmartDashboard</text>
+  <circle cx="60" cy="260" r="8" fill="#ffffff" stroke="#000000" stroke-width="1.3" />
+  <line x1="60" y1="268" x2="60" y2="290" stroke="#000000" stroke-width="1.3" />
+  <line x1="48" y1="276" x2="72" y2="276" stroke="#000000" stroke-width="1.3" />
+  <line x1="60" y1="290" x2="50" y2="308" stroke="#000000" stroke-width="1.3" />
+  <line x1="60" y1="290" x2="70" y2="308" stroke="#000000" stroke-width="1.3" />
+  <text x="60" y="323" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">Visualizzatore</text>
+  <text x="60" y="336" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">(Viewer)</text>
+  <ellipse cx="292.5" cy="73.0" rx="107.5" ry="33.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="292.5" y="63.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC33 - Visualizzazione widget</text>
+  <text x="292.5" y="76.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">Indicatore a quadrante</text>
+  <text x="292.5" y="89.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">(Gauge)</text>
+  <ellipse cx="292.5" cy="178.0" rx="107.5" ry="33.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="292.5" y="175.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC34 - Visualizzazione widget</text>
+  <text x="292.5" y="188.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">Tabella standard</text>
+  <ellipse cx="657.5" cy="142.0" rx="112.5" ry="27.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="657.5" y="139.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC34.1 - Ordinamento colonne</text>
+  <text x="657.5" y="152.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">tabella</text>
+  <ellipse cx="657.5" cy="207.0" rx="112.5" ry="27.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="657.5" y="210.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC34.2 - Paginazione tabella</text>
+  <ellipse cx="292.5" cy="288.0" rx="107.5" ry="33.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="292.5" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC35 - Visualizzazione widget</text>
+  <text x="292.5" y="298.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">Tabella pivot</text>
+  <ellipse cx="662.5" cy="287.0" rx="117.5" ry="32.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="662.5" y="284.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC35.1 - Espansione e</text>
+  <text x="662.5" y="297.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">compressione livelli pivot</text>
+  <ellipse cx="292.5" cy="393.0" rx="107.5" ry="33.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="292.5" y="390.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC36 - Visualizzazione widget</text>
+  <text x="292.5" y="403.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">Mappa geografica</text>
+  <ellipse cx="662.5" cy="392.0" rx="117.5" ry="32.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="662.5" y="389.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC36.1 - Ispezione area</text>
+  <text x="662.5" y="402.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">geografica su mappa</text>
+  <ellipse cx="292.5" cy="496.0" rx="107.5" ry="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="292.5" y="493.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">UC37 - Visualizzazione widget</text>
+  <text x="292.5" y="506.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">a schermo intero (Focus)</text>
+  <line x1="75.0" y1="280.0" x2="257.5" y2="104.2" stroke="#000000" stroke-width="1.2" />
+  <line x1="75.0" y1="280.0" x2="230.9" y2="205.0" stroke="#000000" stroke-width="1.2" />
+  <line x1="75.0" y1="280.0" x2="185.7" y2="284.3" stroke="#000000" stroke-width="1.2" />
+  <line x1="75.0" y1="280.0" x2="235.1" y2="365.1" stroke="#000000" stroke-width="1.2" />
+  <line x1="75.0" y1="280.0" x2="257.9" y2="463.8" stroke="#000000" stroke-width="1.2" />
+  <line x1="553.4" y1="152.3" x2="394.8" y2="167.9" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+  <rect x="448.1" y="152.1" width="52" height="14" fill="#ffffff" />
+  <text x="474.1" y="163.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#000000">«extend»</text>
+  <line x1="550.7" y1="198.5" x2="396.6" y2="186.3" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+  <rect x="447.6" y="184.4" width="52" height="14" fill="#ffffff" />
+  <text x="473.6" y="195.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#000000">«extend»</text>
+  <line x1="545.0" y1="287.3" x2="400.0" y2="287.7" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+  <rect x="446.5" y="279.5" width="52" height="14" fill="#ffffff" />
+  <text x="472.5" y="290.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#000000">«extend»</text>
+  <line x1="545.0" y1="392.3" x2="400.0" y2="392.7" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+  <rect x="446.5" y="384.5" width="52" height="14" fill="#ffffff" />
+  <text x="472.5" y="395.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#000000">«extend»</text>
+</svg>

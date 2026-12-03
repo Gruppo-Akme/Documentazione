@@ -1,0 +1,46 @@
+<mxfile host="Electron">
+  <diagram name="uc4_2fa" id="ge0gmKX5mxqCWKbv-TXL">
+    <mxGraphModel dx="901" dy="537" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="270" width="555" x="430" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" value="Utente non autenticato" vertex="1">
+          <mxGeometry height="60" width="30" x="330" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC4 - Autenticazione a due fattori (2FA)" vertex="1">
+          <mxGeometry height="68" width="200" x="470" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC5 - Codice 2FA errato" vertex="1">
+          <mxGeometry height="60" width="190" x="755" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC6 - Codice 2FA scaduto" vertex="1">
+          <mxGeometry height="60" width="190" x="755" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC7 - Re-invio codice 2FA" vertex="1">
+          <mxGeometry height="60" width="190" x="755" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-7" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: Codice 2FA non valido&amp;nbsp;" vertex="1">
+          <mxGeometry height="48" width="175" x="469" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-8" edge="1" parent="1" source="RvPzDVC3K9TZ4e38o7KJ-2" style="endArrow=none;html=1;strokeColor=#000000;" target="RvPzDVC3K9TZ4e38o7KJ-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-9" edge="1" parent="1" source="RvPzDVC3K9TZ4e38o7KJ-4" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="RvPzDVC3K9TZ4e38o7KJ-3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-10" edge="1" parent="1" source="RvPzDVC3K9TZ4e38o7KJ-5" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="RvPzDVC3K9TZ4e38o7KJ-3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-11" edge="1" parent="1" source="RvPzDVC3K9TZ4e38o7KJ-6" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="RvPzDVC3K9TZ4e38o7KJ-3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RvPzDVC3K9TZ4e38o7KJ-12" edge="1" parent="1" source="RvPzDVC3K9TZ4e38o7KJ-7" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;" target="RvPzDVC3K9TZ4e38o7KJ-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

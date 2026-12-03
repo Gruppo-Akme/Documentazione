@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="uc51_54_esportazione" name="uc51_54_esportazione">
+    <mxGraphModel dx="1030" dy="562" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="870" pageHeight="415" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="385" width="685" x="165" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" value="Visualizzatore&lt;br&gt;(Viewer)" vertex="1">
+          <mxGeometry height="60" width="30" x="65" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="uc51" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC51 - Esportazione dashboard in PDF" vertex="1">
+          <mxGeometry height="68" width="230" x="205" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc52" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC52 - Esportazione dati dashboard in Excel" vertex="1">
+          <mxGeometry height="68" width="230" x="205" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc53" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC53 - Esportazione dati singolo widget" vertex="1">
+          <mxGeometry height="68" width="230" x="205" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc54" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC54 - Errore durante l&#39;esportazione" vertex="1">
+          <mxGeometry height="68" width="225" x="590" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: Errore durante la generazione o il download del file di esportazione" vertex="1">
+          <mxGeometry height="66" width="225" x="590" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc51" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc52" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc53" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" edge="1" parent="1" source="uc54" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc51" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" edge="1" parent="1" source="uc54" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc52" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" edge="1" parent="1" source="uc54" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc53" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" edge="1" parent="1" source="n1" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;" target="uc54" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

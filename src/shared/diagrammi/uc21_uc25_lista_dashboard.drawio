@@ -1,0 +1,30 @@
+<mxfile host="app.diagrams.net" modified="2026-11-29T16:32:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="uc21_uc25_lista_dashboard" name="uc21_uc25_lista_dashboard">
+    <mxGraphModel dx="820" dy="490" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="490" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Piattaforma SmartDashboard" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="145" y="15" width="655" height="460" as="geometry" /></mxCell>
+        <mxCell id="viewer" value="Visualizzatore (Viewer)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="45" y="175" width="30" height="60" as="geometry" /></mxCell>
+        <mxCell id="uc21" value="UC21 - Consultazione lista delle dashboard accessibili" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="185" y="165" width="200" height="70" as="geometry" /></mxCell>
+        <mxCell id="uc23" value="UC23 - Ricerca dashboard per titolo" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="175" y="42" width="185" height="62" as="geometry" /></mxCell>
+        <mxCell id="uc24" value="UC24 - Ordinamento lista dashboard" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="395" y="42" width="185" height="62" as="geometry" /></mxCell>
+        <mxCell id="uc25" value="UC25 - Visualizzazione stato lista dashboard vuota" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="585" y="115" width="195" height="66" as="geometry" /></mxCell>
+        <mxCell id="uc22" value="UC22 - Visualizzazione singola dashboard in lista" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="200" y="295" width="195" height="68" as="geometry" /></mxCell>
+        <mxCell id="uc22_1" value="UC22.1 - Visualizzazione titolo dashboard" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="540" y="245" width="215" height="58" as="geometry" /></mxCell>
+        <mxCell id="uc22_2" value="UC22.2 - Visualizzazione data ultimo aggiornamento" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="540" y="320" width="215" height="62" as="geometry" /></mxCell>
+        <mxCell id="uc22_3" value="UC22.3 - Visualizzazione numero widget contenuti" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="540" y="398" width="215" height="62" as="geometry" /></mxCell>
+        <mxCell id="n1" value="Condizione: Nessuna dashboard salvata o accessibile" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" vertex="1" parent="1"><mxGeometry x="605" y="38" width="175" height="52" as="geometry" /></mxCell>
+        <mxCell id="edge_0" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_1" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc23" target="uc21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_2" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc24" target="uc21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_3" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc25" target="uc21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_4" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc21" target="uc22"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_5" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc22" target="uc22_1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_6" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc22" target="uc22_2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_7" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc22" target="uc22_3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_8" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;" edge="1" parent="1" source="n1" target="uc25"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

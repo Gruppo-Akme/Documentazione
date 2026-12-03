@@ -1881,9 +1881,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   ==== UC82 — Duplicazione widget sul canvas <uc82>
 
 #figure(
-  image("/src/shared/diagrammi/uc82-duplicazione-widget.drawio.svg", width: 55%),
-  caption: [UC82 — Duplicazione widget sul canvas],
-) <fig:uc82_duplicazione_widget_canvas>
+  image("/src/shared/diagrammi/uc82_uc84_gestione_canvas.drawio.svg", width: 88%),
+  caption: [UC82, UC83, UC84, UC72 — Gestione widget e anteprima dashboard sul canvas],
+) <fig:uc82_uc84_gestione_canvas>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1897,3 +1897,30 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   4. Il sistema adatta il layout della griglia reattiva (@uc72).
 - *Inclusioni*:
   - @uc72
+
+==== UC83 — Rimozione widget dal canvas <uc83>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc62) e sulla griglia è presente almeno un widget.
+- *Post-condizioni*:
+  - Il widget selezionato viene rimosso dalla griglia della dashboard e la sua configurazione non è più presente nella sessione di modifica corrente.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di rimozione (es. icona cestino o *Rimuovi widget*) sull'intestazione del widget da eliminare.
+  2. Il sistema rimuove il widget dal canvas della dashboard.
+  3. Il sistema ricalcola la disposizione dei widget rimanenti sulla griglia reattiva (@uc72).
+- *Inclusioni*:
+  - @uc72
+
+==== UC84 — Anteprima dashboard in costruzione <uc84>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e si trova in modalità costruzione/modifica (@uc62) di una dashboard.
+- *Post-condizioni*:
+  - L'interfaccia mostra temporaneamente la resa grafica e interattiva della dashboard come apparirebbe in modalità consultazione, senza alterare né persistere definitivamente le modifiche non ancora salvate.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Anteprima* nella barra degli strumenti dell'editor.
+  2. Il sistema nasconde temporaneamente la libreria dei widget e le maniglie di modifica, rendendo attivi i filtri trasversali e le interazioni di consultazione.
+  3. L'Utente verifica l'impaginazione e il comportamento interattivo dei widget.
+  4. L'Utente chiude la modalità anteprima per tornare all'ambiente di modifica.

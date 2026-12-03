@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="2NiLawlIMOKEQLfSS2GC">
+    <mxGraphModel dx="1030" dy="611" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="oFcFBr4qOeet05d-qn_A-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Creatore" vertex="1">
+          <mxGeometry height="60" width="30" x="70" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="480" width="490" x="230" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="30" width="170" x="290" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&amp;nbsp;UC82 - Duplicazione widget sul canvas" vertex="1">
+          <mxGeometry height="80" width="140" x="305" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-6" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="oFcFBr4qOeet05d-qn_A-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="280" as="sourcePoint" />
+            <mxPoint x="190" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-7" edge="1" parent="1" source="oFcFBr4qOeet05d-qn_A-4" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="oFcFBr4qOeet05d-qn_A-12" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="499.9999999999998" y="110.00000000000011" as="sourcePoint" />
+            <mxPoint x="500" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-8" connectable="0" parent="oFcFBr4qOeet05d-qn_A-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0073" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC72 - Adattamento automatico layout su griglia reattiva" vertex="1">
+          <mxGeometry height="80" width="150" x="530" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="qvMehq_BSawkcTsn5-NA-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&amp;nbsp;UC83 - Rimozione widget dal canvas" vertex="1">
+          <mxGeometry height="80" width="140" x="305" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="qvMehq_BSawkcTsn5-NA-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&amp;nbsp;UC84 - Anteprima dashboard in costruzione" vertex="1">
+          <mxGeometry height="80" width="140" x="305" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="qvMehq_BSawkcTsn5-NA-3" edge="1" parent="1" source="qvMehq_BSawkcTsn5-NA-1" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;entryX=0;entryY=1;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="oFcFBr4qOeet05d-qn_A-12" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="460" y="330" as="sourcePoint" />
+            <mxPoint x="567" y="382" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qvMehq_BSawkcTsn5-NA-4" connectable="0" parent="qvMehq_BSawkcTsn5-NA-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0073" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qvMehq_BSawkcTsn5-NA-5" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="300" as="sourcePoint" />
+            <mxPoint x="305" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qvMehq_BSawkcTsn5-NA-6" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="320" as="sourcePoint" />
+            <mxPoint x="305" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

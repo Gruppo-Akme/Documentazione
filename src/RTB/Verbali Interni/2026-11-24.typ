@@ -106,9 +106,14 @@ A seguire, la suddivisione dello svolgimento delle attività di questa settimana
     [A3], [Stesura inizio Sprint 2 nel Piano di Progetto], [Pietro Giulio Bassi], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/60")[\#60]],
     [A4], [Aggiornamento Norme di Progetto (Ruolo Responsabile)], [Roberto Piovesan], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/61")[\#61]],
     [A5], [Aggiornamento Norme di Progetto (Ruolo Verificatore)], [Roberto Piovesan], [30/11/2026],[#link("https://github.com/Gruppo-Akme/Documentazione/issues/62")[\#62]],
-    [A6], [Individuazione Use Case per il ruolo di Amministratore#super[G]], [Chen DaXin], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#63]],
+    [A6], [Individuazione Use Case da 40 a 60 per il Ruolo di Creatore], [Roberto Piovesan], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/69")[\#69]],
     [A7], [Individuazione Use Case per il ruolo di utente viewer], [Davide Loparco], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/64")[\#64]],
-    [A8], [Individuazione User Case per gli utenti con capacità di modificare la dashboard], [Marco Giacon], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/65")[\#65]]
+    [A8], [Individuazione User Case per gli utenti con capacità di modificare la dashboard], [DaXin Chen], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/65")[\#65]],
+    [A9], [Individuazione User Case da 60 a 80 per il Sistema Web App], [Marco Giacon], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/70")[\#70]],
+    [A10], [Individuazione User Case da 80 a 100], [Davide Loparco], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/71")[\#71]],
+    [A11], [Individuazione User Case da 100 a 125], [Roberto Piovesan], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/72")[\#72]],
+    [A12], [Individuazione User Case da 125 a 152], [DaXin Chen], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#63]]
+
   ),
   caption: [Decisioni intraprese e attività conseguenti],
 ) <tab-decisioni>

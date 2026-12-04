@@ -2273,3 +2273,50 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema verifica che il widget non contiene righe esportabili con i filtri correnti.
   2. Il sistema annulla la generazione del file e mostra un avviso informando l'Utente che non ci sono dati da esportare.
+
+==== UC96 — Condivisione dashboard e gestione permessi <uc96>
+
+#figure(
+  image("/src/shared/diagrammi/uc96-condivisione-dashboard-gestione-permessi.drawio.svg", width: 95%),
+  caption: [UC96, UC96.1, UC96.2 — Condivisione dashboard e gestione permessi],
+) <fig:uc96_condivisione_dashboard_gestione_permessi>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato con ruolo *Creatore*, è proprietario della dashboard (o dispone dei diritti di amministrazione sulla stessa) e la dashboard è stata salvata (@uc85).
+- *Post-condizioni*:
+  - I permessi di accesso alla dashboard vengono aggiornati nel sistema e gli utenti selezionati possono visualizzare o modificare la dashboard secondo il livello di autorizzazione assegnato.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Condividi* nella barra degli strumenti della dashboard.
+  2. Il sistema apre la finestra di gestione della condivisione mostrando l'elenco degli utenti che hanno già accesso e i relativi permessi.
+  3. L'Utente ricerca o inserisce l'identificativo/email di uno o più utenti dell'organizzazione e seleziona il livello di permesso da assegnare (*Visualizzazione* o *Modifica*).
+  4. L'Utente conferma l'operazione; il sistema registra i nuovi privilegi di accesso e aggiorna l'elenco dei collaboratori autorizzati.
+- *Scenari alternativi*:
+  - L'Utente modifica il livello di permesso o revoca l'accesso a un collaboratore già presente nell'elenco (@uc96_1).
+  - L'identificativo inserito non corrisponde ad alcun utente registrato o l'utente non è abilitato a ricevere la condivisione (@uc96_2).
+- *Estensioni*:
+  - @uc96_1
+  - @uc96_2
+
+===== UC96.1 — Modifica o revoca permessi di accesso <uc96_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha aperto la finestra di condivisione della dashboard (@uc96) ed è presente almeno un altro utente nell'elenco dei collaboratori.
+- *Post-condizioni*:
+  - Il livello di privilegio del collaboratore selezionato viene aggiornato oppure il suo accesso alla dashboard viene revocato.
+- *Scenario principale*:
+  1. L'Utente individua un collaboratore nell'elenco degli accessi attivi della dashboard.
+  2. L'Utente cambia il livello di permesso assegnato (es. da *Modifica* a *Visualizzazione*) oppure seleziona il comando *Rimuovi accesso*.
+  3. Il sistema aggiorna immediatamente i permessi della dashboard e invalida eventuali diritti precedentemente concessi.
+
+===== UC96.2 — Utente destinatario non trovato o non autorizzabile <uc96_2>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha inserito un riferimento utente nella finestra di condivisione (@uc96) che non esiste nel sistema o non appartiene a un dominio autorizzato.
+- *Post-condizioni*:
+  - Nessun permesso viene assegnato e l'Utente viene informato dell'impossibilità di completare la condivisione.
+- *Scenario principale*:
+  1. Il sistema verifica l'identificativo inserito e rileva l'assenza di un profilo valido o la mancanza dei requisiti di accesso.
+  2. Il sistema blocca l'aggiunta e mostra un messaggio di avviso invitando a verificare i dati inseriti.

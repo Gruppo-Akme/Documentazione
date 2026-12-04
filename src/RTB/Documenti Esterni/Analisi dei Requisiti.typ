@@ -2005,3 +2005,45 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente seleziona il comando *Annulla* nella finestra di dialogo.
   2. Il sistema chiude l'avviso e interrompe @uc86 lasciando invariato il canvas.
 
+==== UC87 — Avviso di uscita con modifiche non salvate <uc87>
+
+#figure(
+  image("/src/shared/diagrammi/uc87-avviso-uscita-modifiche-non-salvate.drawio.svg", width: 95%),
+  caption: [UC87, UC87.1, UC87.2 — Avviso di uscita con modifiche non salvate],
+) <fig:uc87_avviso_uscita_modifiche_non_salvate>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc62) e sono presenti modifiche non ancora salvate (@uc85).
+- *Post-condizioni*:
+  - Il sistema impedisce la perdita accidentale del lavoro chiedendo conferma esplicita prima di abbandonare l'editor.
+- *Scenario principale*:
+  1. L'Utente tenta di uscire dall'editor (es. tornando all'elenco dashboard, chiudendo la scheda del browser o passando alla consultazione senza salvare).
+  2. Il sistema rileva la presenza di modifiche non salvate e blocca temporaneamente la navigazione.
+  3. Il sistema mostra una finestra di dialogo di conferma avvisando che le modifiche non salvate andranno perse.
+  4. L'Utente sceglie se confermare l'uscita (@uc87_1) oppure annullarla per restare nell'editor (@uc87_2).
+- *Estensioni*:
+  - @uc87_1
+  - @uc87_2
+
+===== UC87.1 — Conferma uscita senza salvare <uc87_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc87).
+- *Post-condizioni*:
+  - Le modifiche non salvate vengono scartate e il sistema completa la navigazione richiesta dall'Utente.
+- *Scenario principale*:
+  1. L'Utente seleziona l'opzione di uscita senza salvare.
+  2. Il sistema scarta lo stato temporaneo dell'editor e reindirizza l'Utente alla destinazione selezionata.
+
+===== UC87.2 — Annullamento uscita e ritorno all'editor <uc87_2>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc87).
+- *Post-condizioni*:
+  - La navigazione viene interrotta e l'Utente rimane nell'editor con tutte le modifiche correnti intatte.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Annulla* (o *Resta nell'editor*).
+  2. Il sistema chiude la finestra di dialogo mantenendo attiva la sessione di modifica.

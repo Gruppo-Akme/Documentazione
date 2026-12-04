@@ -2351,3 +2351,35 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente seleziona il comando *Disattiva link* oppure *Rigenera link* nella sezione dedicata alla condivisione tramite URL.
   2. Il sistema invalida immediatamente il token del collegamento precedente impedendo futuri accessi tramite tale indirizzo.
   3. Se richiesta la rigenerazione, il sistema genera e mostra il nuovo URL aggiornato.
+
+==== UC98 — Accesso a dashboard condivisa tramite link <uc98>
+
+#figure(
+  image("/src/shared/diagrammi/uc98-accesso-dashboard-condivisa-tramite-link.drawio.svg", width: 95%),
+  caption: [UC98, UC98.1 — Accesso a dashboard condivisa tramite link],
+) <fig:uc98_accesso_dashboard_condivisa_link>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente dispone di un URL di condivisione generato per una dashboard (@uc97) ed è autenticato nella piattaforma.
+- *Post-condizioni*:
+  - La dashboard condivisa viene aperta con il livello di autorizzazione associato al collegamento (*Visualizzazione* o *Modifica*).
+- *Scenario principale*:
+  1. L'Utente apre nel browser l'URL di condivisione ricevuto.
+  2. Il sistema verifica la validità del token contenuto nel collegamento e controlla che l'Utente soddisfi la politica di accesso configurata sulla dashboard (@uc96, @uc97).
+  3. Il sistema carica la dashboard applicando i privilegi previsti (sola lettura oppure modifica).
+- *Scenari alternativi*:
+  - Il collegamento risulta disattivato/rigenerato oppure l'Utente non dispone dei diritti necessari per accedere alla dashboard (@uc98_1).
+- *Estensioni*:
+  - @uc98_1
+
+===== UC98.1 — Link non valido, revocato o accesso negato <uc98_1>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha aperto un URL di condivisione (@uc98), ma il collegamento è stato revocato (@uc97_1) oppure il profilo corrente non è autorizzato.
+- *Post-condizioni*:
+  - L'accesso ai dati della dashboard viene bloccato e l'Utente visualizza una schermata informativa.
+- *Scenario principale*:
+  1. Il sistema rileva che il token associato all'URL non è più valido o che l'Utente non rientra tra i soggetti autorizzati.
+  2. Il sistema nega il caricamento della dashboard e mostra un messaggio esplicativo invitando l'Utente a contattare il proprietario della risorsa.

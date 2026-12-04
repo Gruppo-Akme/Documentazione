@@ -2206,8 +2206,6 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema svuota lo storico dei messaggi della sessione attiva e scarta i riferimenti alle interrogazioni precedenti (@uc92).
   3. Il sistema ripristina la schermata iniziale del pannello con i suggerimenti contestuali relativi alla dashboard aperta.
 
-=== Esportazione e Condivisione Dashboard
-
 ==== UC94 — Esportazione della dashboard <uc94>
 
 #figure(
@@ -2320,3 +2318,36 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema verifica l'identificativo inserito e rileva l'assenza di un profilo valido o la mancanza dei requisiti di accesso.
   2. Il sistema blocca l'aggiunta e mostra un messaggio di avviso invitando a verificare i dati inseriti.
+
+==== UC97 — Condivisione dashboard tramite link diretto <uc97>
+
+#figure(
+  image("/src/shared/diagrammi/uc97-condivisione-dashboard-tramite-link.drawio.svg", width: 95%),
+  caption: [UC97, UC97.1 — Condivisione dashboard tramite link diretto],
+) <fig:uc97_condivisione_dashboard_link_diretto>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato con ruolo *Creatore*, è proprietario della dashboard (o dispone dei diritti di amministrazione sulla stessa) e la dashboard è stata salvata (@uc85).
+- *Post-condizioni*:
+  - Il sistema genera o recupera un URL univoco associato alla dashboard e lo copia negli appunti dell'Utente, permettendo l'accesso diretto ai soggetti autorizzati.
+- *Scenario principale*:
+  1. L'Utente apre la finestra di gestione della condivisione della dashboard (@uc96).
+  2. L'Utente attiva o seleziona l'opzione di condivisione tramite collegamento diretto e imposta la politica di accesso prevista (es. *Solo utenti autenticati autorizzati* oppure *Chiunque nell'organizzazione con il link in sola visualizzazione*).
+  3. L'Utente seleziona il comando *Copia link*; il sistema copia l'URL univoco negli appunti e mostra una conferma visiva.
+- *Scenari alternativi*:
+  - L'Utente revoca o rigenera il collegamento precedentemente condiviso (@uc97_1).
+- *Estensioni*:
+  - @uc97_1
+
+===== UC97.1 — Disattivazione o rigenerazione del link di condivisione <uc97_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - È già attivo un collegamento di condivisione per la dashboard (@uc97).
+- *Post-condizioni*:
+  - Il collegamento precedente viene invalidato in modo definitivo e, in caso di rigenerazione, viene creato un nuovo URL univoco.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Disattiva link* oppure *Rigenera link* nella sezione dedicata alla condivisione tramite URL.
+  2. Il sistema invalida immediatamente il token del collegamento precedente impedendo futuri accessi tramite tale indirizzo.
+  3. Se richiesta la rigenerazione, il sistema genera e mostra il nuovo URL aggiornato.

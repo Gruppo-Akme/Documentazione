@@ -69,10 +69,8 @@ Elenco completo di **152 casi d'uso principali** (con relativi sottocasi) indivi
 - **UC29 — Visualizzazione widget Scheda KPI**: L'utente legge su una scheda KPI l'indicatore di sintesi principale (es. fatturato totale, ordini evasi, tempi medi di consegna).
   - **UC29.1 — Visualizzazione valore sintetico KPI** *(incluso in UC29)*: Il sistema mostra il valore aggregato formattato.
   - **UC29.2 — Visualizzazione variazione rispetto al periodo precedente** *(estende UC29)*: Qualora il confronto temporale sia abilitato sul widget, il sistema mostra lo scostamento percentuale positivo o negativo rispetto al periodo di confronto.
-- **UC30 — Visualizzazione widget Grafico a barre**: L'utente visualizza dati categorici o temporali confrontati tramite grafico a barre.
-  - **UC30.1 — Ispezione valori tramite tooltip su grafico a barre** *(estende UC30)*: L'utente passa il cursore sulle barre per leggere i valori esatti.
-- **UC31 — Visualizzazione widget Grafico a linee**: L'utente visualizza l'andamento temporale di una o più serie di dati (es. fatturato mensile, tempi di percorrenza) tramite grafico a linee.
-  - **UC31.1 — Ispezione punti temporali tramite tooltip** *(estende UC31)*: L'utente legge il valore puntuale di ciascun istante temporale sul grafico.
+- **UC30 — Visualizzazione widget Grafico a barre o a linee**: L'utente visualizza dati categorici o l'andamento temporale di una o più serie di dati (es. fatturato mensile, tempi di percorrenza) tramite grafico a barre o a linee.
+  - **UC30.1 — Ispezione valori o punti temporali tramite tooltip** *(estende UC30)*: L'utente passa il cursore sulle barre o sui punti della serie per leggere i valori esatti di ciascuna categoria o istante temporale.
 - **UC32 — Visualizzazione widget Grafico a torta**: L'utente visualizza la ripartizione percentuale di una misura per categoria tramite grafico a torta o ad anello.
   - **UC32.1 — Visualizzazione legenda e percentuali** *(incluso in UC32)*: L'utente consulta le etichette di categoria e il peso percentuale di ogni fetta.
 - **UC33 — Visualizzazione widget Indicatore a quadrante (Gauge)**: L'utente visualizza il livello di raggiungimento di un obiettivo rispetto a soglie configurate.
@@ -85,29 +83,28 @@ Elenco completo di **152 casi d'uso principali** (con relativi sottocasi) indivi
   - **UC36.1 — Ispezione area geografica su mappa** *(estende UC36)*: L'utente visualizza i valori associati a una specifica area tramite tooltip o selezione.
 - **UC37 — Visualizzazione widget a schermo intero (Focus)**: L'utente espande temporaneamente un singolo widget a tutto schermo per osservarne i dettagli.
 - **UC38 — Errore caricamento dati di un widget** *(estende UC26)*: Durante la consultazione della dashboard, il sistema mostra un messaggio di errore circoscritto al singolo widget se la relativa interrogazione fallisce o va in timeout, senza bloccare il resto della dashboard.
-- **UC39 — Applicazione filtri trasversali alla dashboard**: L'utente applica filtri globali che aggiornano dinamicamente tutti i widget compatibili della dashboard.
-- **UC40 — Filtro trasversale per intervallo temporale**: L'utente seleziona un periodo di analisi (es. anno, trimestre, mese o date personalizzate).
-- **UC41 — Intervallo temporale non valido**: Il sistema segnala un errore se la data di inizio selezionata è successiva alla data di fine.
-- **UC42 — Filtro trasversale per area geografica**: L'utente filtra tutti i widget della dashboard per area geografica, regione o provincia.
-- **UC43 — Filtro trasversale per linea di prodotto**: L'utente filtra tutti i widget per linea o categoria di prodotto (es. linee *food & beverage*).
-- **UC44 — Filtro trasversale per agente o vettore logistico**: L'utente filtra i dati commerciali o di consegna per singolo agente, cliente o vettore.
-- **UC45 — Combinazione multipla di filtri trasversali**: L'utente applica contemporaneamente più criteri di filtro incrociati (es. periodo + area + linea prodotto).
+- **UC39 — Applicazione filtri trasversali alla dashboard**: L'utente applica filtri globali ricavati dinamicamente dai metadati disponibili, che aggiornano in modo selettivo i soli widget compatibili della dashboard.
+- **UC40 — Filtro trasversale per intervallo o granularità temporale**: L'utente seleziona un periodo di analisi adattato alla granularità esposta dal dataset (es. intervallo date `da/a` oppure selezione di anno, mese o periodo).
+- **UC41 — Intervallo temporale non valido**: Il sistema segnala un errore se la selezione temporale risulta incoerente (es. inizio successivo alla fine o non valida rispetto alla granularità dei dati).
+- **UC42 — Filtro trasversale dinamico su dimensione o attributo disponibile**: L'utente filtra i widget compatibili selezionando una qualsiasi dimensione o attributo rilevato automaticamente dai metadati della dashboard (es. *Canale*, *Mercato*, *Categoria articolo*, *Area*, inclusi valori *N/D*).
+- **UC43 — Filtro contestuale locale su singolo widget**: L'utente interagisce con i filtri, le soglie o i selettori dinamici propri di uno specifico widget, aggiornando solo quest'ultimo senza impattare il resto della dashboard.
+- **UC44 — Adattamento dei widget a filtri non compatibili con i propri dati**: Il sistema mantiene invariati e segnala i widget che non includono nei propri dati la dimensione filtrata trasversalmente, applicando il filtro ai soli widget compatibili.
+- **UC45 — Combinazione multipla di filtri trasversali**: L'utente applica simultaneamente più criteri di filtro incrociati (temporali, dimensionali dinamici e contestuali locali) in intersezione logica sui rispettivi widget compatibili.
 - **UC46 — Rimozione singolo filtro trasversale**: L'utente disattiva un singolo criterio di filtro mantenendo attivi gli altri.
 - **UC47 — Reset completo dei filtri trasversali**: L'utente ripristina tutti i filtri della dashboard ai valori predefiniti.
-- **UC48 — Nessun dato disponibile per i filtri selezionati**: Il sistema mostra uno stato informativo nei widget quando la combinazione di filtri non restituisce record.
-- **UC49 — Esplorazione dei dati tramite drill-down**: L'utente interagisce con un elemento di un widget per scendere a un livello di dettaglio gerarchico inferiore.
-- **UC50 — Risalita gerarchica tramite drill-up**: L'utente risale al livello di aggregazione precedente dopo aver eseguito un *drill-down*.
+- **UC48 — Nessun dato disponibile per i filtri selezionati**: Il sistema mostra uno stato informativo nei widget compatibili quando la combinazione di filtri non restituisce record.
+- **UC49 — Esplorazione dei dati tramite drill-down**: L'utente interagisce con un elemento di un widget per scendere al livello di dettaglio gerarchico immediatamente inferiore dichiarato nei metadati.
+- **UC50 — Risalita gerarchica tramite drill-up**: L'utente risale al livello di aggregazione precedente secondo la gerarchia dichiarata nei metadati dopo aver eseguito un *drill-down*.
 - **UC51 — Esportazione dashboard in PDF**: L'utente esporta e scarica la dashboard corrente in formato PDF mantenendo layout e visualizzazioni.
 - **UC52 — Esportazione dati dashboard in Excel**: L'utente esporta i dati sottostanti ai widget della dashboard in un file `.xlsx`.
 - **UC53 — Esportazione dati singolo widget**: L'utente esporta in Excel o CSV i dati specifici di un singolo widget (es. tabella o grafico).
 - **UC54 — Errore durante l'esportazione**: Il sistema notifica l'utente qualora la generazione del file PDF o Excel non vada a buon fine.
-- **UC55 — Visualizzazione data ultimo aggiornamento Data Warehouse**: L'utente legge nell'intestazione della dashboard il timestamp dell'ultima sincronizzazione dei dati dall'ERP.
-- **UC56 — Visualizzazione stato vuoto su widget privo di dati**: Il sistema mostra un avviso grafico pulito quando un widget configurato non ha ancora dati disponibili.
-- **UC57 — Salvataggio combinazione filtri preferita**: L'utente salva una combinazione ricorrente di filtri trasversali per uso personale.
-- **UC58 — Applicazione combinazione filtri salvata**: L'utente richiama con un clic una combinazione di filtri precedentemente salvata.
-- **UC59 — Consultazione insight automatici sulla dashboard**: Il *Visualizzatore* legge nel riquadro dedicato i riassunti narrativi su anomalie, scostamenti, tendenze e stagionalità generati dall'AI.
+- **UC55 — Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse**: L'utente legge nell'intestazione della dashboard il timestamp dell'ultima sincronizzazione dei dati dall'ERP e l'indicazione della copertura temporale effettiva dei dati disponibili.
+- **UC56 — Visualizzazione stato vuoto su widget privo di dati**: Il sistema mostra un avviso grafico pulito quando un widget configurato è completamente privo di record (distinto dalla presenza di valori non classificati *N/D*).
+- **UC57 — Salvataggio combinazione filtri preferita**: L'utente salva in formato parametrico generico una combinazione ricorrente di filtri trasversali per uso personale.
+- **UC58 — Applicazione combinazione filtri salvata**: L'utente richiama con un clic una combinazione di filtri salvata, applicando i criteri compatibili e ricevendo segnalazione su eventuali dimensioni non più disponibili.
+- **UC59 — Consultazione insight automatici sulla dashboard**: Il *Visualizzatore* legge nel riquadro dedicato i riassunti narrativi su anomalie, scostamenti, tendenze e stagionalità generati dall'AI, contestualizzati rispetto alla copertura temporale dei dati.
 - **UC60 — Richiesta spiegazione contestuale su un KPI o grafico**: Il *Visualizzatore* chiede all'assistente AI il perché di un fenomeno osservato su un indicatore o grafico in consultazione senza modificare la dashboard.
-
 ---
 
 ## 4. Sistema Web App — Attore principale: Creatore (Editor)

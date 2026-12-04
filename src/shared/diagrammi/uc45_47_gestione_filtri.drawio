@@ -22,14 +22,14 @@
         <mxCell id="uc41" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC41 - Intervallo temporale non valido" vertex="1">
           <mxGeometry height="64" width="210" x="540" y="54" as="geometry" />
         </mxCell>
-        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: La combinazione include un periodo con data di inizio successiva alla data di fine" vertex="1">
-          <mxGeometry height="74" width="215" x="805" y="44" as="geometry" />
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: La combinazione include un criterio temporale con inizio successivo alla fine o non coerente con la granularità dei dati" vertex="1">
+          <mxGeometry height="80" width="215" x="800" y="42" as="geometry" />
         </mxCell>
         <mxCell id="uc48" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC48 - Nessun dato disponibile per i filtri selezionati" vertex="1">
           <mxGeometry height="70" width="230" x="540" y="175" as="geometry" />
         </mxCell>
-        <mxCell id="n2" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: La combinazione di filtri applicata non restituisce alcun record" vertex="1">
-          <mxGeometry height="66" width="200" x="805" y="178" as="geometry" />
+        <mxCell id="n2" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: L&#39;intersezione dei filtri attivi non restituisce alcun record nei widget compatibili" vertex="1">
+          <mxGeometry height="70" width="215" x="800" y="176" as="geometry" />
         </mxCell>
         <mxCell id="edge_0" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc45" value="">
           <mxGeometry relative="1" as="geometry" />

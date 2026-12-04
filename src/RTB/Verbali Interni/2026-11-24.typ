@@ -104,7 +104,7 @@ A seguire, la suddivisione dello svolgimento delle attività di questa settimana
     [A1], [Chiusura Sprint 1], [Davide Loparco], [27/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/54")[\#54]],
     [A2], [Stesura verbale odierno], [Davide Loparco], [25/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/59")[\#59]],
     [A3], [Stesura inizio Sprint 2 nel Piano di Progetto], [Pietro Giulio Bassi], [30/11/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/60")[\#60]],
-    [A4], [Aggiornamento Norme di Progetto (Ruolo Responsabile)], [Roberto Piovesan], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/61")[\#61]],
+    [A4], [Aggiornamento Norme di Progetto (Ruolo Responsabile)], [Roberto Piovesan], [08/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/61")[\#61]],
     [A5], [Aggiornamento Norme di Progetto (Ruolo Verificatore)], [Roberto Piovesan], [08/12/2026],[#link("https://github.com/Gruppo-Akme/Documentazione/issues/62")[\#62]],
     [A6], [Individuazione Use Case da 40 a 60 per il Ruolo di Creatore], [Roberto Piovesan], [08/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/69")[\#69]],
     [A7], [Individuazione Use Case per il ruolo di utente viewer], [Davide Loparco], [01/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/64")[\#64]],

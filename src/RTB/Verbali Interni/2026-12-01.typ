@@ -71,7 +71,7 @@ A seguire, la suddivisione dello svolgimento delle attività di questa settimana
     inset: (y: 7pt, x: 6pt),
 
     [*ID*], [*Azione*], [*Incaricato*], [*Scadenza*], [*Issue#super[G]*],
-    [A1], [Stesura verbale odierno], [Roberto Piovesan], [4/12/2026], [-],
+    [A1], [Stesura verbale odierno], [Roberto Piovesan], [4/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/75")[\#75]],
     [A2], [Aggiornamento Norme di Progetto (Ruolo Responsabile#super[G])], [Roberto Piovesan], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/61")[\#61]],
     [A3], [Aggiornamento Norme di Progetto (Ruolo Verificatore#super[G])], [Roberto Piovesan], [8/12/2026],[#link("https://github.com/Gruppo-Akme/Documentazione/issues/62")[\#62]],
     [A4], [Individuazione Use Case da 61 a 80], [Marco Giacon], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/70")[\#70]],

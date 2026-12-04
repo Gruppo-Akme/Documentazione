@@ -2,12 +2,13 @@
 
 #show: report.with(
   titolo: "Verbale esterno 01/12/2026",
-  stato: "Bozza",
-  versione: "0.1.0",
+  stato: "Approvato",
+  versione: "1.0.0",
   ora-inizio: "17:00",
   ora-fine: "17:40",
   registro-modifiche: (
-    ("1.0.0", "02/12/2026", "Pietro Giulio Bassi", "-", "Rilascio ufficilale documento"),
+    ("1.0.0", "04/12/2026", "Pietro Giulio Bassi", "-", "Rilascio Ufficiale documento"),
+    ("0.2.0", "03/12/2026", "Davide Loparco", "Mattia Cadamuro", "Completamente e revisione"),
     ("0.1.0", "02/12/2026", "Davide Loparco", "Mattia Cadamuro", "Prima stesura del documento"),
   ),
 
@@ -32,7 +33,7 @@ distribuzione: (
   ),
   
   verificatore-interno: "Pietro Giulio Bassi",
-  left-signature: "blank.png",
+  left-signature: "firma-Bassi.jpeg",
   verificatore-esterno: "Gianluca Carlesso",
   right-signature: "blank.png",
   tipo-verbale: "esterno",
@@ -89,7 +90,7 @@ A seguire, la tabella che riassume le decisioni prese in seguito alla riunione:
     [Validazione degli Use Case], [Approvazione generale dell'impianto dei primi 60 casi d'uso prodotti dal team per gli attori Utente non Autenticato, Autenticato e Visualizzatore.], [Approvato],
     [Ristrutturazione UML per UC29], [Semplificazione dello schema UML unificando i casi d'uso relativi al grafico a barre e al grafico a linee, in quanto spesso visualizzati congiuntamente.], [Approvato],
     [Gestione dinamica dei filtri widget], [Progettazione di un widget generico collegabile a un dataset, tale da generare automaticamente i filtri disponibili in base alla tipologia dei dati associati.], [Approvato],
-    [Riservatezza e gestione del dataset di test], [Condivisione privata del dataset via email per i test interni; divieto assoluto di caricare il file nella repository GitHub per ragioni di privacy.], [Confermato]
+    [Riservatezza e gestione del dataset di test], [Condivisione privata del dataset via email per i test interni; divieto assoluto di caricare il file nella repository GitHub#super[G] per ragioni di privacy.], [Confermato]
   ),
   caption: [Principali decisioni e orientamenti emersi],
 ) <tab-decisioni-esterne>

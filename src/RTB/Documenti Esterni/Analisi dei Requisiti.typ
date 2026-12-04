@@ -1947,7 +1947,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Estensioni*:
   - @uc85_1
 
-===== UC85.1 — Errore durante il salvataggio della dashboard <uc85_1>
+  ===== UC85.1 — Errore durante il salvataggio della dashboard <uc85_1>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1957,3 +1957,51 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema rileva il fallimento della richiesta di salvataggio verso le API backend.
   2. Il sistema mostra una notifica di errore all'Utente mantenendo intatto lo stato corrente nell'editor.
+  
+  ==== UC86 — Annullamento modifiche non salvate <uc86>
+
+#figure(
+  image("/src/shared/diagrammi/uc86-annullamento-modifiche-non-salvate.drawio.svg", width: 95%),
+  caption: [UC86, UC86.1, UC86.1.1 — Annullamento modifiche non salvate],
+) <fig:uc86_annullamento_modifiche_non_salvate>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc62) e ha effettuato modifiche non ancora salvate rispetto all'ultima versione persistita.
+- *Post-condizioni*:
+  - Tutte le modifiche apportate nella sessione di editing corrente vengono scartate e la dashboard viene ripristinata all'ultima versione salvata sul server.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Annulla modifiche* (o *Ripristina ultima versione*) nella barra degli strumenti dell'editor.
+  2. Il sistema richiede conferma dell'intenzione di scartare le modifiche correnti (@uc86_1).
+  3. L'Utente conferma l'operazione.
+  4. Il sistema ricarica l'ultima configurazione salvata lato server e aggiorna il canvas.
+- *Scenari alternativi*:
+  - Al passo 3, l'Utente annulla l'operazione nella finestra di dialogo mantenendo le modifiche nell'editor (@uc86_1_1).
+- *Inclusioni*:
+  - @uc86_1
+
+===== UC86.1 — Conferma scarto modifiche non salvate <uc86_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha selezionato il comando di annullamento delle modifiche non salvate (@uc86).
+- *Post-condizioni*:
+  - Il sistema acquisisce la conferma esplicita dell'Utente a scartare le modifiche correnti.
+- *Scenario principale*:
+  1. Il sistema mostra una finestra di dialogo avvisando che tutte le modifiche non salvate andranno perse.
+  2. L'Utente conferma l'operazione (es. selezionando *Scarta modifiche*).
+  3. Il sistema registra la conferma e restituisce il controllo a @uc86.
+- *Estensioni*:
+  - @uc86_1_1
+
+====== UC86.1.1 — Annullamento dello scarto delle modifiche <uc86_1_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta visualizzando la finestra di dialogo di conferma scarto modifiche (@uc86_1).
+- *Post-condizioni*:
+  - La finestra di dialogo viene chiusa e le modifiche correnti nell'editor restano intatte.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Annulla* nella finestra di dialogo.
+  2. Il sistema chiude l'avviso e interrompe @uc86 lasciando invariato il canvas.
+

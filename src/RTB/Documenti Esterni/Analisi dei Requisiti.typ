@@ -2111,3 +2111,23 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema verifica che la richiesta non è mappabile sulle metriche o dimensioni della sorgente dati corrente.
   2. L'Assistente AI mostra un messaggio esplicativo indicando i dati effettivamente interrogabili nella dashboard.
+
+==== UC90 — Aggiunta visualizzazione generata da AI alla dashboard <uc90>
+
+#figure(
+  image("/src/shared/diagrammi/uc90-aggiunta-dashboard-generata-ai.drawio.svg", width: 90%),
+  caption: [UC90, UC72 — Aggiunta visualizzazione generata da AI alla dashboard],
+) <fig:uc90_aggiunta_visualizzazione_ai_dashboard>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato con ruolo *Creatore*, ha ottenuto una risposta contenente una visualizzazione grafica o tabellare dall'Assistente AI (@uc89) e la dashboard è modificabile (@uc62).
+- *Post-condizioni*:
+  - La visualizzazione generata dall'Assistente AI viene convertita in un widget configurato e aggiunta alla griglia della dashboard corrente (in attesa del salvataggio definitivo in @uc85).
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Aggiungi alla dashboard* (o *Salva come widget*) associato alla visualizzazione generata nella conversazione dell'Assistente AI.
+  2. Il sistema traduce la specifica della visualizzazione AI nella configurazione standard di un widget della dashboard (tipologia, sorgente dati, metriche, dimensioni e filtri applicati).
+  3. Il sistema inserisce il nuovo widget in una posizione libera del canvas e adatta automaticamente il layout della griglia reattiva (@uc72).
+  4. Il sistema aggiorna lo stato della dashboard segnalando la presenza di modifiche non ancora salvate.
+- *Inclusioni*:
+  - @uc72

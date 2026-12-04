@@ -36,6 +36,7 @@
   stato: "Bozza",
   versione: "0.3.1",
   registro-modifiche: (
+    ("0.4.0", "04/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Aggiornamento ruolo verificatore e Responsabile nella documentazione, paragrafo 3.15"),
     ("0.3.1", "20/11/2026", "Mattia Cadamuro", "Marco Giacon", "Correzione paragrafo 3.1.3.1 e 3.1.3.3"),
     ("0.3.0", "19/11/2026", "Mattia Cadamuro", "Marco Giacon", "Aggiunta capitolo 3 e indici di 3° e 4° profondità"),
     ("0.2.0", "12/11/2026", "Mattia Cadamuro", "Marco Giacon", "Aggiunta capitolo 2 e aggiunta link"),
@@ -338,9 +339,9 @@ Il ciclo di vita di un documento si struttura nei tre passaggi descritti a segui
 
 ==== Scrittura
 1. Sulla repository documentale viene aperta una issue dedicata che definisce lo scopo e il perimetro delle modifiche, assegnandole a un autore.
-2. Viene staccato un nuovo branch dal ramo principale `main`, utilizzando la convezione `docs/[nome-attività]`, in modo da isolare il lavoro in corso.
+2. Viene staccato un nuovo branch dal ramo principale `main`, utilizzando la convezione `docs/[nome-attività]`, in modo da isolare il lavoro in corso. Alla issue è assegnato il branch relativo
 3. L'autore procede con la redazione su Visual Studio Code, sfruttando l'estensione Tinymist Typst per l'anteprima in tempo reale e seguendo le linee guida stilistiche.
-4. Conclusa la stesura, l'autore effettua il push sul branch e apre una pull request, designando i revisori scelti e spostando virtualmente il documento in stato "Da verificare".
+4. Conclusa la stesura, l'autore effettua il push sul branch e spostando virtualmente il documento in stato "Da verificare".
 
 ==== Verifica#super[G] <doc-verifica>
 Per preservare la massima qualità formale, nessun componente può ispezionare il materiale che ha redatto in prima persona.
@@ -350,6 +351,7 @@ Per preservare la massima qualità formale, nessun componente può ispezionare i
 
 ==== Pubblicazione
 Una volta approvata dal revisore, la pull request viene unita (merge) al branch principale `main`. Tale operazione aziona un workflow automatizzato basato su GitHub Actions#super[G] che si occupa di compilare tutti i file sorgente Typst aggiornati, estrarre i PDF corrispondenti e procedere istantaneamente con il deploy sulla pagina web ufficiale del gruppo.
+Il processo qui descritto è stato aggiornato in seguito a delle riflessioni del gruppo riportate dal #link("https://gruppo-akme.github.io/Documentazione/output/RTB/Verbali%20Interni/2026-11-24.pdf")[verbale interno del 24/11/2026]. Il dubbio riguardava come fosse opportuno gestire il rapporto main/branch nella fase di documentazione. Infatti effettuare il merge sul main di un branch significa rendere pubblico il documento, determinando il passaggio da visibilità interna a esterna, azione che secondo quanto riportato dalle discussioni durante i diari di bordo con il professor Vardanega può essere compiuta solo dal responsabile. Il responsabile agisce però in quanto responsabile solo nel momento in cui determina la pubblicazione, quindi una versione ufficiale del documento. Ne consegue che non è possibile pubblicare sul main delle versioni incomplete e non approvate dal responsabile, perché questo le rende visibili sul sito e leggibili da chiunque, nonostante non siano state ancora pubbliche. La soluzione allora è stata quella di creare dei branch principali per i vari documenti con il nome ufficiale del documento. Chiunque lavori al documento deve creare un branch specifico, relativo alla issue assegnata, a partire dal branch del documento su cui deve lavorare. Quando termina la issue, la segna come completata e effettua una pull request chiedendo un merge non sul main, perché lo renderebbe pubblico, ma sul branch dedicato al documento. La pull request è gestita dal verificatore. Solo quando si arriverà alla prima o a una successiva versione ufficiale, il branch del documento sarà approvato dal responsabile e pubblicato sul main.
 
 === Manutenzione <doc-manutenzione>
 Ogni file approvato è da considerarsi stabile ma mai definitivo. Se un componente identifica successivamente imprecisioni formali, omissioni o informazioni divenute obsolete a seguito di nuove scelte infrastrutturali o di design (es. l'inclusione di nuovi widget su *SmartDashboard*), ha la responsabilità di aprire un ticket di segnalazione. Questo darà il via a un nuovo ciclo di manutenzione che porterà all'avanzamento della versione e a una successiva fase di ispezione.

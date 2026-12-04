@@ -2188,3 +2188,20 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Estensioni*:
   - @uc89_1
   - @uc89_2
+
+==== UC93 — Ripristino della sessione conversazionale dell'Assistente AI <uc93>
+
+#figure(
+  image("/src/shared/diagrammi/uc93-ripristino-sessione-conversazionale.drawio.svg", width: 65%),
+  caption: [UC93 — Ripristino della sessione conversazionale dell'Assistente AI],
+) <fig:uc93_ripristino_sessione_assistente_ai>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha aperto il pannello conversazionale dell'Assistente AI (@uc88) e ha effettuato almeno un'interazione nella sessione corrente (@uc89).
+- *Post-condizioni*:
+  - La cronologia dei messaggi precedenti viene rimossa dalla vista corrente e il contesto conversazionale viene reinizializzato sullo stato attuale della dashboard.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Nuova conversazione* (o *Azzera chat*) nell'intestazione del pannello dell'Assistente AI.
+  2. Il sistema svuota lo storico dei messaggi della sessione attiva e scarta i riferimenti alle interrogazioni precedenti (@uc92).
+  3. Il sistema ripristina la schermata iniziale del pannello con i suggerimenti contestuali relativi alla dashboard aperta.

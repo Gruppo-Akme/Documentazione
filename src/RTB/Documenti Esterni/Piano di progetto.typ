@@ -750,11 +750,11 @@ Nel dettaglio, le attività pianificate per lo Sprint 2 sono:
   - casi d'uso per il ruolo di utente _viewer_ (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/64")[\#64]);
   - casi d'uso per gli utenti con permessi di modifica della dashboard (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/65")[\#65]);
   - casi d'uso da 40 a 60 per il ruolo di Creatore (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/69")[\#69]);
-  - casi d'uso da 60 a 80 per il Sistema Web App (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/70")[\#70]);
-  - casi d'uso da 80 a 100 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/71")[\#71]);
-  - casi d'uso da 100 a 125 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/72")[\#72]);
-  - casi d'uso da 125 a 152 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#63]);
-- svolgimento della riunione interna di allineamento del 30/11/2026 e successivo colloquio tecnico con Ergon Informatica S.r.l. del 01/12/2026, con consolidamento dei casi d'uso e dei requisiti emersi nella seconda settimana dello Sprint.
+  - casi d'uso da 61 a 80 per il Sistema Web App (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/70")[\#70]);
+  - casi d'uso da 81 a 100 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/71")[\#71]);
+  - casi d'uso da 101 a 125 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/72")[\#72]);
+  - casi d'uso da 126 a 152 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#63]);
+- svolgimento della riunione interna di allineamento del 01/12/2026 e successivo colloquio tecnico con Ergon Informatica S.r.l. del 01/12/2026, con consolidamento dei casi d'uso e dei requisiti emersi nella seconda settimana dello Sprint.
 
 ==== Diagramma di Gantt preventivo — Sprint 2
 Di seguito viene riportata la pianificazione temporale delle attività previste lungo le due settimane dello Sprint 2 (dal 25/11/2026 al 09/12/2026):
@@ -774,10 +774,12 @@ Di seguito viene riportata la pianificazione temporale delle attività previste 
     ("Individuazione UC 80-100 (#71)", 7, 13, rgb("#B8E986")),
     ("Individuazione UC 100-125 (#72)", 7, 13, rgb("#B8E986")),
     ("Individuazione UC 125-152 (#63)", 7, 13, rgb("#B8E986")),
-    ("Riunione interna prep. colloquio (1/11)", 7, 7, rgb("#9013FE")),
+    ("Riunione interna post. colloquio 1/12 ", 7, 7, rgb("#9013FE")),
+    ("Stesura verbale interno 01/12 (#75)", 8, 11, rgb("#B8E986")),
     ("Incontro tecnico con Ergon (01/12)", 7, 7, rgb("#9013FE")),
+    ("Stesura verbale esterno 01/12 (#77) ", 8, 11, rgb("#B8E986")),
     ("Raffinamento e stesura UC post-Ergon", 8, 13, rgb("#B8E986")),
-    ("Verifica documenti e chiusura Sprint 2", 11, 14, rgb("#50E3C2")),
+    ("Verifica documenti e chiusura Sprint 2 (#73)", 11, 14, rgb("#50E3C2")),
   )
 )
 

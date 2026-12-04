@@ -2205,3 +2205,38 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente seleziona il comando *Nuova conversazione* (o *Azzera chat*) nell'intestazione del pannello dell'Assistente AI.
   2. Il sistema svuota lo storico dei messaggi della sessione attiva e scarta i riferimenti alle interrogazioni precedenti (@uc92).
   3. Il sistema ripristina la schermata iniziale del pannello con i suggerimenti contestuali relativi alla dashboard aperta.
+
+=== Esportazione e Condivisione Dashboard
+
+==== UC94 — Esportazione della dashboard <uc94>
+
+#figure(
+  image("/src/shared/diagrammi/uc94-esportazione-dashboard.drawio.svg", width: 95%),
+  caption: [UC94, UC94.1 — Esportazione della dashboard],
+) <fig:uc94_esportazione_dashboard>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione o anteprima.
+- *Post-condizioni*:
+  - Il sistema genera e avvia il download locale di un documento statico (PDF o immagine PNG) raffigurante lo stato corrente della dashboard con i filtri attivi.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Esporta* nella barra degli strumenti della dashboard.
+  2. Il sistema mostra le opzioni di formato disponibili (es. *PDF* o *PNG*) e le eventuali impostazioni di impaginazione.
+  3. L'Utente conferma il formato desiderato e avvia l'esportazione.
+  4. Il sistema cattura il rendering corrente dei widget con i relativi filtri applicati, genera il file richiesto e avvia il download sul dispositivo dell'Utente.
+- *Scenari alternativi*:
+  - Si verifica un errore durante il rendering o la generazione del file di esportazione (@uc94_1).
+- *Estensioni*:
+  - @uc94_1
+
+===== UC94.1 — Errore durante la generazione del file di esportazione <uc94_1>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha avviato l'esportazione della dashboard (@uc94), ma si verifica un errore tecnico durante la creazione del documento.
+- *Post-condizioni*:
+  - Nessun file corrotto viene scaricato e l'Utente riceve una notifica esplicativa dell'errore.
+- *Scenario principale*:
+  1. Il sistema rileva un fallimento nel processo di generazione del file PDF/PNG.
+  2. Il sistema interrompe l'operazione e mostra un messaggio di errore invitando l'Utente a riprovare.

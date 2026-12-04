@@ -2383,3 +2383,39 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema rileva che il token associato all'URL non è più valido o che l'Utente non rientra tra i soggetti autorizzati.
   2. Il sistema nega il caricamento della dashboard e mostra un messaggio esplicativo invitando l'Utente a contattare il proprietario della risorsa.
+
+==== UC99 — Pianificazione invio automatico reportistica <uc99>
+
+#figure(
+  image("/src/shared/diagrammi/uc99-pianificazione-invio-automatico-reportistica.drawio.svg", width: 95%),
+  caption: [UC99, UC94, UC99.1 — Pianificazione invio automatico reportistica],
+) <fig:uc99_pianificazione_invio_automatico_reportistica>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato con ruolo *Creatore*, dispone dei diritti di gestione sulla dashboard e la dashboard è stata salvata (@uc85).
+- *Post-condizioni*:
+  - Il sistema registra una regola di invio periodico associata alla dashboard e trasmette automaticamente agli indirizzi configurati il report generato alle scadenze stabilite.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Pianifica invio* nella sezione di esportazione o condivisione della dashboard.
+  2. L'Utente configura la frequenza di invio (es. *Giornaliera*, *Settimanale* o *Mensile*), la fascia oraria, il formato del documento (*PDF* o *PNG*) e l'elenco dei destinatari autorizzati.
+  3. L'Utente conferma la pianificazione; il sistema salva la configurazione e attiva il processo schedulato.
+  4. A ogni scadenza prevista, il sistema genera automaticamente l'esportazione aggiornata della dashboard (@uc94) e la invia tramite email ai destinatari indicati.
+- *Scenari alternativi*:
+  - L'Utente modifica i parametri di una pianificazione già esistente oppure la disattiva/elimina (@uc99_1).
+- *Inclusioni*:
+  - @uc94
+- *Estensioni*:
+  - @uc99_1
+
+===== UC99.1 — Modifica o annullamento pianificazione attiva <uc99_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Esiste almeno una pianificazione di invio automatico attiva per la dashboard corrente (@uc99).
+- *Post-condizioni*:
+  - I parametri della pianificazione risultano aggiornati oppure l'invio periodico viene interrotto definitivamente.
+- *Scenario principale*:
+  1. L'Utente accede all'elenco delle pianificazioni attive della dashboard.
+  2. L'Utente aggiorna la cadenza, i destinatari o il formato di esportazione, oppure seleziona il comando *Elimina pianificazione*.
+  3. Il sistema applica le modifiche allo schedulatore impedendo l'esecuzione dei vecchi invii programmati.

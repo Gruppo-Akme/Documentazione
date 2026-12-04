@@ -78,7 +78,7 @@ A seguire, la suddivisione dello svolgimento delle attività di questa settimana
     [A5], [Individuazione Use Case da 81 a 100], [Davide Loparco], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/71")[\#71]],
     [A6], [Individuazione Use Case da 101 a 125], [Roberto Piovesan], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/72")[\#72]],
     [A7], [Individuazione Use Case da 126 a 152], [Chen Daxin], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#63]],
-    [A8], [Aggiornamento Piano di Progetto per la chiusuradello  Sprint#super[G] 2], [Pietro Giulio Bassi], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#73]]
+    [A8], [Aggiornamento Piano di Progetto per la chiusura dello  Sprint#super[G] 2], [Pietro Giulio Bassi], [8/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/63")[\#73]]
 
   ),
   caption: [Decisioni intraprese e attività conseguenti],

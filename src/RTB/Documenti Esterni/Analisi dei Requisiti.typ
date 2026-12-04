@@ -2047,3 +2047,20 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. L'Utente seleziona il comando *Annulla* (o *Resta nell'editor*).
   2. Il sistema chiude la finestra di dialogo mantenendo attiva la sessione di modifica.
+
+==== UC88 — Apertura pannello conversazionale dell'Assistente AI <uc88>
+
+#figure(
+  image("/src/shared/diagrammi/uc88-apertura-pannello-conversazionale-ai.drawio.svg", width: 65%),
+  caption: [UC88 — Apertura pannello conversazionale dell'Assistente AI],
+) <fig:uc88_apertura_pannello_assistente_ai>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione o modifica.
+- *Post-condizioni*:
+  - Il pannello laterale dell'Assistente AI è visibile e pronto a ricevere richieste in linguaggio naturale contestualizzate alla dashboard corrente.
+- *Scenario principale*:
+  1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
+  2. Il sistema apre il pannello conversazionale affiancato al canvas, adattando lo spazio visivo dei widget.
+  3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.

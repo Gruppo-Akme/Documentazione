@@ -2240,3 +2240,36 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema rileva un fallimento nel processo di generazione del file PDF/PNG.
   2. Il sistema interrompe l'operazione e mostra un messaggio di errore invitando l'Utente a riprovare.
+
+==== UC95 — Esportazione dati di un singolo widget <uc95>
+
+#figure(
+  image("/src/shared/diagrammi/uc95-esportazione-widget.drawio.svg", width: 95%),
+  caption: [UC95, UC95.1 — Esportazione dati di un singolo widget],
+) <fig:uc95_esportazione_dati_widget>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, ha aperto una dashboard in modalità consultazione o anteprima e visualizza almeno un widget contenente dati aggregati o tabellari.
+- *Post-condizioni*:
+  - Il sistema genera e avvia il download locale di un file strutturato (CSV o XLSX) contenente i record filtrati visualizzati dal widget selezionato.
+- *Scenario principale*:
+  1. L'Utente apre il menu contestuale di uno specifico widget della dashboard.
+  2. L'Utente seleziona il comando *Esporta dati* scegliendo il formato tabellare desiderato (es. *CSV* o *Excel*).
+  3. Il sistema estrae il dataset associato al widget tenendo conto dei filtri locali e globali attivi.
+  4. Il sistema serializza i dati nel formato selezionato e avvia il download del file sul dispositivo dell'Utente.
+- *Scenari alternativi*:
+  - I filtri correnti restituiscono un insieme vuoto per il widget selezionato (@uc95_1).
+- *Estensioni*:
+  - @uc95_1
+
+===== UC95.1 — Nessun dato disponibile per l'esportazione <uc95_1>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha richiesto l'esportazione dei dati di un widget (@uc95), ma il dataset risultante dai filtri attivi è vuoto.
+- *Post-condizioni*:
+  - Nessun file vuoto viene generato e l'Utente riceve una notifica informativa.
+- *Scenario principale*:
+  1. Il sistema verifica che il widget non contiene righe esportabili con i filtri correnti.
+  2. Il sistema annulla la generazione del file e mostra un avviso informando l'Utente che non ci sono dati da esportare.

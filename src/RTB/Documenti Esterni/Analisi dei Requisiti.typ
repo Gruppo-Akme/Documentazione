@@ -2164,3 +2164,27 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema rileva che il numero di osservazioni o la variabilità dei dati non consente di estrarre tendenze rilevanti.
   2. L'Assistente AI comunica all'Utente i valori puntuali disponibili esplicitando il limite informativo del campione.
+
+==== UC92 — Raffinamento conversazionale dei risultati AI <uc92>
+
+#figure(
+  image("/src/shared/diagrammi/uc92-raffinamento-conversazionale.drawio.svg", width: 95%),
+  caption: [UC92, UC89.1, UC89.2 — Raffinamento conversazionale dei risultati AI],
+) <fig:uc92_raffinamento_conversazionale_risultati_ai>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha già ottenuto almeno una risposta analitica o visualizzazione nella sessione corrente dell'Assistente AI (@uc89).
+- *Post-condizioni*:
+  - L'Assistente AI aggiorna la query e la relativa risposta/visualizzazione integrando i vincoli o le modifiche richieste nel turno successivo della conversazione.
+- *Scenario principale*:
+  1. L'Utente invia un messaggio di approfondimento riferito al risultato precedente (es. *"Filtra solo per l'area Nord e mostra l'andamento mensile"* o *"Cambia la visualizzazione in grafico a barre"*).
+  2. Il sistema recupera la cronologia dei messaggi e l'ultima interrogazione strutturata della sessione corrente.
+  3. Il motore *Text-to-Analytics* applica le variazioni richieste al contesto precedente e genera la nuova interrogazione.
+  4. Il sistema esegue la query aggiornata e mostra nella chat la nuova sintesi e/o visualizzazione modificata.
+- *Scenari alternativi*:
+  - La richiesta di raffinamento risulta ambigua rispetto agli attributi disponibili (@uc89_1).
+  - La richiesta fa riferimento a campi o operazioni non supportate dal modello semantico della dashboard (@uc89_2).
+- *Estensioni*:
+  - @uc89_1
+  - @uc89_2

@@ -1,29 +1,57 @@
-<mxfile host="app.diagrams.net" modified="2026-11-29T16:32:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+<mxfile host="app.diagrams.net" modified="2026-12-04T20:04:00.000Z" agent="Antigravity" version="24.0.0" type="device">
   <diagram id="uc29_uc32_widget_kpi_grafici" name="uc29_uc32_widget_kpi_grafici">
-    <mxGraphModel dx="820" dy="520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="520" math="0" shadow="0">
+    <mxGraphModel dx="820" dy="430" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="430" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="sys" value="Piattaforma SmartDashboard" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="145" y="15" width="655" height="490" as="geometry" /></mxCell>
-        <mxCell id="viewer" value="Visualizzatore (Viewer)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="45" y="225" width="30" height="60" as="geometry" /></mxCell>
-        <mxCell id="uc29" value="UC29 - Visualizzazione widget Scheda KPI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="185" y="55" width="205" height="65" as="geometry" /></mxCell>
-        <mxCell id="uc29_1" value="UC29.1 - Visualizzazione valore sintetico KPI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="525" y="32" width="230" height="54" as="geometry" /></mxCell>
-        <mxCell id="uc29_2" value="UC29.2 - Visualizzazione variazione rispetto al periodo precedente" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="525" y="98" width="235" height="62" as="geometry" /></mxCell>
-        <mxCell id="uc30" value="UC30 - Visualizzazione widget Grafico a barre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="185" y="175" width="205" height="65" as="geometry" /></mxCell>
-        <mxCell id="uc30_1" value="UC30.1 - Ispezione valori tramite tooltip su grafico a barre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="525" y="175" width="235" height="65" as="geometry" /></mxCell>
-        <mxCell id="uc31" value="UC31 - Visualizzazione widget Grafico a linee" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="185" y="285" width="205" height="65" as="geometry" /></mxCell>
-        <mxCell id="uc31_1" value="UC31.1 - Ispezione punti temporali tramite tooltip" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="525" y="285" width="235" height="65" as="geometry" /></mxCell>
-        <mxCell id="uc32" value="UC32 - Visualizzazione widget Grafico a torta" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="185" y="395" width="205" height="65" as="geometry" /></mxCell>
-        <mxCell id="uc32_1" value="UC32.1 - Visualizzazione legenda e percentuali" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="525" y="395" width="235" height="65" as="geometry" /></mxCell>
-        <mxCell id="edge_0" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc29"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_1" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc30"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_2" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc31"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_3" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc32"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_4" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc29" target="uc29_1"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_5" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc29_2" target="uc29"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_6" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc30_1" target="uc30"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_7" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc31_1" target="uc31"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="edge_8" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc32" target="uc32_1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="sys" value="Piattaforma SmartDashboard" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="145" y="15" width="655" height="395" as="geometry" />
+        </mxCell>
+        <mxCell id="viewer" value="Visualizzatore (Viewer)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="185" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc29" value="UC29 - Visualizzazione widget Scheda KPI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="185" y="55" width="225" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="uc29_1" value="UC29.1 - Visualizzazione valore sintetico KPI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="525" y="32" width="245" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc29_2" value="UC29.2 - Visualizzazione variazione rispetto al periodo precedente" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="525" y="98" width="245" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc30" value="UC30 - Visualizzazione widget Grafico a barre o a linee" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="185" y="185" width="225" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="uc30_1" value="UC30.1 - Ispezione valori o punti temporali tramite tooltip" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="525" y="185" width="245" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="uc32" value="UC32 - Visualizzazione widget Grafico a torta" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="185" y="305" width="225" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="uc32_1" value="UC32.1 - Visualizzazione legenda e percentuali" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="525" y="305" width="245" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="viewer" target="uc32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc29" target="uc29_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc29_2" target="uc29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" value="«extend»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc30_1" target="uc30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" value="«include»" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" edge="1" parent="1" source="uc32" target="uc32_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

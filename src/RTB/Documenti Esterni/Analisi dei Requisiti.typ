@@ -2064,3 +2064,50 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
   2. Il sistema apre il pannello conversazionale affiancato al canvas, adattando lo spazio visivo dei widget.
   3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.
+
+==== UC89 — Invio richiesta analitica in linguaggio naturale <uc89>
+
+#figure(
+  image("/src/shared/diagrammi/uc89-invio-richiesta-analitica-linguaggio-naturale.drawio.svg", width: 95%),
+  caption: [UC89, UC89.1, UC89.2 — Invio richiesta analitica in linguaggio naturale],
+) <fig:uc89_invio_richiesta_linguaggio_naturale>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha aperto il pannello conversazionale dell'Assistente AI (@uc88) su una dashboard associata ad almeno una sorgente dati valida.
+- *Post-condizioni*:
+  - L'Assistente AI elabora la richiesta in linguaggio naturale, esegue l'interrogazione analitica sul modello semantico della dashboard e mostra la risposta testuale accompagnata dai risultati o dall'anteprima grafica.
+- *Scenario principale*:
+  1. L'Utente inserisce una domanda analitica in linguaggio naturale nel campo di input della chat (es. *"Qual è il fatturato totale per regione nell'ultimo trimestre?"*) e avvia l'invio.
+  2. Il sistema trasmette la richiesta e il contesto semantico della dashboard (metriche, dimensioni e filtri attivi) al motore *Text-to-Analytics*.
+  3. Il modello LLM interpreta l'intento analitico e genera l'interrogazione strutturata compatibile con i dati autorizzati.
+  4. Il sistema esegue la query sulle sorgenti dati e restituisce nella chat una sintesi testuale dei risultati corredata da una tabella o grafico di anteprima.
+- *Scenari alternativi*:
+  - La richiesta risulta ambigua o incompleta rispetto alle metriche/dimensioni disponibili (@uc89_1).
+  - La richiesta esula dal dominio analitico della dashboard o fa riferimento a dati non presenti/non autorizzati (@uc89_2).
+- *Estensioni*:
+  - @uc89_1
+  - @uc89_2
+
+===== UC89.1 — Richiesta ambigua o chiarimento parametri <uc89_1>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inviato una richiesta in linguaggio naturale (@uc89) che ammette più interpretazioni (es. omonimia tra metriche o periodo temporale non specificato).
+- *Post-condizioni*:
+  - L'Assistente AI sospende l'esecuzione della query e richiede all'Utente di disambiguare i parametri necessari.
+- *Scenario principale*:
+  1. Il motore *Text-to-Analytics* rileva un'ambiguità semantica nella formulazione della domanda.
+  2. L'Assistente AI risponde proponendo le opzioni di disambiguazione pertinenti (es. scelta tra metriche o intervalli temporali).
+  3. L'Utente seleziona o specifica l'opzione desiderata per completare l'elaborazione.
+
+===== UC89.2 — Richiesta fuori dominio o dati non disponibili <uc89_2>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inviato una richiesta in linguaggio naturale (@uc89) non riconducibile ai dati collegati alla dashboard o priva di intento analitico supportato.
+- *Post-condizioni*:
+  - Nessuna query viene eseguita e l'Assistente AI informa l'Utente dei limiti del contesto dati disponibile.
+- *Scenario principale*:
+  1. Il sistema verifica che la richiesta non è mappabile sulle metriche o dimensioni della sorgente dati corrente.
+  2. L'Assistente AI mostra un messaggio esplicativo indicando i dati effettivamente interrogabili nella dashboard.

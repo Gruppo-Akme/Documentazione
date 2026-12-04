@@ -2131,3 +2131,36 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   4. Il sistema aggiorna lo stato della dashboard segnalando la presenza di modifiche non ancora salvate.
 - *Inclusioni*:
   - @uc72
+
+==== UC91 — Generazione sintesi e spiegazioni testuali sui dati <uc91>
+
+#figure(
+  image("/src/shared/diagrammi/uc91-sintesi-e-spiegazioni-dati.drawio.svg", width: 95%),
+  caption: [UC91, UC91.1 — Generazione sintesi e spiegazioni testuali sui dati],
+) <fig:uc91_generazione_sintesi_spiegazioni_ai>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha aperto il pannello conversazionale dell'Assistente AI (@uc88) e seleziona un widget presente nella dashboard oppure chiede una spiegazione sui risultati di un'interrogazione (@uc89).
+- *Post-condizioni*:
+  - L'Assistente AI mostra nella chat una sintesi testuale strutturata che evidenzia trend principali, valori estremi e variazioni significative dei dati analizzati.
+- *Scenario principale*:
+  1. L'Utente richiede una spiegazione dei dati di un widget (es. tramite azione rapida *Spiega dati* sul widget o richiesta esplicita in chat).
+  2. Il sistema raccoglie i dati aggregati del widget e il contesto dei filtri correnti applicati alla dashboard.
+  3. Il modello LLM elabora i dati numerici identificando tendenze, picchi, cali e confronti rilevanti.
+  4. L'Assistente AI restituisce nel pannello conversazionale una descrizione testuale chiara e sintetica.
+- *Scenari alternativi*:
+  - Il dataset del widget contiene troppi pochi punti dati per individuare trend o anomalie significative (@uc91_1).
+- *Estensioni*:
+  - @uc91_1
+
+===== UC91.1 — Dati insufficienti o assenza di anomalie rilevanti <uc91_1>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha richiesto una sintesi testuale (@uc91) su un widget con serie dati troppo ridotta o uniforme.
+- *Post-condizioni*:
+  - L'Assistente AI fornisce una lettura descrittiva di base segnalando l'impossibilità di rilevare trend statisticamente significativi.
+- *Scenario principale*:
+  1. Il sistema rileva che il numero di osservazioni o la variabilità dei dati non consente di estrarre tendenze rilevanti.
+  2. L'Assistente AI comunica all'Utente i valori puntuali disponibili esplicitando il limite informativo del campione.

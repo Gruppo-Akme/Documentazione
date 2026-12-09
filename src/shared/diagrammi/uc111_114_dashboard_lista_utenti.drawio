@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="uc111_114_dashboard_lista_utenti" name="uc111_114_dashboard_lista_utenti">
+    <mxGraphModel dx="1150" dy="435" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="435" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="405" width="930" x="200" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" value="Amministratore di Sistema&lt;br&gt;(Tecnico IT)" vertex="1">
+          <mxGeometry height="60" width="30" x="85" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="uc111" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC111 - Visualizzazione dashboard amministrativa" vertex="1">
+          <mxGeometry height="72" width="235" x="235" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc112" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC112 - Visualizzazione lista utenti" vertex="1">
+          <mxGeometry height="72" width="235" x="235" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="uc114" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC114 - Ricerca e filtraggio lista utenti" vertex="1">
+          <mxGeometry height="72" width="235" x="235" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="uc113" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC113 - Visualizzazione singolo utente in lista" vertex="1">
+          <mxGeometry height="72" width="230" x="565" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="uc113_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC113.1 - Visualizzazione email utente" vertex="1">
+          <mxGeometry height="68" width="225" x="880" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="uc113_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC113.2 - Visualizzazione ruolo utente" vertex="1">
+          <mxGeometry height="68" width="225" x="880" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="uc113_3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC113.3 - Visualizzazione stato account" vertex="1">
+          <mxGeometry height="68" width="225" x="880" y="317" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc111" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc112" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc114" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" edge="1" parent="1" source="uc112" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc113" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" edge="1" parent="1" source="uc113" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc113_1" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" edge="1" parent="1" source="uc113" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc113_2" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" edge="1" parent="1" source="uc113" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc113_3" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -2288,6 +2288,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - La pianificazione non viene salvata e il sistema evidenzia i campi non validi nella finestra di configurazione.
 - *Scenario principale*:
   1. Il sistema rileva che almeno un parametro obbligatorio è mancante o non rispetta il formato atteso.
+  2. Il sistema mostra un messaggio di errore esplicativo mantenendo aperta la maschera di configurazione per consentire la correzione.
 
 === Attore principale — Amministratore di Sistema (Tecnico IT) <sec:uc_amministratore>
 
@@ -2296,7 +2297,7 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
 ==== UC126 — Configurazione connessione al Gestionale ERP <uc126>
 
 #figure(
-  image("/src/assets/diagrammi/uc126_128_connessione_erp.svg", width: 95%),
+  image("/src/shared/diagrammi/uc126_128_connessione_erp.svg", width: 95%),
   caption: [UC126, UC127, UC128 — Configurazione e test connessione al Gestionale ERP],
 ) <fig:uc126_128_connessione_erp>
 
@@ -2345,7 +2346,7 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
 ==== UC129 — Configurazione database relazionale di servizio (Raw Data Store) <uc129>
 
 #figure(
-  image("/src/assets/diagrammi/uc129_131_database_dw.svg", width: 95%),
+  image("/src/shared/diagrammi/uc129_131_database_dw.svg", width: 95%),
   caption: [UC129, UC130, UC131 — Configurazione Raw Data Store e Data Warehouse],
 ) <fig:uc129_131_database_dw>
 
@@ -2390,7 +2391,7 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
 ==== UC132 — Visualizzazione catalogo metadati dello Star Schema <uc132>
 
 #figure(
-  image("/src/assets/diagrammi/uc132_133_catalogo_metadati.svg", width: 92%),
+  image("/src/shared/diagrammi/uc132_133_catalogo_metadati.svg", width: 92%),
   caption: [UC132, UC133 — Consultazione e aggiornamento catalogo metadati],
 ) <fig:uc132_133_catalogo_metadati>
 
@@ -2421,7 +2422,7 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
 ==== UC134 — Configurazione pianificazione automatica ETL <uc134>
 
 #figure(
-  image("/src/assets/diagrammi/uc134_138_gestione_etl.svg", width: 98%),
+  image("/src/shared/diagrammi/uc134_138_gestione_etl.svg", width: 98%),
   caption: [UC134, UC135, UC136, UC137, UC138 — Gestione e monitoraggio pipeline ETL],
 ) <fig:uc134_138_gestione_etl>
 
@@ -2528,7 +2529,7 @@ Il *Gestionale ERP* rappresenta il sistema gestionale aziendale esterno da cui l
 ==== UC139 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc139>
 
 #figure(
-  image("/src/assets/diagrammi/uc139_140_estrazione_erp.svg", width: 92%),
+  image("/src/shared/diagrammi/uc139_140_estrazione_erp.svg", width: 92%),
   caption: [UC139, UC140 — Acquisizione dati grezzi dal Gestionale ERP],
 ) <fig:uc139_140_estrazione_erp>
 
@@ -2556,4 +2557,3 @@ Il *Gestionale ERP* rappresenta il sistema gestionale aziendale esterno da cui l
   2. Il sistema riceve i flussi JSON e li archivia fedelmente nel database relazionale di servizio (*Raw Data Store*).
 - *Scenari alternativi*:
   - Il payload ricevuto risulta malformato o incompleto: il sistema rifiuta il pacchetto anomalo e registra l'errore per l'Amministratore.
-  2. Il sistema mostra un messaggio di errore esplicativo mantenendo aperta la maschera di configurazione per consentire la correzione.

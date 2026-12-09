@@ -2051,17 +2051,263 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC88 — Apertura pannello conversazionale dell'Assistente AI <uc88>
 
 #figure(
-  image("/src/shared/diagrammi/uc88-apertura-pannello-conversazionale-ai.drawio.svg", width: 65%),
-  caption: [UC88 — Apertura pannello conversazionale dell'Assistente AI],
-) <fig:uc88_apertura_pannello_assistente_ai>
+  image("/src/shared/diagrammi/uc88-91-interazioni-pannello-ai.drawio.svg", width: 92%),
+  caption: [UC88, UC89, UC90, UC91, UC72 — Gestione pannello conversazionale dell'Assistente AI],
+) <fig:uc88_91_gestione_pannello_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione o modifica.
+  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione (@uc26) o modifica (@uc62).
 - *Post-condizioni*:
   - Il pannello laterale dell'Assistente AI è visibile e pronto a ricevere richieste in linguaggio naturale contestualizzate alla dashboard corrente.
 - *Scenario principale*:
   1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
-  2. Il sistema apre il pannello conversazionale affiancato al canvas, adattando lo spazio visivo dei widget.
+  2. Il sistema apre il pannello conversazionale affiancato al canvas, adattando lo spazio visivo dei widget sulla griglia reattiva (@uc72).
   3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.
+- *Inclusioni*:
+  - @uc72
 
+==== UC89 — Chiusura pannello conversazionale dell'Assistente AI <uc89>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e sta visualizzando una dashboard in modalità consultazione (@uc26) o modifica (@uc62).
+  - Il pannello laterale dell'Assistente AI risulta attualmente aperto (@uc88).
+- *Post-condizioni*:
+  - Il pannello conversazionale dell'Assistente AI viene chiuso e il canvas della dashboard riacquista l'intera larghezza disponibile, adattando il layout dei widget (@uc72).
+  - Lo storico dei messaggi della sessione corrente rimane conservato per un'eventuale riapertura successiva (@uc88).
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di chiusura (es. icona *Chiudi* o pulsante *Assistente AI*) sull'intestazione del pannello conversazionale o nella barra degli strumenti.
+  2. Il sistema chiude il pannello laterale preservando in memoria lo stato della sessione conversazionale attiva.
+  3. Il sistema espande il canvas della dashboard alla larghezza completa e ridispone i widget sulla griglia reattiva (@uc72).
+- *Inclusioni*:
+  - @uc72
+
+==== UC90 — Consultazione storico messaggi con il chatbot <uc90>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, ha aperto una dashboard e il pannello dell'Assistente AI#super[G] è visibile (@uc88).
+  - Nella sessione conversazionale attiva sono presenti messaggi scambiati in precedenza tra l'Utente e l'Assistente AI.
+- *Post-condizioni*:
+  - L'Utente visualizza in ordine cronologico i prompt inviati, le risposte testuali e le eventuali anteprime o riferimenti ai widget generati nella sessione.
+- *Scenario principale*:
+  1. L'Utente accede o scorre l'area della cronologia all'interno del pannello conversazionale dell'Assistente AI.
+  2. Il sistema visualizza in sequenza cronologica i messaggi dell'Utente e le relative risposte dell'Assistente AI, distinguendo mittente, contenuto e riferimento temporale.
+  3. L'Utente consulta i messaggi precedenti per rivedere le analisi già eseguite o proseguire l'interazione.
+
+==== UC91 — Azzeramento contesto conversazione AI <uc91>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, ha aperto il pannello dell'Assistente AI#super[G] (@uc88) ed è presente una conversazione attiva con almeno un messaggio scambiato.
+- *Post-condizioni*:
+  - La cronologia dei messaggi nella vista corrente viene ripulita e il contesto conversazionale dell'LLM#super[G] viene reinizializzato, lasciando invariati i widget già presenti sulla dashboard.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di azzeramento della conversazione (es. *Nuova chat* o *Azzera contesto*) nell'intestazione del pannello AI.
+  2. Il sistema svuota l'area dei messaggi della sessione corrente e azzera la memoria dei turni precedenti inoltrata al layer AI.
+  3. Il sistema ripresenta la vista iniziale del pannello con i suggerimenti contestualizzati alla dashboard attiva, senza alterare i widget già inseriti o salvati sul canvas.
+
+==== UC92 — Generazione widget tramite AI <uc92>
+
+#figure(
+  image("/src/shared/diagrammi/uc92-96-generazione-widget-ai.drawio.svg", width: 95%),
+  caption: [UC92, UC92.1, UC93, UC94, UC95, UC96, UC72 — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
+) <fig:uc92_96_generazione_widget_ai>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato con ruolo *Creatore* (o *Amministratore di Sistema*), si trova in modalità costruzione/modifica (@uc62) e ha inviato un prompt analitico valido nell'Assistente AI#super[G] (@uc97).
+- *Post-condizioni*:
+  - Il layer AI traduce la richiesta in linguaggio naturale in una specifica strutturata di widget (tipologia, sorgente dati, metriche, aggregazioni, dimensioni ed eventuali filtri), validata rispetto al catalogo metadati del Data Warehouse#super[G].
+- *Scenario principale*:
+  1. Il layer AI riceve il prompt dell'Utente (@uc97) corredato dai metadati dello schema dimensionale del Data Warehouse#super[G].
+  2. Il modello LLM#super[G] interpreta l'intento analitico (es. andamento temporale, confronto tra categorie, ripartizione o indicatore sintetico) e determina la tipologia di widget, le misure, le dimensioni di raggruppamento e gli eventuali filtri.
+  3. Il backend verifica la coerenza sintattica e semantica della configurazione generata rispetto al catalogo metadati ed esegue l'interrogazione analitica in sola lettura sul Data Warehouse.
+  4. Il sistema restituisce la proposta di widget generata per la visualizzazione in anteprima (@uc93).
+- *Scenari alternativi*:
+  - La richiesta risulta ambigua o priva di parametri essenziali per configurare il widget (@uc98).
+  - La richiesta riguarda metriche, dimensioni o entità non presenti nel catalogo del Data Warehouse (@uc92_1).
+- *Inclusioni*:
+  - @uc93
+- *Estensioni*:
+  - @uc92_1
+
+===== UC92.1 — Richiesta relativa a dati non presenti nel Data Warehouse <uc92_1>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il Creatore ha richiesto tramite prompt (@uc97) la generazione di un widget su metriche, dimensioni o domini inesistenti nel catalogo metadati del Data Warehouse#super[G].
+- *Post-condizioni*:
+  - Nessun widget viene generato e l'Assistente AI informa l'Utente dell'indisponibilità dei dati richiesti, indicando le aree dati disponibili.
+- *Scenario principale*:
+  1. Il backend e il layer AI rilevano che i concetti richiesti non trovano corrispondenza nello schema del Data Warehouse.
+  2. Il sistema interrompe la generazione del widget e restituisce in chat un messaggio esplicativo con l'elenco delle sorgenti disponibili.
+
+==== UC93 — Visualizzazione anteprima widget AI-generated <uc93>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il layer AI ha completato con successo la generazione e la validazione di una proposta di widget (@uc92).
+- *Post-condizioni*:
+  - L'Utente visualizza all'interno del pannello conversazionale un'anteprima interattiva del widget proposto, popolata con i dati reali del Data Warehouse#super[G], prima dell'inserimento nella dashboard.
+- *Scenario principale*:
+  1. Il sistema riceve la configurazione validata del widget e i relativi dati restituiti dal backend.
+  2. Il sistema renderizza nel messaggio di risposta dell'Assistente AI un riquadro di anteprima contenente il grafico o indicatore proposto, il titolo suggerito e una sintesi dei parametri configurati (sorgente, metrica, dimensione).
+  3. Il sistema rende disponibili i controlli per confermare l'inserimento (@uc94), richiedere modifiche tramite chat (@uc95) oppure scartare la proposta (@uc96).
+- *Estensioni*:
+  - @uc94
+  - @uc95
+  - @uc96
+
+==== UC94 — Conferma e inserimento widget AI-generated <uc94>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è in modalità costruzione/modifica (@uc62) e sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc93).
+- *Post-condizioni*:
+  - Il widget proposto viene inserito sulla griglia reattiva della dashboard corrente come componente nativo modificabile, mantenendo invariati gli altri widget presenti.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di conferma (es. *Aggiungi alla dashboard* / *Inserisci widget*) nel riquadro di anteprima.
+  2. Il sistema istanzia il widget sulla griglia reattiva della dashboard applicando la configurazione generata dall'AI.
+  3. Il sistema adatta automaticamente la disposizione dei widget sulla griglia (@uc72) e segnala la presenza di modifiche non ancora salvate.
+  4. Il sistema conferma in chat l'avvenuto inserimento del widget sul canvas.
+- *Inclusioni*:
+  - @uc72
+
+==== UC95 — Raffinamento iterativo del widget tramite chat <uc95>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc93).
+- *Post-condizioni*:
+  - La configurazione del widget proposto viene aggiornata secondo le nuove istruzioni espresse in linguaggio naturale e viene mostrata una nuova anteprima aggiornata.
+- *Scenario principale*:
+  1. L'Utente invia un messaggio di follow-up nel pannello AI specificando le modifiche desiderate al widget proposto (es. cambio tipologia di grafico, modifica del raggruppamento, aggiunta di un filtro o variazione del titolo) (@uc97).
+  2. Il layer AI elabora la richiesta integrando la configurazione del widget precedente presente nel contesto conversazionale.
+  3. Il backend valida la configurazione aggiornata e ricalcola i dati sul Data Warehouse#super[G].
+  4. Il sistema mostra nella chat la nuova anteprima aggiornata del widget (@uc93), pronta per essere confermata (@uc94), ulteriormente affinata o scartata (@uc96).
+- *Inclusioni*:
+  - @uc93
+
+==== UC96 — Rifiuto o scarto dell'anteprima widget proposta <uc96>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc93).
+- *Post-condizioni*:
+  - La proposta di widget viene scartata senza apportare alcuna modifica al canvas della dashboard.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di rifiuto (es. *Scarta* / *Annulla*) sul riquadro di anteprima del widget proposto.
+  2. Il sistema contrassegna la proposta come scartata disabilitando i comandi di inserimento associati.
+  3. Il canvas della dashboard rimane invariato e l'Utente può formulare una nuova richiesta in chat.
+
+==== UC97 — Invio prompt in linguaggio naturale <uc97>
+
+#figure(
+  image("/src/shared/diagrammi/uc97-99-prompt-e-chiarimenti-ai.drawio.svg", width: 95%),
+  caption: [UC97, UC97.1, UC98, UC99 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
+) <fig:uc97_99_prompt_e_chiarimenti_ai>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha aperto il pannello conversazionale dell'Assistente AI#super[G] (@uc88).
+- *Post-condizioni*:
+  - Il prompt testuale dell'Utente viene acquisito, registrato nello storico della conversazione e inoltrato al layer AI unitamente al contesto operativo della dashboard attiva (ruolo utente, sorgenti dati e filtri correnti).
+- *Scenario principale*:
+  1. L'Utente digita una richiesta in linguaggio naturale nel campo di testo del pannello AI (oppure seleziona uno dei suggerimenti proposti).
+  2. L'Utente conferma l'invio del messaggio tramite l'apposito pulsante o il tasto *Invio*.
+  3. Il sistema verifica che il messaggio non sia vuoto, lo aggiunge alla cronologia della chat e mostra un indicatore di elaborazione in corso.
+  4. Il sistema trasmette il prompt e il contesto della dashboard alle API di backend del layer AI.
+- *Scenari alternativi*:
+  - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc98).
+  - Si verifica un errore di comunicazione con il servizio AI o il superamento del tempo limite di risposta (@uc97_1).
+- *Estensioni*:
+  - @uc98
+  - @uc97_1
+
+===== UC97.1 — Errore di elaborazione o timeout dell'Assistente AI <uc97_1>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inviato un prompt in linguaggio naturale (@uc97), ma il servizio AI restituisce un errore o non risponde entro il tempo limite previsto.
+- *Post-condizioni*:
+  - Il sistema segnala il mancato completamento dell'elaborazione senza alterare lo stato della dashboard e consente di riprovare.
+- *Scenario principale*:
+  1. Il backend rileva un errore tecnico del provider LLM#super[G] o un timeout durante l'elaborazione della richiesta.
+  2. Il sistema mostra un messaggio di errore informativo nella chat e riabilita il campo di input per permettere un nuovo invio.
+
+==== UC98 — Rilevamento richiesta al chatbot ambigua o incompleta <uc98>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inviato un prompt in linguaggio naturale all'Assistente AI#super[G] (@uc97).
+  - Il testo della richiesta presenta ambiguità semantiche (es. termini riconducibili a più misure o dimensioni del Data Warehouse#super[G]) oppure omette parametri essenziali per produrre una risposta o un widget univoco.
+- *Post-condizioni*:
+  - Il sistema sospende l'esecuzione della query o la generazione diretta del widget, evitando assunzioni arbitrarie, e attiva la richiesta di chiarimento verso l'Utente (@uc99).
+- *Scenario principale*:
+  1. Il layer AI analizza il prompt ricevuto rispetto al catalogo metadati e al contesto della dashboard attiva.
+  2. Il sistema rileva che la richiesta è sottospecificata o ammette più interpretazioni valide (es. ambiguità tra *fatturato netto* e *margine lordo*, oppure assenza della dimensione di raggruppamento).
+  3. Il sistema interrompe la generazione diretta e avvia il flusso di chiarimento conversazionale (@uc99).
+- *Inclusioni*:
+  - @uc99
+
+==== UC99 — Richiesta di chiarimento da parte dell'Assistente AI <uc99>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - Il sistema ha rilevato un'ambiguità o un'incompletezza nel prompt inviato dall'Utente (@uc98).
+- *Post-condizioni*:
+  - L'Assistente AI mostra un messaggio con domande mirate e opzioni suggerite; alla risposta dell'Utente, l'elaborazione riprende integrando il contesto chiarito.
+- *Scenario principale*:
+  1. L'Assistente AI formula nel pannello conversazionale una domanda di chiarimento sintetica che esplicita le alternative disponibili.
+  2. L'Utente risponde selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale (@uc97).
+  3. Il layer AI combina il prompt originario con il chiarimento fornito e completa l'elaborazione richiesta (spiegazione contestuale @uc60 oppure generazione del widget @uc92).
+
+==== UC100 — Pianificazione invio automatico reportistica <uc100>
+
+#figure(
+  image("/src/shared/diagrammi/uc100-pianificazione-invio-reportistica.drawio.svg", width: 92%),
+  caption: [UC100, UC100.1, UC100.2 — Pianificazione invio automatico reportistica],
+) <fig:uc100_pianificazione_invio_reportistica>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema (con ruolo *Visualizzatore*, *Creatore* o *Amministratore di Sistema*) e sta consultando una dashboard salvata (@uc26).
+- *Post-condizioni*:
+  - Viene registrata lato server una pianificazione ricorrente che genera e invia automaticamente via email il report della dashboard (nel formato e con i filtri configurati) ai destinatari indicati secondo la cadenza stabilita.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di pianificazione reportistica (es. *Pianifica invio* / *Report programmati*) nella barra degli strumenti della dashboard.
+  2. Il sistema apre la finestra di configurazione della pianificazione.
+  3. L'Utente imposta frequenza e orario di esecuzione, formato del file allegato (PDF o Excel), combinazione di filtri da applicare e lista degli indirizzi email dei destinatari (@uc100_1).
+  4. L'Utente conferma e salva la pianificazione.
+  5. Il sistema valida i parametri inseriti, memorizza la schedulazione nel backend e notifica l'attivazione dell'invio automatico all'Utente.
+- *Scenari alternativi*:
+  - Uno o più parametri obbligatori della pianificazione (destinatari email, frequenza o formato) risultano mancanti o non validi (@uc100_2).
+- *Inclusioni*:
+  - @uc100_1
+- *Estensioni*:
+  - @uc100_2
+
+===== UC100.1 — Configurazione frequenza, formato e destinatari del report <uc100_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha aperto la finestra di pianificazione dell'invio automatico della reportistica (@uc100).
+- *Post-condizioni*:
+  - Il sistema acquisisce cadenza temporale, formato di esportazione, filtri predefiniti e indirizzi email dei destinatari del report.
+- *Scenario principale*:
+  1. L'Utente sceglie la ricorrenza di invio (es. giornaliera, settimanale o mensile) e la fascia oraria di esecuzione.
+  2. L'Utente seleziona il formato del report allegato (`.pdf` oppure `.xlsx`) e i filtri trasversali da applicare ai dati.
+  3. L'Utente inserisce uno o più indirizzi email dei destinatari del report.
+
+===== UC100.2 — Parametri di pianificazione report non validi <uc100_2>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha confermato una pianificazione di invio automatico (@uc100) con destinatari mancanti, indirizzi email malformati oppure parametri di frequenza incompleti.
+- *Post-condizioni*:
+  - La pianificazione non viene salvata e il sistema evidenzia i campi non validi nella finestra di configurazione.
+- *Scenario principale*:
+  1. Il sistema rileva che almeno un parametro obbligatorio è mancante o non rispetta il formato atteso.
+  2. Il sistema mostra un messaggio di errore esplicativo mantenendo aperta la maschera di configurazione per consentire la correzione.

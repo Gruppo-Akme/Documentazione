@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="2NiLawlIMOKEQLfSS2GC">
+    <mxGraphModel dx="1242" dy="559" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="oFcFBr4qOeet05d-qn_A-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Creatore" vertex="1">
+          <mxGeometry height="60" width="30" x="100" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="410" width="600" x="200" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="30" width="170" x="415" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC80 - Configurazione righe, colonne e valori per tabella pivot" vertex="1">
+          <mxGeometry height="80" width="140" x="230" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;UC80.1 - Associazione dimensioni alle righe&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="150" x="570" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-6" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="oFcFBr4qOeet05d-qn_A-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="150" as="sourcePoint" />
+            <mxPoint x="190" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-7" edge="1" parent="1" source="oFcFBr4qOeet05d-qn_A-12" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="oFcFBr4qOeet05d-qn_A-4" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="120" y="240" as="sourcePoint" />
+            <mxPoint x="120" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-8" connectable="0" parent="oFcFBr4qOeet05d-qn_A-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0073" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC80.2 - Associazione dimensioni alle colonne" vertex="1">
+          <mxGeometry height="80" width="150" x="570" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC80.3 -&amp;nbsp;Configurazione metriche e aggregazioni nelle celle" vertex="1">
+          <mxGeometry height="80" width="150" x="570" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC80.4 -&amp;nbsp;Configurazione tabella pivot incompleta" vertex="1">
+          <mxGeometry height="80" width="150" x="225" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-18" edge="1" parent="1" source="oFcFBr4qOeet05d-qn_A-4" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="oFcFBr4qOeet05d-qn_A-5" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="630" y="20" as="sourcePoint" />
+            <mxPoint x="430" y="20" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-21" connectable="0" parent="oFcFBr4qOeet05d-qn_A-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1273" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-26" edge="1" parent="1" source="oFcFBr4qOeet05d-qn_A-4" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.956;exitY=0.71;exitDx=0;exitDy=0;exitPerimeter=0;" target="oFcFBr4qOeet05d-qn_A-10" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="350" y="220" as="sourcePoint" />
+            <mxPoint x="550" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-27" connectable="0" parent="oFcFBr4qOeet05d-qn_A-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1273" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-28" edge="1" parent="1" source="oFcFBr4qOeet05d-qn_A-4" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=1;exitDx=0;exitDy=0;" target="oFcFBr4qOeet05d-qn_A-11" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="320" y="207" as="sourcePoint" />
+            <mxPoint x="526" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFcFBr4qOeet05d-qn_A-29" connectable="0" parent="oFcFBr4qOeet05d-qn_A-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1273" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

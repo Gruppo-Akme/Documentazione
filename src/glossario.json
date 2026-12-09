@@ -150,7 +150,8 @@
   "RTB": "Requirements and Technology Baseline: prima revisione di avanzamento del progetto didattico, finalizzata a consolidare l'analisi dei requisiti, le norme di lavoro e la fattibilità tecnologica tramite un Proof of Concept.",
   "PB": "Product Baseline: revisione finale del progetto didattico che attesta il completamento della progettazione architetturale, dell'implementazione del prodotto (MVP) e della relativa verifica.",
   "Stakeholder": "Qualsiasi soggetto, interno o esterno al gruppo di lavoro (committenti, azienda proponente, utenti finali, team), che ha un interesse o un ruolo nell'andamento e nei risultati del progetto.",
-  "Capitolato d'appalto": "Documento formale redatto dall'azienda proponente che descrive il contesto, gli obiettivi, i requisiti e i vincoli del prodotto software da realizzare."
+  "Capitolato d'appalto": "Documento formale redatto dall'azienda proponente che descrive il contesto, gli obiettivi, i requisiti e i vincoli del prodotto software da realizzare.",
+  "ODBC": "Open Database Connectivity: interfaccia di programmazione (API) standard e indipendente dal DBMS che consente alle applicazioni di accedere ed estrarre dati da database e sistemi gestionali eterogenei tramite driver dedicati."
 }
 
 

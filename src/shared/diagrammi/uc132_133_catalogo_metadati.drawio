@@ -1,0 +1,31 @@
+<mxfile host="Electron" agent="Antigravity">
+  <diagram id="uc132_133_catalogo_metadati" name="uc132_133_catalogo_metadati">
+    <mxGraphModel dx="1796" dy="697" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="660" pageHeight="240" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="255" width="495" x="145" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" value="Amministratore di Sistema" vertex="1">
+          <mxGeometry height="60" width="30" x="49" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="uc132" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC132 - Visualizzazione catalogo metadati dello Star Schema" vertex="1">
+          <mxGeometry height="68" width="235" x="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc133" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC133 - Aggiornamento catalogo metadati per il layer AI" vertex="1">
+          <mxGeometry height="68" width="235" x="280" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc132" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc133" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" source="uc133" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc132" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

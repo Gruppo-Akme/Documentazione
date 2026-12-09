@@ -1,0 +1,70 @@
+<mxfile host="Electron" agent="Antigravity">
+  <diagram id="uc134_138_gestione_etl" name="uc134_138_gestione_etl">
+    <mxGraphModel dx="1690" dy="534" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="420" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="395" width="680" x="140" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" value="Amministratore di Sistema" vertex="1">
+          <mxGeometry height="60" width="30" x="40" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="uc134" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC134 - Configurazione pianificazione automatica ETL" vertex="1">
+          <mxGeometry height="66" width="220" x="167.5" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="uc135" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC135 - Avvio manuale pipeline ETL" vertex="1">
+          <mxGeometry height="60" width="215" x="170" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="uc136" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC136 - Visualizzazione storico esecuzioni ETL" vertex="1">
+          <mxGeometry height="64" width="220" x="167.5" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="uc137" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC137 - Visualizzazione dettagli singola esecuzione ETL" vertex="1">
+          <mxGeometry height="68" width="225" x="450" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="uc138" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC138 - Visualizzazione log errori ETL" vertex="1">
+          <mxGeometry height="62" width="205" x="410" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="uc137_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC137.1 - Timestamp avvio e fine" vertex="1">
+          <mxGeometry height="55" width="175" x="300" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="uc137_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC137.2 - Esito esecuzione ETL" vertex="1">
+          <mxGeometry height="55" width="175" x="620" y="284" as="geometry" />
+        </mxCell>
+        <mxCell id="uc137_3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC137.3 - Numero record elaborati" vertex="1">
+          <mxGeometry height="55" width="185" x="475" y="331" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: Esecuzione ETL fallita" vertex="1">
+          <mxGeometry height="44" width="155" x="640" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc134" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc135" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc136" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" edge="1" parent="1" source="uc136" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc137" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" edge="1" parent="1" source="uc138" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc137" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" edge="1" parent="1" source="n1" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;" target="uc138" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" edge="1" parent="1" source="uc137" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc137_1" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" edge="1" parent="1" source="uc137" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc137_2" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" edge="1" parent="1" source="uc137" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc137_3" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

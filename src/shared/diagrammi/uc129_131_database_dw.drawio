@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T13:12:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="uc129_131_database_dw" name="uc129_131_database_dw">
+    <mxGraphModel dx="720" dy="290" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="720" pageHeight="290" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Piattaforma SmartDashboard" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="145" y="15" width="555" height="260" as="geometry" /></mxCell>
+        <mxCell id="actor" value="Amministratore di Sistema" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="45" y="115" width="30" height="60" as="geometry" /></mxCell>
+        <mxCell id="uc129" value="UC129 - Configurazione database relazionale di servizio (Raw Data Store)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="185" y="45" width="245" height="72" as="geometry" /></mxCell>
+        <mxCell id="uc130" value="UC130 - Selezione e configurazione motore analitico (Multi-Database)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="185" y="170" width="245" height="72" as="geometry" /></mxCell>
+        <mxCell id="uc131" value="UC131 - Test connessione al Data Warehouse" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="480" y="110" width="200" height="66" as="geometry" /></mxCell>
+        <mxCell id="edge_0" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor" target="uc129"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_1" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor" target="uc130"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge_2" value="" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor" target="uc131"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

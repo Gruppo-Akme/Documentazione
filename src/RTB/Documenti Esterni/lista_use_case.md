@@ -1,6 +1,6 @@
 # Lista completa dei Casi d'Uso — SmartDashboard
 
-Elenco completo di **152 casi d'uso principali** (con relativi sottocasi) individuati a partire dal capitolato d'appalto **C7 — SmartDashboard (Ergon Informatica S.r.l.)** e aggiornati secondo le decisioni emerse nel **Verbale esterno 16/11/2026** (`src/RTB/Verbali Esterni/2026-11-16.typ`), strutturato per attore principale sul modello di `AnalisiDeiRequisiti.pdf`.
+Elenco completo di **140 casi d'uso principali** (con relativi sottocasi) individuati a partire dal capitolato d'appalto **C7 — SmartDashboard (Ergon Informatica S.r.l.)** e aggiornati secondo le decisioni emerse nel **Verbale esterno 16/11/2026** (`src/RTB/Verbali Esterni/2026-11-16.typ`), strutturato per attore principale sul modello di `AnalisiDeiRequisiti.pdf`.
 
 ### Principali adeguamenti dal Verbale Esterno 16/11/2026
 - **Separazione dei ruoli su tre livelli**: *Visualizzatore (Viewer)*, *Creatore (Editor)* e *Amministratore di Sistema*, con *Utente autenticato* come generalizzazione per le azioni comuni.
@@ -218,22 +218,10 @@ Elenco completo di **152 casi d'uso principali** (con relativi sottocasi) indivi
   - **UC137.2 — Visualizzazione esito esecuzione ETL**: Il sistema mostra lo stato (*completato*, *in corso*, *fallito*).
   - **UC137.3 — Visualizzazione numero record elaborati**: Il sistema mostra quanti record sono stati estratti, trasformati e caricati.
 - **UC138 — Visualizzazione log errori ETL**: L'amministratore legge il dettaglio degli errori verificatisi durante una pipeline ETL fallita.
-- **UC139 — Visualizzazione lista audit log di sistema**: L'amministratore consulta il registro delle azioni rilevanti eseguite dagli utenti sulla piattaforma.
-- **UC140 — Filtraggio audit log**: L'amministratore filtra gli audit log per utente, tipologia di operazione o intervallo temporale.
-- **UC141 — Esportazione audit log**: L'amministratore scarica gli audit log filtrati in un file testuale o CSV.
-- **UC142 — Monitoraggio utilizzo API e Layer AI**: L'amministratore visualizza statistiche su tempi di risposta delle API backend (es. FastAPI) e numero di interrogazioni elaborate dall'assistente AI.
 
 ---
 
-## 6. Pipeline Dati e Backend — Attori di Sistema (Gestionale ERP / Sistema Interno)
+## 6. Pipeline Dati — Attore principale: Gestionale ERP
 
-- **UC143 — Estrazione dati grezzi da Gestionale ERP via ODBC**: Il connettore di ingestione legge periodicamente i dati operativi (ordini, vendite, spedizioni, tempi di sosta/percorrenza, magazzino) dal gestionale aziendale tramite driver ODBC.
-- **UC144 — Ricezione dati grezzi da Gestionale ERP via middleware JSON**: Il livello di ingestione riceve flussi di dati strutturati in formato JSON da un middleware interposto con l'ERP.
-- **UC145 — Storicizzazione fedele nel Raw Data Store**: Il sistema salva e storicizza una copia fedele dei dati grezzi ricevuti nel database relazionale di servizio (es. PostgreSQL) mantenendo traccia di quanto arrivato dall'ERP.
-- **UC146 — Gestione fallimento acquisizione dati ERP**: Il sistema registra l'errore di connessione o timeout verso l'ERP, interrompe il ciclo corrente in sicurezza e genera un avviso per l'amministratore.
-- **UC147 — Avvio pipeline ETL di trasformazione**: Il processo ETL legge i nuovi dati grezzi storicizzati nel *Raw Data Store* secondo la pianificazione o su comando manuale.
-- **UC148 — Pulizia, normalizzazione e calcolo campi derivati in ETL**: La pipeline ETL rimuove duplicati, normalizza formati e calcola grandezze derivate dai dati grezzi (es. fatturato netto da fatturato lordo e sconti).
-- **UC149 — Popolamento tabelle dimensione e fatti (Star Schema)**: Il processo ETL aggiorna le tabelle dimensionali (clienti, articoli, agenti, tempo) e delle fatti (ordini, vendite, consegne, magazzino) nel Data Warehouse.
-- **UC150 — Gestione record anomali o incompleti in ETL**: La pipeline ETL intercetta record privi di chiavi referenziali valide o con tipi errati, li isola in apposito log di scarto e prosegue il caricamento valido.
-- **UC151 — Validazione permessi per ruolo e isolamento API REST**: Il backend (es. FastAPI) verifica token, ruolo (*Visualizzatore*, *Creatore*, *Amministratore*) e autorizzazioni su ogni richiesta API REST, eseguendo le query sul motore analitico tramite sorgente *pluggable* senza esporre il database al frontend.
-- **UC152 — Traduzione sicura e validazione risposte Layer AI**: Il layer AI elabora i prompt usando esclusivamente metadati autorizzati e verifica la coerenza sintattica e semantica delle query/configurazioni widget generate prima di inviarle all'interfaccia.
+- **UC139 — Estrazione dati grezzi da Gestionale ERP via ODBC**: Il connettore di ingestione legge periodicamente i dati operativi (ordini, vendite, spedizioni, tempi di sosta/percorrenza, magazzino) dal gestionale aziendale tramite driver ODBC.
+- **UC140 — Ricezione dati grezzi da Gestionale ERP via middleware JSON**: Il livello di ingestione riceve flussi di dati strutturati in formato JSON da un middleware interposto con l'ERP.

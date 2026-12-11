@@ -3,13 +3,20 @@
 #show: report.with(
   titolo: "Analisi dei Requisiti",
   stato: "In verifica",
-  versione: "0.2.0",
+  versione: "0.5.0",
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
-    ("0.3.1", "03/12/2026", "Marco Giacon", "-", "Aggiunta diagrammi UML UC61-UC79 e correzioni generali"),
-    ("0.3.0", "01/12/2026", "Marco Giacon", "-", "Stesura UC61-UC79"),
-    ("0.2.0", "30/11/2026", "Daxin Chen", "Mattia Cadamuro", "Stesura dei casi d'uso UC1–UC20 e relativi diagrammi UML (allineamento al Verbale Esterno 16/11/2026)."),
+    ("0.5.0", "11/12/2026", "DaXin Chen", "Mattia Cadamuro", "Stesura casi d'uso UC126–UC140 con relativi diagrammi UML e aggiornamento registro delle modifiche."),
+    ("0.4.3", "09/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Stesura casi d'uso UC101–UC125 e relativi diagrammi UML."),
+    ("0.4.2", "09/12/2026", "Mattia Cadamuro", "-", "Revisione e correzioni minori sui casi d'uso UC126–UC140."),
+    ("0.4.1", "04/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Aggiornamento casi d'uso secondo le correzioni del referente aziendale."),
+    ("0.4.0", "04/12/2026", "Davide Loparco", "Mattia Cadamuro", "Stesura casi d'uso UC80–UC100 e relativi diagrammi UML."),
+    ("0.3.1", "03/12/2026", "Marco Giacon", "Mattia Cadamuro", "Aggiunta diagrammi UML UC61-UC79 e correzioni generali"),
+    ("0.3.0", "01/12/2026", "Marco Giacon", "Mattia Cadamuro", "Stesura UC61-UC79"),
+    ("0.2.1", "30/11/2026", "Roberto Piovesan", "Mattia Cadamuro", "Stesura casi d'uso UC41–UC60."),
+    ("0.2.0", "30/11/2026", "DaXin Chen", "Mattia Cadamuro", "Stesura dei casi d'uso UC1–UC20 e relativi diagrammi UML (allineamento al Verbale Esterno 16/11/2026)."),
+    ("0.1.1", "29/11/2026", "Pietro Giulio Bassi", "Mattia Cadamuro", "Stesura casi d'uso UC21–UC40."),
     ("0.1.0", "23/11/2026", "Pietro Giulio Bassi", "DaXin Chen", "Prima stesura del documento: introduzione, casi d'uso e requisiti."),
   ),
 )
@@ -2781,3 +2788,271 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'*Amministratore di Sistema* accede alla configurazione dei parametri operativi del Layer AI.
   2. L'*Amministratore di Sistema* imposta il modello LLM da utilizzare, il timeout delle richieste e gli eventuali limiti di utilizzo.
   3. Il sistema valida i parametri inseriti, li salva lato server e conferma l'aggiornamento della configurazione.
+
+=== Attore principale — Amministratore di Sistema (Tecnico IT) <sec:uc_amministratore>
+
+L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici incaricato della configurazione delle sorgenti dati, della gestione del motore analitico, della supervisione delle pipeline ETL#super[G] e del monitoraggio della piattaforma.
+
+==== UC126 — Configurazione connessione al Gestionale ERP <uc126>
+
+#figure(
+  image("/src/shared/diagrammi/uc126_128_connessione_erp.svg", width: 95%),
+  caption: [UC126, UC127, UC128 — Configurazione e test connessione al Gestionale ERP],
+) <fig:uc126_128_connessione_erp>
+
+- *Attore principale*: Amministratore di Sistema
+- *Attore secondario*: Gestionale ERP#super[G]
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema con privilegi amministrativi.
+- *Post-condizioni*:
+  - I parametri di connessione al gestionale ERP (connettore ODBC o endpoint del middleware JSON, credenziali e intervallo di sincronizzazione) vengono salvati lato server in forma sicura.
+- *Scenario principale*:
+  1. L'Amministratore accede alla sezione di configurazione delle sorgenti dati.
+  2. L'Amministratore seleziona la modalità di integrazione con il gestionale ERP (connettore ODBC oppure middleware JSON).
+  3. L'Amministratore inserisce o aggiorna i parametri di connessione e le relative credenziali.
+  4. L'Amministratore salva la configurazione.
+
+==== UC127 — Test connessione al Gestionale ERP <uc127>
+
+- *Attore principale*: Amministratore di Sistema
+- *Attore secondario*: Gestionale ERP#super[G]
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+  - I parametri di connessione al gestionale ERP sono stati inseriti o salvati (@uc126).
+- *Post-condizioni*:
+  - Il sistema verifica la raggiungibilità della sorgente ERP e mostra l'esito positivo della connessione.
+- *Scenario principale*:
+  1. L'Amministratore seleziona il comando di verifica della connessione verso il gestionale ERP.
+  2. Il backend tenta l'handshake e l'autenticazione verso il connettore ODBC o il middleware JSON configurato.
+  3. Il sistema conferma che la sorgente ERP è raggiungibile e operativa.
+- *Scenari alternativi*:
+  - La sorgente ERP non risponde, è irraggiungibile oppure le credenziali risultano errate (@uc128).
+- *Estensioni*:
+  - @uc128
+
+==== UC128 — Errore di connessione al Gestionale ERP <uc128>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore ha avviato un test di connessione verso il gestionale ERP (@uc127).
+  - La connessione non è riuscita per irraggiungibilità dell'host, timeout o credenziali non valide.
+- *Post-condizioni*:
+  - Il sistema segnala il fallimento del test mostrando i dettagli diagnostici dell'errore.
+- *Scenario principale*:
+  1. Il sistema rileva il fallimento del tentativo di connessione verso l'ERP.
+  2. L'Amministratore visualizza il messaggio di errore con la causa diagnostica rilevata.
+
+==== UC129 — Configurazione database relazionale di servizio (Raw Data Store) <uc129>
+
+#figure(
+  image("/src/shared/diagrammi/uc129_131_database_dw.svg", width: 95%),
+  caption: [UC129, UC130, UC131 — Configurazione Raw Data Store e Data Warehouse],
+) <fig:uc129_131_database_dw>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+- *Post-condizioni*:
+  - La configurazione del database relazionale di servizio (es. PostgreSQL, MySQL o MariaDB) destinato al *Raw Data Store* e alla persistenza delle configurazioni utente viene salvata lato server.
+- *Scenario principale*:
+  1. L'Amministratore accede alle impostazioni di persistenza dati.
+  2. L'Amministratore seleziona il DBMS relazionale e inserisce host, porta, nome del database e credenziali di accesso.
+  3. L'Amministratore conferma e salva la configurazione.
+
+==== UC130 — Selezione e configurazione motore analitico (Supporto Multi-Database) <uc130>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+- *Post-condizioni*:
+  - Il motore analitico del Data Warehouse#super[G] viene configurato tramite il livello di astrazione multi-database (*sorgente pluggable*), impostando DuckDB#super[G] come motore predefinito oppure un motore alternativo supportato.
+- *Scenario principale*:
+  1. L'Amministratore accede alla sezione di configurazione del Data Warehouse.
+  2. L'Amministratore sceglie il motore analitico desiderato tra quelli supportati dall'astrazione *pluggable* (DuckDB predefinito o database alternativi quali PostgreSQL, MySQL/MariaDB, ClickHouse).
+  3. L'Amministratore inserisce il percorso del file analitico o i parametri di connessione del database selezionato.
+  4. L'Amministratore salva la configurazione.
+
+==== UC131 — Test connessione al Data Warehouse <uc131>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+  - Il motore analitico del Data Warehouse#super[G] è stato configurato (@uc130).
+- *Post-condizioni*:
+  - Il sistema verifica l'operatività del motore analitico selezionato e restituisce l'esito del controllo.
+- *Scenario principale*:
+  1. L'Amministratore avvia il test di connessione verso il Data Warehouse.
+  2. Il backend esegue una query di verifica attraverso il livello di astrazione multi-database.
+  3. Il sistema notifica all'Amministratore il corretto funzionamento della connessione.
+- *Scenari alternativi*:
+  - Il motore analitico non è raggiungibile o i parametri sono errati: il sistema mostra un messaggio di errore diagnostico.
+
+==== UC132 — Visualizzazione catalogo metadati dello Star Schema <uc132>
+
+#figure(
+  image("/src/shared/diagrammi/uc132_133_catalogo_metadati.svg", width: 92%),
+  caption: [UC132, UC133 — Consultazione e aggiornamento catalogo metadati],
+) <fig:uc132_133_catalogo_metadati>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+  - Il Data Warehouse#super[G] è connesso e contiene lo schema dimensionale (*star schema*).
+- *Post-condizioni*:
+  - Il sistema mostra l'elenco delle tabelle dei fatti (es. vendite, ordini, consegne), delle tabelle dimensione (es. clienti, articoli, agenti, tempo) e dei relativi campi.
+- *Scenario principale*:
+  1. L'Amministratore accede alla sezione dedicata al catalogo dei metadati.
+  2. Il sistema interroga lo schema del Data Warehouse e visualizza le tabelle, le relazioni e i tipi di dato disponibili.
+
+==== UC133 — Aggiornamento catalogo metadati per il layer AI <uc133>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema e sta consultando il catalogo metadati (@uc132).
+- *Post-condizioni*:
+  - Le descrizioni semantiche e gli alias dei campi e delle tabelle dello *star schema* vengono aggiornati e resi disponibili al layer AI#super[G] per migliorare l'interpretazione delle richieste in linguaggio naturale.
+- *Scenario principale*:
+  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc132).
+  2. L'Amministratore inserisce o modifica la descrizione semantica di dominio (es. vendite, margini, tempi di sosta, stato magazzino).
+  3. L'Amministratore salva l'aggiornamento dei metadati.
+- *Inclusioni*:
+  - @uc132
+
+==== UC134 — Configurazione pianificazione automatica ETL <uc134>
+
+#figure(
+  image("/src/shared/diagrammi/uc134_138_gestione_etl.svg", width: 98%),
+  caption: [UC134, UC135, UC136, UC137, UC138 — Gestione e monitoraggio pipeline ETL],
+) <fig:uc134_138_gestione_etl>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+  - Le connessioni al *Raw Data Store* (@uc129) e al Data Warehouse#super[G] (@uc130) sono configurate.
+- *Post-condizioni*:
+  - La schedulazione automatica della pipeline ETL#super[G] viene salvata e attivata secondo la frequenza impostata.
+- *Scenario principale*:
+  1. L'Amministratore accede alla sezione di gestione della pipeline ETL.
+  2. L'Amministratore imposta l'intervallo o l'orario di esecuzione automatica dei flussi di trasformazione.
+  3. L'Amministratore salva la pianificazione.
+
+==== UC135 — Avvio manuale pipeline ETL <uc135>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+  - Non è già in corso un'esecuzione bloccante della stessa pipeline ETL#super[G].
+- *Post-condizioni*:
+  - Il sistema avvia immediatamente un job ETL di estrazione, pulizia, normalizzazione e caricamento nel Data Warehouse#super[G].
+- *Scenario principale*:
+  1. L'Amministratore seleziona il comando di esecuzione immediata della pipeline ETL.
+  2. Il sistema accoda e avvia il processo ETL mostrando lo stato di avanzamento.
+
+==== UC136 — Visualizzazione storico esecuzioni ETL <uc136>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema.
+- *Post-condizioni*:
+  - Il sistema mostra l'elenco cronologico delle esecuzioni della pipeline ETL#super[G] con le informazioni sintetiche di ciascun job.
+- *Scenario principale*:
+  1. L'Amministratore accede alla sezione dedicata allo storico delle esecuzioni ETL.
+  2. Il sistema recupera e visualizza la lista dei job eseguiti ordinati dal più recente al meno recente.
+- *Inclusioni*:
+  - @uc137
+
+==== UC137 — Visualizzazione dettagli singola esecuzione ETL <uc137>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema e ha selezionato un job nello storico ETL (@uc136).
+- *Post-condizioni*:
+  - Il sistema mostra i dettagli completi dell'esecuzione ETL selezionata (timestamp, esito e numero di record elaborati).
+- *Scenario principale*:
+  1. L'Amministratore seleziona una singola esecuzione ETL dalla lista storica.
+  2. Il sistema visualizza timestamp di avvio e fine (@uc137_1), esito (@uc137_2) e conteggio dei record elaborati (@uc137_3).
+- *Scenari alternativi*:
+  - L'esecuzione selezionata si è conclusa con errore: l'Amministratore può consultare i log di errore (@uc138).
+- *Inclusioni*:
+  - @uc137_1
+  - @uc137_2
+  - @uc137_3
+- *Estensioni*:
+  - @uc138
+
+===== UC137.1 — Visualizzazione timestamp avvio e fine ETL <uc137_1>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc137).
+- *Post-condizioni*:
+  - Il sistema mostra data e ora di avvio e di conclusione (o durata) del job selezionato.
+- *Scenario principale*:
+  1. L'Amministratore visualizza gli istanti temporali di esecuzione del job ETL.
+
+===== UC137.2 — Visualizzazione esito esecuzione ETL <uc137_2>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc137).
+- *Post-condizioni*:
+  - Il sistema mostra lo stato finale o corrente dell'esecuzione (*completato*, *in corso* o *fallito*).
+- *Scenario principale*:
+  1. L'Amministratore visualizza l'esito del job ETL.
+
+===== UC137.3 — Visualizzazione numero record elaborati <uc137_3>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc137).
+- *Post-condizioni*:
+  - Il sistema mostra il numero di record estratti dal *Raw Data Store*, trasformati e caricati nel Data Warehouse#super[G].
+- *Scenario principale*:
+  1. L'Amministratore visualizza i contatori dei record elaborati dal job ETL.
+
+==== UC138 — Visualizzazione log errori ETL <uc138>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore sta visualizzando un'esecuzione ETL fallita (@uc137).
+- *Post-condizioni*:
+  - Il sistema mostra il registro dettagliato degli errori e degli eventuali record anomali rilevati durante l'esecuzione.
+- *Scenario principale*:
+  1. L'Amministratore seleziona la visualizzazione dei log di errore del job fallito.
+  2. Il sistema mostra le segnalazioni tecniche e i riferimenti ai record che hanno causato l'anomalia.
+
+=== Attore principale — Gestionale ERP <sec:uc_gestionale_erp>
+
+Il *Gestionale ERP* rappresenta il sistema gestionale aziendale esterno da cui la piattaforma acquisisce i dati operativi grezzi (ordini, vendite, movimenti di magazzino, spedizioni) verso il livello *Raw Data Store*.
+
+==== UC139 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc139>
+
+#figure(
+  image("/src/shared/diagrammi/uc139_140_estrazione_erp.svg", width: 92%),
+  caption: [UC139, UC140 — Acquisizione dati grezzi dal Gestionale ERP],
+) <fig:uc139_140_estrazione_erp>
+
+- *Attore principale*: Gestionale ERP#super[G]
+- *Pre-condizioni*:
+  - La connessione ODBC verso il gestionale ERP è configurata e attiva (@uc126).
+- *Post-condizioni*:
+  - I dati operativi grezzi estratti dal gestionale vengono acquisiti dal livello di ingestione e storicizzati fedelmente nel *Raw Data Store*.
+- *Scenario principale*:
+  1. Il modulo di ingestione interroga periodicamente il gestionale ERP tramite il connettore ODBC configurato.
+  2. Il gestionale ERP espone i record operativi richiesti (ordini, vendite, movimenti di magazzino, tempi di consegna).
+  3. Il sistema acquisisce i dati grezzi mantenendo traccia fedele di quanto ricevuto dall'ERP.
+- *Scenari alternativi*:
+  - La sorgente ERP non è raggiungibile o restituisce un errore: il ciclo di estrazione viene interrotto in sicurezza e l'errore viene registrato nei log di sistema.
+
+==== UC140 — Ricezione dati grezzi da Gestionale ERP via middleware JSON <uc140>
+
+- *Attore principale*: Gestionale ERP#super[G]
+- *Pre-condizioni*:
+  - L'integrazione tramite middleware JSON è configurata e attiva (@uc126).
+- *Post-condizioni*:
+  - I payload JSON ricevuti dal middleware vengono validati sintatticamente e storicizzati fedelmente nel *Raw Data Store*.
+- *Scenario principale*:
+  1. Il gestionale ERP, attraverso il middleware dedicato, trasmette i dati operativi in formato JSON verso l'endpoint di ingestione della piattaforma.
+  2. Il sistema riceve i flussi JSON e li archivia fedelmente nel database relazionale di servizio (*Raw Data Store*).
+- *Scenari alternativi*:
+  - Il payload ricevuto risulta malformato o incompleto: il sistema rifiuta il pacchetto anomalo e registra l'errore per l'Amministratore.

@@ -3,13 +3,19 @@
 #show: report.with(
   titolo: "Analisi dei Requisiti",
   stato: "In verifica",
-  versione: "0.2.0",
+  versione: "0.5.0",
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
-    ("0.3.1", "03/12/2026", "Marco Giacon", "-", "Aggiunta diagrammi UML UC61-UC79 e correzioni generali"),
-    ("0.3.0", "01/12/2026", "Marco Giacon", "-", "Stesura UC61-UC79"),
-    ("0.2.0", "30/11/2026", "Daxin Chen", "Mattia Cadamuro", "Stesura dei casi d'uso UC1–UC20 e relativi diagrammi UML (allineamento al Verbale Esterno 16/11/2026)."),
+    ("0.5.0", "11/12/2026", "DaXin Chen", "Mattia Cadamuro", "Stesura casi d'uso UC126–UC140 con relativi diagrammi UML e aggiornamento registro delle modifiche."),
+    ("0.4.2", "09/12/2026", "Mattia Cadamuro", "-", "Revisione e correzioni minori sui casi d'uso UC126–UC140."),
+    ("0.4.1", "04/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Aggiornamento casi d'uso secondo le correzioni del referente aziendale."),
+    ("0.4.0", "04/12/2026", "Davide Loparco", "Mattia Cadamuro", "Stesura casi d'uso UC80–UC100 e relativi diagrammi UML."),
+    ("0.3.1", "03/12/2026", "Marco Giacon", "Mattia Cadamuro", "Aggiunta diagrammi UML UC61-UC79 e correzioni generali"),
+    ("0.3.0", "01/12/2026", "Marco Giacon", "Mattia Cadamuro", "Stesura UC61-UC79"),
+    ("0.2.1", "30/11/2026", "Roberto Piovesan", "Mattia Cadamuro", "Stesura casi d'uso UC41–UC60."),
+    ("0.2.0", "30/11/2026", "DaXin Chen", "Mattia Cadamuro", "Stesura dei casi d'uso UC1–UC20 e relativi diagrammi UML (allineamento al Verbale Esterno 16/11/2026)."),
+    ("0.1.1", "29/11/2026", "Pietro Giulio Bassi", "Mattia Cadamuro", "Stesura casi d'uso UC21–UC40."),
     ("0.1.0", "23/11/2026", "Pietro Giulio Bassi", "DaXin Chen", "Prima stesura del documento: introduzione, casi d'uso e requisiti."),
   ),
 )

@@ -16,6 +16,7 @@
   tipo-documento: "",
   index: "0",
   mostra-indice: true,
+  indice-depth: 2,
   body,
 ) = {
   let versione-auto = if versione != none {
@@ -160,7 +161,7 @@
     #outline(
       title: none,
       indent: 1.5em,
-      depth: 2,
+      depth: indice-depth,
     )
     #pagebreak()
   ]

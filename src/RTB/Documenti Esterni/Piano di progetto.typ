@@ -1,11 +1,10 @@
 #import "../../Templates/templateDocumentiGenerici.typ": report
 
-#set outline(depth: 3)
-
 #show: report.with(
   titolo: "Piano di Progetto",
   stato: "Bozza",
   versione: "0.4.0",
+  indice-depth: 4,
   distribuzione: (
     "Akme Group",
     "Ergon Informatica S.r.l.",
@@ -1107,3 +1106,181 @@ In base alle ore residue calcolate al termine dello Sprint 2, il budget rimanent
   [Verificatore], [100 (-8)], [15,00 €/h], [1.500,00 € (-120,00 €)],
   [*Totale Rimanente*], [*496 (-32)*], [—], [*9.675,00 € (-735,00 €)*],
 )
+
+=== Sprint 3
+
+==== Informazioni generali e attività da svolgere
+#table(
+  columns: (35%, 65%),
+  align: (left, left),
+  [*Data di inizio*], [10/12/2026],
+  [*Data di fine prevista*], [23/12/2026],
+  [*Data di fine reale*], [In corso],
+  [*Giorni di ritardo*], [—],
+)
+
+Il terzo Sprint della fase di *Requirements and Technology Baseline* si apre a seguito della riunione interna del 08/12/2026 e del completamento della stesura dei casi d'uso. L'obiettivo centrale dell'iterazione è validare con *Ergon Informatica S.r.l.* la seconda parte finale dei casi d'uso durante l'incontro fissato per il *15/12/2026 alle ore 17:00*, recepire tempestivamente eventuali correzioni o integrazioni nell'*Analisi dei Requisiti*, far avanzare la documentazione di supporto (*Norme di Progetto* e *Piano di Qualifica*) e avviare lo studio individuale delle tecnologie in preparazione alla fase di *Proof of Concept* (PoC#super[G]).
+
+Nel dettaglio, le attività pianificate per lo Sprint 3 sono:
+- chiusura formale dello Sprint 2 nel Piano di Progetto (rendicontazione del consuntivo, della retrospettiva e del preventivo a finire) e stesura della pianificazione dello Sprint 3 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/84")[\#84]);
+- stesura del verbale interno relativo alla riunione del 08/12/2026 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/87")[\#87]);
+- organizzazione e preparazione della riunione esterna del 15/12/2026 alle ore 17:00 con il proponente per l'esposizione e il confronto sulla seconda parte finale degli use case (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/85")[\#85]);
+- stesura del verbale esterno dell'incontro del 15/12/2026 con Ergon Informatica S.r.l. (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/88")[\#88]);
+- correzione e integrazione del documento *Analisi dei Requisiti* a valle del confronto con il proponente (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/89")[\#89]);
+- studio individuale delle tecnologie previste per la fase di PoC#super[G] (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/90")[\#90]);
+- prosecuzione della stesura del documento *Norme di Progetto* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/91")[\#91]);
+- avanzamento della stesura del documento *Piano di Qualifica* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/92")[\#92]);
+- attività sistematiche di verifica documentale a cura dei Verificatori:
+  - verifica del verbale interno del 08/12/2026 e del verbale esterno del 15/12/2026 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/93")[\#93]);
+  - verifica degli aggiornamenti e delle correzioni all'*Analisi dei Requisiti* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/94")[\#94]);
+  - verifica dell'avanzamento di *Norme di Progetto* e *Piano di Qualifica* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/95")[\#95]);
+- chiusura dello Sprint 3 nel Piano di Progetto con consuntivo, retrospettiva e aggiornamento del preventivo a finire (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/86")[\#86]).
+
+==== Diagramma di Gantt preventivo — Sprint 3
+Di seguito viene riportata la pianificazione temporale delle attività previste lungo le due settimane dello Sprint 3 (dal 10/12/2026 al 23/12/2026):
+
+#gantt-sprint(
+  "Diagramma di Gantt Preventivo — Sprint 3 (10/12/2026 – 23/12/2026)",
+  ("10/12", "11/12", "12/12", "13/12", "14/12", "15/12", "16/12", "17/12", "18/12", "19/12", "20/12", "21/12", "22/12", "23/12"),
+  (
+    ("Chiusura Sprint 2 e avvio Sprint 3 PdP (#84)", 1, 3, rgb("#9013FE")),
+    ("Stesura verbale interno 08/12 (#87)", 1, 2, rgb("#B8E986")),
+    ("Org. riunione esterna Ergon 15/12 (#85)", 2, 6, rgb("#9013FE")),
+    ("Incontro con Ergon Informatica (15/12)", 6, 6, rgb("#9013FE")),
+    ("Stesura verbale esterno 15/12 (#88)", 7, 9, rgb("#B8E986")),
+    ("Correzioni/integrazioni AdR post-15/12 (#89)", 7, 12, rgb("#B8E986")),
+    ("Studio individuale tecnologie PoC (#90)", 1, 12, rgb("#B8E986")),
+    ("Avanzamento Norme di Progetto (#91)", 2, 11, rgb("#B8E986")),
+    ("Avanzamento Piano di Qualifica (#92)", 2, 11, rgb("#B8E986")),
+    ("Verifica verbali 08/12 e 15/12 (#93)", 3, 10, rgb("#50E3C2")),
+    ("Verifica aggiornamenti AdR (#94)", 9, 13, rgb("#50E3C2")),
+    ("Verifica NdP e PdQ (#95)", 9, 13, rgb("#50E3C2")),
+    ("Chiusura Sprint 3 nel PdP (#86)", 12, 14, rgb("#9013FE")),
+  )
+)
+
+==== Rischi attesi
+Per questa terza iterazione si evidenziano i seguenti fattori di rischio specifici:
+- *RO2 (Ambiguità nell'interpretazione dei requisiti)*: il confronto del 15/12/2026 con *Ergon Informatica S.r.l.* sulla seconda parte degli use case potrebbe far emergere necessità di ristrutturazione o approfondimento di alcuni scenari, richiedendo un lavoro aggiuntivo di allineamento sull'*Analisi dei Requisiti*;
+- *RT1 (Inesperienza con le tecnologie selezionate)*: l'avvio dello studio individuale per il PoC#super[G] introduce il rischio di incontrare curve di apprendimento più ripide del previsto nell'integrazione tra motore analitico (DuckDB#super[G]), backend API e layer AI;
+- *RO1 (Sottostima o sovrastima dell'impegno orario)*: il monte ore residuo dedicato al ruolo di *Analista* è ormai prossimo all'esaurimento a seguito dell'intenso sforzo analitico degli Sprint 1 e 2; sarà quindi necessario monitorare attentamente le ore impiegate per preservare l'equilibrio complessivo del budget;
+- *RP1 (Impegni universitari e festività)*: la concomitanza con la chiusura del periodo didattico e l'avvicinarsi della pausa natalizia potrebbe ridurre le finestre di disponibilità sincrona del team, rendendo fondamentale il rispetto delle scadenze intermedie.
+
+==== Preventivo
+In accordo con la rotazione bisettimanale dei ruoli deliberata nella riunione del 08/12/2026, per lo Sprint 3 si preventivano *30 ore produttive* complessive, equamente distribuite tra tutti i componenti del gruppo (5 ore ciascuno):
+- *Responsabile* (DaXin Chen): *5 ore* dedicate alla chiusura formale dello Sprint 2, alla pianificazione dello Sprint 3, al coordinamento della riunione del 15/12 con il proponente e alla supervisione dei rilasci;
+- *Analista* (Mattia Cadamuro, Marco Giacon, Roberto Piovesan): *15 ore* complessive (5 ore ciascuno) dedicate alla redazione del verbale interno del 08/12 e del verbale esterno del 15/12, alle correzioni/integrazioni dell'*Analisi dei Requisiti* post-colloquio, all'avanzamento di *Norme di Progetto* e *Piano di Qualifica* e allo studio individuale delle tecnologie per il PoC#super[G];
+- *Verificatore* (Pietro Giulio Bassi, Davide Loparco): *10 ore* complessive (5 ore ciascuno) dedicate alla revisione puntuale dei verbali, dell'*Analisi dei Requisiti*, di *Norme di Progetto*, *Piano di Qualifica* e *Piano di Progetto*, rafforzando la capacità di verifica rispetto allo Sprint 2 per evitare colli di bottiglia in chiusura.
+
+Nessuna ora è ancora allocata ai ruoli di Amministratore, Progettista e Programmatore, la cui attivazione operativa è prevista con l'avvio dell'implementazione del PoC#super[G].
+
+#table(
+  columns: (28%, 10%, 10%, 10%, 10%, 11%, 10%, 11%),
+  align: (left, center, center, center, center, center, center, center),
+  table.header([*Componente*], [*Resp.*], [*Amm.*], [*Anal.*], [*Prog.*], [*Progr.*], [*Verif.*], [*Totale*]),
+  [Pietro Giulio Bassi], [—], [—], [—], [—], [—], [5], [5],
+  [Roberto Piovesan], [—], [—], [5], [—], [—], [—], [5],
+  [Marco Giacon], [—], [—], [5], [—], [—], [—], [5],
+  [DaXin Chen], [5], [—], [—], [—], [—], [—], [5],
+  [Mattia Cadamuro], [—], [—], [5], [—], [—], [—], [5],
+  [Davide Loparco], [—], [—], [—], [—], [—], [5], [5],
+  [*Totale Ore*], [*5*], [*0*], [*15*], [*0*], [*0*], [*10*], [*30*],
+)
+
+Il costo totale preventivato per lo Sprint 3 ammonta a *675,00 €*, così ripartito per ruolo:
+- *Responsabile*: 5 ore × 30,00 €/h = 150,00 €
+- *Amministratore*: 0 ore × 20,00 €/h = 0,00 €
+- *Analista*: 15 ore × 25,00 €/h = 375,00 €
+- *Progettista*: 0 ore × 25,00 €/h = 0,00 €
+- *Programmatore*: 0 ore × 15,00 €/h = 0,00 €
+- *Verificatore*: 10 ore × 15,00 €/h = 150,00 €
+
+===== Grafico della Suddivisione Oraria Preventiva per Ruolo — Sprint 3
+Di seguito viene illustrata la distribuzione visiva delle ore preventivate per lo Sprint 3 ($30h$ complessive):
+
+#align(center)[
+  #block(
+    fill: rgb("#f8f9fa"),
+    inset: 14pt,
+    radius: 6pt,
+    stroke: 0.5pt + luma(200),
+    [
+      #grid(
+        columns: (1fr, auto),
+        align: (left, right),
+        [*Distribuzione Ore Ruoli (Preventivo) — Sprint 3*], [*Totale: 100%*]
+      )
+      #v(6pt)
+      #stack(
+        dir: ltr,
+        rect(width: 50.00%, height: 12pt, fill: rgb("#B8E986")), // Analista (15h)
+        rect(width: 33.33%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (10h)
+        rect(width: 16.67%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (5h)
+      )
+      #v(10pt)
+      #grid(
+        columns: (1fr, 1fr),
+        gutter: 15pt,
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 15h (50.00%) \
+            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 10h (33.33%) \
+            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 5h (16.67%)
+          ]
+        ],
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0h (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 0h (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 0h (0.0%)
+          ]
+        ]
+      )
+    ]
+  )
+]
+
+===== Grafico della Distribuzione dei Costi Preventivi — Sprint 3
+Di seguito viene illustrata la ripartizione percentuale dei costi preventivati per lo Sprint 3 ($675,00€$ complessivi):
+
+#align(center)[
+  #block(
+    fill: rgb("#f8f9fa"),
+    inset: 14pt,
+    radius: 6pt,
+    stroke: 0.5pt + luma(200),
+    [
+      #grid(
+        columns: (1fr, auto),
+        align: (left, right),
+        [*Distribuzione Costi per Ruolo (Preventivo) — Sprint 3*], [*Totale: 100%*]
+      )
+      #v(6pt)
+      #stack(
+        dir: ltr,
+        rect(width: 55.56%, height: 12pt, fill: rgb("#B8E986")), // Analista (375,00 €)
+        rect(width: 22.22%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (150,00 €)
+        rect(width: 22.22%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (150,00 €)
+      )
+      #v(10pt)
+      #grid(
+        columns: (1fr, 1fr),
+        gutter: 15pt,
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 375,00 € (55.56%) \
+            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 150,00 € (22.22%) \
+            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 150,00 € (22.22%)
+          ]
+        ],
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0,00 € (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 0,00 € (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 0,00 € (0.0%)
+          ]
+        ]
+      )
+    ]
+  )
+]

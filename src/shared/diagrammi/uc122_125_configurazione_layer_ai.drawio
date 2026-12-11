@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="uc122_125_configurazione_layer_ai" name="uc122_125_configurazione_layer_ai">
+    <mxGraphModel dx="1100" dy="430" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="430" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;strokeColor=#000000;fontSize=12;spacingTop=6;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="400" width="880" x="200" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=11;" value="Amministratore di Sistema&lt;br&gt;(Tecnico IT)" vertex="1">
+          <mxGeometry height="60" width="30" x="85" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="uc122" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC122 - Configurazione chiavi API per l&#39;Intelligenza Artificiale" vertex="1">
+          <mxGeometry height="72" width="245" x="235" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="uc123" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC123 - Test connettività API Layer AI" vertex="1">
+          <mxGeometry height="72" width="245" x="235" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="uc125" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC125 - Configurazione parametri operativi Layer AI" vertex="1">
+          <mxGeometry height="72" width="245" x="235" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="uc124" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;" value="UC124 - Errore o chiave API AI non valida" vertex="1">
+          <mxGeometry height="72" width="230" x="575" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;spacingLeft=6;spacingRight=6;fillColor=#ffffff;strokeColor=#000000;fontSize=10;" value="Condizione: La chiave API inserita è scaduta, errata o priva di quota" vertex="1">
+          <mxGeometry height="72" width="210" x="845" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc122" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc123" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" source="actor" style="endArrow=none;html=1;strokeColor=#000000;" target="uc125" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" edge="1" parent="1" source="uc124" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc122" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" edge="1" parent="1" source="uc124" style="endArrow=open;endSize=10;dashed=1;html=1;strokeColor=#000000;fontSize=10;" target="uc123" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" edge="1" parent="1" source="n1" style="endArrow=none;dashed=1;html=1;strokeColor=#000000;" target="uc124" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

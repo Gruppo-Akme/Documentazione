@@ -8,7 +8,7 @@
           <mxGeometry height="60" width="30" x="150" y="140" as="geometry" />
         </mxCell>
         <mxCell id="oFcFBr4qOeet05d-qn_A-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="510" width="810" x="270" y="60" as="geometry" />
+          <mxGeometry height="520" width="810" x="270" y="60" as="geometry" />
         </mxCell>
         <mxCell id="oFcFBr4qOeet05d-qn_A-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Piattaforma SmartDashboard" vertex="1">
           <mxGeometry height="30" width="170" x="615" y="70" as="geometry" />
@@ -26,15 +26,15 @@
           <mxGeometry height="80" width="140" x="630" y="130" as="geometry" />
         </mxCell>
         <mxCell id="Rg-T3eW_1hk0Gy3QvntB-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC94 - Conferma e inserimento widget AI-generated" vertex="1">
-          <mxGeometry height="80" width="140" x="630" y="300" as="geometry" />
+          <mxGeometry height="80" width="140" x="630" y="290" as="geometry" />
         </mxCell>
         <mxCell id="Rg-T3eW_1hk0Gy3QvntB-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC95 - Raffinamento iterativo del widget tramite chat" vertex="1">
-          <mxGeometry height="80" width="140" x="455" y="300" as="geometry" />
+          <mxGeometry height="80" width="140" x="465" y="290" as="geometry" />
         </mxCell>
         <mxCell id="Rg-T3eW_1hk0Gy3QvntB-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC92.1 -&amp;nbsp;Richiesta relativa a dati non presenti nel Data Warehouse" vertex="1">
-          <mxGeometry height="80" width="140" x="310" y="430" as="geometry" />
+          <mxGeometry height="80" width="140" x="295" y="450" as="geometry" />
         </mxCell>
-        <mxCell id="Rg-T3eW_1hk0Gy3QvntB-9" edge="1" parent="1" source="Rg-T3eW_1hk0Gy3QvntB-7" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="oFcFBr4qOeet05d-qn_A-4" value="">
+        <mxCell id="Rg-T3eW_1hk0Gy3QvntB-9" edge="1" parent="1" source="Rg-T3eW_1hk0Gy3QvntB-7" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.35;entryY=0.98;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="oFcFBr4qOeet05d-qn_A-4" value="">
           <mxGeometry relative="1" width="160" as="geometry">
             <mxPoint x="650" y="50" as="sourcePoint" />
             <mxPoint x="640" y="120" as="targetPoint" />
@@ -45,8 +45,22 @@
             <mxPoint x="-1" y="-9" as="offset" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="uc102-node" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC102 - Richiesta AI su dati non disponibili nel modello" vertex="1">
+          <mxGeometry height="80" width="145" x="460" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc102-extend-uc92" edge="1" parent="1" source="uc102-node" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.78;entryY=0.92;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.35;exitY=0.02;exitDx=0;exitDy=0;exitPerimeter=0;" target="oFcFBr4qOeet05d-qn_A-4" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="510" y="450" as="sourcePoint" />
+            <mxPoint x="420" y="205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uc102-extend-uc92-label" connectable="0" parent="uc102-extend-uc92" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.25" y="-1" as="geometry">
+            <mxPoint x="10" y="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="9HADx6AsYiPKsXMISJ71-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC96 - Rifiuto o scarto dell&#39;anteprima widget proposta" vertex="1">
-          <mxGeometry height="80" width="140" x="805" y="300" as="geometry" />
+          <mxGeometry height="80" width="140" x="805" y="290" as="geometry" />
         </mxCell>
         <mxCell id="9HADx6AsYiPKsXMISJ71-4" edge="1" parent="1" source="oFcFBr4qOeet05d-qn_A-4" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="Rg-T3eW_1hk0Gy3QvntB-1" value="">
           <mxGeometry relative="1" width="160" as="geometry">
@@ -60,7 +74,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="9HADx6AsYiPKsXMISJ71-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC72 - Adattamento automatico layout su griglia reattiva" vertex="1">
-          <mxGeometry height="80" width="140" x="630" y="460" as="geometry" />
+          <mxGeometry height="80" width="140" x="630" y="450" as="geometry" />
         </mxCell>
         <mxCell id="9HADx6AsYiPKsXMISJ71-7" edge="1" parent="1" source="Rg-T3eW_1hk0Gy3QvntB-2" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="9HADx6AsYiPKsXMISJ71-6" value="">
           <mxGeometry relative="1" width="160" as="geometry">
@@ -86,7 +100,7 @@
         </mxCell>
         <mxCell id="9HADx6AsYiPKsXMISJ71-11" edge="1" parent="1" source="Rg-T3eW_1hk0Gy3QvntB-3" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="Rg-T3eW_1hk0Gy3QvntB-1" value="">
           <mxGeometry relative="1" width="160" as="geometry">
-            <mxPoint x="595" y="300" as="sourcePoint" />
+            <mxPoint x="595" y="290" as="sourcePoint" />
             <mxPoint x="595" y="210" as="targetPoint" />
           </mxGeometry>
         </mxCell>

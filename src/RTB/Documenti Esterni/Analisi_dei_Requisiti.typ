@@ -126,7 +126,8 @@ Ogni caso d'uso è corredato da una descrizione testuale dettagliata che specifi
 - *Pre-condizioni*: le condizioni sullo stato del sistema che devono essere soddisfatte affinché l'attore possa avviare il caso d'uso;
 - *Post-condizioni*: le condizioni sullo stato del sistema che risultano vere al termine dell'esecuzione del flusso principale del caso d'uso;
 - *Scenario principale*: la sequenza ordinata di passi che descrive l'interazione tra attore e sistema in assenza di errori o situazioni eccezionali;
-- *Scenari alternativi* (se presenti): deviazioni o interruzioni del flusso principale dovute a scelte alternative dell'attore o a condizioni di errore;
+- *Scenari alternativi* (se presenti): deviazioni o interruzioni del flusso principale dovute a scelte alternative dell'attore o a condizioni non di errore;
+- *Scenari di errore* (se presenti): riferimenti ai casi d'uso che modellano condizioni di fallimento, validazione non riuscita, permessi negati, incompatibilità o *edge case* che interrompono o deviano il flusso principale;
 - *Inclusioni* (se presenti): riferimenti a casi d'uso il cui comportamento è sempre incluso nell'esecuzione del caso d'uso corrente;
 - *Estensioni* (se presenti): riferimenti a casi d'uso che descrivono scenari alternativi o opzionali attivabili al verificarsi di specifiche condizioni.
 
@@ -162,7 +163,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 
 #figure(
   image("/src/shared/diagrammi/uc1_autenticazione.svg", width: 95%),
-  caption: [UC1, UC1.1, UC1.2, UC2, UC3 — Autenticazione utente],
+  caption: [UC1, UC1.1, UC1.2 — Autenticazione utente],
 ) <fig:uc1_autenticazione>
 
 - *Attore principale*: Utente non autenticato
@@ -178,15 +179,13 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   3. L'Utente inserisce la propria password.
   4. L'Utente conferma l'invio delle credenziali e il sistema avvia la sessione autenticata.
 - *Scenari alternativi*:
-  - L'Utente inserisce credenziali errate o associate a un account inesistente.
-  - L'Utente tenta di accedere con un account sospeso dall'amministratore.
   - L'account richiede la verifica tramite autenticazione a due fattori (@uc4).
+- *Scenari di errore*:
+  - @uc2 — Autenticazione non riuscita
+  - @uc3 — Accesso con account sospeso
 - *Inclusioni*:
   - @uc1_1
   - @uc1_2
-- *Estensioni*:
-  - @uc2
-  - @uc3
 
 ===== UC1.1 — Inserimento identificativo (email/username) <uc1_1>
 
@@ -239,7 +238,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 
 #figure(
   image("/src/shared/diagrammi/uc4_2fa.svg", width: 95%),
-  caption: [UC4, UC5, UC6, UC7 — Autenticazione a due fattori (2FA)],
+  caption: [UC4, UC7 — Autenticazione a due fattori (2FA)],
 ) <fig:uc4_2fa>
 
 - *Attore principale*: Utente non autenticato
@@ -254,12 +253,11 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   2. L'Utente inserisce il codice ricevuto nell'apposito campo.
   3. Il sistema valida il codice e completa l'accesso alla piattaforma.
 - *Scenari alternativi*:
-  - L'Utente inserisce un codice 2FA errato (@uc5).
-  - L'Utente inserisce un codice 2FA scaduto (@uc6).
   - L'Utente richiede il re-invio del codice 2FA (@uc7).
+- *Scenari di errore*:
+  - @uc5 — Codice 2FA errato
+  - @uc6 — Codice 2FA scaduto
 - *Estensioni*:
-  - @uc5
-  - @uc6
   - @uc7
 
 ==== UC5 — Codice 2FA errato <uc5>
@@ -313,17 +311,13 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   2. L'Utente inserisce la nuova password (@uc8_1).
   3. L'Utente reinserisce la password per conferma (@uc8_2).
   4. Il sistema verifica i criteri di sicurezza e salva la password associandola all'account.
-- *Scenari alternativi*:
-  - La nuova password e la conferma non coincidono (@uc12).
-  - La nuova password non rispetta i criteri minimi di sicurezza (@uc13).
-  - Il link di impostazione password è scaduto (@uc14).
+- *Scenari di errore*:
+  - @uc12 — Password non coincidenti
+  - @uc13 — Password non conforme ai criteri di sicurezza
+  - @uc14 — Link di impostazione/reimpostazione password scaduto
 - *Inclusioni*:
   - @uc8_1
   - @uc8_2
-- *Estensioni*:
-  - @uc12
-  - @uc13
-  - @uc14
 
 ===== UC8.1 — Inserimento nuova password <uc8_1>
 
@@ -349,7 +343,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 
 #figure(
   image("/src/shared/diagrammi/uc9_recupero_password.svg", width: 94%),
-  caption: [UC9, UC9.1, UC10 — Richiesta recupero password dimenticata],
+  caption: [UC9, UC9.1 — Richiesta recupero password dimenticata],
 ) <fig:uc9_recupero_password>
 
 - *Attore principale*: Utente non autenticato
@@ -361,12 +355,10 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   1. L'Utente seleziona l'opzione di recupero password dalla pagina di accesso.
   2. L'Utente inserisce l'indirizzo email associato al proprio account (@uc9_1).
   3. Il sistema verifica l'esistenza dell'account e invia l'email con il link di reimpostazione.
-- *Scenari alternativi*:
-  - L'indirizzo email inserito non è associato ad alcun account registrato (@uc10).
+- *Scenari di errore*:
+  - @uc10 — Email non associata ad alcun account
 - *Inclusioni*:
   - @uc9_1
-- *Estensioni*:
-  - @uc10
 
 ===== UC9.1 — Inserimento email per recupero <uc9_1>
 
@@ -393,7 +385,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 
 #figure(
   image("/src/shared/diagrammi/uc11_reimpostazione_password.svg", width: 95%),
-  caption: [UC11, UC11.1, UC11.2, UC12, UC13, UC14 — Reimpostazione password dimenticata],
+  caption: [UC11, UC11.1, UC11.2 — Reimpostazione password dimenticata],
 ) <fig:uc11_reimpostazione_password>
 
 - *Attore principale*: Utente non autenticato
@@ -408,17 +400,13 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   2. L'Utente inserisce la nuova password (@uc11_1).
   3. L'Utente inserisce la conferma della nuova password (@uc11_2).
   4. Il sistema verifica i criteri di sicurezza e aggiorna la password dell'account.
-- *Scenari alternativi*:
-  - La nuova password e la conferma non coincidono (@uc12).
-  - La nuova password non rispetta i criteri di sicurezza (@uc13).
-  - Il link di reimpostazione password è scaduto (@uc14).
+- *Scenari di errore*:
+  - @uc12 — Password non coincidenti
+  - @uc13 — Password non conforme ai criteri di sicurezza
+  - @uc14 — Link di impostazione/reimpostazione password scaduto
 - *Inclusioni*:
   - @uc11_1
   - @uc11_2
-- *Estensioni*:
-  - @uc12
-  - @uc13
-  - @uc14
 
 ===== UC11.1 — Inserimento nuova password di ripristino <uc11_1>
 
@@ -509,7 +497,7 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 
 #figure(
   image("/src/shared/diagrammi/uc17_modifica_password.svg", width: 95%),
-  caption: [UC17, UC17.1, UC11.1, UC12, UC13, UC18 — Modifica password],
+  caption: [UC17, UC17.1, UC11.1 — Modifica password],
 ) <fig:uc17_modifica_password>
 
 - *Attore principale*: Utente autenticato
@@ -522,18 +510,14 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
   2. L'Utente inserisce la vecchia password (@uc17_1).
   3. L'Utente inserisce la nuova password (@uc11_1) e la relativa conferma (@uc11_2).
   4. Il sistema verifica la vecchia password, controlla la validità della nuova e salva l'aggiornamento.
-- *Scenari alternativi*:
-  - La vecchia password inserita non è corretta (@uc18).
-  - La nuova password e la conferma non coincidono (@uc12).
-  - La nuova password non rispetta i criteri di sicurezza (@uc13).
+- *Scenari di errore*:
+  - @uc18 — Vecchia password non corretta
+  - @uc12 — Password non coincidenti
+  - @uc13 — Password non conforme ai criteri di sicurezza
 - *Inclusioni*:
   - @uc17_1
   - @uc11_1
   - @uc11_2
-- *Estensioni*:
-  - @uc18
-  - @uc12
-  - @uc13
 
 ===== UC17.1 — Inserimento vecchia password <uc17_1>
 
@@ -694,7 +678,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   image("/src/shared/diagrammi/uc26_uc28_uc38_consultazione_dashboard.svg", width: 95%),
-  caption: [UC26, UC27, UC28, UC38 — Visualizzazione, aggiornamento ed errore di caricamento dashboard],
+  caption: [UC26, UC27, UC28 — Visualizzazione, aggiornamento ed errore di caricamento dashboard],
 ) <fig:uc26_uc28_uc38_consultazione_dashboard>
 
 - *Attore principale*: Visualizzatore
@@ -709,11 +693,11 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenari alternativi*:
   - L'Utente consulta la dashboard da un dispositivo mobile (@uc27).
   - L'Utente richiede l'aggiornamento manuale dei dati (@uc28).
-  - L'interrogazione ai dati di uno specifico widget fallisce o va in timeout (@uc38).
+- *Scenari di errore*:
+  - @uc38 — Errore caricamento dati di un widget
 - *Estensioni*:
   - @uc27
   - @uc28
-  - @uc38
 
 ==== UC27 — Consultazione dashboard da dispositivo mobile <uc27>
 
@@ -956,7 +940,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   image("/src/shared/diagrammi/uc39_41_filtri_intervallo.svg", width: 95%),
-  caption: [UC39, UC40, UC41, UC48 — Applicazione di filtri trasversali alla dashboard],
+  caption: [UC39, UC40, UC48 — Applicazione di filtri trasversali alla dashboard],
 ) <fig:uc39_uc40_filtri>
 
 - *Attore principale*: Visualizzatore
@@ -987,8 +971,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente apre il selettore temporale nella barra dei filtri della dashboard, che si adatta alla granularità temporale esposta dal dataset (es. intervallo date `da/a` oppure selezione di *Anno*, *Mese* o periodo).
   2. L'Utente sceglie un periodo predefinito oppure specifica un intervallo o i valori temporali di interesse coerenti con la granularità disponibile.
   3. Il sistema applica il filtro temporale e aggiorna i widget compatibili della dashboard.
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc41 — Intervallo temporale non valido
+- *Estensioni*:
   - @uc48 — Nessun dato disponibile per i filtri selezionati
 
 ==== UC41 — Intervallo temporale non valido <uc41>
@@ -1070,8 +1055,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente imposta più criteri di filtro combinati, integrando filtri temporali adattivi (@uc40), filtri dimensionali dinamici (@uc42) ed eventuali filtri contestuali locali sui singoli widget (@uc43).
   2. Il sistema valuta la compatibilità di ciascun filtro con i metadati dei singoli widget, combina i criteri in intersezione logica ed esegue le interrogazioni verso il Data Warehouse#super[G].
   3. Il sistema aggiorna i widget della dashboard con i dati risultanti dall'intersezione dei filtri applicabili.
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc41 — Intervallo temporale non valido
+- *Estensioni*:
   - @uc44 — Adattamento dei widget a filtri non compatibili con i propri dati
   - @uc48 — Nessun dato disponibile per i filtri selezionati
 
@@ -1146,7 +1132,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   image("/src/shared/diagrammi/uc51_54_esportazione.svg", width: 95%),
-  caption: [UC51, UC52, UC53, UC54 — Esportazione contenuti e dati],
+  caption: [UC51, UC52, UC53 — Esportazione contenuti e dati],
 ) <fig:uc51_54_esportazione>
 
 - *Attore principale*: Visualizzatore
@@ -1158,7 +1144,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente seleziona l'opzione di esportazione *PDF* nella barra superiore della dashboard.
   2. Il sistema elabora la vista corrente della dashboard, comprensiva di layout, visualizzazioni e filtri attivi.
   3. Il sistema genera il documento PDF e lo fornisce per il download all'Utente.
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc54 — Errore durante l'esportazione
 
 ==== UC52 — Esportazione dati dashboard in Excel <uc52>
@@ -1172,7 +1158,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente seleziona l'opzione di esportazione *Excel* nella barra superiore della dashboard.
   2. Il sistema raccoglie dal backend i dati sottostanti ai widget filtrati secondo lo stato corrente.
   3. Il sistema genera il file `.xlsx` e ne avvia il download sul dispositivo dell'Utente.
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc54 — Errore durante l'esportazione
 
 ==== UC53 — Esportazione dati singolo widget <uc53>
@@ -1186,7 +1172,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente apre il menu opzioni di un singolo widget (es. tabella, tabella pivot o grafico).
   2. L'Utente seleziona la funzione di esportazione scegliendo il formato Excel (`.xlsx`) oppure CSV (`.csv`).
   3. Il sistema estrae i dati del singolo widget, genera il file nel formato richiesto e avvia il download.
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc54 — Errore durante l'esportazione
 
 ==== UC54 — Errore durante l'esportazione <uc54>
@@ -1297,7 +1283,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC61 — Creazione di una nuova dashboard self-service <uc61>
 
   #figure(
-    image("/src/shared/diagrammi/uc61_creazione_dashboard.svg", width: 94%),
+    image("/src/shared/diagrammi/uc61_creazione_dashboard.svg", width: 60%),
     caption: [UC61 - Creazione di una nuova dashboard self-service],
   ) <fig:uc61_creazione_dashboard>
 
@@ -1310,9 +1296,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     3. L'utente inserisce il titolo desiderato per la dashboard e conferma l'operazione;
     4. Il sistema genera un identificatore univoco per la dashboard e ne inizializza lo schema di configurazione;
     5. Il sistema reindirizza l'utente al canvas della nuova dashboard, attivando la modalità di costruzione / modifica e predisponendo la griglia reattiva e la libreria dei widget.
-  - *Scenari alternativi:*
-    - Titolo della dashboard mancante, non valido o già in uso per lo stesso utente (@uc61.1)
-    - Errore di inizializzazione o di comunicazione con le API di backend (@uc61.2)
+  - *Scenari di errore:*
+    - @uc61.1 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente
+    - @uc61.2 — Errore di inizializzazione o di comunicazione con le API di backend
 
 ===== UC61.1 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente <uc61.1>
   - *Attore primario:* Utente autenticato.
@@ -1335,7 +1321,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC62 — Passaggio alla modalità costruzione/modifica (Edit) <uc62>
 
   #figure(
-    image("/src/shared/diagrammi/uc62_passaggio_modalita_costruzione_modifica.svg", width: 94%),
+    image("/src/shared/diagrammi/uc62_passaggio_modalita_costruzione_modifica.svg", width: 60%),
     caption: [UC62 - Passaggio alla modalità costruzione/modifica (Edit)],
   ) <fig:uc62_passaggio_modalita_costruzione_modifica>
 
@@ -1347,9 +1333,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     2. Il sistema attiva l'ambiente di composizione, rendendo visibili sulla griglia reattiva le maniglie di trascinamento e ridimensionamento sui widget presenti; 
     3. Il sistema apre il pannello laterale contenente il catalogo/libreria dei widget disponibili per l'inserimento; 
     4. Il sistema abilita i comandi di gestione della dashboard (pulsanti di salvataggio, Undo/Redo e l'Assistente AI in modalità designer).
-  - *Scenario alternativo*
-    - L'utente non dispone dei permessi di modifica sulla dashboard selezionata (es. vista condivisa in sola lettura) (@uc62.1)
-    - Errore nell'inizializzazione dell'ambiente di modifica o nel caricamento della libreria widget (@uc62.2)
+  - *Scenari di errore:*
+    - @uc62.1 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata
+    - @uc62.2 — Errore nell'inizializzazione dell'ambiente di modifica
 
 ===== UC62.1 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata <uc62.1>
   - *Attore primario:* Utente autenticato. 
@@ -1373,7 +1359,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC63 — Rinomina dashboard <uc63>
 
   #figure(
-    image("/src/shared/diagrammi/uc63_rinomina_dashboard.svg", width: 94%),
+    image("/src/shared/diagrammi/uc63_rinomina_dashboard.svg", width: 60%),
     caption: [UC63 - Rinomina dashboard],
   ) <fig:uc63_rinomina_dashboard>
 
@@ -1386,9 +1372,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     3. L'utente inserisce il nuovo titolo desiderato e conferma l'operazione; 
     4. Il sistema convalida il titolo inserito ed invia la richiesta di aggiornamento alle API di backend; 
     5. Il sistema aggiorna il titolo della dashboard nell'interfaccia e notifica l'avvenuto salvataggio all'utente. 
-  - *Estensioni:* 
-    - Titolo della dashboard mancante, non valido o già in uso per lo stesso utente (@uc63.1).
-    - Errore di comunicazione con le API di backend o fallimento del salvataggio lato server (@uc63.2).
+  - *Scenari di errore:*
+    - @uc63.1 — Titolo della dashboard mancante, non valido o già in uso
+    - @uc63.2 — Errore di comunicazione con le API di backend durante la rinomina
 
 ===== UC63.1 — Titolo della dashboard mancante, non valido o già in uso <uc63.1>
   - *Attore primario:* Utente autenticato.
@@ -1480,7 +1466,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC66 — Composizione e personalizzazione widget tramite drag & drop <uc66>
 
   #figure(
-    image("/src/shared/diagrammi/uc66_composizione_personalizzazione_widget_drag&drop.drawio.svg", width: 94%),
+    image("/src/shared/diagrammi/uc66_composizione_personalizzazione_widget_drag&drop.svg", width: 94%),
     caption: [UC66, UC67, UC69, UC73, UC74, UC75, UC76, UC77, UC78, UC79 - Composizione e personalizzazione widget tramite drag & drop],
   ) <fig:uc66_composizione_personalizzazione_widget_drag_drop>
 
@@ -1551,10 +1537,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     3. L'utente rilascia il widget nell'area evidenziata;
     4. Il sistema inserisce il widget nella griglia;
     5. Il sistema adatta il layout agli altri widget presenti (@uc72).
+  - *Scenari di errore:*
+    - @uc69.1 — Rilascio del widget fuori dalla griglia
   - *Inclusioni:*
     - Adattamento automatico layout su griglia reattiva (@uc72).
-  - *Scenari alternativi:*
-    - Al passo 3, l'utente rilascia il widget fuori dalla griglia (@uc69.1).
 
   ===== UC69.1 — Rilascio del widget fuori dalla griglia <uc69.1>
     - *Attore primario:* Utente autenticato (Creatore).
@@ -1581,10 +1567,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     3. L'utente rilascia il widget;
     4. Il sistema aggiorna la posizione del widget;
     5. Il sistema adatta il layout agli altri widget presenti (@uc72).
+  - *Scenari di errore:*
+    - @uc70.1 — Rilascio del widget in una posizione non valida
   - *Inclusioni:*
     - Adattamento automatico layout su griglia reattiva (@uc72).
-  - *Scenari alternativi:*
-    - Al passo 3, l'utente rilascia il widget in una posizione non valida (@uc70.1).
 
 ===== UC70.1 — Rilascio del widget in una posizione non valida <uc70.1>
   - *Attore primario:* Utente autenticato (Creatore).
@@ -1611,10 +1597,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     3. L'utente rilascia il controllo di ridimensionamento;
     4. Il sistema aggiorna larghezza e altezza del widget;
     5. Il sistema adatta il layout agli altri widget presenti (@uc72).
+  - *Scenari di errore:*
+    - @uc71.1 — Dimensioni del widget fuori dai limiti consentiti
   - *Inclusioni:*
     - Adattamento automatico layout su griglia reattiva (@uc72).
-  - *Scenari alternativi:*
-    - Al passo 3, le dimensioni richieste superano i limiti minimo o massimo consentiti (@uc71.1).
 
   ===== UC71.1 — Dimensioni del widget fuori dai limiti consentiti <uc71.1>
   - *Attore primario:* Utente autenticato (Creatore).
@@ -1628,7 +1614,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC72 — Adattamento automatico layout su griglia reattiva <uc72>
 
   #figure(
-    image("/src/shared/diagrammi/uc72_adattamento_automatico_su_griglia_reattiva.svg", width: 94%),
+    image("/src/shared/diagrammi/uc72_adattamento_automatico_su_griglia_reattiva.svg", width: 60%),
     caption: [UC72 - Adattamento automatico layout su griglia reattiva],
   ) <fig:uc72_adattamento_automatico_su_griglia_reattiva>
 
@@ -1690,7 +1676,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC76 — Configurazione filtri locali del widget <uc76>
 
   #figure(
-    image("/src/shared/diagrammi/uc76_configurazione_filtri_locali_widget.svg", width: 94%),
+    image("/src/shared/diagrammi/uc76_configurazione_filtri_locali_widget.svg", width: 60%),
     caption: [UC76 - Configurazione filtri locali del widget],
   ) <fig:uc76_configurazione_filtri_locali_widget>
 
@@ -1703,8 +1689,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     3. L'utente sceglie l'operatore di confronto e il valore;
     4. L'utente conferma il filtro;
     5. Il sistema applica il filtro al widget e aggiorna l'anteprima.
-  - *Scenari alternativi:*
-    - Al passo 4, il valore inserito non è valido per il campo scelto (@uc76.1).
+  - *Scenari di errore:*
+    - @uc76.1 — Valore del filtro non valido per il campo scelto
   ===== UC76.1 — Valore del filtro non valido per il campo scelto <uc76.1>
   - *Attore primario:* Utente autenticato (Creatore).
   - *Pre-condizioni:* L'utente sta configurando un filtro locale del widget (@uc76) e ha confermato un valore non valido per il campo scelto.
@@ -1738,7 +1724,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC79 — Configurazione confronto temporale su scheda KPI <uc79>
 
   #figure(
-    image("/src/shared/diagrammi/uc79_conf_confronto_temporale_scheda_KPI.svg", width: 94%),
+    image("/src/shared/diagrammi/uc79_conf_confronto_temporale_scheda_KPI.svg", width: 60%),
     caption: [UC79 - Configurazione confronto temporale su scheda KPI],
   ) <fig:uc79_conf_confronto_temporale_scheda_KPI>
 
@@ -1750,8 +1736,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     2. L'utente sceglie il periodo di confronto (es. periodo precedente);
     3. Il sistema calcola la variazione rispetto al periodo di confronto;
     4. Il sistema mostra la variazione sulla scheda KPI.
-  - *Scenari alternativi:*
-    - Al passo 1, la sorgente dati non dispone di una dimensione temporale (@uc79.1).
+  - *Scenari di errore:*
+    - @uc79.1 — Sorgente dati priva di dimensione temporale
 
   ===== UC79.1 — Sorgente dati priva di dimensione temporale <uc79.1>
     - *Attore primario:* Utente autenticato (Creatore).
@@ -1765,7 +1751,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     ==== UC80 — Configurazione righe, colonne e valori per tabella pivot <uc80>
 
   #figure(
-    image("/src/shared/diagrammi/uc80-configurazione-tabella-pivot.drawio.svg", width: 94%),
+    image("/src/shared/diagrammi/uc80-configurazione-tabella-pivot.svg", width: 94%),
     caption: [UC80 - Configurazione righe, colonne e valori per tabella pivot],
   ) <fig:uc80-configurazione-tabella-pivot>
 
@@ -1780,14 +1766,12 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc80_2).
   4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc80_3).
   5. Il sistema calcola le aggregazioni incrociate e i totali parziali/generali, aggiornando l'anteprima della tabella pivot.
-- *Scenari alternativi*:
-  - La configurazione della tabella pivot risulta incompleta (assenza di metriche o dimensioni) (@uc80_4).
+- *Scenari di errore*:
+  - @uc80_4 — Configurazione tabella pivot incompleta
 - *Inclusioni*:
   - @uc80_1
   - @uc80_2
   - @uc80_3
-- *Estensioni*:
-  - @uc80_4
 
 ===== UC80.1 — Associazione dimensioni alle righe <uc80_1>
 
@@ -1833,7 +1817,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC81 — Configurazione livello geografico per mappa <uc81>
 
 #figure(
-    image("/src/shared/diagrammi/uc81-configurazione-livello-geografico-mappa.drawio.svg", width: 70%),
+    image("/src/shared/diagrammi/uc81-configurazione-livello-geografico-mappa.svg", width: 60%),
     caption: [UC81 - Configurazione livello geografico per mappa],
   ) <fig:uc81-configurazione-livello-geografico-mappa>
 
@@ -1847,10 +1831,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente seleziona l'attributo geografico della sorgente dati da mappare.
   3. L'Utente imposta il livello di granularità territoriale desiderato (*Nazione*, *Regione* o *Provincia*).
   4. Il sistema aggrega la metrica configurata al livello geografico scelto e aggiorna la resa visiva della mappa.
-- *Scenari alternativi*:
-  - La sorgente dati selezionata non contiene attributi geografici compatibili (@uc81_1).
-- *Estensioni*:
-  - @uc81_1
+- *Scenari di errore*:
+  - @uc81_1 — Sorgente dati priva di attributi geografici compatibili
 
 ===== UC81.1 — Sorgente dati priva di attributi geografici compatibili <uc81_1>
 
@@ -1866,7 +1848,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   ==== UC82 — Duplicazione widget sul canvas <uc82>
 
 #figure(
-  image("/src/shared/diagrammi/uc82_uc84_gestione_canvas.drawio.svg", width: 88%),
+  image("/src/shared/diagrammi/uc82_uc84_gestione_canvas.svg", width: 88%),
   caption: [UC82, UC83, UC84, UC72 — Gestione widget e anteprima dashboard sul canvas],
 ) <fig:uc82_uc84_gestione_canvas>
 
@@ -1913,8 +1895,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   ==== UC85 — Salvataggio configurazione dashboard lato server <uc85>
 
 #figure(
-  image("/src/shared/diagrammi/uc85-salvataggio.dashboard-server.drawio.svg", width: 65%),
-  caption: [UC85, UC85.1 — Salvataggio configurazione dashboard lato server],
+  image("/src/shared/diagrammi/uc85-salvataggio.dashboard-server.svg", width: 60%),
+  caption: [UC85 — Salvataggio configurazione dashboard lato server],
 ) <fig:uc85_salvataggio_configurazione_dashboard>
 
 - *Attore principale*: Creatore
@@ -1927,10 +1909,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema serializza lo stato corrente della dashboard e lo invia alle API di backend.
   3. Il backend valida e salva la configurazione nel database applicativo, aggiornando la data di ultima modifica.
   4. Il sistema mostra una notifica di avvenuto salvataggio e azzera l'indicatore di modifiche non salvate.
-- *Scenari alternativi*:
-  - Si verifica un errore di rete o di salvataggio lato server (@uc85_1).
-- *Estensioni*:
-  - @uc85_1
+- *Scenari di errore*:
+  - @uc85_1 — Errore durante il salvataggio della dashboard
 
   ===== UC85.1 — Errore durante il salvataggio della dashboard <uc85_1>
 
@@ -1942,11 +1922,12 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema rileva il fallimento della richiesta di salvataggio verso le API backend.
   2. Il sistema mostra una notifica di errore all'Utente mantenendo intatto lo stato corrente nell'editor.
-  
+
+#pagebreak()
   ==== UC86 — Annullamento modifiche non salvate <uc86>
 
 #figure(
-  image("/src/shared/diagrammi/uc86-annullamento-modifiche-non-salvate.drawio.svg", width: 95%),
+  image("/src/shared/diagrammi/uc86-annullamento-modifiche-non-salvate.svg", width: 95%),
   caption: [UC86, UC86.1, UC86.1.1 — Annullamento modifiche non salvate],
 ) <fig:uc86_annullamento_modifiche_non_salvate>
 
@@ -1993,7 +1974,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC87 — Avviso di uscita con modifiche non salvate <uc87>
 
 #figure(
-  image("/src/shared/diagrammi/uc87-avviso-uscita-modifiche-non-salvate.drawio.svg", width: 95%),
+  image("/src/shared/diagrammi/uc87-avviso-uscita-modifiche-non-salvate.svg", width: 95%),
   caption: [UC87, UC87.1, UC87.2 — Avviso di uscita con modifiche non salvate],
 ) <fig:uc87_avviso_uscita_modifiche_non_salvate>
 
@@ -2036,7 +2017,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC88 — Apertura pannello conversazionale dell'Assistente AI <uc88>
 
 #figure(
-  image("/src/shared/diagrammi/uc88-91-interazioni-pannello-ai.drawio.svg", width: 92%),
+  image("/src/shared/diagrammi/uc88-91-interazioni-pannello-ai.svg", width: 92%),
   caption: [UC88, UC89, UC90, UC91, UC72 — Gestione pannello conversazionale dell'Assistente AI],
 ) <fig:uc88_91_gestione_pannello_ai>
 
@@ -2097,7 +2078,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   image("/src/shared/diagrammi/uc92-96-102-generazione-widget-ai.svg", width: 95%),
-  caption: [UC92, UC92.1, UC93, UC94, UC95, UC96, UC72, UC102 — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
+  caption: [UC92, UC93, UC94, UC95, UC96, UC72 — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
 ) <fig:uc92_96_generazione_widget_ai>
 
 - *Attore principale*: Creatore
@@ -2112,12 +2093,11 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   4. Il sistema restituisce la proposta di widget generata per la visualizzazione in anteprima (@uc93).
 - *Scenari alternativi*:
   - La richiesta risulta ambigua o priva di parametri essenziali per configurare il widget (@uc98).
-  - La richiesta riguarda dati non presenti nel Data Warehouse (@uc92_1) o metriche/dimensioni non disponibili nel modello (@uc102).
-- *Inclusioni*:
-  - @uc93 — Visualizzazione anteprima widget AI-generated
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc92_1 — Richiesta relativa a dati non presenti nel Data Warehouse
   - @uc102 — Richiesta AI su dati non disponibili nel modello
+- *Inclusioni*:
+  - @uc93 — Visualizzazione anteprima widget AI-generated
 
 ===== UC92.1 — Richiesta relativa a dati non presenti nel Data Warehouse <uc92_1>
 
@@ -2190,7 +2170,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   image("/src/shared/diagrammi/uc97-101-prompt-e-chiarimenti-ai.svg", width: 95%),
-  caption: [UC97, UC97.1, UC98, UC99, UC101 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
+  caption: [UC97, UC98, UC99, UC101 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
 ) <fig:uc97_99_prompt_e_chiarimenti_ai>
 
 - *Attore principale*: Utente autenticato
@@ -2205,10 +2185,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   4. Il sistema trasmette il prompt e il contesto della dashboard alle API di backend del layer AI.
 - *Scenari alternativi*:
   - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc98).
-  - Si verifica un errore di comunicazione con il servizio AI o il superamento del tempo limite di risposta (@uc97_1).
+- *Scenari di errore*:
+  - @uc97_1 — Errore di elaborazione o timeout dell'Assistente AI
 - *Estensioni*:
   - @uc98 — Rilevamento richiesta al chatbot ambigua o incompleta
-  - @uc97_1 — Errore di elaborazione o timeout dell'Assistente AI
 
 ===== UC97.1 — Errore di elaborazione o timeout dell'Assistente AI <uc97_1>
 
@@ -2253,8 +2233,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC100 — Pianificazione invio automatico reportistica <uc100>
 
 #figure(
-  image("/src/shared/diagrammi/uc100-pianificazione-invio-reportistica.drawio.svg", width: 92%),
-  caption: [UC100, UC100.1, UC100.2 — Pianificazione invio automatico reportistica],
+  image("/src/shared/diagrammi/uc100-pianificazione-invio-reportistica.svg", width: 92%),
+  caption: [UC100, UC100.1— Pianificazione invio automatico reportistica],
 ) <fig:uc100_pianificazione_invio_reportistica>
 
 - *Attore principale*: Visualizzatore
@@ -2268,12 +2248,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   3. L'Utente imposta frequenza e orario di esecuzione, formato del file allegato (PDF o Excel), combinazione di filtri da applicare e lista degli indirizzi email dei destinatari (@uc100_1).
   4. L'Utente conferma e salva la pianificazione.
   5. Il sistema valida i parametri inseriti, memorizza la schedulazione nel backend e notifica l'attivazione dell'invio automatico all'Utente.
-- *Scenari alternativi*:
-  - Uno o più parametri obbligatori della pianificazione (destinatari email, frequenza o formato) risultano mancanti o non validi (@uc100_2).
+- *Scenari di errore*:
+  - @uc100_2 — Parametri di pianificazione report non validi
 - *Inclusioni*:
   - @uc100_1 — Configurazione frequenza, formato e destinatari del report
-- *Estensioni*:
-  - @uc100_2 — Parametri di pianificazione report non validi
 
 ===== UC100.1 — Configurazione frequenza, formato e destinatari del report <uc100_1>
 
@@ -2386,7 +2364,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   image("/src/shared/diagrammi/uc106_110_assistente_designer.svg", width: 95%),
-  caption: [UC106, UC107, UC108, UC109, UC110 — Assistente Designer proattivo e gestione errori LLM],
+  caption: [UC106, UC107, UC108, UC109 — Assistente Designer proattivo e gestione errori LLM],
 ) <fig:uc106_110_assistente_designer>
 
 - *Attore principale*: Creatore (Editor)
@@ -2399,12 +2377,13 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. A seguito dell'analisi del contesto della dashboard (@uc106), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
   2. Il sistema presenta nel pannello conversazionale una proposta chiara che spiega il valore del widget suggerito rispetto ai contenuti già presenti.
   3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc108) oppure declinarla (@uc109).
+- *Scenari di errore*:
+  - @uc110 — Gestione errore o timeout del servizio LLM
 - *Inclusioni*:
   - @uc106 — Analisi contesto dashboard da parte dell'Assistente Designer
 - *Estensioni*:
   - @uc108 — Accettazione suggerimento dell'Assistente Designer
   - @uc109 — Rifiuto suggerimento dell'Assistente Designer
-  - @uc110 — Gestione errore o timeout del servizio LLM
 
 ==== UC108 — Accettazione suggerimento dell'Assistente Designer <uc108>
 
@@ -2546,7 +2525,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 #figure(
   image("/src/shared/diagrammi/uc115_117_creazione_ruoli_utente.svg", width: 95%),
-  caption: [UC115, UC115.1, UC115.2, UC116, UC117 — Creazione account e gestione ruoli utente],
+  caption: [UC115, UC115.1, UC115.2, UC117 — Creazione account e gestione ruoli utente],
 ) <fig:uc115_117_creazione_ruoli_utente>
 
 - *Attore principale*: Amministratore di Sistema (Tecnico IT)
@@ -2559,11 +2538,11 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc115.1).
   3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc115.2).
   4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc8).
+- *Scenari di errore*:
+  - @uc116 — Email già utilizzata in creazione utente
 - *Inclusioni*:
   - @uc115.1 — Inserimento email nuovo utente
   - @uc115.2 — Assegnazione ruolo nuovo utente
-- *Estensioni*:
-  - @uc116 — Email già utilizzata in creazione utente
 
 ==== UC115.1 — Inserimento email nuovo utente <uc115.1>
 
@@ -2733,8 +2712,8 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 ==== UC122 — Configurazione chiavi API per l'Intelligenza Artificiale <uc122>
 
 #figure(
-  image("/src/shared/diagrammi/uc122_125_configurazione_layer_ai.svg", width: 95%),
-  caption: [UC122, UC123, UC124, UC125 — Configurazione e verifica del Layer AI],
+  image("/src/shared/diagrammi/uc122_125_configurazione_layer_ai.svg", width: 60%),
+  caption: [UC122, UC123, UC125 — Configurazione e verifica del Layer AI],
 ) <fig:uc122_125_configurazione_layer_ai>
 
 - *Attore principale*: Amministratore di Sistema (Tecnico IT)
@@ -2746,7 +2725,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'*Amministratore di Sistema* accede alla sezione di configurazione del Layer AI e seleziona l'inserimento, l'aggiornamento o la rotazione della chiave API per il provider LLM.
   2. L'*Amministratore di Sistema* inserisce la chiave API richiesta e avvia il salvataggio.
   3. Il sistema memorizza la chiave in modo sicuro sul server e conferma l'avvenuta configurazione.
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc124 — Errore o chiave API AI non valida
 
 ==== UC123 — Test connettività API Layer AI <uc123>
@@ -2761,7 +2740,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'*Amministratore di Sistema* avvia il test di connettività verso l'API del Layer AI.
   2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc125).
   3. Il sistema riceve riscontro positivo dal servizio LLM e mostra l'esito favorevole del test.
-- *Estensioni*:
+- *Scenari di errore*:
   - @uc124 — Errore o chiave API AI non valida
 
 ==== UC124 — Errore o chiave API AI non valida <uc124>
@@ -2796,8 +2775,8 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
 ==== UC126 — Configurazione connessione al Gestionale ERP <uc126>
 
 #figure(
-  image("/src/shared/diagrammi/uc126_128_connessione_erp.svg", width: 95%),
-  caption: [UC126, UC127, UC128 — Configurazione e test connessione al Gestionale ERP],
+  image("/src/shared/diagrammi/uc126_128_connessione_erp.svg", width: 60%),
+  caption: [UC126, UC127 — Configurazione e test connessione al Gestionale ERP],
 ) <fig:uc126_128_connessione_erp>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2825,10 +2804,8 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
   1. L'Amministratore seleziona il comando di verifica della connessione verso il gestionale ERP.
   2. Il backend tenta l'handshake e l'autenticazione verso il connettore ODBC o il middleware JSON configurato.
   3. Il sistema conferma che la sorgente ERP è raggiungibile e operativa.
-- *Scenari alternativi*:
-  - La sorgente ERP non risponde, è irraggiungibile oppure le credenziali risultano errate (@uc128).
-- *Estensioni*:
-  - @uc128
+- *Scenari di errore*:
+  - @uc128 — Errore di connessione al Gestionale ERP
 
 ==== UC128 — Errore di connessione al Gestionale ERP <uc128>
 
@@ -2922,7 +2899,7 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
 
 #figure(
   image("/src/shared/diagrammi/uc134_138_gestione_etl.svg", width: 98%),
-  caption: [UC134, UC135, UC136, UC137, UC138 — Gestione e monitoraggio pipeline ETL],
+  caption: [UC134, UC135, UC136, UC137 — Gestione e monitoraggio pipeline ETL],
 ) <fig:uc134_138_gestione_etl>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2971,14 +2948,12 @@ L'*Amministratore di Sistema* è l'utente autenticato con privilegi tecnici inca
 - *Scenario principale*:
   1. L'Amministratore seleziona una singola esecuzione ETL dalla lista storica.
   2. Il sistema visualizza timestamp di avvio e fine (@uc137_1), esito (@uc137_2) e conteggio dei record elaborati (@uc137_3).
-- *Scenari alternativi*:
-  - L'esecuzione selezionata si è conclusa con errore: l'Amministratore può consultare i log di errore (@uc138).
+- *Scenari di errore*:
+  - @uc138 — Visualizzazione log errori ETL
 - *Inclusioni*:
   - @uc137_1
   - @uc137_2
   - @uc137_3
-- *Estensioni*:
-  - @uc138
 
 ===== UC137.1 — Visualizzazione timestamp avvio e fine ETL <uc137_1>
 
@@ -3028,7 +3003,7 @@ Il *Gestionale ERP* rappresenta il sistema gestionale aziendale esterno da cui l
 ==== UC139 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc139>
 
 #figure(
-  image("/src/shared/diagrammi/uc139_140_estrazione_erp.svg", width: 92%),
+  image("/src/shared/diagrammi/uc139_140_estrazione_erp.svg", width: 60%),
   caption: [UC139, UC140 — Acquisizione dati grezzi dal Gestionale ERP],
 ) <fig:uc139_140_estrazione_erp>
 

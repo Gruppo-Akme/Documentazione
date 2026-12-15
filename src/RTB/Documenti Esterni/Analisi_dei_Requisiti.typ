@@ -1612,12 +1612,6 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     3. Il sistema restituisce il controllo a UC71, che prosegue dal passo 4 con le dimensioni risolte.
 
 ==== UC72 — Adattamento automatico layout su griglia reattiva <uc72>
-
-  #figure(
-    image("/src/shared/diagrammi/uc72_adattamento_automatico_su_griglia_reattiva.svg", width: 60%),
-    caption: [UC72 - Adattamento automatico layout su griglia reattiva],
-  ) <fig:uc72_adattamento_automatico_su_griglia_reattiva>
-
   - *Attore primario:* Utente autenticato (creatore).
   - *Pre-condizioni:* La dashboard contiene almeno un widget sulla griglia e si è verificato un evento che modifica il layout (aggiunta, spostamento o ridimensionamento di un widget, oppure cambio di risoluzione dello schermo).
   - *Post-condizioni:* I widget sono disposti sulla griglia senza sovrapposizioni e nel rispetto dei vincoli del layout reattivo.
@@ -1674,12 +1668,6 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     4. Il sistema registra la configurazione e aggiorna l'anteprima del widget.
 
 ==== UC76 — Configurazione filtri locali del widget <uc76>
-
-  #figure(
-    image("/src/shared/diagrammi/uc76_configurazione_filtri_locali_widget.svg", width: 60%),
-    caption: [UC76 - Configurazione filtri locali del widget],
-  ) <fig:uc76_configurazione_filtri_locali_widget>
-
   - *Attore primario:* Utente autenticato (Creatore).
   - *Pre-condizioni:* L'utente è autenticato e ha associato una sorgente dati al widget (@uc73).
   - *Post-condizioni:* Il widget applica le condizioni di filtro impostate dall'utente; gli altri widget della dashboard non sono influenzati.
@@ -1722,12 +1710,6 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     5. Il sistema aggiorna l'aspetto del widget.
 
 ==== UC79 — Configurazione confronto temporale su scheda KPI <uc79>
-
-  #figure(
-    image("/src/shared/diagrammi/uc79_conf_confronto_temporale_scheda_KPI.svg", width: 60%),
-    caption: [UC79 - Configurazione confronto temporale su scheda KPI],
-  ) <fig:uc79_conf_confronto_temporale_scheda_KPI>
-
   - *Attore primario:* Utente autenticato (Creatore).
   - *Pre-condizioni:* L'utente è autenticato, ha selezionato una scheda KPI e ha configurato almeno una metrica (@uc74).
   - *Post-condizioni:* La scheda KPI mostra la variazione della metrica rispetto al periodo di confronto scelto.

@@ -2,12 +2,12 @@
 
 #show: report.with(
   titolo: "Verbale interno 09/12/2026",
-  stato: "Bozza",
+  stato: "Da approvare",
   versione: "0.1.0",
   ora-inizio: "18:00",
   ora-fine: "19:00",
   registro-modifiche: (
-    ("0.1.0", "11/12/2026", "Mattia Cadamuro", "-", "Prima stesura del documento"),
+    ("0.1.0", "11/12/2026", "Mattia Cadamuro", "Davide Loparco", "Prima stesura del documento"),
   ),
   odg: (
     "Retrospettiva e chiusura dello Sprint 2",
@@ -74,10 +74,10 @@ Secondo la rotazione bisettimanale dei ruoli e recependo l'indicazione del Respo
 Definiti i ruoli, il nuovo Responsabile DaXin Chen e il verbalizzante Mattia Cadamuro hanno definito il backlog dello Sprint 3, formalizzato tramite le issue su GitHub e riportato nel Piano di Progetto. La chiusura è fissata al 23/12/2026, con verifica dedicata sul documento.
 
 == Preparazione al secondo incontro con Ergon e verifica degli use case
-Per validare la seconda parte dei casi d'uso, il gruppo ha fissato il secondo incontro con Ergon Informatica S.r.l. per il *15/12/2026 alle ore 17:00*. Oltre al controllo preventivo degli use case, a valle del colloquio sono previsti il verbale esterno, le integrazioni all'Analisi dei Requisiti e la relativa verifica.
+Per validare la seconda parte dei casi d'uso, il gruppo ha fissato il terzo incontro con Ergon Informatica S.r.l. per il *15/12/2026 alle ore 17:00*. Oltre al controllo preventivo degli use case, a valle del colloquio sono previsti il verbale esterno, le integrazioni all'Analisi dei Requisiti e la relativa verifica.
 
 == Calendario festività, studio tecnologie e avvio del PoC
-In vista della pausa natalizia, il gruppo manterrà aggiornato Google Calendar con disponibilità e scadenze per garantire continuità dopo il 23/12/2026. Parallelamente, ogni componente avvierà lo studio individuale dello stack di *SmartDashboard* (DuckDB, backend API e AI) anche tramite il dataset aziendale, preparando l'avvio del PoC dal 24/12/2026.
+In vista della pausa natalizia, il gruppo manterrà aggiornato Google Calendar con disponibilità e scadenze per garantire continuità dopo il 23/12/2026. Parallelamente, ogni componente avvierà lo studio individuale dello stack di *SmartDashboard* (DuckDB, backend API e AI) anche tramite il dataset aziendale, preparando l'avvio del PoC dal 26/12/2026.
 
 == Avanzamento di Piano di Qualifica e Norme di Progetto
 Per consolidare la documentazione in vista della milestone RTB, lo Sprint 3 prevede lo studio e l'avanzamento del Piano di Qualifica e l'aggiornamento del *way of working* nelle Norme di Progetto, seguiti dalla verifica congiunta di entrambi i documenti.

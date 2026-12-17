@@ -7,7 +7,7 @@
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
-    ("0.7.0", "16/12/2026", "Roberto Piovesan", "-", "Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC) e aggiornamento diagrammi secondo le correzioni dei docenti."),
+    ("0.7.0", "16/12/2026", "Roberto Piovesan", "-", "Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC)"),
     ("0.6.1", "13/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Correzioni e controllo dell'integrità del documento."),
     ("0.6.0", "11/12/2026", "DaXin Chen", "Mattia Cadamuro", "Stesura casi d'uso UC126–UC140 con relativi diagrammi UML."),
     ("0.5.0", "09/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Stesura casi d'uso UC101–UC125 e relativi diagrammi UML."),

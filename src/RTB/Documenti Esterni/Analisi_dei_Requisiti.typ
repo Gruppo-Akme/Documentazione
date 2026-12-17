@@ -235,9 +235,9 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC2 — Autenticazione a due fattori (2FA) <uc2>
 
 #figure(
-  image("/src/shared/diagrammi/uc4_2fa.svg", width: 95%),
+  image("/src/shared/diagrammi/uc2_3_2fa.svg", width: 95%),
   caption: [UC2, UC3 — Autenticazione a due fattori (2FA)],
-) <fig:uc2_2fa>
+) <fig:uc2_3_2fa>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:

@@ -13,7 +13,7 @@
   ),
   tipo-documento: "Documento esterno",
   registro-modifiche: (
-    ("0.5.1", "09/11/2026", "Pietro Giulio Bassi", "Mattia Cadamuro", "Preventivo Sprint 2"),
+    ("0.5.1", "09/11/2026", "Pietro Giulio Bassi", "Mattia Cadamuro", "Chiusura Sprint 2: retrospettiva, consuntivo, analisi rischi occorsi, Gantt, grafici e previsione finale"),
     ("0.5.0", "27/11/2026", "Pietro Giulio Bassi", "Mattia Cadamuro", "Preventivo Sprint 2"),
     ("0.4.0", "26/11/2026", "Davide Loparco", "Mattia Cadamuro", "Chiusura Sprint 1: aggiunta retrospettiva, consuntivo di periodo, analisi dei rischi occorsi, Gantt consuntivo e preventivo a finire"),
     ("0.3.0", "17/11/2026", "Pietro Giulio Bassi", "DaXin Chen", "Aggiunta diagramma PERT, grafici di ripartizione ore/costi e diagramma di Gantt per lo Sprint 1; estensione profondità indice"),

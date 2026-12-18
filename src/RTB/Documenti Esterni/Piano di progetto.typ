@@ -3,7 +3,7 @@
 #show: report.with(
   titolo: "Piano di Progetto",
   stato: "Bozza",
-  versione: "0.4.0",
+  versione: "0.6.0",
   indice-depth: 4,
   distribuzione: (
     "Akme Group",
@@ -13,6 +13,7 @@
   ),
   tipo-documento: "Documento esterno",
   registro-modifiche: (
+    ("0.6.0", "11/12/2026", "DaXin Chen", "Davide Loparco", "Preventivo Sprint 3"),
     ("0.5.1", "09/11/2026", "Pietro Giulio Bassi", "Mattia Cadamuro", "Chiusura Sprint 2: retrospettiva, consuntivo, analisi rischi occorsi, Gantt, grafici e previsione finale"),
     ("0.5.0", "27/11/2026", "Pietro Giulio Bassi", "Mattia Cadamuro", "Preventivo Sprint 2"),
     ("0.4.0", "26/11/2026", "Davide Loparco", "Mattia Cadamuro", "Chiusura Sprint 1: aggiunta retrospettiva, consuntivo di periodo, analisi dei rischi occorsi, Gantt consuntivo e preventivo a finire"),
@@ -1131,9 +1132,7 @@ Nel dettaglio, le attività pianificate per lo Sprint 3 sono:
 - prosecuzione della stesura del documento *Norme di Progetto* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/91")[\#91]);
 - avanzamento della stesura del documento *Piano di Qualifica* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/92")[\#92]);
 - attività sistematiche di verifica documentale a cura dei Verificatori:
-  - verifica del verbale interno del 08/12/2026 e del verbale esterno del 15/12/2026 (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/93")[\#93]);
-  - verifica degli aggiornamenti e delle correzioni all'*Analisi dei Requisiti* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/94")[\#94]);
-  - verifica dell'avanzamento di *Norme di Progetto* e *Piano di Qualifica* (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/95")[\#95]);
+  - Verifica documenti e chiusura Sprint (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/96")[\#96]);
 - chiusura dello Sprint 3 nel Piano di Progetto con consuntivo, retrospettiva e aggiornamento del preventivo a finire (Issue #link("https://github.com/Gruppo-Akme/Documentazione/issues/86")[\#86]).
 
 ==== Diagramma di Gantt preventivo — Sprint 3
@@ -1152,10 +1151,10 @@ Di seguito viene riportata la pianificazione temporale delle attività previste 
     ("Studio individuale tecnologie PoC (#90)", 1, 12, rgb("#B8E986")),
     ("Avanzamento Norme di Progetto (#91)", 2, 11, rgb("#B8E986")),
     ("Avanzamento Piano di Qualifica (#92)", 2, 11, rgb("#B8E986")),
-    ("Verifica verbali 08/12 e 15/12 (#93)", 3, 10, rgb("#50E3C2")),
-    ("Verifica aggiornamenti AdR (#94)", 9, 13, rgb("#50E3C2")),
-    ("Verifica NdP e PdQ (#95)", 9, 13, rgb("#50E3C2")),
     ("Chiusura Sprint 3 nel PdP (#86)", 12, 14, rgb("#9013FE")),
+    ("Verifica documenti e chiusura Sprint (#96)", 11, 15, rgb("#50E3C2")),
+
+
   )
 )
 
@@ -1170,7 +1169,7 @@ Per questa terza iterazione si evidenziano i seguenti fattori di rischio specifi
 In accordo con la rotazione bisettimanale dei ruoli deliberata nella riunione del 08/12/2026, per lo Sprint 3 si preventivano *30 ore produttive* complessive, equamente distribuite tra tutti i componenti del gruppo (5 ore ciascuno):
 - *Responsabile* (DaXin Chen): *5 ore* dedicate alla chiusura formale dello Sprint 2, alla pianificazione dello Sprint 3, al coordinamento della riunione del 15/12 con il proponente e alla supervisione dei rilasci;
 - *Analista* (Mattia Cadamuro, Marco Giacon, Roberto Piovesan): *15 ore* complessive (5 ore ciascuno) dedicate alla redazione del verbale interno del 08/12 e del verbale esterno del 15/12, alle correzioni/integrazioni dell'*Analisi dei Requisiti* post-colloquio, all'avanzamento di *Norme di Progetto* e *Piano di Qualifica* e allo studio individuale delle tecnologie per il PoC#super[G];
-- *Verificatore* (Pietro Giulio Bassi, Davide Loparco): *10 ore* complessive (5 ore ciascuno) dedicate alla revisione puntuale dei verbali, dell'*Analisi dei Requisiti*, di *Norme di Progetto*, *Piano di Qualifica* e *Piano di Progetto*, rafforzando la capacità di verifica rispetto allo Sprint 2 per evitare colli di bottiglia in chiusura.
+- *Verificatore* (Pietro Giulio Bassi, Davide Loparco): *10 ore* complessive (5 ore ciascuno) dedicate alla revisione puntuale dell'*Analisi dei Requisiti*, di *Norme di Progetto*, *Piano di Qualifica* e *Piano di Progetto*, rafforzando la capacità di verifica rispetto allo Sprint 2 per evitare colli di bottiglia in chiusura.
 
 Nessuna ora è ancora allocata ai ruoli di Amministratore, Progettista e Programmatore, la cui attivazione operativa è prevista con l'avvio dell'implementazione del PoC#super[G].
 

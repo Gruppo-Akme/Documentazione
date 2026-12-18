@@ -186,7 +186,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC1 — Autenticazione utente <uc1>
 
 #figure(
-  image("/src/shared/diagrammi/uc1_autenticazione.svg", width: 95%),
+  image("/src/shared/diagrammi/uc1_autenticazione.svg", width: 90%),
   caption: [UC1, UC1.1, UC1.2 — Autenticazione utente],
 ) <fig:uc1_autenticazione>
 
@@ -235,7 +235,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC2 — Autenticazione a due fattori (2FA) <uc2>
 
 #figure(
-  image("/src/shared/diagrammi/uc2_3_2fa.svg", width: 95%),
+  image("/src/shared/diagrammi/uc2_3_2fa.svg", width: 90%),
   caption: [UC2, UC3 — Autenticazione a due fattori (2FA)],
 ) <fig:uc2_3_2fa>
 
@@ -272,7 +272,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC4 — Impostazione prima password <uc4>
 
 #figure(
-  image("/src/shared/diagrammi/uc8_impostazione_password.svg", width: 92%),
+  image("/src/shared/diagrammi/uc4_impostazione_password.svg", width: 90%),
   caption: [UC4, UC4.1, UC4.2 — Impostazione prima password],
 ) <fig:uc4_impostazione_password>
 
@@ -318,7 +318,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC5 — Richiesta recupero password dimenticata <uc5>
 
 #figure(
-  image("/src/shared/diagrammi/uc9_recupero_password.svg", width: 94%),
+  image("/src/shared/diagrammi/uc5_recupero_password.svg", width: 90%),
   caption: [UC5, UC5.1 — Richiesta recupero password dimenticata],
 ) <fig:uc5_recupero_password>
 
@@ -349,7 +349,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC6 — Reimpostazione password dimenticata <uc6>
 
 #figure(
-  image("/src/shared/diagrammi/uc11_reimpostazione_password.svg", width: 95%),
+  image("/src/shared/diagrammi/uc6_reimpostazione_password.svg", width: 90%),
   caption: [UC6, UC6.1, UC6.2 — Reimpostazione password dimenticata],
 ) <fig:uc6_reimpostazione_password>
 
@@ -400,7 +400,7 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 ==== UC7 — Modifica password <uc7>
 
 #figure(
-  image("/src/shared/diagrammi/uc17_modifica_password.svg", width: 95%),
+  image("/src/shared/diagrammi/uc7_modifica_password.svg", width: 90%),
   caption: [UC7, UC7.1, UC7.2, UC7.3 — Modifica password],
 ) <fig:uc7_modifica_password>
 
@@ -456,7 +456,7 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 ==== UC8 — Disconnessione (Logout) <uc8>
 
 #figure(
-  image("/src/shared/diagrammi/uc16_uc20_profilo.svg", width: 92%),
+  image("/src/shared/diagrammi/uc8_uc10_profilo.svg", width: 90%),
   caption: [UC8, UC9, UC10 — Gestione sessione, profilo e tema dell'interfaccia],
 ) <fig:uc8_uc10_profilo>
 
@@ -494,8 +494,6 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
   2. Il sistema applica immediatamente il tema scelto (chiaro o scuro) a tutti i componenti visivi.
   3. Il sistema persiste la preferenza associata al profilo dell'Utente.
 
-#colbreak()
-
 === Attore principale — Visualizzatore (Viewer) <sec:uc_visualizzatore>
 
 Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, esplorazione dati, filtraggio, esportazione e interrogazione in sola lettura dell'assistente AI. Anche i ruoli *Creatore* e *Amministratore di Sistema* ereditano tali capacità di consultazione.
@@ -503,7 +501,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC11 — Consultazione lista delle dashboard accessibili <uc11>
 
 #figure(
-  image("/src/shared/diagrammi/uc21_uc25_lista_dashboard.svg", width: 95%),
+  image("/src/shared/diagrammi/uc11_uc15_lista_dashboard.svg", width: 90%),
   caption: [UC11, UC12, UC12.1, UC12.2, UC12.3, UC13, UC14, UC15 — Consultazione e gestione della lista dashboard],
 ) <fig:uc11_uc15_lista_dashboard>
 
@@ -607,7 +605,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC16 — Visualizzazione dashboard in modalità consultazione <uc16>
 
 #figure(
-  image("/src/shared/diagrammi/uc26_uc28_uc38_consultazione_dashboard.svg", width: 95%),
+  image("/src/shared/diagrammi/uc16_uc18_consultazione_dashboard.svg", width: 90%),
   caption: [UC16, UC17, UC18 — Visualizzazione e aggiornamento manuale della dashboard],
 ) <fig:uc16_uc18_consultazione_dashboard>
 
@@ -624,7 +622,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - L'Utente consulta la dashboard da un dispositivo mobile (@uc17).
   - L'Utente richiede l'aggiornamento manuale dei dati (@uc18).
 - *Scenari di errore*:
-  - @uc27 — Errore caricamento dati di un widget
+  - @ec11 — Errore caricamento dati di un widget
 - *Estensioni*:
   - @uc17
   - @uc18
@@ -654,7 +652,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC19 — Visualizzazione widget Scheda KPI <uc19>
 
 #figure(
-  image("/src/shared/diagrammi/uc29_uc32_widget_kpi_grafici.svg", width: 95%),
+  image("/src/shared/diagrammi/uc19_uc21_widget_kpi_grafici.svg", width: 90%),
   caption: [UC19, UC19.1, UC19.2, UC20, UC20.1, UC21, UC21.1 — Visualizzazione widget KPI e grafici standard],
 ) <fig:uc19_uc21_widget_kpi_grafici>
 
@@ -743,7 +741,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC22 — Visualizzazione widget Indicatore a quadrante (Gauge) <uc22>
 
 #figure(
-  image("/src/shared/diagrammi/uc33_uc37_widget_avanzati.svg", width: 95%),
+  image("/src/shared/diagrammi/uc22_uc27_widget_avanzati.svg", width: 90%),
   caption: [UC22, UC23, UC23.1, UC23.2, UC24, UC24.1, UC25, UC25.1, UC26, UC27 — Visualizzazione widget avanzati e modalità focus],
 ) <fig:uc22_uc27_widget_avanzati>
 
@@ -855,17 +853,6 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema apre il widget in modalità modale a tutto schermo mantenendone l'interattività.
   3. L'Utente può chiudere la vista *Focus* per tornare alla griglia completa della dashboard.
 
-==== UC27 — Errore caricamento dati di un widget <uc27>
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) e l'interrogazione ai dati di uno specifico widget fallisce o va in timeout.
-- *Post-condizioni*:
-  - Il sistema mostra un messaggio di errore circoscritto esclusivamente al widget interessato, garantendo la normale fruizione di tutti gli altri widget della dashboard (@uc16).
-- *Scenario principale*:
-  1. Il backend rileva un errore o un timeout durante l'esecuzione della query per un singolo widget della dashboard.
-  2. Il sistema visualizza un avviso informativo all'interno del riquadro del widget fallito senza bloccare il caricamento del resto della dashboard.
-
 ==== UC28 — Applicazione filtri trasversali alla dashboard <uc28>
 
 #figure(
@@ -902,7 +889,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente sceglie un periodo predefinito oppure specifica un intervallo o i valori temporali di interesse coerenti con la granularità disponibile.
   3. Il sistema applica il filtro temporale e aggiorna i widget compatibili della dashboard.
 - *Scenari di errore*:
-  - @ec11 — Intervallo temporale non valido
+  - @ec12 — Intervallo temporale non valido
 - *Estensioni*:
   - @uc36 — Nessun dato disponibile per i filtri selezionati
 
@@ -972,7 +959,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema valuta la compatibilità di ciascun filtro con i metadati dei singoli widget, combina i criteri in intersezione logica ed esegue le interrogazioni verso il Data Warehouse#super[G].
   3. Il sistema aggiorna i widget della dashboard con i dati risultanti dall'intersezione dei filtri applicabili.
 - *Scenari di errore*:
-  - @ec11 — Intervallo temporale non valido
+  - @ec12 — Intervallo temporale non valido
 - *Estensioni*:
   - @uc32 — Adattamento dei widget a filtri non compatibili con i propri dati
   - @uc36 — Nessun dato disponibile per i filtri selezionati
@@ -1061,7 +1048,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema elabora la vista corrente della dashboard, comprensiva di layout, visualizzazioni e filtri attivi.
   3. Il sistema genera il documento PDF e lo fornisce per il download all'Utente.
 - *Scenari di errore*:
-  - @ec12 — Errore durante l'esportazione
+  - @ec13 — Errore durante l'esportazione
 
 ==== UC40 — Esportazione dati dashboard in Excel <uc40>
 
@@ -1075,7 +1062,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema raccoglie dal backend i dati sottostanti ai widget filtrati secondo lo stato corrente.
   3. Il sistema genera il file `.xlsx` e ne avvia il download sul dispositivo dell'Utente.
 - *Scenari di errore*:
-  - @ec12 — Errore durante l'esportazione
+  - @ec13 — Errore durante l'esportazione
 
 ==== UC41 — Esportazione dati singolo widget <uc41>
 
@@ -1089,7 +1076,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente seleziona la funzione di esportazione scegliendo il formato Excel (`.xlsx`) oppure CSV (`.csv`).
   3. Il sistema estrae i dati del singolo widget, genera il file nel formato richiesto e avvia il download.
 - *Scenari di errore*:
-  - @ec12 — Errore durante l'esportazione
+  - @ec13 — Errore durante l'esportazione
 
 
 ==== UC42 — Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse <uc42>
@@ -1196,7 +1183,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   4. L'Utente conferma e salva la pianificazione.
   5. Il sistema valida i parametri inseriti, memorizza la schedulazione nel backend e notifica l'attivazione dell'invio automatico all'Utente.
 - *Scenari di errore*:
-  - @ec13 — Parametri di pianificazione report non validi
+  - @ec14 — Parametri di pianificazione report non validi
 - *Inclusioni*:
   - @uc48_1 — Configurazione frequenza, formato e destinatari del report
 
@@ -1233,8 +1220,8 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema genera un identificatore univoco per la dashboard e ne inizializza lo schema di configurazione.
   5. Il sistema reindirizza l'utente al canvas della nuova dashboard, attivando la modalità di costruzione / modifica e predisponendo la griglia reattiva e la libreria dei widget.
 - *Scenari di errore*:
-  - @ec14 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente
-  - @ec15 — Errore di inizializzazione o di comunicazione con le API di backend
+  - @ec15 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente
+  - @ec16 — Errore di inizializzazione o di comunicazione con le API di backend
 
 ==== UC50 — Passaggio alla modalità costruzione/modifica (Edit) <uc50>
 #figure(
@@ -1253,8 +1240,8 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema apre il pannello laterale contenente il catalogo/libreria dei widget disponibili per l'inserimento.
   4. Il sistema abilita i comandi di gestione della dashboard (pulsanti di salvataggio, Undo/Redo e l'Assistente AI in modalità designer).
 - *Scenari di errore*:
-  - @ec16 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata
-  - @ec17 — Errore nell'inizializzazione dell'ambiente di modifica
+  - @ec17 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata
+  - @ec18 — Errore nell'inizializzazione dell'ambiente di modifica
 
 ==== UC51 — Rinomina dashboard <uc51>
 #figure(
@@ -1274,8 +1261,8 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema convalida il titolo inserito ed invia la richiesta di aggiornamento alle API di backend.
   5. Il sistema aggiorna il titolo della dashboard nell'interfaccia e notifica l'avvenuto salvataggio all'utente.
 - *Scenari di errore*:
-  - @ec18 — Titolo della dashboard mancante, non valido o già in uso
-  - @ec19 — Errore di comunicazione con le API di backend durante la rinomina
+  - @ec19 — Titolo della dashboard mancante, non valido o già in uso
+  - @ec20 — Errore di comunicazione con le API di backend durante la rinomina
 
 ==== UC52 — Duplicazione dashboard esistente <uc52>
 #figure(
@@ -1433,7 +1420,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema inserisce il widget nella griglia.
   5. Il sistema adatta il layout agli altri widget presenti (@uc60).
 - *Scenari di errore*:
-  - @ec20 — Rilascio del widget fuori dalla griglia
+  - @ec21 — Rilascio del widget fuori dalla griglia
 - *Inclusioni*:
   - Adattamento automatico layout su griglia reattiva (@uc60).
 
@@ -1455,7 +1442,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema aggiorna la posizione del widget.
   5. Il sistema adatta il layout agli altri widget presenti (@uc60).
 - *Scenari di errore*:
-  - @ec21 — Rilascio del widget in una posizione non valida
+  - @ec22 — Rilascio del widget in una posizione non valida
 - *Inclusioni*:
   - Adattamento automatico layout su griglia reattiva (@uc60).
 
@@ -1477,7 +1464,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema aggiorna larghezza e altezza del widget.
   5. Il sistema adatta il layout agli altri widget presenti (@uc60).
 - *Scenari di errore*:
-  - @ec22 — Dimensioni del widget fuori dai limiti consentiti
+  - @ec23 — Dimensioni del widget fuori dai limiti consentiti
 - *Inclusioni*:
   - Adattamento automatico layout su griglia reattiva (@uc60).
 
@@ -1561,7 +1548,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. L'utente conferma il filtro.
   5. Il sistema applica il filtro al widget e aggiorna l'anteprima.
 - *Scenari di errore*:
-  - @ec23 — Valore del filtro non valido per il campo scelto
+  - @ec24 — Valore del filtro non valido per il campo scelto
 
 ==== UC65 — Personalizzazione titolo e descrizione del widget <uc65>
 - *Attore principale*: Creatore
@@ -1600,7 +1587,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema calcola la variazione rispetto al periodo di confronto.
   4. Il sistema mostra la variazione sulla scheda KPI.
 - *Scenari di errore*:
-  - @ec24 — Sorgente dati priva di dimensione temporale
+  - @ec25 — Sorgente dati priva di dimensione temporale
 
 ==== UC68 — Configurazione righe, colonne e valori per tabella pivot <uc68>
 #figure(
@@ -1620,7 +1607,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc68_3).
   5. Il sistema calcola le aggregazioni incrociate e i totali parziali/generali, aggiornando l'anteprima della tabella pivot.
 - *Scenari di errore*:
-  - @ec25 — Configurazione tabella pivot incompleta
+  - @ec26 — Configurazione tabella pivot incompleta
 - *Inclusioni*:
   - @uc68_1
   - @uc68_2
@@ -1670,7 +1657,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'Utente imposta il livello di granularità territoriale desiderato (*Nazione*, *Regione* o *Provincia*).
   4. Il sistema aggrega la metrica configurata al livello geografico scelto e aggiorna la resa visiva della mappa.
 - *Scenari di errore*:
-  - @ec26 — Sorgente dati priva di attributi geografici compatibili
+  - @ec27 — Sorgente dati priva di attributi geografici compatibili
 
 ==== UC70 — Duplicazione widget sul canvas <uc70>
 #figure(
@@ -1733,7 +1720,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il backend valida e salva la configurazione nel database applicativo, aggiornando la data di ultima modifica.
   4. Il sistema mostra una notifica di avvenuto salvataggio e azzera l'indicatore di modifiche non salvate.
 - *Scenari di errore*:
-  - @ec27 — Errore durante il salvataggio della dashboard
+  - @ec28 — Errore durante il salvataggio della dashboard
 
 ==== UC74 — Annullamento modifiche non salvate <uc74>
 #figure(
@@ -1894,7 +1881,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenari alternativi*:
   - La richiesta risulta ambigua o priva di parametri essenziali per configurare il widget (@uc86).
 - *Scenari di errore*:
-  - @ec29 — Richiesta AI su dati non disponibili nel modello
+  - @ec30 — Richiesta AI su dati non disponibili nel modello
 - *Inclusioni*:
   - @uc81 — Visualizzazione anteprima widget generato dall'AI
 
@@ -1969,7 +1956,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenari alternativi*:
   - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc86).
 - *Scenari di errore*:
-  - @ec28 — Errore di elaborazione o timeout dell'Assistente AI
+  - @ec29 — Errore di elaborazione o timeout dell'Assistente AI
 - *Estensioni*:
   - @uc86 — Rilevamento richiesta all'Assistente AI ambigua o incompleta
 
@@ -2085,7 +2072,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema presenta nel pannello conversazionale una proposta chiara che spiega il valore del widget suggerito rispetto ai contenuti già presenti.
   3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc94) oppure declinarla (@uc95).
 - *Scenari di errore*:
-  - @ec30 — Gestione errore o timeout del servizio LLM
+  - @ec31 — Gestione errore o timeout del servizio LLM
 - *Inclusioni*:
   - @uc92 — Analisi contesto dashboard da parte dell'Assistente Designer
 - *Estensioni*:
@@ -2222,7 +2209,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc100_2).
   4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc4).
 - *Scenari di errore*:
-  - @ec31 — Email già utilizzata in creazione utente
+  - @ec32 — Email già utilizzata in creazione utente
 - *Inclusioni*:
   - @uc100_1 — Inserimento email nuovo utente
   - @uc100_2 — Assegnazione ruolo nuovo utente
@@ -2235,7 +2222,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - L'indirizzo email del nuovo utente è acquisito e validato formalmente per la registrazione dell'account.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* digita l'indirizzo email da associare al nuovo account.
-  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@ec31).
+  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@ec32).
 
 ===== UC100.2 — Assegnazione ruolo nuovo utente <uc100_2>
 - *Attore principale*: Amministratore di Sistema
@@ -2383,7 +2370,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* inserisce la chiave API richiesta e avvia il salvataggio.
   3. Il sistema memorizza la chiave in modo sicuro sul server e conferma l'avvenuta configurazione.
 - *Scenari di errore*:
-  - @ec32 — Errore o chiave API AI non valida
+  - @ec33 — Errore o chiave API AI non valida
 
 ==== UC107 — Test connettività API Layer AI <uc107>
 - *Attore principale*: Amministratore di Sistema
@@ -2397,7 +2384,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc108).
   3. Il sistema riceve riscontro positivo dal servizio LLM e mostra l'esito favorevole del test.
 - *Scenari di errore*:
-  - @ec32 — Errore o chiave API AI non valida
+  - @ec33 — Errore o chiave API AI non valida
 
 ==== UC108 — Configurazione parametri operativi Layer AI <uc108>
 - *Attore principale*: Amministratore di Sistema
@@ -2441,7 +2428,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il backend tenta l'handshake e l'autenticazione verso il connettore ODBC o il middleware JSON configurato.
   3. Il sistema conferma che la sorgente ERP è raggiungibile e operativa.
 - *Scenari di errore*:
-  - @ec33 — Errore di connessione al Gestionale ERP
+  - @ec34 — Errore di connessione al Gestionale ERP
 
 ==== UC111 — Configurazione database relazionale di servizio (Raw Data Store) <uc111>
 #figure(
@@ -2564,7 +2551,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. Il sistema recupera i dettagli riepilogativi dell'esecuzione ETL dalla lista storica.
   2. Il sistema visualizza timestamp di avvio e fine (@uc119_1), esito (@uc119_2) e conteggio dei record elaborati (@uc119_3).
 - *Scenari di errore*:
-  - @ec34 — Visualizzazione log errori ETL
+  - @ec35 — Visualizzazione log errori ETL
 - *Inclusioni*:
   - @uc119_1
   - @uc119_2
@@ -2759,7 +2746,18 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. L'Utente invia una password attuale non corrispondente a quella registrata.
   2. Il sistema rileva l'errore e notifica l'Utente senza modificare la password.
 
-== EC11 — Intervallo temporale non valido <ec11>
+== EC11 — Errore caricamento dati di un widget <ec11>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc16) e l'interrogazione ai dati di uno specifico widget fallisce o va in timeout.
+- *Post-condizioni*:
+  - Il sistema mostra un messaggio di errore circoscritto esclusivamente al widget interessato, garantendo la normale fruizione di tutti gli altri widget della dashboard (@uc16).
+- *Scenario principale*:
+  1. Il backend rileva un errore o un timeout durante l'esecuzione della query per un singolo widget della dashboard.
+  2. Il sistema visualizza un avviso informativo all'interno del riquadro del widget fallito senza bloccare il caricamento del resto della dashboard.
+
+== EC12 — Intervallo temporale non valido <ec12>
 
 - *Caso d'uso base*: UC29 — Filtro trasversale per intervallo o granularità temporale — @uc29
 - *Attore principale*: Visualizzatore
@@ -2774,7 +2772,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema rileva l'incoerenza della selezione temporale e blocca l'aggiornamento.
   3. Il sistema mostra un messaggio di errore che segnala l'intervallo o la selezione non valida.
 
-  == EC12 — Errore durante l'esportazione <ec12>
+  == EC13 — Errore durante l'esportazione <ec13>
 
 - *Casi d'uso base*: 
   - UC39 — Esportazione dashboard in PDF — @uc39, 
@@ -2791,7 +2789,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Il sistema rileva l'impossibilità di generare o trasferire correttamente il file di esportazione.
   2. Il sistema interrompe la procedura e mostra una notifica di errore all'Utente.
 
-== EC13 — Parametri di pianificazione report non validi <ec13>
+== EC14 — Parametri di pianificazione report non validi <ec14>
 
 - *Caso d'uso base*: UC48 — Pianificazione invio automatico reportistica — @uc48
 - *Attore principale*: Visualizzatore
@@ -2803,7 +2801,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Il sistema rileva che almeno un parametro obbligatorio è mancante o non rispetta il formato atteso.
   2. Il sistema mostra un messaggio di errore esplicativo mantenendo aperta la maschera di configurazione per consentire la correzione.
 
-== EC14 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente <ec14>
+== EC15 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente <ec15>
 
 - *Caso d'uso base*: UC49 — Creazione di una nuova dashboard self-service — @uc49
 - *Attore principale*: Creatore
@@ -2816,7 +2814,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema mostra un messaggio di errore esplicativo nella maschera d'inserimento.
   3. Il sistema mantiene aperta la maschera permettendo all'utente di inserire un titolo valido senza perdere i dati già digitati.
 
-== EC15 — Errore di inizializzazione o di comunicazione con le API di backend <ec15>
+== EC16 — Errore di inizializzazione o di comunicazione con le API di backend <ec16>
 
 - *Caso d'uso base*: UC49 — Creazione di una nuova dashboard self-service — @uc49
 - *Attore principale*: Creatore
@@ -2829,7 +2827,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
   3. Il sistema annulla l'operazione e mantiene l'utente nella vista dell'elenco delle dashboard.
 
-== EC16 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata <ec16>
+== EC17 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata <ec17>
 
 - *Caso d'uso base*: UC50 — Passaggio alla modalità costruzione/modifica (Edit) — @uc50
 - *Attore principale*: Creatore
@@ -2842,7 +2840,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema mantiene disabilitato o non mostra il pulsante di modifica nella barra degli strumenti.
   3. Il sistema notifica all'utente che la dashboard è fruibile esclusivamente in modalità di consultazione.
 
-== EC17 — Errore nell'inizializzazione dell'ambiente di modifica <ec17>
+== EC18 — Errore nell'inizializzazione dell'ambiente di modifica <ec18>
 
 - *Caso d'uso base*: UC50 — Passaggio alla modalità costruzione/modifica (Edit) — @uc50
 - *Attore primario*: Utente autenticato.
@@ -2855,7 +2853,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
   3. Il sistema annulla l'operazione mantenendo la dashboard nello stato di consultazione (sola lettura).
 
-== EC18 — Titolo della dashboard mancante, non valido o già in uso <ec18>
+== EC19 — Titolo della dashboard mancante, non valido o già in uso <ec19>
 
 - *Caso d'uso base*: UC51 — Rinomina dashboard — @uc51
 - *Attore principale*: Creatore
@@ -2868,7 +2866,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema mostra un messaggio di errore esplicativo in corrispondenza del campo di testo.
   3. Il sistema mantiene aperto il campo di inserimento, consentendo all'utente di inserire un nuovo titolo valido o di annullare l'operazione.
 
-== EC19 — Errore di comunicazione con le API di backend durante la rinomina <ec19>
+== EC20 — Errore di comunicazione con le API di backend durante la rinomina <ec20>
 
 - *Caso d'uso base*: UC51 — Rinomina dashboard — @uc51
 - *Attore principale*: Creatore
@@ -2881,7 +2879,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
   3. Il sistema annulla l'operazione di rinomina e ripristina il titolo originario della dashboard.
 
-== EC20 — Rilascio del widget fuori dalla griglia <ec20>
+== EC21 — Rilascio del widget fuori dalla griglia <ec21>
 
 - *Caso d'uso base*: UC57 — Aggiunta widget tramite drag & drop sul canvas — @uc57
 - *Attore principale*: Creatore
@@ -2894,7 +2892,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema annulla l'operazione di inserimento.
   3. Il sistema restituisce il controllo al caso d'uso principale (@uc57), lasciando la dashboard invariata.
 
-== EC21 — Rilascio del widget in una posizione non valida <ec21>
+== EC22 — Rilascio del widget in una posizione non valida <ec22>
 
 - *Caso d'uso base*: UC58 — Riposizionamento widget sulla griglia — @uc58
 - *Attore principale*: Creatore
@@ -2907,7 +2905,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema annulla il riposizionamento e riporta il widget nella posizione originale.
   3. Il sistema restituisce il controllo al caso d'uso principale (@uc58).
 
-== EC22 — Dimensioni del widget fuori dai limiti consentiti <ec22>
+== EC23 — Dimensioni del widget fuori dai limiti consentiti <ec23>
 
 - *Caso d'uso base*: UC59 — Ridimensionamento widget sulla griglia — @uc59
 - *Attore principale*: Creatore
@@ -2920,7 +2918,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema applica al widget il limite più vicino alle dimensioni richieste.
   3. Il sistema restituisce il controllo al caso d'uso principale (@uc59), che prosegue dal passo 4 con le dimensioni risolte.
 
-== EC23 — Valore del filtro non valido per il campo scelto <ec23>
+== EC24 — Valore del filtro non valido per il campo scelto <ec24>
 
 - *Caso d'uso base*: UC64 — Configurazione filtri locali del widget — @uc64
 - *Attore principale*: Creatore
@@ -2933,7 +2931,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema segnala l'errore con un messaggio esplicativo in corrispondenza del valore inserito.
   3. Il sistema mantiene aperta la sezione dei filtri, permettendo all'utente di correggere il valore o di annullare l'operazione.
 
-== EC24 — Sorgente dati priva di dimensione temporale <ec24>
+== EC25 — Sorgente dati priva di dimensione temporale <ec25>
 
 - *Caso d'uso base*: UC67 — Configurazione confronto temporale su scheda KPI — @uc67
 - *Attore principale*: Creatore
@@ -2946,7 +2944,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema segnala all'utente che il confronto temporale non è disponibile per la sorgente selezionata.
   3. Il sistema interrompe il caso d'uso di configurazione (@uc67) lasciando la scheda KPI invariata.
 
-== EC25 — Configurazione tabella pivot incompleta <ec25>
+== EC26 — Configurazione tabella pivot incompleta <ec26>
 
 - *Caso d'uso base*: UC68 — Configurazione righe, colonne e valori per tabella pivot — @uc68
 - *Attore principale*: Creatore
@@ -2958,7 +2956,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Il sistema rileva che mancano le metriche o le dimensioni necessarie per costruire la matrice pivot.
   2. Il sistema mostra un messaggio indicativo nell'anteprima del widget invitando a completare la configurazione.
 
-== EC26 — Sorgente dati priva di attributi geografici compatibili <ec26>
+== EC27 — Sorgente dati priva di attributi geografici compatibili <ec27>
 
 - *Caso d'uso base*: UC69 — Configurazione livello geografico per mappa — @uc69
 - *Attore principale*: Creatore
@@ -2970,7 +2968,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Il sistema rileva che la sorgente dati non dispone di campi geografici mappabili.
   2. Il sistema mostra un messaggio di avviso all'interno del pannello di configurazione del widget.
 
-== EC27 — Errore durante il salvataggio della dashboard <ec27>
+== EC28 — Errore durante il salvataggio della dashboard <ec28>
 
 - *Caso d'uso base*: UC73 — Salvataggio configurazione dashboard lato server — @uc73
 - *Attore principale*: Creatore
@@ -2984,7 +2982,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 
 #pagebreak()
 
-== EC28 — Errore di elaborazione o timeout dell'Assistente AI <ec28>
+== EC29 — Errore di elaborazione o timeout dell'Assistente AI <ec29>
 
 - *Caso d'uso base*: UC85 — Invio prompt in linguaggio naturale — @uc85
 - *Attore principale*: Utente autenticato
@@ -2996,7 +2994,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Il backend rileva un errore tecnico del provider LLM o un timeout durante l'elaborazione della richiesta.
   2. Il sistema mostra un messaggio di errore informativo nella chat e riabilita il campo di input per permettere un nuovo invio.
 
-== EC29 — Richiesta AI su dati non disponibili nel modello <ec29>
+== EC30 — Richiesta AI su dati non disponibili nel modello <ec30>
 
 - *Caso d'uso base*: UC80 — Generazione widget tramite AI — @uc80
 - *Attore principale*: Creatore
@@ -3008,7 +3006,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Durante la mappatura semantica della richiesta sul modello dimensionale (@uc80), il layer AI rileva che una o più metriche o dimensioni indicate non sono definite nello schema analitico.
   2. Il sistema annulla la generazione dell'anteprima ed espone in chat un messaggio informativo che chiarisce quali elementi non sono modellati e quali dimensioni/misure alternative sono interrogabili.
 
-== EC30 — Gestione errore o timeout del servizio LLM <ec30>
+== EC31 — Gestione errore o timeout del servizio LLM <ec31>
 
 - *Caso d'uso base*: UC93 — Proposta proattiva di widget pertinenti (Designer) — @uc93
 - *Attore principale*: Creatore
@@ -3023,7 +3021,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema interrompe in sicurezza l'elaborazione AI e impedisce l'applicazione di configurazioni non valide o incoerenti.
   3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare tramite l'editor *drag & drop* (@uc54).
 
-== EC31 — Email già utilizzata in creazione utente <ec31>
+== EC32 — Email già utilizzata in creazione utente <ec32>
 
 - *Caso d'uso base*: UC100 — Creazione nuovo account utente — @uc100
 - *Attore principale*: Amministratore di Sistema
@@ -3038,7 +3036,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema blocca la creazione del nuovo utente.
   3. Il sistema mostra un messaggio di errore che informa che l'indirizzo email è già in uso, consentendo di indicarne uno differente.
 
-== EC32 — Errore o chiave API AI non valida <ec32>
+== EC33 — Errore o chiave API AI non valida <ec33>
 
 - *Casi d'uso base*:
   - UC106 — Configurazione chiavi API per l'Intelligenza Artificiale — @uc106
@@ -3054,7 +3052,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema blocca l'operazione o registra l'esito negativo del test.
   3. Il sistema notifica all'*Amministratore di Sistema* l'errore riscontrato.
 
-== EC33 — Errore di connessione al Gestionale ERP <ec33>
+== EC34 — Errore di connessione al Gestionale ERP <ec34>
 
 - *Caso d'uso base*: UC110 — Test connessione al Gestionale ERP — @uc110
 - *Attore principale*: Amministratore di Sistema
@@ -3067,7 +3065,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Il sistema rileva il fallimento del tentativo di connessione verso l'ERP.
   2. L'Amministratore visualizza il messaggio di errore con la causa diagnostica rilevata.
 
-== EC34 — Visualizzazione log errori ETL <ec34>
+== EC35 — Visualizzazione log errori ETL <ec35>
 
 - *Caso d'uso base*: UC119 — Visualizzazione dettagli singola esecuzione ETL — @uc119
 - *Attore principale*: Amministratore di Sistema

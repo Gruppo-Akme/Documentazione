@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="uc22_uc26_widget_avanzati" name="uc22_uc26_widget_avanzati">
+    <mxGraphModel dx="1110" dy="380" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="viewer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Visualizzatore (Viewer)&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="30" x="150" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=default;strokeWidth=2;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="630" width="600" x="270" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_title" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#E8E8E8;fillColor=none;align=center;verticalAlign=middle;rounded=1;fontStyle=1;strokeWidth=2;roundedPerimeter=1;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="30" width="210" x="465" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc22" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC22 - Visualizzazione widget Indicatore a quadrante (Gauge)" vertex="1">
+          <mxGeometry height="72" width="200" x="305" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc23" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC23 - Visualizzazione widget Tabella standard" vertex="1">
+          <mxGeometry height="72" width="200" x="305" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="uc23_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC23.1 - Ordinamento colonne tabella" vertex="1">
+          <mxGeometry height="60" width="200" x="635" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="uc23_2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC23.2 - Paginazione tabella" vertex="1">
+          <mxGeometry height="60" width="200" x="635" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="uc24" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC24 - Visualizzazione widget Tabella pivot" vertex="1">
+          <mxGeometry height="72" width="200" x="305" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="uc24_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC24.1 - Espansione e compressione livelli pivot" vertex="1">
+          <mxGeometry height="68" width="200" x="635" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="uc25" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC25 - Visualizzazione widget Mappa geografica" vertex="1">
+          <mxGeometry height="72" width="200" x="305" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc25_1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC25.1 - Ispezione area geografica su mappa" vertex="1">
+          <mxGeometry height="68" width="200" x="635" y="452" as="geometry" />
+        </mxCell>
+        <mxCell id="uc26" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC26 - Visualizzazione widget a schermo intero (Focus)" vertex="1">
+          <mxGeometry height="72" width="200" x="305" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc22" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="200" y="375" as="sourcePoint" />
+            <mxPoint x="190" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc23" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="200" y="375" as="sourcePoint" />
+            <mxPoint x="190" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc24" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="200" y="375" as="sourcePoint" />
+            <mxPoint x="190" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc25" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="200" y="375" as="sourcePoint" />
+            <mxPoint x="190" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc26" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="200" y="375" as="sourcePoint" />
+            <mxPoint x="190" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_5" edge="1" parent="1" source="uc23_1" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.3;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="uc23" value="">
+          <mxGeometry relative="1" width="160" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5_label" connectable="0" parent="edge_5" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontStyle=2;html=1;" value="&amp;lt;&amp;lt; extend &amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_6" edge="1" parent="1" source="uc23_2" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.7;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="uc23" value="">
+          <mxGeometry relative="1" width="160" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6_label" connectable="0" parent="edge_6" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontStyle=2;html=1;" value="&amp;lt;&amp;lt; extend &amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_7" edge="1" parent="1" source="uc24_1" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="uc24" value="">
+          <mxGeometry relative="1" width="160" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7_label" connectable="0" parent="edge_7" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontStyle=2;html=1;" value="&amp;lt;&amp;lt; extend &amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_8" edge="1" parent="1" source="uc25_1" style="endArrow=open;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="uc25" value="">
+          <mxGeometry relative="1" width="160" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8_label" connectable="0" parent="edge_8" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontStyle=2;html=1;" value="&amp;lt;&amp;lt; extend &amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.05" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

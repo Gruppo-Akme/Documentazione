@@ -741,9 +741,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC22 — Visualizzazione widget Indicatore a quadrante (Gauge) <uc22>
 
 #figure(
-  image("/src/shared/diagrammi/uc22_uc27_widget_avanzati.svg", width: 90%),
-  caption: [UC22, UC23, UC23.1, UC23.2, UC24, UC24.1, UC25, UC25.1, UC26, UC27 — Visualizzazione widget avanzati e modalità focus],
-) <fig:uc22_uc27_widget_avanzati>
+  image("/src/shared/diagrammi/uc22_uc26_widget_avanzati.svg", width: 90%),
+  caption: [UC22, UC23, UC23.1, UC23.2, UC24, UC24.1, UC25, UC25.1, UC26 — Visualizzazione widget avanzati e modalità focus],
+) <fig:uc22_uc26_widget_avanzati>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:

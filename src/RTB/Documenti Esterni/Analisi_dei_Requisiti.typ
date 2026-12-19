@@ -856,24 +856,24 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC27 — Applicazione filtri trasversali alla dashboard <uc27>
 
 #figure(
-  image("/src/shared/diagrammi/uc39_41_filtri_intervallo.svg", width: 95%),
-  caption: [UC27, UC28 — Applicazione di filtri trasversali alla dashboard],
-) <fig:uc28_uc29_filtri>
+  image("/src/shared/diagrammi/uc27_uc30_filtri.svg", width: 90%),
+  caption: [UC27, UC28, UC29, UC30 — Applicazione di filtri trasversali alla dashboard],
+) <fig:uc27_uc30_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc16).
 - *Post-condizioni*:
   - Tutti i widget compatibili della dashboard vengono aggiornati dinamicamente
-    in base ai criteri di filtro selezionati; eventuali widget non compatibili vengono gestiti secondo quanto previsto in @uc32.
+    in base ai criteri di filtro selezionati; eventuali widget non compatibili vengono gestiti secondo quanto previsto in @uc30.
 - *Scenario principale*:
   1. L'Utente interagisce con la barra dei filtri globali della dashboard, che espone esclusivamente i criteri ricavati dinamicamente dai metadati dei dati disponibili nella dashboard.
   2. L'Utente imposta uno o più criteri di filtraggio (es. temporale @uc28 o dimensionale @uc30).
   3. Il sistema propaga i filtri in modo selettivo ai soli widget compatibili e ne aggiorna le visualizzazioni.
 - *Estensioni*:
   - @uc28 — Filtro trasversale per intervallo o granularità temporale
-  - @uc30 — Filtro trasversale dinamico su dimensione o attributo disponibile
-  - @uc31 — Adattamento dei widget a filtri non compatibili con i propri dati
+  - @uc29 — Filtro trasversale dinamico su dimensione o attributo disponibile
+  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
 
 ==== UC28 — Filtro trasversale per intervallo o granularità temporale <uc28>
 
@@ -895,40 +895,21 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC29 — Filtro trasversale dinamico su dimensione o attributo disponibile <uc29>
 
-#figure(
-  image("/src/shared/diagrammi/uc42_44_filtri_dimensionali.svg", width: 95%),
-  caption: [UC29, UC30, UC31, UC35 — Filtri trasversali dimensionali e contestuali],
-) <fig:uc30_32_filtri_dimensionali>
-
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc16).
   - La barra dei filtri globali espone le dimensioni e gli attributi rilevati automaticamente dai metadati dei widget della dashboard (es. *Canale*, *Mercato*, *Categoria articolo*, *Area*).
 - *Post-condizioni*:
-  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi ai valori selezionati per la dimensione filtrata; eventuali widget non compatibili vengono gestiti secondo @uc31.
+  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi ai valori selezionati per la dimensione filtrata; eventuali widget non compatibili vengono gestiti secondo @uc30.
 - *Scenario principale*:
   1. L'Utente seleziona nella barra dei filtri globali una dimensione o un attributo disponibile tra quelli ricavati dinamicamente dai metadati della dashboard.
   2. L'Utente sceglie uno o più valori disponibili per tale dimensione (inclusi eventuali valori non classificati come *N/D*).
   3. Il sistema propaga il criterio in modo selettivo ai widget che includono la dimensione nei propri dati e aggiorna le relative visualizzazioni.
 - *Estensioni*:
-  - @uc31 — Adattamento dei widget a filtri non compatibili con i propri dati
+  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
   - @uc35 — Nessun dato disponibile per i filtri selezionati
 
-==== UC30 — Filtro contestuale locale su singolo widget <uc30>
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget dotato di controlli di filtro locale, soglie sui valori o selettore dinamico di dimensione/misura esposta dal widget stesso.
-- *Post-condizioni*:
-  - Il singolo widget selezionato aggiorna la propria visualizzazione in base ai criteri o alla dimensione locale impostata, lasciando inalterati tutti gli altri widget della dashboard.
-- *Scenario principale*:
-  1. L'Utente individua su uno specifico widget i controlli locali disponibili (es. selettore dinamico di dimensione, filtro su attributi propri del widget o soglie sulle metriche).
-  2. L'Utente imposta i criteri o seleziona la dimensione/valori di interesse direttamente sul widget.
-  3. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato e ne aggiorna la visualizzazione senza impattare il resto della dashboard.
-- *Estensioni*:
-  - @uc35 — Nessun dato disponibile per i filtri selezionati
-
-==== UC31 — Adattamento dei widget a filtri non compatibili con i propri dati <uc31>
+==== UC30 — Adattamento dei widget a filtri non compatibili con i propri dati <uc30>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -942,12 +923,32 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Per i widget che espongono la dimensione, il sistema applica il filtro e aggiorna i dati visualizzati.
   3. Per i widget privi della dimensione filtrata, il sistema mantiene la visualizzazione corrente e mostra un'indicazione visiva che segnala che il filtro trasversale non è applicabile a quel widget.
 
+
+==== UC31 — Filtro contestuale locale su singolo widget <uc31>
+
+#figure(
+  image("/src/shared/diagrammi/uc31_uc35_filtro_singolo.svg", width: 90%),
+  caption: [UC31, UC35 — Filtro su singolo widget],
+) <fig:uc31_35_filtro_singolo>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget dotato di controlli di filtro locale, soglie sui valori o selettore dinamico di dimensione/misura esposta dal widget stesso.
+- *Post-condizioni*:
+  - Il singolo widget selezionato aggiorna la propria visualizzazione in base ai criteri o alla dimensione locale impostata, lasciando inalterati tutti gli altri widget della dashboard.
+- *Scenario principale*:
+  1. L'Utente individua su uno specifico widget i controlli locali disponibili (es. selettore dinamico di dimensione, filtro su attributi propri del widget o soglie sulle metriche).
+  2. L'Utente imposta i criteri o seleziona la dimensione/valori di interesse direttamente sul widget.
+  3. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato e ne aggiorna la visualizzazione senza impattare il resto della dashboard.
+- *Estensioni*:
+  - @uc35 — Nessun dato disponibile per i filtri selezionati
+
 ==== UC32 — Combinazione multipla di filtri trasversali <uc32>
 
 #figure(
-  image("/src/shared/diagrammi/uc45_47_gestione_filtri.svg", width: 95%),
+  image("/src/shared/diagrammi/uc32_uc35_gestione_filtri.svg", width: 90%),
   caption: [UC32, UC33, UC34, UC35 — Combinazione e gestione filtri attivi],
-) <fig:uc33_36_gestione_filtri>
+) <fig:uc32_35_gestione_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -961,7 +962,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenari di errore*:
   - @ec12 — Intervallo temporale non valido
 - *Estensioni*:
-  - @uc31 — Adattamento dei widget a filtri non compatibili con i propri dati
+  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
   - @uc35 — Nessun dato disponibile per i filtri selezionati
 
 ==== UC33 — Rimozione singolo filtro trasversale <uc33>
@@ -1005,9 +1006,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC36 — Esplorazione dei dati tramite drill-down <uc36>
 
 #figure(
-  image("/src/shared/diagrammi/uc49_50_drill_down_up.svg", width: 95%),
+  image("/src/shared/diagrammi/uc36_uc37_drill_down_up.svg", width: 90%),
   caption: [UC36, UC37 — Esplorazione dati tramite drill-down e drill-up],
-) <fig:uc37_38_drill_down_up>
+) <fig:uc36_uc37_drill_down_up>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1034,9 +1035,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC38 — Esportazione dashboard in PDF <uc38>
 
 #figure(
-  image("/src/shared/diagrammi/uc51_54_esportazione.svg", width: 95%),
-  caption: [UC38, UC39, UC40— Esportazione contenuti e dati],
-) <fig:uc39_41_esportazione>
+  image("/src/shared/diagrammi/uc38_UC40_esportazione.svg", width: 90%),
+  caption: [UC38, UC39, UC40 — Esportazione contenuti e dati],
+) <fig:uc38_40_esportazione>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1081,9 +1082,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC41 — Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse <uc41>
 #figure(
-  image("/src/shared/diagrammi/uc55_56_stato_dashboard.svg", width: 95%),
+  image("/src/shared/diagrammi/uc41_uc42_stato_dashboard.svg", width: 90%),
   caption: [UC41, UC42 — Stato dati del Data Warehouse e stato vuoto widget],
-) <fig:uc42_43_stato_dashboard>
+) <fig:uc41_uc42_stato_dashboard>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1107,9 +1108,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC43 — Salvataggio combinazione filtri preferita <uc43>
 #figure(
-  image("/src/shared/diagrammi/uc57_58_filtri_salvati.svg", width: 95%),
-  caption: [UC43, UC44, UC31, UC35 — Salvataggio e applicazione filtri preferiti],
-) <fig:uc44_45_filtri_salvati>
+  image("/src/shared/diagrammi/uc43_uc44_filtri_salvati.svg", width: 90%),
+  caption: [UC43, UC44, UC30, UC35 — Salvataggio e applicazione filtri preferiti],
+) <fig:uc43_44_filtri_salvati>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1132,14 +1133,14 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente seleziona con un clic la combinazione salvata desiderata.
   3. Il sistema verifica la disponibilità nei metadati di ciascuna dimensione salvata, applica i criteri compatibili aggiornando i relativi widget e segnala all'Utente eventuali filtri non più applicabili.
 - *Estensioni*:
-  - @uc31 — Adattamento dei widget a filtri non compatibili con i propri dati
+  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
   - @uc35 — Nessun dato disponibile per i filtri selezionati
 
 ==== UC45 — Consultazione insight automatici sulla dashboard <uc45>
 #figure(
-  image("/src/shared/diagrammi/uc59_60_assistente_ai.svg", width: 95%),
+  image("/src/shared/diagrammi/uc45_uc46_assistente_ai.svg", width: 90%),
   caption: [UC45, UC46 — Assistente AI in modalità consultazione],
-) <fig:uc46_47_assistente_ai>
+) <fig:uc45_uc46_assistente_ai>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1167,9 +1168,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC47 — Pianificazione invio automatico reportistica <uc47>
 #figure(
-  image("/src/shared/diagrammi/uc100-pianificazione-invio-reportistica.svg", width: 92%),
+  image("/src/shared/diagrammi/uc47_pianificazione_invio_reportistica.svg", width: 90%),
   caption: [UC47, UC47.1 — Pianificazione invio automatico reportistica],
-) <fig:uc48_pianificazione_invio_reportistica>
+) <fig:uc47_pianificazione_invio_reportistica>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1204,9 +1205,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC48 — Creazione di una nuova dashboard self-service <uc48>
 #figure(
-  image("/src/shared/diagrammi/uc61_creazione_dashboard.svg", width: 60%),
+  image("/src/shared/diagrammi/uc48_creazione_dashboard.svg", width: 60%),
   caption: [UC48 — Creazione di una nuova dashboard self-service],
-) <fig:uc49_creazione_dashboard>
+) <fig:uc48_creazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1225,9 +1226,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC49 — Passaggio alla modalità costruzione/modifica (Edit) <uc49>
 #figure(
-  image("/src/shared/diagrammi/uc62_passaggio_modalita_costruzione_modifica.svg", width: 60%),
+  image("/src/shared/diagrammi/uc49_passaggio_modalita_costruzione_modifica.svg", width: 60%),
   caption: [UC49 — Passaggio alla modalità costruzione/modifica (Edit)],
-) <fig:uc50_passaggio_modalita_costruzione_modifica>
+) <fig:uc49_passaggio_modalita_costruzione_modifica>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1245,9 +1246,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC50 — Rinomina dashboard <uc50>
 #figure(
-  image("/src/shared/diagrammi/uc63_rinomina_dashboard.svg", width: 60%),
+  image("/src/shared/diagrammi/uc50_rinomina_dashboard.svg", width: 60%),
   caption: [UC50 — Rinomina dashboard],
-) <fig:uc51_rinomina_dashboard>
+) <fig:uc50_rinomina_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1266,9 +1267,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC51 — Duplicazione dashboard esistente <uc51>
 #figure(
-  image("/src/shared/diagrammi/uc64_duplicazione_dashboard.svg", width: 94%),
+  image("/src/shared/diagrammi/uc51_duplicazione_dashboard.svg", width: 90%),
   caption: [UC51, UC51.1 — Duplicazione dashboard esistente],
-) <fig:uc52_duplicazione_dashboard>
+) <fig:uc51_duplicazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1297,9 +1298,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC52 — Eliminazione dashboard <uc52>
 #figure(
-  image("/src/shared/diagrammi/uc65_eliminazione_dashboard.svg", width: 94%),
+  image("/src/shared/diagrammi/uc52_eliminazione_dashboard.svg", width: 90%),
   caption: [UC52, UC52.1, UC52.1.1 — Eliminazione dashboard],
-) <fig:uc53_eliminazione_dashboard>
+) <fig:uc52_eliminazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1343,9 +1344,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC53 — Composizione e personalizzazione widget tramite drag & drop <uc53>
 #figure(
-  image("/src/shared/diagrammi/uc66_composizione_personalizzazione_widget_drag&drop.svg", width: 94%),
+  image("/src/shared/diagrammi/uc53_uc66_composizione_personalizzazione_widget_drag_drop.svg", width: 90%),
   caption: [UC53, UC54, UC56, UC57, UC60, UC61, UC62, UC63, UC64, UC65, UC66 — Composizione e personalizzazione widget tramite drag & drop],
-) <fig:uc54_67_composizione_personalizzazione_widget_drag_drop>
+) <fig:uc53_uc66_composizione_personalizzazione_widget_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:

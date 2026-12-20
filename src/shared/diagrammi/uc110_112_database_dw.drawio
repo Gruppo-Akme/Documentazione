@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="uc110_112_database_dw" name="uc110_112_database_dw">
+    <mxGraphModel dx="1223" dy="420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="750" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="amministratore" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Amministratore di Sistema&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="30" x="150" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=default;strokeWidth=2;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="380" width="360" x="270" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_title" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#E8E8E8;fillColor=none;align=center;verticalAlign=middle;rounded=1;fontStyle=1;strokeWidth=2;roundedPerimeter=1;" value="Piattaforma SmartDashboard" vertex="1">
+          <mxGeometry height="30" width="210" x="345" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc110" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC110 - Configurazione database relazionale di servizio (Raw Data Store)" vertex="1">
+          <mxGeometry height="74" width="240" x="330" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="uc111" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC111 - Selezione e configurazione motore analitico (Multi-Database)" vertex="1">
+          <mxGeometry height="74" width="240" x="330" y="213" as="geometry" />
+        </mxCell>
+        <mxCell id="uc112" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=1;fontSize=11;fillColor=#E8E8E8;fontColor=#000000;strokeColor=#000000;" value="UC112 - Test connessione al Data Warehouse" vertex="1">
+          <mxGeometry height="74" width="240" x="330" y="311" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc110" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="250" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc111" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="250" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc112" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="250" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1375,9 +1375,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC54 — Consultazione libreria dei widget <uc54>
 #figure(
-  image("/src/shared/diagrammi/uc67_consultazione_libreria_widget.svg", width: 94%),
+  image("/src/shared/diagrammi/uc54_uc55_consultazione_libreria_widget.svg", width: 90%),
   caption: [UC54, UC55 — Consultazione e filtraggio della libreria dei widget],
-) <fig:uc55_56_consultazione_libreria_widget>
+) <fig:uc54_uc55_consultazione_libreria_widget>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1405,9 +1405,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC56 — Aggiunta widget tramite drag & drop sul canvas <uc56>
 #figure(
-  image("/src/shared/diagrammi/uc69_aggiunta_widget_tramite_drag&drop.svg", width: 94%),
+  image("/src/shared/diagrammi/uc56_uc59_aggiunta_widget_tramite_drag_drop.svg", width: 90%),
   caption: [UC56, UC59 — Aggiunta widget tramite drag & drop sul canvas],
-) <fig:uc57_60_aggiunta_widget_tramite_drag_drop>
+) <fig:uc56_uc59_aggiunta_widget_tramite_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1427,9 +1427,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC57 — Riposizionamento widget sulla griglia <uc57>
 #figure(
-  image("/src/shared/diagrammi/uc70_riposizionamento_widget_sulla_griglia.svg", width: 94%),
+  image("/src/shared/diagrammi/uc57_uc59_riposizionamento_widget_sulla_griglia_reattiva.svg", width: 90%),
   caption: [UC57, UC59 — Riposizionamento widget sulla griglia],
-) <fig:uc58_60_riposizionamento_widget_sulla_griglia_reattiva>
+) <fig:uc57_uc59_riposizionamento_widget_sulla_griglia_reattiva>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1449,9 +1449,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC58 — Ridimensionamento widget sulla griglia <uc58>
 #figure(
-  image("/src/shared/diagrammi/uc71_ridimensionamento_widget.svg", width: 94%),
+  image("/src/shared/diagrammi/uc58_uc59_ridimensionamento_widget.svg", width: 90%),
   caption: [UC58, UC59 — Ridimensionamento widget sulla griglia],
-) <fig:uc59_60_ridimensionamento_widget>
+) <fig:uc58_uc59_ridimensionamento_widget>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1482,9 +1482,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC60 — Selezione tabella/cubo dati dal catalogo metadati <uc60>
 #figure(
-  image("/src/shared/diagrammi/uc73_selezione_tabella_cubo_dati_da_metadati.svg", width: 94%),
+  image("/src/shared/diagrammi/uc60_selezione_tabella_cubo_dati_da_metadati.svg", width: 90%),
   caption: [UC60, UC60.1 — Selezione tabella/cubo dati dal catalogo metadati],
-) <fig:uc61_selezione_tabella_cubo_dati_da_metadati>
+) <fig:uc60_selezione_tabella_cubo_dati_da_metadati>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1497,11 +1497,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'utente seleziona la sorgente da associare al widget.
   4. Il sistema associa la sorgente al widget e rende disponibili le sue metriche e dimensioni.
 - *Scenari alternativi*:
-  - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc61_1).
+  - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc60_1).
 - *Estensioni*:
-  - @uc61_1 — Cambio di sorgente dati con configurazione già presente
+  - @uc60_1 — Cambio di sorgente dati con configurazione già presente
 
-===== UC60.1 — Cambio di sorgente dati con configurazione già presente <uc61_1>
+===== UC60.1 — Cambio di sorgente dati con configurazione già presente <uc60_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - L'utente sta selezionando la sorgente dati di un widget (@uc60) e il widget ha già una sorgente associata.
@@ -1592,9 +1592,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC67 — Configurazione righe, colonne e valori per tabella pivot <uc67>
 #figure(
-  image("/src/shared/diagrammi/uc80-configurazione-tabella-pivot.svg", width: 94%),
+  image("/src/shared/diagrammi/uc67_configurazione_tabella_pivot.svg", width: 90%),
   caption: [UC67, UC67.1, UC67.2, UC67.3 — Configurazione righe, colonne e valori per tabella pivot],
-) <fig:uc67-configurazione-tabella-pivot>
+) <fig:uc67_configurazione_tabella_pivot>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1603,18 +1603,18 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   - La tabella pivot mostra la matrice multidimensionale con le dimensioni assegnate agli assi di riga/colonna e le misure aggregate nelle celle.
 - *Scenario principale*:
   1. L'Utente apre la sezione di configurazione strutturale del widget *Tabella pivot*.
-  2. L'Utente associa una o più dimensioni analitiche all'asse delle *Righe* (@uc68_1).
-  3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc68_2).
-  4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc68_3).
+  2. L'Utente associa una o più dimensioni analitiche all'asse delle *Righe* (@uc67_1).
+  3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc67_2).
+  4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc67_3).
   5. Il sistema calcola le aggregazioni incrociate e i totali parziali/generali, aggiornando l'anteprima della tabella pivot.
 - *Scenari di errore*:
   - @ec26 — Configurazione tabella pivot incompleta
 - *Inclusioni*:
-  - @uc68_1
-  - @uc68_2
-  - @uc68_3
+  - @uc67_1
+  - @uc67_2
+  - @uc67_3
 
-===== UC67.1 — Associazione dimensioni alle righe <uc68_1>
+===== UC67.1 — Associazione dimensioni alle righe <uc67_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - L'Utente sta configurando una *Tabella pivot* (@uc67).
@@ -1623,7 +1623,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. area geografica, linea di prodotto) e le assegna all'area *Righe*.
 
-===== UC67.2 — Associazione dimensioni alle colonne <uc68_2>
+===== UC67.2 — Associazione dimensioni alle colonne <uc67_2>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - L'Utente sta configurando una *Tabella pivot* (@uc67).
@@ -1632,7 +1632,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. anno, trimestre) e le assegna all'area *Colonne*.
 
-===== UC67.3 — Configurazione metriche e aggregazioni nelle celle <uc68_3>
+===== UC67.3 — Configurazione metriche e aggregazioni nelle celle <uc67_3>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - L'Utente sta configurando una *Tabella pivot* (@uc67).
@@ -1643,9 +1643,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC68 — Configurazione livello geografico per mappa <uc68>
 #figure(
-  image("/src/shared/diagrammi/uc81-configurazione-livello-geografico-mappa.svg", width: 60%),
+  image("/src/shared/diagrammi/uc68_configurazione_livello_geografico_mappa.svg", width: 60%),
   caption: [UC68 — Configurazione livello geografico per mappa],
-) <fig:uc68-configurazione-livello-geografico-mappa>
+) <fig:uc68_configurazione_livello_geografico_mappa>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1662,9 +1662,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC69 — Duplicazione widget sul canvas <uc69>
 #figure(
-  image("/src/shared/diagrammi/uc82_uc84_gestione_canvas.svg", width: 88%),
+  image("/src/shared/diagrammi/uc69_uc71_gestione_canvas.svg", width: 90%),
   caption: [UC69, UC70, UC71, UC59 — Gestione widget e anteprima dashboard sul canvas],
-) <fig:uc70_uc72_gestione_canvas>
+) <fig:uc69_uc71_gestione_canvas>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1706,9 +1706,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC72 — Salvataggio configurazione dashboard lato server <uc72>
 #figure(
-  image("/src/shared/diagrammi/uc85-salvataggio.dashboard-server.svg", width: 60%),
+  image("/src/shared/diagrammi/uc72_salvataggio_configurazione_dashboard.svg", width: 60%),
   caption: [UC72 — Salvataggio configurazione dashboard lato server],
-) <fig:uc73_salvataggio_configurazione_dashboard>
+) <fig:uc72_salvataggio_configurazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1725,9 +1725,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC73 — Annullamento modifiche non salvate <uc73>
 #figure(
-  image("/src/shared/diagrammi/uc86-annullamento-modifiche-non-salvate.svg", width: 95%),
+  image("/src/shared/diagrammi/uc73_annullamento_modifiche_non_salvate.svg", width: 90%),
   caption: [UC73, UC73.1, UC73.1.1 — Annullamento modifiche non salvate],
-) <fig:uc74_annullamento_modifiche_non_salvate>
+) <fig:uc73_annullamento_modifiche_non_salvate>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1769,9 +1769,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC74 — Avviso di uscita con modifiche non salvate <uc74>
 #figure(
-  image("/src/shared/diagrammi/uc87-avviso-uscita-modifiche-non-salvate.svg", width: 95%),
+  image("/src/shared/diagrammi/uc74_avviso_uscita_modifiche_non_salvate.svg", width: 90%),
   caption: [UC74, UC74.1, UC74.2 — Avviso di uscita con modifiche non salvate],
-) <fig:uc75_avviso_uscita_modifiche_non_salvate>
+) <fig:uc74_avviso_uscita_modifiche_non_salvate>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1809,9 +1809,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC75 — Apertura pannello conversazionale dell'Assistente AI <uc75>
 #figure(
-  image("/src/shared/diagrammi/uc88-91-interazioni-pannello-ai.svg", width: 92%),
+  image("/src/shared/diagrammi/uc75_uc78_gestione_pannello_ai.svg", width: 90%),
   caption: [UC75, UC76, UC77, UC78, UC59 — Gestione pannello conversazionale dell'Assistente AI],
-) <fig:uc76_79_gestione_pannello_ai>
+) <fig:uc75_uc78_gestione_pannello_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -1865,9 +1865,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC79 — Generazione widget tramite AI <uc79>
 #figure(
-  image("/src/shared/diagrammi/uc92-96-102-generazione-widget-ai.svg", width: 95%),
+  image("/src/shared/diagrammi/uc79_uc83_generazione_widget_ai.svg", width: 90%),
   caption: [UC79, UC80, UC81, UC82, UC83, UC59 — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
-) <fig:uc80_84_generazione_widget_ai>
+) <fig:uc79_uc83_generazione_widget_ai>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1940,9 +1940,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC84 — Invio prompt in linguaggio naturale <uc84>
 #figure(
-  image("/src/shared/diagrammi/uc97-101-prompt-e-chiarimenti-ai.svg", width: 95%),
+  image("/src/shared/diagrammi/uc84_uc87_prompt_e_chiarimenti_ai.svg", width: 90%),
   caption: [UC84, UC85, UC86, UC87 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
-) <fig:uc85_88_prompt_e_chiarimenti_ai>
+) <fig:uc84_uc87_prompt_e_chiarimenti_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -1999,10 +1999,31 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. L'Utente seleziona una delle opzioni suggerite oppure inserisce una risposta testuale con i parametri mancanti (es. periodo temporale, metrica o dimensione di raggruppamento).
   3. Il sistema trasmette il chiarimento al layer AI, che risolve l'ambiguità e riprende l'esecuzione del flusso richiesto.
 
-==== UC88 — Rilevamento automatico anomalie e scostamenti (Insight) <uc88>
+==== UC88 — Aggiornamento insight automatici al cambio dei filtri <uc88>
+#figure(
+  image("/src/shared/diagrammi/uc88_uc90_insight_ai.svg", width: 90%),
+  caption: [UC88, UC89, UC90 — Generazione e aggiornamento automatico degli insight AI],
+) <fig:uc88_uc90_insight_ai>
+
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc45 o @uc90).
+  - L'Utente sta consultando o modificando una dashboard (@uc16, @uc48 o @uc49) con dati disponibili e riquadro degli insight automatici attivo (@uc45).
+  - Il layer AI e i metadati di copertura temporale (@uc41) sono disponibili per la dashboard corrente.
+- *Post-condizioni*:
+  - Gli insight automatici visualizzati nella dashboard risultano riallineati al perimetro filtrato e includono i rilevamenti aggiornati di anomalie/scostamenti (@uc89) e tendenze/stagionalità (@uc90).
+- *Scenario principale*:
+  1. L'Utente applica, modifica o rimuove uno o più filtri sulla dashboard (filtri trasversali @uc27, temporali @uc28, dimensionali @uc29, combinazioni multiple @uc32 o reset @uc34).
+  2. Il sistema rileva l'aggiornamento dei dati visualizzati sui widget compatibili e invoca il layer AI per ricalcolare gli insight sul nuovo set di dati.
+  3. Il sistema esegue il rilevamento automatico di anomalie e scostamenti (@uc89) e di tendenze e stagionalità (@uc90), verificando la coerenza rispetto alla copertura temporale.
+  4. Il sistema aggiorna il riquadro degli insight automatici con i nuovi testi contestualizzati.
+- *Inclusioni*:
+  - @uc89 — Rilevamento automatico anomalie e scostamenti (Insight)
+  - @uc90 — Rilevamento automatico tendenze e stagionalità (Insight)
+
+==== UC89 — Rilevamento automatico anomalie e scostamenti (Insight) <uc89>
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc45 o @uc88).
   - I dati analitici e i metadati di copertura temporale dei periodi sono accessibili al layer AI.
 - *Post-condizioni*:
   - Il sistema ha individuato le eventuali anomalie e gli scostamenti significativi nei dati correnti (es. cali di margine, picchi nei tempi di consegna o scostamenti rispetto ai periodi di confronto), tenendo conto dei periodi parziali, rendendoli disponibili per la visualizzazione.
@@ -2011,10 +2032,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema verifica i metadati di copertura temporale per evitare falsi allarmi su periodi parziali o incompleti.
   3. Il sistema identifica anomalie o scostamenti rilevanti e genera i relativi riassunti narrativi verificati per coerenza.
 
-==== UC89 — Rilevamento automatico tendenze e stagionalità (Insight) <uc89>
+==== UC90 — Rilevamento automatico tendenze e stagionalità (Insight) <uc90>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc45 o @uc90).
+  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc45 o @uc88).
   - I dati esaminati presentano una copertura temporale e una granularità idonee all'analisi evolutiva.
 - *Post-condizioni*:
   - Il sistema ha estratto le principali tendenze evolutive e i pattern stagionali nei dati correnti (es. andamenti di vendita o ciclicità per periodo/linea), rendendoli disponibili per il riquadro degli insight.
@@ -2023,62 +2044,41 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema tiene conto della copertura temporale effettiva dei periodi per non distorcere l'interpretazione di trend e ricorrenze stagionali.
   3. Il sistema sintetizza tendenze e stagionalità significative in brevi riassunti narrativi coerenti con i dati.
 
-==== UC90 — Aggiornamento insight automatici al cambio dei filtri <uc90>
+==== UC91 — Proposta proattiva di widget pertinenti (Designer) <uc91>
 #figure(
-  image("/src/shared/diagrammi/uc103_105_insight_ai.svg", width: 95%),
-  caption: [UC88, UC89, UC90 — Generazione e aggiornamento automatico degli insight AI],
-) <fig:uc89_91_insight_ai>
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente sta consultando o modificando una dashboard (@uc16, @uc48 o @uc49) con dati disponibili e riquadro degli insight automatici attivo (@uc45).
-  - Il layer AI e i metadati di copertura temporale (@uc41) sono disponibili per la dashboard corrente.
-- *Post-condizioni*:
-  - Gli insight automatici visualizzati nella dashboard risultano riallineati al perimetro filtrato e includono i rilevamenti aggiornati di anomalie/scostamenti (@uc88) e tendenze/stagionalità (@uc89).
-- *Scenario principale*:
-  1. L'Utente applica, modifica o rimuove uno o più filtri sulla dashboard (filtri trasversali @uc27, temporali @uc28, dimensionali @uc29, combinazioni multiple @uc32 o reset @uc34).
-  2. Il sistema rileva l'aggiornamento dei dati visualizzati sui widget compatibili e invoca il layer AI per ricalcolare gli insight sul nuovo set di dati.
-  3. Il sistema esegue il rilevamento automatico di anomalie e scostamenti (@uc88) e di tendenze e stagionalità (@uc89), verificando la coerenza rispetto alla copertura temporale.
-  4. Il sistema aggiorna il riquadro degli insight automatici con i nuovi testi contestualizzati.
-- *Inclusioni*:
-  - @uc88 — Rilevamento automatico anomalie e scostamenti (Insight)
-  - @uc89 — Rilevamento automatico tendenze e stagionalità (Insight)
-
-==== UC91 — Analisi contesto dashboard da parte dell'Assistente Designer <uc91>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - Il *Creatore* sta componendo o modificando una dashboard (@uc48 o @uc49) e ha attivato il supporto dell'Assistente AI (@uc75).
-  - I metadati del catalogo del Data Warehouse (tabelle dei fatti e dimensioni come vendite, margini, ordini, spedizioni, magazzino, prodotti, clienti e copertura temporale @uc41) sono accessibili al layer AI.
-- *Post-condizioni*:
-  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc92).
-- *Scenario principale*:
-  1. Il sistema legge la configurazione della dashboard corrente, includendo i widget già posizionati sul canvas e i relativi campi/filtri attivi.
-  2. L'Assistente Designer incrocia tali informazioni con i metadati delle sorgenti disponibili nel Data Warehouse e con la copertura temporale dei dati.
-  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc92).
-
-==== UC92 — Proposta proattiva di widget pertinenti (Designer) <uc92>
-#figure(
-  image("/src/shared/diagrammi/uc106_110_assistente_designer.svg", width: 95%),
+  image("/src/shared/diagrammi/uc91_uc94_assistente_designer.svg", width: 90%),
   caption: [UC91, UC92, UC93, UC94 — Assistente Designer proattivo],
-) <fig:uc92_95_assistente_designer>
+) <fig:uc91_uc94_assistente_designer>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - Il *Creatore* è in modalità di costruzione o modifica di una dashboard (@uc48 o @uc49) con il pannello dell'Assistente AI attivo (@uc75).
-  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc91) e il servizio LLM è operativo.
+  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc92) e il servizio LLM è operativo.
 - *Post-condizioni*:
   - All'interno del pannello di chat viene mostrato un suggerimento contestuale con la proposta di uno o più widget pertinenti (es. margine per linea di prodotto, monitoraggio ordini in calo, tempi di consegna o stato magazzino), in attesa di conferma (@uc93) o rifiuto (@uc94) da parte del *Creatore*.
 - *Scenario principale*:
-  1. A seguito dell'analisi del contesto della dashboard (@uc91), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
+  1. A seguito dell'analisi del contesto della dashboard (@uc92), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
   2. Il sistema presenta nel pannello conversazionale una proposta chiara che spiega il valore del widget suggerito rispetto ai contenuti già presenti.
   3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc93) oppure declinarla (@uc94).
 - *Scenari di errore*:
   - @ec31 — Gestione errore o timeout del servizio LLM
 - *Inclusioni*:
-  - @uc91 — Analisi contesto dashboard da parte dell'Assistente Designer
+  - @uc92 — Analisi contesto dashboard da parte dell'Assistente Designer
 - *Estensioni*:
   - @uc93 — Accettazione suggerimento dell'Assistente Designer
   - @uc94 — Rifiuto suggerimento dell'Assistente Designer
+
+==== UC92 — Analisi contesto dashboard da parte dell'Assistente Designer <uc92>
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il *Creatore* sta componendo o modificando una dashboard (@uc48 o @uc49) e ha attivato il supporto dell'Assistente AI (@uc75).
+  - I metadati del catalogo del Data Warehouse (tabelle dei fatti e dimensioni come vendite, margini, ordini, spedizioni, magazzino, prodotti, clienti e copertura temporale @uc41) sono accessibili al layer AI.
+- *Post-condizioni*:
+  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc91).
+- *Scenario principale*:
+  1. Il sistema legge la configurazione della dashboard corrente, includendo i widget già posizionati sul canvas e i relativi campi/filtri attivi.
+  2. L'Assistente Designer incrocia tali informazioni con i metadati delle sorgenti disponibili nel Data Warehouse e con la copertura temporale dei dati.
+  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc91).
 
 ==== UC93 — Accettazione suggerimento dell'Assistente Designer <uc93>
 - *Attore principale*: Creatore
@@ -2111,9 +2111,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC95 — Visualizzazione dashboard amministrativa <uc95>
 #figure(
-  image("/src/shared/diagrammi/uc111_114_dashboard_lista_utenti.svg", width: 95%),
+  image("/src/shared/diagrammi/uc95_uc98_dashboard_lista_utenti.svg", width: 90%),
   caption: [UC95, UC96, UC97, UC98 — Dashboard amministrativa e gestione lista utenti],
-) <fig:uc96_99_dashboard_lista_utenti>
+) <fig:uc95_uc98_dashboard_lista_utenti>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2143,16 +2143,16 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc96) ed è presente almeno un account registrato.
 - *Post-condizioni*:
-  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc98_1), ruolo assegnato (@uc98_2) e stato dell'account (@uc98_3).
+  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc97_1), ruolo assegnato (@uc97_2) e stato dell'account (@uc97_3).
 - *Scenario principale*:
   1. Il sistema renderizza ciascuna riga o scheda dell'elenco utenti a partire dai dati restituiti dal backend.
-  2. Il sistema espone l'indirizzo email dell'utente (@uc98_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc98_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc98_3).
+  2. Il sistema espone l'indirizzo email dell'utente (@uc97_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc97_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc97_3).
 - *Inclusioni*:
-  - @uc98_1 — Visualizzazione email utente
-  - @uc98_2 — Visualizzazione ruolo utente
-  - @uc98_3 — Visualizzazione stato account
+  - @uc97_1 — Visualizzazione email utente
+  - @uc97_2 — Visualizzazione ruolo utente
+  - @uc97_3 — Visualizzazione stato account
 
-===== UC97.1 — Visualizzazione email utente <uc98_1>
+===== UC97.1 — Visualizzazione email utente <uc97_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc97).
@@ -2162,7 +2162,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. Il sistema legge l'indirizzo email dell'account dal record utente.
   2. Il sistema mostra l'indirizzo email nel dettaglio sintetico dell'utente in elenco.
 
-===== UC97.2 — Visualizzazione ruolo utente <uc98_2>
+===== UC97.2 — Visualizzazione ruolo utente <uc97_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc97).
@@ -2172,7 +2172,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. Il sistema legge il ruolo assegnato all'account dell'utente.
   2. Il sistema mostra il ruolo corrispondente (*Visualizzatore*, *Creatore* o *Amministratore*) nel dettaglio dell'utente in elenco.
 
-===== UC97.3 — Visualizzazione stato account <uc98_3>
+===== UC97.3 — Visualizzazione stato account <uc97_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc97).
@@ -2195,9 +2195,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC99 — Creazione nuovo account utente <uc99>
 #figure(
-  image("/src/shared/diagrammi/uc115_117_creazione_ruoli_utente.svg", width: 95%),
+  image("/src/shared/diagrammi/uc99_uc100_creazione_ruoli_utente.svg", width: 90%),
   caption: [UC99, UC99.1, UC99.2, UC100 — Creazione account e gestione ruoli utente],
-) <fig:uc100_101_creazione_ruoli_utente>
+) <fig:uc99_uc100_creazione_ruoli_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2206,16 +2206,16 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - Viene creato un nuovo account utente nel sistema con indirizzo email e ruolo assegnato (*Visualizzatore*, *Creatore* o *Amministratore*), in attesa dell'impostazione della password iniziale tramite email (@uc4) e con invio della relativa notifica/link.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* avvia la procedura di creazione di un nuovo account utente.
-  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc100_1).
-  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc100_2).
+  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc99_1).
+  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc99_2).
   4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc4).
 - *Scenari di errore*:
   - @ec32 — Email già utilizzata in creazione utente
 - *Inclusioni*:
-  - @uc100_1 — Inserimento email nuovo utente
-  - @uc100_2 — Assegnazione ruolo nuovo utente
+  - @uc99_1 — Inserimento email nuovo utente
+  - @uc99_2 — Assegnazione ruolo nuovo utente
 
-===== UC99.1 — Inserimento email nuovo utente <uc100_1>
+===== UC99.1 — Inserimento email nuovo utente <uc99_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - È in corso la creazione di un nuovo account utente (@uc99).
@@ -2225,7 +2225,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'*Amministratore di Sistema* digita l'indirizzo email da associare al nuovo account.
   2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@ec32).
 
-===== UC99.2 — Assegnazione ruolo nuovo utente <uc100_2>
+===== UC99.2 — Assegnazione ruolo nuovo utente <uc99_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - È in corso la creazione di un nuovo account utente (@uc99).
@@ -2248,9 +2248,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC101 — Reset password utente da parte dell'Amministratore <uc101>
 #figure(
-  image("/src/shared/diagrammi/uc118_119_reset_sospensione_utente.svg", width: 95%),
+  image("/src/shared/diagrammi/uc101_uc102_reset_sospensione_utente.svg", width: 90%),
   caption: [UC101, UC101.1, UC102, UC102.1 — Reset password e sospensione account utente],
-) <fig:uc102_103_reset_sospensione_utente>
+) <fig:uc101_uc102_reset_sospensione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2259,13 +2259,13 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc102_1).
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc96) e avvia la procedura di reset della password.
-  2. Il sistema richiede conferma dell'operazione di reset (@uc102_1).
-  3. L'*Amministratore di Sistema* conferma il reset della password (@uc102_1).
+  2. Il sistema richiede conferma dell'operazione di reset (@uc101_1).
+  3. L'*Amministratore di Sistema* conferma il reset della password (@uc101_1).
   4. Il sistema avvia il ripristino della password per l'account selezionato (inviando il link di reimpostazione o generando la password temporanea) e aggiorna lo stato delle credenziali sul server.
 - *Inclusioni*:
-  - @uc102_1 — Conferma reset password utente
+  - @uc101_1 — Conferma reset password utente
 
-===== UC101.1 — Conferma reset password utente <uc102_1>
+===== UC101.1 — Conferma reset password utente <uc101_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* ha avviato il reset della password per un account utente selezionato (@uc101).
@@ -2281,16 +2281,16 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
   - L'account utente selezionato non risulta già sospeso.
 - *Post-condizioni*:
-  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc98_3), impedendo nuovi accessi (@ec2).
+  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc97_3), impedendo nuovi accessi (@ec2).
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* seleziona un account utente attivo dalla lista utenti (@uc96) e avvia la sospensione dell'account.
-  2. Il sistema richiede conferma della sospensione dell'account (@uc103_1).
-  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc103_1).
+  2. Il sistema richiede conferma della sospensione dell'account (@uc102_1).
+  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc102_1).
   4. Il sistema imposta lo stato dell'account su *sospeso* nel database relazionale di servizio e disabilita temporaneamente l'accesso dell'utente.
 - *Inclusioni*:
-  - @uc103_1 — Conferma sospensione utente
+  - @uc102_1 — Conferma sospensione utente
 
-===== UC102.1 — Conferma sospensione utente <uc103_1>
+===== UC102.1 — Conferma sospensione utente <uc102_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* ha avviato la sospensione di un account utente selezionato (@uc102).
@@ -2302,25 +2302,25 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC103 — Riattivazione account utente <uc103>
 #figure(
-  image("/src/shared/diagrammi/uc120_121_riattivazione_eliminazione_utente.svg", width: 95%),
+  image("/src/shared/diagrammi/uc103_uc104_riattivazione_eliminazione_utente.svg", width: 90%),
   caption: [UC103, UC103.1, UC104, UC104.1 — Riattivazione ed eliminazione account utente],
-) <fig:uc104_105_riattivazione_eliminazione_utente>
+) <fig:uc103_uc104_riattivazione_eliminazione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
-  - L'account utente selezionato risulta in stato *sospeso* (@uc98_3).
+  - L'account utente selezionato risulta in stato *sospeso* (@uc97_3).
 - *Post-condizioni*:
-  - L'account utente selezionato torna allo stato *attivo* (@uc98_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
+  - L'account utente selezionato torna allo stato *attivo* (@uc97_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* seleziona un account utente sospeso dalla lista utenti (@uc96) e avvia la riattivazione dell'account.
-  2. Il sistema richiede conferma della riattivazione dell'account (@uc104_1).
-  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc104_1).
+  2. Il sistema richiede conferma della riattivazione dell'account (@uc103_1).
+  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc103_1).
   4. Il sistema imposta lo stato dell'account su *attivo* nel database relazionale di servizio e riabilita l'accesso dell'utente.
 - *Inclusioni*:
-  - @uc104_1 — Conferma riattivazione utente
+  - @uc103_1 — Conferma riattivazione utente
 
-===== UC103.1 — Conferma riattivazione utente <uc104_1>
+===== UC103.1 — Conferma riattivazione utente <uc103_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* ha avviato la riattivazione di un account utente sospeso (@uc103).
@@ -2336,16 +2336,16 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
   - Esiste un account utente selezionato da rimuovere definitivamente.
 - *Post-condizioni*:
-  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc105_1), e non può più accedere alla piattaforma.
+  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc104_1), e non può più accedere alla piattaforma.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc96) e avvia l'eliminazione definitiva dell'account.
-  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc105_1).
-  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc105_1).
+  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc104_1).
+  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc104_1).
   4. Il sistema rimuove definitivamente l'account dal database relazionale di servizio e invalida eventuali sessioni attive associate.
 - *Inclusioni*:
-  - @uc105_1 — Conferma eliminazione utente
+  - @uc104_1 — Conferma eliminazione utente
 
-===== UC104.1 — Conferma eliminazione utente <uc105_1>
+===== UC104.1 — Conferma eliminazione utente <uc104_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* ha avviato l'eliminazione di un account utente selezionato (@uc104).
@@ -2357,9 +2357,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC105 — Configurazione chiavi API per l'Intelligenza Artificiale <uc105>
 #figure(
-  image("/src/shared/diagrammi/uc122_125_configurazione_layer_ai.svg", width: 60%),
+  image("/src/shared/diagrammi/uc105_uc107_configurazione_layer_ai.svg", width: 90%),
   caption: [UC105, UC106, UC107 — Configurazione e verifica del Layer AI],
-) <fig:uc106_108_configurazione_layer_ai>
+) <fig:uc105_uc107_configurazione_layer_ai>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2400,9 +2400,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC108 — Configurazione connessione al Gestionale ERP <uc108>
 #figure(
-  image("/src/shared/diagrammi/uc126_128_connessione_erp.svg", width: 60%),
+  image("/src/shared/diagrammi/uc108_uc109_connessione_erp.svg", width: 90%),
   caption: [UC108, UC109 — Configurazione e test connessione al Gestionale ERP],
-) <fig:uc109_110_connessione_erp>
+) <fig:uc108_uc109_connessione_erp>
 
 - *Attore principale*: Amministratore di Sistema
 - *Attore secondario*: Gestionale ERP#super[G]
@@ -2433,9 +2433,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC110 — Configurazione database relazionale di servizio (Raw Data Store) <uc110>
 #figure(
-  image("/src/shared/diagrammi/uc129_131_database_dw.svg", width: 95%),
+  image("/src/shared/diagrammi/uc110_112_database_dw.svg", width: 90%),
   caption: [UC110, UC111, UC112 — Configurazione Raw Data Store e Data Warehouse],
-) <fig:uc111_113_database_dw>
+) <fig:uc110_112_database_dw>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2475,9 +2475,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC113 — Visualizzazione catalogo metadati dello Star Schema <uc113>
 #figure(
-  image("/src/shared/diagrammi/uc132_133_catalogo_metadati.svg", width: 92%),
+  image("/src/shared/diagrammi/uc113_114_catalogo_metadati.svg", width: 90%),
   caption: [UC113, UC114 — Consultazione e aggiornamento catalogo metadati],
-) <fig:uc114_115_catalogo_metadati>
+) <fig:uc113_114_catalogo_metadati>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2504,9 +2504,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC115 — Configurazione pianificazione automatica ETL <uc115>
 #figure(
-  image("/src/shared/diagrammi/uc134_138_gestione_etl.svg", width: 98%),
-  caption: [UC115, UC116, UC117, UC118 — Gestione e monitoraggio pipeline ETL],
-) <fig:uc116_119_gestione_etl>
+  image("/src/shared/diagrammi/uc115_uc118_gestione_etl.svg", width: 90%),
+  caption: [UC115, UC116, UC117, UC118, UC118.1, UC118.2, UC118.3 — Gestione e monitoraggio pipeline ETL],
+) <fig:uc115_uc118_gestione_etl>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2550,15 +2550,15 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - Per ogni esecuzione ETL mostrata (o selezionata) nello storico, il sistema espone i dettagli completi relativi a timestamp, esito e numero di record elaborati.
 - *Scenario principale*:
   1. Il sistema recupera i dettagli riepilogativi dell'esecuzione ETL dalla lista storica.
-  2. Il sistema visualizza timestamp di avvio e fine (@uc119_1), esito (@uc119_2) e conteggio dei record elaborati (@uc119_3).
+  2. Il sistema visualizza timestamp di avvio e fine (@uc118_1), esito (@uc118_2) e conteggio dei record elaborati (@uc118_3).
 - *Scenari di errore*:
   - @ec35 — Visualizzazione log errori ETL
 - *Inclusioni*:
-  - @uc119_1
-  - @uc119_2
-  - @uc119_3
+  - @uc118_1
+  - @uc118_2
+  - @uc118_3
 
-===== UC118.1 — Visualizzazione timestamp avvio e fine ETL <uc119_1>
+===== UC118.1 — Visualizzazione timestamp avvio e fine ETL <uc118_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc118).
@@ -2567,7 +2567,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Scenario principale*:
   1. L'Amministratore visualizza gli istanti temporali di esecuzione del job ETL.
 
-===== UC118.2 — Visualizzazione esito esecuzione ETL <uc119_2>
+===== UC118.2 — Visualizzazione esito esecuzione ETL <uc118_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc118).
@@ -2576,7 +2576,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Scenario principale*:
   1. L'Amministratore visualizza l'esito del job ETL.
 
-===== UC118.3 — Visualizzazione numero record elaborati <uc119_3>
+===== UC118.3 — Visualizzazione numero record elaborati <uc118_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc118).
@@ -2591,9 +2591,9 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 
 ==== UC119 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc119>
 #figure(
-  image("/src/shared/diagrammi/uc139_140_estrazione_erp.svg", width: 60%),
+  image("/src/shared/diagrammi/uc119_uc120_estrazione_erp.svg", width: 90%),
   caption: [UC119, UC120 — Acquisizione dati grezzi dal Gestionale ERP],
-) <fig:uc120_121_estrazione_erp>
+) <fig:uc119_uc120_estrazione_erp>
 
 - *Attore principale*: Timer di sistema (Scheduler)
 - *Attore secondario*: Gestionale ERP#super[G]
@@ -3027,7 +3027,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 - *Caso d'uso base*: UC99 — Creazione nuovo account utente — @uc99
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc99) e ha inserito un indirizzo email (@uc100_1).
+  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc99) e ha inserito un indirizzo email (@uc99_1).
   - L'indirizzo email inserito è già associato a un altro account registrato sulla piattaforma.
 - *Post-condizioni*:
   - La registrazione del nuovo account viene bloccata e l'account esistente resta invariato.

@@ -3,11 +3,12 @@
 #show: report.with(
   titolo: "Verbale interno 09/12/2026",
   stato: "Approvato",
-  versione: "0.1.0",
+  versione: "1.0.0",
   ora-inizio: "18:00",
   ora-fine: "19:00",
   registro-modifiche: (
-    ("0.1.0", "11/12/2026", "Mattia Cadamuro", "Davide Loparco", "Prima stesura del documento"),
+    ("1.0.0", "09/12/2026", "DaXin Chen", "Davide Loparco", "Versione stabile verbale interno del 09/12/2026"),
+    ("0.1.0", "11/12/2026", "Mattia Cadamuro", "Davide Loparco", "Prima stesura del documento verbale interno del 09/12/2026"),
   ),
   odg: (
     "Retrospettiva e chiusura dello Sprint 2",
@@ -31,7 +32,7 @@
     "Prof. Vardanega Tullio",
   ),
   verificatore-interno: "DaXin Chen",
-  left-signature: "blank.png",
+  left-signature: "firma-Chen.png",
   tipo-verbale: "Interno",
 )
 
@@ -102,10 +103,8 @@ Il *15/12/2026* si terranno l'incontro con Ergon alle *17:00* e una riunione int
     [A6], [Studio individuale delle tecnologie per la fase di PoC], [Tutti], [21/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/90")[\#90]],
     [A7], [Avanzamento documento Norme di Progetto], [Analisti], [20/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/91")[\#91]],
     [A8], [Studio e avanzamento documento Piano di Qualifica], [Analisti], [20/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/92")[\#92]],
-    [A9], [Verifica aggiornamenti Analisi dei Requisiti], [Pietro Giulio Bassi, Davide Loparco], [22/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/94")[\#94]],
-    [A10], [Verifica avanzamento Norme di Progetto e Piano di Qualifica], [Pietro Giulio Bassi, Davide Loparco], [22/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/95")[\#95]],
-    [A11], [Chiusura Sprint 3 nel Piano di Progetto], [DaXin Chen], [23/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/86")[\#86]],
-    [A12], [Verifica Piano di Progetto (Sprint 2 e chiusura Sprint 3)], [Pietro Giulio Bassi, Davide Loparco], [23/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/96")[\#96]],
+    [A9], [Chiusura Sprint 3 nel Piano di Progetto], [DaXin Chen], [23/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/86")[\#86]],
+    [A10], [Verifica Piano di Progetto (Sprint 2 e chiusura Sprint 3)], [Pietro Giulio Bassi, Davide Loparco], [23/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/96")[\#96]],
   ),
   caption: [Decisioni intraprese e attività conseguenti],
 ) <tab-decisioni>

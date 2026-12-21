@@ -7,7 +7,7 @@
   ora-inizio: "17:00",
   ora-fine: "17:45",
   registro-modifiche: (
-    ("0.1.0", "16/12/2026", "Marco Giacon", "-", "Prima stesura del documento"),
+    ("0.1.0", "16/12/2026", "Marco Giacon", "Davide Loparco", "Prima stesura del documento"),
   ),
 
 odg: (

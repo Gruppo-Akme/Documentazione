@@ -3,11 +3,12 @@
 #show: report.with(
   titolo: "Verbale interno 15/12/2026",
   stato: "Bozza",
-  versione: "0.1.0",
+  versione: "1.0.0",
   ora-inizio: "18:00",
   ora-fine: "19:00",
   registro-modifiche: (
-    ("0.1.0", "15/12/2026", "Mattia Cadamuro", "-", "Prima stesura del documento"),
+    ("1.0.0", "21/12/2026", "Daxin Chen", "Davide Loparco", "Versione stabile verbale interno del 15/12/2025"),
+    ("0.1.0", "15/12/2026", "Mattia Cadamuro", "Davide Loparco", "Prima stesura del documento verbale interno del 15/12/2025"),
   ),
   odg: (
     "Gestione delle issue dedicate ai Verificatori",
@@ -29,7 +30,7 @@
     "Prof. Vardanega Tullio",
   ),
   verificatore-interno: "DaXin Chen",
-  left-signature: "blank.png",
+  left-signature: "firma-Chen.png",
   tipo-verbale: "Interno",
 )
 

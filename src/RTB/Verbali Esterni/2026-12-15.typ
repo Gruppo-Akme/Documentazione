@@ -12,7 +12,8 @@
 
 odg: (
     "Presentazione degli use case da UC61 a UC139.",
-    "Correzzione errori evidenziati nella riunione del 01/12/2026.",
+    "Correzione errori evidenziati nella riunione del 01/12/2026.",
+    "Chiavi API, modalità di comunicazione e prossime attività.",
   ),
 
 partecipanti: (
@@ -34,12 +35,12 @@ distribuzione: (
   verificatore-interno: "",
   left-signature: "",
   verificatore-esterno: "Gianluca Carlesso",
-  right-signature: "firma-Carlesso.png",
+  right-signature: "blank.png",
   tipo-verbale: "esterno",
 )
 
 = Introduzione
-Il presente verbale attesta lo svolgimento del quarto incontro di chiarimento e approfondimento tenutosi in data *15 dicembre 2026*, in modalità telematica (Microsoft Teams). La riunione è stata organizzata per presentare l'avanzamento dell'analisi degli use case prodotta dal gruppo successivamente all'incontro del *1 dicembre 2026* e per analizzare le correzzioni evidenziate nella medesima riunione.
+Il presente verbale attesta lo svolgimento del quarto incontro di chiarimento e approfondimento tenutosi in data *15 dicembre 2026*, in modalità telematica (Microsoft Teams). La riunione è stata organizzata per presentare l'avanzamento dell'analisi degli use case prodotta dal gruppo successivamente all'incontro del *1 dicembre 2026* e per analizzare le correzioni evidenziate nella medesima riunione.
 
 All'incontro hanno preso parte:
 - *Gianluca Carlesso* (Software Developer, Ergon Informatica S.r.l.) - Referente Aziendale Proponente;
@@ -51,7 +52,7 @@ All'incontro hanno preso parte:
   - Marco Giacon
 
 = Preparazione all'Incontro
-In vista dell'incontro, il gruppo si è impegnato a produrre 79 use case (da UC61 a UC139) che rigurdano la creazione delle dashboard, l'assistente AI e l'amministrazione del sistema.
+In vista dell'incontro, il gruppo ha prodotto 79 use case (da UC61 a UC139) che riguardano la creazione delle dashboard, l'assistente AI e l'amministrazione del sistema.
 Per visualizzare la lista completa dei casi identificati (UC61-UC139), consultare il documento di Analisi dei Requisiti.
 
 = Resoconto della Riunione
@@ -69,11 +70,24 @@ Il gruppo ha presentato i casi d'uso individuati nelle ultime due settimane di l
 I casi d'uso proposti sono stati accolti positivamente.
 
 == Correzioni evidenziate nella riunione del 01/12/2026
-In seguito alla richiesta da parte del proponente di eseguire alcuni accorgimenti sui seguenti punti:
+Il proponente aveva richiesto alcuni accorgimenti sui seguenti punti:
 - UC29 - Visualizzazione widget Scheda KPI: spesso il grafico a barre e il grafico a linee vengono visualizzati insieme, motivo per cui ha senso semplificare lo schema UML incorporando i due casi;
 - I filtri devono essere dinamici: bisogna pensare a un widget generico che possa essere associato a un dataset, in modo che i filtri vengano generati in base al tipo di dati associati.
 
 Il gruppo ha completato le correzioni richieste, unificando i casi del grafico a barre e del grafico a linee e rendendo i filtri dinamici in base al tipo di dati associati.
+
+== Ulteriori argomenti trattati
+=== Chiavi API per LLM
+Considerata la buona base di analisi prodotta, il gruppo ha chiesto se fosse possibile ricevere le chiavi API per l'utilizzo di un LLM. Le chiavi sono state fornite, con il consiglio di non utilizzare i modelli di punta (ad esempio Fable e Opus) a causa dei costi elevati.
+
+=== Modalità di comunicazione
+È stato deciso di mantenersi aggiornati tramite WhatsApp, utilizzato anche per chiarire eventuali dubbi minori, con l'approvazione del referente.
+
+=== Prossime attività
+Il gruppo ha comunicato al referente che, una volta terminato il documento di Analisi dei Requisiti, inizierà a lavorare sul dataset fornito e sul Proof of Concept (PoC).
+
+=== Accesso all'MVP
+Il gruppo ha chiesto se fosse adeguato realizzare un sistema di accesso di base per il Minimum Viable Product (MVP). Il referente ha approvato la proposta.
 
 = Conclusioni e Decisioni Prese
 A seguire, la tabella che riassume le decisioni prese in seguito alla riunione:
@@ -87,8 +101,12 @@ A seguire, la tabella che riassume le decisioni prese in seguito alla riunione:
     inset: (y: 7pt, x: 5pt),
 
     [*Decisione / Orientamento*], [*Note e Dettagli*], [*Stato*],
-    [Validazione degli Use Case], [Approvazione generale dell'impianto dei 79 use case (da UC61 a UC139) prodotti dal team, che rigurdano la creazione delle dashboard, l'assistente AI e l'amministrazione del sistema.], [Approvato],
+    [Validazione degli Use Case], [Approvazione generale dell'impianto dei 79 use case (da UC61 a UC139) prodotti dal team, che riguardano la creazione delle dashboard, l'assistente AI e l'amministrazione del sistema.], [Approvato],
     [Correzioni errori precedenti], [Unificazione nello schema UML dei casi d'uso dei grafici a barre e a linee, spesso visualizzati insieme, e introduzione di filtri dinamici generati in base al tipo di dati.], [Approvato],
+    [Chiavi API per LLM], [Chiavi fornite dal proponente, con il consiglio di evitare i modelli di punta per i costi elevati.], [Fornite],
+    [Modalità di comunicazione], [Aggiornamenti e dubbi minori tramite WhatsApp.], [Approvato],
+    [Prossime attività], [Al termine dell'Analisi dei Requisiti, avvio del lavoro sul dataset fornito e sul PoC.], [Comunicato],
+    [Accesso all'MVP], [Realizzazione di un sistema di accesso di base.], [Approvato],
   ),
   caption: [Principali decisioni e orientamenti emersi],
 ) <tab-decisioni-esterne>

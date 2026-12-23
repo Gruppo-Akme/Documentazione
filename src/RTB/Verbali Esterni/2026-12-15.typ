@@ -62,11 +62,11 @@ Di seguito viene fornita la rendicontazione di quanto affrontato:
 
 == Presentazione casi d'uso
 Il gruppo ha presentato i casi d'uso individuati nelle ultime due settimane di lavoro. In particolare:
- - Dashboard e widget (UC61-UC87)
+ - Dashboard#super[G] e widget (UC61-UC87)
  - AI, insight e report (UC88-UC110)
- - Amministratore (UC111-UC125)
+ - Amministratore#super[G] (UC111-UC125)
  - Amministratore di Sistema (UC126-UC138)
- - Gestionale ERP come attore (UC139)
+ - Gestionale ERP#super[G] come attore (UC139)
 
 === Feedback del Proponente
 I casi d'uso proposti sono stati accolti positivamente.
@@ -79,16 +79,16 @@ Il proponente aveva richiesto alcuni accorgimenti sui seguenti punti:
 Il gruppo ha completato le correzioni richieste, unificando i casi del grafico a barre e del grafico a linee e rendendo i filtri dinamici in base al tipo di dati associati.
 
 == Ulteriori argomenti trattati
-=== Chiavi API per LLM
+=== Chiavi API per LLM#super[G]
 Considerata la buona base di analisi prodotta, il gruppo ha chiesto se fosse possibile ricevere le chiavi API per l'utilizzo di un LLM. Le chiavi sono state fornite, con il consiglio di non utilizzare i modelli di punta (ad esempio Fable e Opus) a causa dei costi elevati.
 
 === Modalità di comunicazione
-È stato deciso di mantenersi aggiornati tramite WhatsApp, utilizzato anche per chiarire eventuali dubbi minori, con l'approvazione del referente.
+È stato deciso di mantenersi aggiornati tramite WhatsApp#super[G], utilizzato anche per chiarire eventuali dubbi minori, con l'approvazione del referente.
 
 === Prossime attività
-Il gruppo ha comunicato al referente che, una volta terminato il documento di Analisi dei Requisiti, inizierà a lavorare sul dataset fornito e sul Proof of Concept (PoC).
+Il gruppo ha comunicato al referente che, una volta terminato il documento di Analisi dei Requisiti, inizierà a lavorare sul dataset fornito e sul Proof of Concept (PoC#super[G]).
 
-=== Accesso all'MVP
+=== Accesso all'MVP#super[G]
 Il gruppo ha chiesto se fosse adeguato realizzare un sistema di accesso di base per il Minimum Viable Product (MVP). Il referente ha approvato la proposta.
 
 = Conclusioni e Decisioni Prese

@@ -3,10 +3,12 @@
 #show: report.with(
   titolo: "Verbale esterno 15/12/2026",
   stato: "Bozza",
-  versione: "0.1.0",
+  versione: "1.0.0",
   ora-inizio: "17:00",
   ora-fine: "17:45",
   registro-modifiche: (
+    ("0.1.0", "23/12/2026", "Daxin Chen ", "-", "Firma referente e rilascio ufficiale"),
+    ("0.1.0", "21/12/2026", "Marco Giacon", "Davide Loparco", "Revisione e correzioni minori"),
     ("0.1.0", "16/12/2026", "Marco Giacon", "Davide Loparco", "Prima stesura del documento"),
   ),
 
@@ -32,10 +34,10 @@ distribuzione: (
     "Ergon Informatica S.r.l.",
   ),
   
-  verificatore-interno: "",
-  left-signature: "",
+  verificatore-interno: "Daxin Chen",
+  left-signature: "firma-Chen.png",
   verificatore-esterno: "Gianluca Carlesso",
-  right-signature: "blank.png",
+  right-signature: "firma-Carlesso.png",
   tipo-verbale: "esterno",
 )
 

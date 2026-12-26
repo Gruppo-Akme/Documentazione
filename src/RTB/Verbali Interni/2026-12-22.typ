@@ -7,7 +7,7 @@
   ora-inizio: "18:00",
   ora-fine: "19:00",
   registro-modifiche: (
-    ("0.1.0", "26/12/2026", "Roberto Piovesan", "-", "Prima stesura del verbale interno del 22/12/2026"),
+    ("0.1.0", "26/12/2026", "Roberto Piovesan", "Davide Loparco", "Prima stesura del verbale interno del 22/12/2026"),
   ),
   odg: (
     "Esposizione dello stato di avanzamento settimanale",

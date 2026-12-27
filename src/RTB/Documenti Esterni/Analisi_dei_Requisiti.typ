@@ -992,45 +992,78 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. L'Utente seleziona il comando di espansione a schermo intero (*Focus*) sull'intestazione di un widget.
   2. Il sistema apre il widget in modalità modale a tutto schermo mantenendone l'interattività.
   3. L'Utente può chiudere la vista *Focus* per tornare alla griglia completa della dashboard.
-
-==== UC39 — Applicazione filtri trasversali alla dashboard <uc39>
+==== UC39 — Applicazione filtro trasversale alla dashboard <uc39>
 
 #figure(
   image("/src/shared/diagrammi/uc39_uc43_filtri.svg", width: 90%),
-  caption: [UC39, UC40, UC41, UC42, UC43, UC48 — Applicazione di filtri trasversali alla dashboard],
+  caption: [UC39, UC39.1, UC39A, UC39B, UC40, UC41, UC42, UC43, UC48 — Applicazione filtro trasversale alla dashboard],
 ) <fig:uc39_uc43_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc27).
 - *Post-condizioni*:
-  - Tutti i widget compatibili della dashboard vengono aggiornati dinamicamente
-    in base ai criteri di filtro selezionati; eventuali widget non compatibili vengono gestiti secondo quanto previsto in @uc43.
+  - Il criterio di filtro trasversale selezionato viene propagato ai singoli widget della dashboard (@uc39_1), aggiornando i widget compatibili e adattando quelli non compatibili.
 - *Scenario principale*:
   1. L'Utente interagisce con la barra dei filtri globali della dashboard, che espone esclusivamente i criteri ricavati dinamicamente dai metadati dei dati disponibili nella dashboard.
-  2. L'Utente imposta uno o più criteri di filtraggio (es. temporale @uc40 o dimensionale @uc42).
-  3. Il sistema propaga i filtri in modo selettivo ai soli widget compatibili e ne aggiorna le visualizzazioni.
-- *Scenari di errore*:
-  - @uc41 — Intervallo temporale non valido
-- *Estensioni*:
+  2. L'Utente imposta un criterio di filtraggio trasversale, specializzato alternativamente come filtro temporale (@uc40) oppure come filtro dimensionale (@uc42).
+  3. Il sistema propaga il filtro trasversale a ciascun widget presente nella dashboard (@uc39_1).
+- *Inclusioni*:
+  - @uc39_1 — Applicazione filtro trasversale al singolo widget
+- *Generalizzazioni*:
   - @uc40 — Filtro trasversale per intervallo o granularità temporale
   - @uc42 — Filtro trasversale dinamico su dimensione o attributo disponibile
-  - @uc43 — Adattamento dei widget a filtri non compatibili con i propri dati
-  - @uc48 — Nessun dato disponibile per i filtri selezionati
+
+===== UC39.1 — Applicazione filtro trasversale al singolo widget <uc39_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha impostato un filtro trasversale sulla dashboard (@uc39, specializzato in @uc40 o @uc42) e il sistema sta valutando il singolo widget presente nel canvas.
+- *Post-condizioni*:
+  - Il singolo widget viene aggiornato se il filtro è compatibile con i propri metadati (@uc39a), oppure mantiene la visualizzazione corrente segnalando la non applicabilità del filtro (@uc43).
+- *Scenario principale*:
+  1. Il sistema verifica se la dimensione o il campo filtrato è presente nei metadati del singolo widget.
+  2. In base all'esito della verifica di compatibilità, il sistema adatta il widget al filtro non compatibile (@uc43) oppure applica il filtro compatibile al widget (@uc39a).
+- *Generalizzazioni*:
+  - @uc43 — Adattamento del widget a filtro trasversale non compatibile
+  - @uc39a — Applicazione filtro trasversale compatibile al widget
+
+==== UC39A — Applicazione filtro trasversale compatibile al widget <uc39a>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - È in corso l'applicazione di un filtro trasversale al singolo widget (@uc39_1) e il criterio selezionato risulta compatibile con i metadati del widget.
+- *Post-condizioni*:
+  - Il widget mostra i dati filtrati secondo il criterio selezionato (@uc39b) oppure, qualora l'interrogazione non restituisca record, uno stato informativo di assenza dati (@uc48).
+- *Scenario principale*:
+  1. Il sistema interroga il Data Warehouse#super[G] applicando il criterio di filtro trasversale ai dati del widget.
+  2. Se sono presenti record corrispondenti, il sistema aggiorna il widget con i dati filtrati (@uc39b); altrimenti mostra lo stato informativo di assenza dati (@uc48).
+- *Generalizzazioni*:
+  - @uc39b — Aggiornamento widget con dati filtrati
+  - @uc48 — Nessun dato disponibile per il filtro selezionato
+
+==== UC39B — Aggiornamento widget con dati filtrati <uc39b>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - È stato applicato un filtro trasversale compatibile al widget (@uc39a) e l'interrogazione al Data Warehouse#super[G] ha restituito almeno un record.
+- *Post-condizioni*:
+  - Il widget visualizza i dati aggiornati coerentemente con il filtro trasversale applicato.
+- *Scenario principale*:
+  1. Il sistema riceve i record filtrati dal Data Warehouse#super[G].
+  2. Il sistema renderizza nuovamente il widget mostrando i dati filtrati.
 
 ==== UC40 — Filtro trasversale per intervallo o granularità temporale <uc40>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc27) e intende filtrarne i dati
-    per periodo tramite la barra dei filtri globali (@uc39).
+  - L'Utente sta consultando una dashboard (@uc27) e intende filtrarne i dati per periodo tramite la barra dei filtri globali (@uc39).
 - *Post-condizioni*:
-  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati
-    relativi all'intervallo o alla selezione temporale impostata.
+  - Il filtro temporale impostato viene propagato ai singoli widget della dashboard (@uc39_1), aggiornando quelli compatibili con i dati relativi all'intervallo o alla selezione temporale impostata.
 - *Scenario principale*:
   1. L'Utente apre il selettore temporale nella barra dei filtri della dashboard, che si adatta alla granularità temporale esposta dal dataset (es. intervallo date `da/a` oppure selezione di *Anno*, *Mese* o periodo).
   2. L'Utente sceglie un periodo predefinito oppure specifica un intervallo o i valori temporali di interesse coerenti con la granularità disponibile.
-  3. Il sistema applica il filtro temporale e aggiorna i widget compatibili della dashboard.
+  3. Il sistema applica il filtro temporale propagandolo ai singoli widget (@uc39_1).
 - *Scenari di errore*:
   - @uc41 — Intervallo temporale non valido
 
@@ -1038,7 +1071,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta impostando un filtro temporale (@uc40 o @uc45).
+  - L'Utente sta impostando un filtro temporale sulla dashboard (@uc40).
   - La selezione temporale risulta incoerente (es. inizio successivo alla fine o non valido rispetto alla granularità temporale disponibile nei dati).
 - *Post-condizioni*:
   - Il sistema impedisce l'applicazione del filtro non valido.
@@ -1055,65 +1088,73 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - L'Utente sta consultando una dashboard (@uc27).
   - La barra dei filtri globali espone le dimensioni e gli attributi rilevati automaticamente dai metadati dei widget della dashboard (es. *Canale*, *Mercato*, *Categoria articolo*, *Area*).
 - *Post-condizioni*:
-  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi ai valori selezionati per la dimensione filtrata; eventuali widget non compatibili vengono gestiti secondo @uc43.
+  - Il filtro dimensionale impostato viene propagato ai singoli widget della dashboard (@uc39_1), aggiornando i widget compatibili e gestendo quelli non compatibili secondo @uc43.
 - *Scenario principale*:
   1. L'Utente seleziona nella barra dei filtri globali una dimensione o un attributo disponibile tra quelli ricavati dinamicamente dai metadati della dashboard.
   2. L'Utente sceglie uno o più valori disponibili per tale dimensione (inclusi eventuali valori non classificati come *N/D*).
-  3. Il sistema propaga il criterio in modo selettivo ai widget che includono la dimensione nei propri dati e aggiorna le relative visualizzazioni.
+  3. Il sistema propaga il criterio ai singoli widget della dashboard (@uc39_1).
 
-==== UC43 — Adattamento dei widget a filtri non compatibili con i propri dati <uc43>
+==== UC43 — Adattamento del widget a filtro trasversale non compatibile <uc43>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc27) eterogenea in cui i widget si basano su sorgenti o schemi dati differenti.
-  - È stato applicato un filtro trasversale (@uc39 o @uc42) su una dimensione o attributo non presente nei dati di uno o più widget.
+  - È in corso l'applicazione di un filtro trasversale al singolo widget (@uc39_1) in una dashboard eterogenea (@uc27).
+  - La dimensione o l'attributo filtrato non è presente nei metadati o nei dati del widget considerato.
 - *Post-condizioni*:
-  - I widget compatibili mostrano i dati filtrati secondo il criterio selezionato.
-  - I widget non compatibili mantengono inalterata la propria visualizzazione ignorando il criterio non applicabile, accompagnati da un indicatore visivo che segnala la non applicabilità del filtro.
+  - Il widget non compatibile mantiene inalterata la propria visualizzazione ignorando il criterio non applicabile, accompagnato da un indicatore visivo che segnala la non applicabilità del filtro.
 - *Scenario principale*:
-  1. Il sistema verifica, per ciascun widget della dashboard, la presenza della dimensione o del campo filtrato nei rispettivi metadati.
-  2. Per i widget che espongono la dimensione, il sistema applica il filtro e aggiorna i dati visualizzati.
-  3. Per i widget privi della dimensione filtrata, il sistema mantiene la visualizzazione corrente e mostra un'indicazione visiva che segnala che il filtro trasversale non è applicabile a quel widget.
+  1. Il sistema rileva che il widget è privo della dimensione o del campo filtrato.
+  2. Il sistema mantiene la visualizzazione corrente del widget e mostra un'indicazione visiva che segnala che il filtro trasversale non è applicabile a quel widget.
 
 ==== UC44 — Filtro contestuale locale su singolo widget <uc44>
 
 #figure(
   image("/src/shared/diagrammi/uc44_filtro_singolo.svg", width: 90%),
-  caption: [UC44, UC48 — Filtro su singolo widget],
+  caption: [UC44, UC44A, UC48 — Filtro contestuale locale su singolo widget],
 ) <fig:uc44_filtro_singolo>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc27) contenente almeno un widget dotato di controlli di filtro locale, soglie sui valori o selettore dinamico di dimensione/misura esposta dal widget stesso.
 - *Post-condizioni*:
-  - Il singolo widget selezionato aggiorna la propria visualizzazione in base ai criteri o alla dimensione locale impostata, lasciando inalterati tutti gli altri widget della dashboard.
+  - Il singolo widget selezionato viene aggiornato con i dati filtrati localmente (@uc44a) oppure, in assenza di record corrispondenti, mostra uno stato informativo di assenza dati (@uc48), lasciando inalterati tutti gli altri widget della dashboard.
 - *Scenario principale*:
   1. L'Utente individua su uno specifico widget i controlli locali disponibili (es. selettore dinamico di dimensione, filtro su attributi propri del widget o soglie sulle metriche).
   2. L'Utente imposta i criteri o seleziona la dimensione/valori di interesse direttamente sul widget.
-  3. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato e ne aggiorna la visualizzazione senza impattare il resto della dashboard.
-- *Estensioni*:
-  - @uc48 — Nessun dato disponibile per i filtri selezionati
+  3. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato, aggiornandolo con i dati filtrati localmente (@uc44a) oppure mostrando lo stato informativo di assenza dati (@uc48).
+- *Generalizzazioni*:
+  - @uc44a — Aggiornamento widget con dati filtrati localmente
+  - @uc48 — Nessun dato disponibile per il filtro selezionato
+
+==== UC44A — Aggiornamento widget con dati filtrati localmente <uc44a>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - È stato applicato un filtro contestuale locale su un singolo widget (@uc44) e l'interrogazione al Data Warehouse#super[G] ha restituito almeno un record.
+- *Post-condizioni*:
+  - Il singolo widget visualizza i dati aggiornati secondo il criterio locale impostato, lasciando invariati gli altri widget della dashboard.
+- *Scenario principale*:
+  1. Il sistema riceve dal Data Warehouse#super[G] i record corrispondenti al filtro locale impostato.
+  2. Il sistema renderizza il singolo widget con i dati filtrati localmente.
 
 ==== UC45 — Combinazione multipla di filtri trasversali <uc45>
 
 #figure(
   image("/src/shared/diagrammi/uc45_uc48_gestione_filtri.svg", width: 90%),
-  caption: [UC45, UC46, UC47, UC48, UC41, UC39 — Combinazione e gestione filtri attivi],
+  caption: [UC45, UC46, UC47, UC39 — Combinazione e gestione filtri trasversali],
 ) <fig:uc45_uc48_gestione_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc27).
 - *Post-condizioni*:
-  - Tutti i criteri di filtro vengono applicati simultaneamente in intersezione logica sui rispettivi widget compatibili; ogni widget mostra esclusivamente i dati che soddisfano congiuntamente i filtri attivi ad esso applicabili.
+  - Tutti i criteri di filtro trasversali impostati vengono applicati simultaneamente in intersezione logica sui rispettivi widget compatibili; ogni widget mostra esclusivamente i dati che soddisfano congiuntamente i filtri trasversali attivi ad esso applicabili.
 - *Scenario principale*:
-  1. L'Utente imposta più criteri di filtro trasversali combinati (@uc39), integrando filtri temporali adattivi (@uc40), filtri dimensionali dinamici (@uc42) ed eventuali filtri contestuali locali sui singoli widget (@uc44).
-  2. Il sistema valuta la compatibilità di ciascun filtro con i metadati dei singoli widget, combina i criteri in intersezione logica ed esegue le interrogazioni verso il Data Warehouse#super[G].
-  3. Il sistema aggiorna i widget della dashboard con i dati risultanti dall'intersezione dei filtri applicabili.
-- *Scenari di errore*:
-  - @uc41 — Intervallo temporale non valido
+  1. L'Utente imposta in sequenza o congiuntamente più criteri di filtro trasversali (@uc39), combinando filtri temporali (@uc40) e dimensionali (@uc42).
+  2. Il sistema combina i criteri in intersezione logica e propaga ciascun filtro ai singoli widget compatibili (@uc39_1).
+  3. I widget della dashboard si aggiornano mostrando i dati risultanti dall'intersezione dei filtri trasversali applicabili.
 - *Inclusioni*:
-  - @uc39 — Applicazione filtri trasversali alla dashboard
+  - @uc39 — Applicazione filtro trasversale alla dashboard
 
 ==== UC46 — Rimozione singolo filtro trasversale <uc46>
 
@@ -1139,18 +1180,18 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema reimposta simultaneamente tutti i filtri ai valori predefiniti della dashboard.
   3. Il sistema aggiorna tutti i widget della dashboard.
 
-==== UC48 — Nessun dato disponibile per i filtri selezionati <uc48>
+==== UC48 — Nessun dato disponibile per il filtro selezionato <uc48>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente ha applicato uno o più filtri temporali, dimensionali o locali (@uc39, @uc40, @uc42, @uc44, @uc45 o @uc58).
+  - L'Utente ha applicato un filtro trasversale compatibile (@uc39a, anche nell'ambito di una combinazione multipla @uc45 o di una combinazione salvata @uc58) oppure un filtro contestuale locale (@uc44).
   - I criteri selezionati non restituiscono alcun record dal Data Warehouse#super[G] nei widget interessati.
 - *Post-condizioni*:
   - Il sistema mostra uno stato informativo nei widget privi di risultati senza generare errori bloccanti.
   - La barra dei filtri e i selettori locali restano attivi per consentire modifiche.
 - *Scenario principale*:
-  1. Il sistema interroga il Data Warehouse#super[G] con i filtri selezionati e rileva l'assenza di record corrispondenti per uno o più widget compatibili.
-  2. Il sistema mostra nei widget interessati un messaggio informativo che segnala l'assenza di dati per i criteri selezionati.
+  1. Il sistema interroga il Data Warehouse#super[G] con il filtro selezionato e rileva l'assenza di record corrispondenti nel widget interessato.
+  2. Il sistema mostra nel widget un messaggio informativo che segnala l'assenza di dati per il criterio selezionato.
   3. L'Utente può modificare o rimuovere i filtri applicati.
 
 ==== UC49 — Esplorazione dei dati tramite drill-down <uc49>

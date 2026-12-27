@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="828" viewBox="0 0 940 828" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="940" height="828" fill="#ffffff"/>
+<rect x="175" y="24" width="735" height="780" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="542.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="414.0" x2="220.0" y2="414.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="386.4" y1="380.4" x2="698.6" y2="141.6" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="487.1" y="258.9" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="526.9" y="268.9" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="742.5" y1="144.0" x2="742.5" y2="174.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="702.8" y="145.3" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="742.5" y="155.3" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="742.5" y1="144.0" x2="742.5" y2="276.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="702.8" y="205.2" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="742.5" y="215.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="742.5" y1="144.0" x2="742.5" y2="378.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="702.8" y="235.3" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="742.5" y="245.3" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="650.0" y1="492.4" x2="435.0" y2="437.6" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="503.9" y="450.5" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="540.4" y="460.5" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+<line x1="681.3" y1="586.8" x2="403.7" y2="445.2" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="486.6" y="492.1" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="523.1" y="502.1" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+<line x1="698.6" y1="686.4" x2="386.4" y2="447.6" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="521.6" y="564.9" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="558.1" y="574.9" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+<circle cx="78.0" cy="391.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="400.0" x2="78.0" y2="424.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="64.0" y1="409.0" x2="92.0" y2="409.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="424.0" x2="67.0" y2="443.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="424.0" x2="89.0" y2="443.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="78.0" y="459.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
+<ellipse cx="342.5" cy="414.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="411.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC21 — Consultazione lista delle</text>
+<text x="342.5" y="424.8" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard accessibili</text>
+<ellipse cx="742.5" cy="108.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="105.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC22 — Visualizzazione singola</text>
+<text x="742.5" y="118.8" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard in lista</text>
+<ellipse cx="742.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="207.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC22.1 — Visualizzazione titolo</text>
+<text x="742.5" y="220.8" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard</text>
+<ellipse cx="742.5" cy="312.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="309.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC22.2 — Visualizzazione data</text>
+<text x="742.5" y="322.8" text-anchor="middle" font-size="10.5" fill="#0f172a">ultimo aggiornamento</text>
+<ellipse cx="742.5" cy="414.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="411.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC22.3 — Visualizzazione numero</text>
+<text x="742.5" y="424.8" text-anchor="middle" font-size="10.5" fill="#0f172a">widget contenuti</text>
+<ellipse cx="742.5" cy="516.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="513.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC23 — Ricerca dashboard per</text>
+<text x="742.5" y="526.8" text-anchor="middle" font-size="10.5" fill="#0f172a">titolo</text>
+<ellipse cx="742.5" cy="618.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="615.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC24 — Ordinamento lista</text>
+<text x="742.5" y="628.8" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard</text>
+<ellipse cx="742.5" cy="720.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="717.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC25 — Visualizzazione stato</text>
+<text x="742.5" y="730.8" text-anchor="middle" font-size="10.5" fill="#0f172a">lista dashboard vuota</text>
+</svg>

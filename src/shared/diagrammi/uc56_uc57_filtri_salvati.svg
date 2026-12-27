@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="318" viewBox="0 0 940 318" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="940" height="318" fill="#ffffff"/>
+<rect x="175" y="24" width="735" height="270" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="542.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="159.0" x2="243.2" y2="129.1" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="159.0" x2="243.2" y2="188.9" stroke="#334155" stroke-width="1.2"/>
+<line x1="650.0" y1="131.6" x2="435.0" y2="186.4" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="516.7" y="142.3" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="553.2" y="152.3" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+<line x1="620.0" y1="210.0" x2="465.0" y2="210.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="504.5" y="196.0" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="541.0" y="206.0" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+<circle cx="78.0" cy="136.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="145.0" x2="78.0" y2="169.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="64.0" y1="154.0" x2="92.0" y2="154.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="169.0" x2="67.0" y2="188.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="169.0" x2="89.0" y2="188.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="78.0" y="204.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
+<ellipse cx="342.5" cy="108.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="105.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC56 — Salvataggio combinazione</text>
+<text x="342.5" y="118.8" text-anchor="middle" font-size="10.5" fill="#0f172a">filtri preferita</text>
+<ellipse cx="342.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="207.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC57 — Applicazione combinazione</text>
+<text x="342.5" y="220.8" text-anchor="middle" font-size="10.5" fill="#0f172a">filtri salvata</text>
+<ellipse cx="742.5" cy="108.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="98.5" text-anchor="middle" font-size="10.5" fill="#0f172a">UC42 — Adattamento dei widget a</text>
+<text x="742.5" y="112.0" text-anchor="middle" font-size="10.5" fill="#0f172a">filtri non compatibili con i</text>
+<text x="742.5" y="125.5" text-anchor="middle" font-size="10.5" fill="#0f172a">propri dati</text>
+<ellipse cx="742.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="207.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC47 — Nessun dato disponibile</text>
+<text x="742.5" y="220.8" text-anchor="middle" font-size="10.5" fill="#0f172a">per i filtri selezionati</text>
+</svg>

@@ -3,7 +3,7 @@
 #show: report.with(
   titolo: "Analisi dei Requisiti",
   stato: "In verifica",
-  versione: "0.6.1",
+  versione: "0.7.0",
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
@@ -179,9 +179,9 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC1 — Autenticazione utente <uc1>
 
 #figure(
-  image("/src/shared/diagrammi/uc1_autenticazione.svg", width: 90%),
+  image("/src/shared/diagrammi/uc1_uc4_autenticazione.svg", width: 90%),
   caption: [UC1, UC1.1, UC1.2, UC2, UC3, UC4 — Autenticazione utente],
-) <fig:uc1_autenticazione>
+) <fig:uc1_uc4_autenticazione>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -266,9 +266,9 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC5 — Autenticazione a due fattori (2FA) <uc5>
 
 #figure(
-  image("/src/shared/diagrammi/uc2_3_2fa.svg", width: 90%),
+  image("/src/shared/diagrammi/uc5_uc8_2fa.svg", width: 90%),
   caption: [UC5, UC6, UC7, UC8 — Autenticazione a due fattori (2FA)],
-) <fig:uc2_3_2fa>
+) <fig:uc5_uc8_2fa>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -325,9 +325,9 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC9 — Impostazione prima password <uc9>
 
 #figure(
-  image("/src/shared/diagrammi/uc4_impostazione_password.svg", width: 90%),
+  image("/src/shared/diagrammi/uc9_uc12_impostazione_password.svg", width: 90%),
   caption: [UC9, UC9.1, UC9.2, UC10, UC11, UC12 — Impostazione prima password],
-) <fig:uc4_impostazione_password>
+) <fig:uc9_uc12_impostazione_password>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -404,9 +404,9 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC13 — Richiesta recupero password dimenticata <uc13>
 
 #figure(
-  image("/src/shared/diagrammi/uc5_recupero_password.svg", width: 90%),
+  image("/src/shared/diagrammi/uc13_uc14_recupero_password.svg", width: 90%),
   caption: [UC13, UC13.1, UC14 — Richiesta recupero password dimenticata],
-) <fig:uc5_recupero_password>
+) <fig:uc13_uc14_recupero_password>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -446,9 +446,9 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 ==== UC15 — Reimpostazione password dimenticata <uc15>
 
 #figure(
-  image("/src/shared/diagrammi/uc6_reimpostazione_password.svg", width: 90%),
+  image("/src/shared/diagrammi/uc15_reimpostazione_password.svg", width: 90%),
   caption: [UC15, UC15.1, UC15.2, UC10, UC11, UC12 — Reimpostazione password dimenticata],
-) <fig:uc6_reimpostazione_password>
+) <fig:uc15_reimpostazione_password>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -497,9 +497,9 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 ==== UC16 — Modifica password <uc16>
 
 #figure(
-  image("/src/shared/diagrammi/uc7_modifica_password.svg", width: 90%),
+  image("/src/shared/diagrammi/uc16_uc17_modifica_password.svg", width: 90%),
   caption: [UC16, UC16.1, UC16.2, UC16.3, UC17, UC10, UC11 — Modifica password],
-) <fig:uc7_modifica_password>
+) <fig:uc16_uc17_modifica_password>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -564,9 +564,9 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 ==== UC18 — Disconnessione (Logout) <uc18>
 
 #figure(
-  image("/src/shared/diagrammi/uc8_uc10_profilo.svg", width: 90%),
+  image("/src/shared/diagrammi/uc18_uc20_profilo.svg", width: 90%),
   caption: [UC18, UC19, UC20 — Gestione sessione, profilo e tema dell'interfaccia],
-) <fig:uc8_uc10_profilo>
+) <fig:uc18_uc20_profilo>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -609,9 +609,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC21 — Consultazione lista delle dashboard accessibili <uc21>
 
 #figure(
-  image("/src/shared/diagrammi/uc11_uc15_lista_dashboard.svg", width: 90%),
+  image("/src/shared/diagrammi/uc21_uc25_lista_dashboard.svg", width: 90%),
   caption: [UC21, UC22, UC22.1, UC22.2, UC22.3, UC23, UC24, UC25 — Consultazione e gestione della lista dashboard],
-) <fig:uc11_uc15_lista_dashboard>
+) <fig:uc21_uc25_lista_dashboard>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -713,9 +713,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC26 — Visualizzazione dashboard in modalità consultazione <uc26>
 
 #figure(
-  image("/src/shared/diagrammi/uc16_uc18_consultazione_dashboard.svg", width: 90%),
+  image("/src/shared/diagrammi/uc26_uc29_consultazione_dashboard.svg", width: 90%),
   caption: [UC26, UC27, UC28, UC29 — Visualizzazione e aggiornamento manuale della dashboard],
-) <fig:uc16_uc18_consultazione_dashboard>
+) <fig:uc26_uc29_consultazione_dashboard>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -771,9 +771,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC30 — Visualizzazione widget Scheda KPI <uc30>
 
 #figure(
-  image("/src/shared/diagrammi/uc19_uc21_widget_kpi_grafici.svg", width: 90%),
+  image("/src/shared/diagrammi/uc30_uc32_widget_kpi_grafici.svg", width: 90%),
   caption: [UC30, UC30.1, UC30.2, UC31, UC31.1, UC32, UC32.1 — Visualizzazione widget KPI e grafici standard],
-) <fig:uc19_uc21_widget_kpi_grafici>
+) <fig:uc30_uc32_widget_kpi_grafici>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -860,9 +860,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC33 — Visualizzazione widget Indicatore a quadrante (Gauge) <uc33>
 
 #figure(
-  image("/src/shared/diagrammi/uc22_uc26_widget_avanzati.svg", width: 90%),
+  image("/src/shared/diagrammi/uc33_uc37_widget_avanzati.svg", width: 90%),
   caption: [UC33, UC34, UC34.1, UC34.2, UC35, UC35.1, UC36, UC36.1, UC37 — Visualizzazione widget avanzati e modalità focus],
-) <fig:uc22_uc26_widget_avanzati>
+) <fig:uc33_uc37_widget_avanzati>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -975,9 +975,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC38 — Applicazione filtri trasversali alla dashboard <uc38>
 
 #figure(
-  image("/src/shared/diagrammi/uc27_uc30_filtri.svg", width: 90%),
+  image("/src/shared/diagrammi/uc38_uc42_filtri.svg", width: 90%),
   caption: [UC38, UC39, UC40, UC41, UC42, UC47 — Applicazione di filtri trasversali alla dashboard],
-) <fig:uc27_uc30_filtri>
+) <fig:uc38_uc42_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -987,7 +987,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
     in base ai criteri di filtro selezionati; eventuali widget non compatibili vengono gestiti secondo quanto previsto in @uc42.
 - *Scenario principale*:
   1. L'Utente interagisce con la barra dei filtri globali della dashboard, che espone esclusivamente i criteri ricavati dinamicamente dai metadati dei dati disponibili nella dashboard.
-  2. L'Utente imposta uno o più criteri di filtraggio (es. temporale @uc39 o dimensionale @uc42).
+  2. L'Utente imposta uno o più criteri di filtraggio (es. temporale @uc39 o dimensionale @uc41).
   3. Il sistema propaga i filtri in modo selettivo ai soli widget compatibili e ne aggiorna le visualizzazioni.
 - *Estensioni*:
   - @uc39 — Filtro trasversale per intervallo o granularità temporale
@@ -1059,7 +1059,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC43 — Filtro contestuale locale su singolo widget <uc43>
 
 #figure(
-  image("/src/shared/diagrammi/uc31_uc35_filtro_singolo.svg", width: 90%),
+  image("/src/shared/diagrammi/uc43_filtro_singolo.svg", width: 90%),
   caption: [UC43, UC47 — Filtro su singolo widget],
 ) <fig:uc31_35_filtro_singolo>
 
@@ -1078,7 +1078,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC44 — Combinazione multipla di filtri trasversali <uc44>
 
 #figure(
-  image("/src/shared/diagrammi/uc32_uc35_gestione_filtri.svg", width: 90%),
+  image("/src/shared/diagrammi/uc44_uc47_gestione_filtri.svg", width: 90%),
   caption: [UC44, UC45, UC46, UC47, UC40 — Combinazione e gestione filtri attivi],
 ) <fig:uc32_35_gestione_filtri>
 
@@ -1088,7 +1088,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Post-condizioni*:
   - Tutti i criteri di filtro vengono applicati simultaneamente in intersezione logica sui rispettivi widget compatibili; ogni widget mostra esclusivamente i dati che soddisfano congiuntamente i filtri attivi ad esso applicabili.
 - *Scenario principale*:
-  1. L'Utente imposta più criteri di filtro combinati, integrando filtri temporali adattivi (@uc39), filtri dimensionali dinamici (@uc41) ed eventuali filtri contestuali locali sui singoli widget (@uc42).
+  1. L'Utente imposta più criteri di filtro combinati, integrando filtri temporali adattivi (@uc39), filtri dimensionali dinamici (@uc41) ed eventuali filtri contestuali locali sui singoli widget (@uc43).
   2. Il sistema valuta la compatibilità di ciascun filtro con i metadati dei singoli widget, combina i criteri in intersezione logica ed esegue le interrogazioni verso il Data Warehouse#super[G].
   3. Il sistema aggiorna i widget della dashboard con i dati risultanti dall'intersezione dei filtri applicabili.
 - *Scenari di errore*:
@@ -1138,13 +1138,13 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC48 — Esplorazione dei dati tramite drill-down <uc48>
 
 #figure(
-  image("/src/shared/diagrammi/uc36_uc37_drill_down_up.svg", width: 90%),
+  image("/src/shared/diagrammi/uc48_uc49_drill_down_up.svg", width: 90%),
   caption: [UC48, UC49 — Esplorazione dati tramite drill-down e drill-up],
-) <fig:uc36_uc37_drill_down_up>
+) <fig:uc48_uc49_drill_down_up>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc37) contenente almeno un widget associato a una o più gerarchie dimensionali dichiarate nei metadati del Data Warehouse#super[G] (es. *Anno* → *Mese*, *Linea* → *Settore* → *Famiglia* → *Sottofamiglia* → *Articolo*, *Canale* → *Mercato*, *Paese* → *Regione* → *Provincia* → *Punto consegna*).
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget associato a una o più gerarchie dimensionali dichiarate nei metadati del Data Warehouse#super[G] (es. *Anno* → *Mese*, *Linea* → *Settore* → *Famiglia* → *Sottofamiglia* → *Articolo*, *Canale* → *Mercato*, *Paese* → *Regione* → *Provincia* → *Punto consegna*).
 - *Post-condizioni*:
   - Il widget mostra i dati al livello di dettaglio gerarchico immediatamente inferiore definito nei metadati per l'elemento selezionato; il sistema rende visibile il percorso gerarchico corrente per consentire la successiva risalita (@uc49).
 - *Scenario principale*:
@@ -1167,7 +1167,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 ==== UC50 — Esportazione dashboard in PDF <uc50>
 
 #figure(
-  image("/src/shared/diagrammi/uc38_uc40_esportazione.svg", width: 90%),
+  image("/src/shared/diagrammi/uc50_uc53_esportazione.svg", width: 90%),
   caption: [UC50, UC51, UC52, UC53 — Esportazione contenuti e dati],
 ) <fig:uc38_40_esportazione>
 
@@ -1227,9 +1227,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC54 — Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse <uc54>
 #figure(
-  image("/src/shared/diagrammi/uc41_uc42_stato_dashboard.svg", width: 90%),
+  image("/src/shared/diagrammi/uc54_uc55_stato_dashboard.svg", width: 90%),
   caption: [UC54, UC55 — Stato dati del Data Warehouse e stato vuoto widget],
-) <fig:uc41_uc42_stato_dashboard>
+) <fig:uc54_uc55_stato_dashboard>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1253,7 +1253,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC56 — Salvataggio combinazione filtri preferita <uc56>
 #figure(
-  image("/src/shared/diagrammi/uc43_uc44_filtri_salvati.svg", width: 90%),
+  image("/src/shared/diagrammi/uc56_uc57_filtri_salvati.svg", width: 90%),
   caption: [UC56, UC57, UC42, UC47 — Salvataggio e applicazione filtri preferiti],
 ) <fig:uc43_44_filtri_salvati>
 
@@ -1283,9 +1283,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC58 — Consultazione insight automatici sulla dashboard <uc58>
 #figure(
-  image("/src/shared/diagrammi/uc45_uc46_assistente_ai.svg", width: 90%),
+  image("/src/shared/diagrammi/uc58_uc59_assistente_ai.svg", width: 90%),
   caption: [UC58, UC59 — Assistente AI in modalità consultazione],
-) <fig:uc45_uc46_assistente_ai>
+) <fig:uc58_uc59_assistente_ai>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1313,9 +1313,9 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 ==== UC60 — Pianificazione invio automatico reportistica <uc60>
 #figure(
-  image("/src/shared/diagrammi/uc47_pianificazione_invio_reportistica.svg", width: 90%),
+  image("/src/shared/diagrammi/uc60_uc61_pianificazione_invio_reportistica.svg", width: 90%),
   caption: [UC60, UC60.1, UC61 — Pianificazione invio automatico reportistica],
-) <fig:uc47_pianificazione_invio_reportistica>
+) <fig:uc60_uc61_pianificazione_invio_reportistica>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1361,9 +1361,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC62 — Creazione di una nuova dashboard self-service <uc62>
 #figure(
-  image("/src/shared/diagrammi/uc48_creazione_dashboard.svg", width: 60%),
+  image("/src/shared/diagrammi/uc62_uc64_creazione_dashboard.svg", width: 60%),
   caption: [UC62, UC63, UC64 — Creazione di una nuova dashboard self-service],
-) <fig:uc48_creazione_dashboard>
+) <fig:uc62_uc64_creazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1406,9 +1406,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC65 — Passaggio alla modalità costruzione/modifica (Edit) <uc65>
 #figure(
-  image("/src/shared/diagrammi/uc49_passaggio_modalita_costruzione_modifica.svg", width: 60%),
+  image("/src/shared/diagrammi/uc65_uc67_passaggio_modalita_costruzione_modifica.svg", width: 60%),
   caption: [UC65, UC66, UC67 — Passaggio alla modalità costruzione/modifica (Edit)],
-) <fig:uc49_passaggio_modalita_costruzione_modifica>
+) <fig:uc65_uc67_passaggio_modalita_costruzione_modifica>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1450,9 +1450,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC68 — Rinomina dashboard <uc68>
 #figure(
-  image("/src/shared/diagrammi/uc50_rinomina_dashboard.svg", width: 60%),
+  image("/src/shared/diagrammi/uc68_uc70_rinomina_dashboard.svg", width: 60%),
   caption: [UC68, UC69, UC70 — Rinomina dashboard],
-) <fig:uc50_rinomina_dashboard>
+) <fig:uc68_uc70_rinomina_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1495,9 +1495,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC71 — Duplicazione dashboard esistente <uc71>
 #figure(
-  image("/src/shared/diagrammi/uc51_duplicazione_dashboard.svg", width: 90%),
+  image("/src/shared/diagrammi/uc71_duplicazione_dashboard.svg", width: 90%),
   caption: [UC71, UC71.1 — Duplicazione dashboard esistente],
-) <fig:uc51_duplicazione_dashboard>
+) <fig:uc71_duplicazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1526,9 +1526,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC72 — Eliminazione dashboard <uc72>
 #figure(
-  image("/src/shared/diagrammi/uc52_eliminazione_dashboard.svg", width: 90%),
+  image("/src/shared/diagrammi/uc72_eliminazione_dashboard.svg", width: 90%),
   caption: [UC72, UC72.1, UC72.1.1 — Eliminazione dashboard],
-) <fig:uc52_eliminazione_dashboard>
+) <fig:uc72_eliminazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1572,9 +1572,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC73 — Composizione e personalizzazione widget tramite drag & drop <uc73>
 #figure(
-  image("/src/shared/diagrammi/uc53_uc66_composizione_personalizzazione_widget_drag_drop.svg", width: 90%),
+  image("/src/shared/diagrammi/uc73_uc91_composizione_personalizzazione_widget_drag_drop.svg", width: 90%),
   caption: [UC73, UC74, UC76, UC77, UC78, UC79, UC83, UC84, UC85, UC86, UC87, UC88, UC89, UC90, UC91 — Composizione e personalizzazione widget tramite drag & drop],
-) <fig:uc53_uc66_composizione_personalizzazione_widget_drag_drop>
+) <fig:uc73_uc91_composizione_personalizzazione_widget_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1603,9 +1603,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC74 — Consultazione libreria dei widget <uc74>
 #figure(
-  image("/src/shared/diagrammi/uc54_uc55_consultazione_libreria_widget.svg", width: 90%),
+  image("/src/shared/diagrammi/uc74_uc75_consultazione_libreria_widget.svg", width: 90%),
   caption: [UC74, UC75 — Consultazione e filtraggio della libreria dei widget],
-) <fig:uc54_uc55_consultazione_libreria_widget>
+) <fig:uc74_uc75_consultazione_libreria_widget>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1633,9 +1633,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC76 — Aggiunta widget tramite drag & drop sul canvas <uc76>
 #figure(
-  image("/src/shared/diagrammi/uc56_uc59_aggiunta_widget_tramite_drag_drop.svg", width: 90%),
+  image("/src/shared/diagrammi/uc76_uc77_aggiunta_widget_tramite_drag_drop.svg", width: 90%),
   caption: [UC76, UC77, UC82 — Aggiunta widget tramite drag & drop sul canvas],
-) <fig:uc56_uc59_aggiunta_widget_tramite_drag_drop>
+) <fig:uc76_uc77_aggiunta_widget_tramite_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1667,9 +1667,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC78 — Riposizionamento widget sulla griglia <uc78>
 #figure(
-  image("/src/shared/diagrammi/uc57_uc59_riposizionamento_widget_sulla_griglia_reattiva.svg", width: 90%),
+  image("/src/shared/diagrammi/uc78_uc79_riposizionamento_widget_sulla_griglia_reattiva.svg", width: 90%),
   caption: [UC78, UC79, UC82 — Riposizionamento widget sulla griglia],
-) <fig:uc57_uc59_riposizionamento_widget_sulla_griglia_reattiva>
+) <fig:uc78_uc79_riposizionamento_widget_sulla_griglia_reattiva>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1701,9 +1701,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC80 — Ridimensionamento widget sulla griglia <uc80>
 #figure(
-  image("/src/shared/diagrammi/uc58_uc59_ridimensionamento_widget.svg", width: 90%),
+  image("/src/shared/diagrammi/uc80_uc81_ridimensionamento_widget.svg", width: 90%),
   caption: [UC80, UC81, UC82 — Ridimensionamento widget sulla griglia],
-) <fig:uc58_uc59_ridimensionamento_widget>
+) <fig:uc80_uc81_ridimensionamento_widget>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1746,9 +1746,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC83 — Selezione tabella/cubo dati dal catalogo metadati <uc83>
 #figure(
-  image("/src/shared/diagrammi/uc60_selezione_tabella_cubo_dati_da_metadati.svg", width: 90%),
+  image("/src/shared/diagrammi/uc83_selezione_tabella_cubo_dati_da_metadati.svg", width: 90%),
   caption: [UC83, UC83.1 — Selezione tabella/cubo dati dal catalogo metadati],
-) <fig:uc60_selezione_tabella_cubo_dati_da_metadati>
+) <fig:uc83_selezione_tabella_cubo_dati_da_metadati>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1880,9 +1880,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC92 — Configurazione righe, colonne e valori per tabella pivot <uc92>
 #figure(
-  image("/src/shared/diagrammi/uc67_configurazione_tabella_pivot.svg", width: 90%),
+  image("/src/shared/diagrammi/uc92_uc93_configurazione_tabella_pivot.svg", width: 90%),
   caption: [UC92, UC92.1, UC92.2, UC92.3, UC93 — Configurazione righe, colonne e valori per tabella pivot],
-) <fig:uc67_configurazione_tabella_pivot>
+) <fig:uc92_uc93_configurazione_tabella_pivot>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1942,9 +1942,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC94 — Configurazione livello geografico per mappa <uc94>
 #figure(
-  image("/src/shared/diagrammi/uc68_configurazione_livello_geografico_mappa.svg", width: 60%),
+  image("/src/shared/diagrammi/uc94_uc95_configurazione_livello_geografico_mappa.svg", width: 60%),
   caption: [UC94, UC95 — Configurazione livello geografico per mappa],
-) <fig:uc68_configurazione_livello_geografico_mappa>
+) <fig:uc94_uc95_configurazione_livello_geografico_mappa>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1972,9 +1972,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC96 — Duplicazione widget sul canvas <uc96>
 #figure(
-  image("/src/shared/diagrammi/uc69_uc71_gestione_canvas.svg", width: 90%),
+  image("/src/shared/diagrammi/uc96_uc98_gestione_canvas.svg", width: 90%),
   caption: [UC96, UC97, UC98, UC82 — Gestione widget e anteprima dashboard sul canvas],
-) <fig:uc69_uc71_gestione_canvas>
+) <fig:uc96_uc98_gestione_canvas>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -2016,9 +2016,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC99 — Salvataggio configurazione dashboard lato server <uc99>
 #figure(
-  image("/src/shared/diagrammi/uc72_salvataggio_configurazione_dashboard.svg", width: 60%),
+  image("/src/shared/diagrammi/uc99_uc100_salvataggio_configurazione_dashboard.svg", width: 60%),
   caption: [UC99, UC100 — Salvataggio configurazione dashboard lato server],
-) <fig:uc72_salvataggio_configurazione_dashboard>
+) <fig:uc99_uc100_salvataggio_configurazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -2046,9 +2046,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC101 — Annullamento modifiche non salvate <uc101>
 #figure(
-  image("/src/shared/diagrammi/uc73_annullamento_modifiche_non_salvate.svg", width: 90%),
+  image("/src/shared/diagrammi/uc101_annullamento_modifiche_non_salvate.svg", width: 90%),
   caption: [UC101, UC101.1, UC101.1.1 — Annullamento modifiche non salvate],
-) <fig:uc73_annullamento_modifiche_non_salvate>
+) <fig:uc101_annullamento_modifiche_non_salvate>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -2090,9 +2090,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC102 — Avviso di uscita con modifiche non salvate <uc102>
 #figure(
-  image("/src/shared/diagrammi/uc74_avviso_uscita_modifiche_non_salvate.svg", width: 90%),
+  image("/src/shared/diagrammi/uc102_avviso_uscita_modifiche_non_salvate.svg", width: 90%),
   caption: [UC102, UC102.1, UC102.2 — Avviso di uscita con modifiche non salvate],
-) <fig:uc74_avviso_uscita_modifiche_non_salvate>
+) <fig:uc102_avviso_uscita_modifiche_non_salvate>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -2130,9 +2130,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC103 — Apertura pannello conversazionale dell'Assistente AI <uc103>
 #figure(
-  image("/src/shared/diagrammi/uc75_uc78_gestione_pannello_ai.svg", width: 90%),
+  image("/src/shared/diagrammi/uc103_uc106_gestione_pannello_ai.svg", width: 90%),
   caption: [UC103, UC104, UC105, UC106, UC82 — Gestione pannello conversazionale dell'Assistente AI],
-) <fig:uc75_uc78_gestione_pannello_ai>
+) <fig:uc103_uc106_gestione_pannello_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -2186,9 +2186,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC107 — Generazione widget tramite AI <uc107>
 #figure(
-  image("/src/shared/diagrammi/uc79_uc83_generazione_widget_ai.svg", width: 90%),
+  image("/src/shared/diagrammi/uc107_uc112_generazione_widget_ai.svg", width: 90%),
   caption: [UC107, UC108, UC109, UC110, UC111, UC112, UC82 — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
-) <fig:uc79_uc83_generazione_widget_ai>
+) <fig:uc107_uc112_generazione_widget_ai>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -2272,9 +2272,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC113 — Invio prompt in linguaggio naturale <uc113>
 #figure(
-  image("/src/shared/diagrammi/uc84_uc87_prompt_e_chiarimenti_ai.svg", width: 90%),
+  image("/src/shared/diagrammi/uc113_uc117_prompt_e_chiarimenti_ai.svg", width: 90%),
   caption: [UC113, UC114, UC115, UC116, UC117 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
-) <fig:uc84_uc87_prompt_e_chiarimenti_ai>
+) <fig:uc113_uc117_prompt_e_chiarimenti_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -2344,9 +2344,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC118 — Aggiornamento insight automatici al cambio dei filtri <uc118>
 #figure(
-  image("/src/shared/diagrammi/uc88_uc90_insight_ai.svg", width: 90%),
+  image("/src/shared/diagrammi/uc118_uc120_insight_ai.svg", width: 90%),
   caption: [UC118, UC119, UC120 — Generazione e aggiornamento automatico degli insight AI],
-) <fig:uc88_uc90_insight_ai>
+) <fig:uc118_uc120_insight_ai>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -2389,9 +2389,9 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 ==== UC121 — Proposta proattiva di widget pertinenti (Designer) <uc121>
 #figure(
-  image("/src/shared/diagrammi/uc91_uc94_assistente_designer.svg", width: 90%),
+  image("/src/shared/diagrammi/uc121_uc125_assistente_designer.svg", width: 90%),
   caption: [UC121, UC122, UC123, UC124, UC125 — Assistente Designer proattivo],
-) <fig:uc91_uc94_assistente_designer>
+) <fig:uc121_uc125_assistente_designer>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -2468,9 +2468,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC126 — Visualizzazione dashboard amministrativa <uc126>
 #figure(
-  image("/src/shared/diagrammi/uc95_uc98_dashboard_lista_utenti.svg", width: 90%),
+  image("/src/shared/diagrammi/uc126_uc129_dashboard_lista_utenti.svg", width: 90%),
   caption: [UC126, UC127, UC128, UC128.1, UC128.2, UC128.3, UC129 — Dashboard#super[G] amministrativa e gestione lista utenti],
-) <fig:uc95_uc98_dashboard_lista_utenti>
+) <fig:uc126_uc129_dashboard_lista_utenti>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2552,9 +2552,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC130 — Creazione nuovo account utente <uc130>
 #figure(
-  image("/src/shared/diagrammi/uc99_uc100_creazione_ruoli_utente.svg", width: 90%),
+  image("/src/shared/diagrammi/uc130_uc132_creazione_ruoli_utente.svg", width: 90%),
   caption: [UC130, UC130.1, UC130.2, UC131, UC132 — Creazione account e gestione ruoli utente],
-) <fig:uc99_uc100_creazione_ruoli_utente>
+) <fig:uc130_uc132_creazione_ruoli_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2619,15 +2619,15 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC133 — Reset password utente da parte dell'Amministratore <uc133>
 #figure(
-  image("/src/shared/diagrammi/uc101_uc102_reset_sospensione_utente.svg", width: 90%),
+  image("/src/shared/diagrammi/uc133_uc134_reset_sospensione_utente.svg", width: 90%),
   caption: [UC133, UC133.1, UC134, UC134.1 — Reset password e sospensione account utente],
-) <fig:uc101_uc102_reset_sospensione_utente>
+) <fig:uc133_uc134_reset_sospensione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
 - *Post-condizioni*:
-  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc134_1).
+  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc133_1).
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc127) e avvia la procedura di reset della password.
   2. Il sistema richiede conferma dell'operazione di reset (@uc133_1).
@@ -2673,9 +2673,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC135 — Riattivazione account utente <uc135>
 #figure(
-  image("/src/shared/diagrammi/uc103_uc104_riattivazione_eliminazione_utente.svg", width: 90%),
+  image("/src/shared/diagrammi/uc135_uc136_riattivazione_eliminazione_utente.svg", width: 90%),
   caption: [UC135, UC135.1, UC136, UC136.1 — Riattivazione ed eliminazione account utente],
-) <fig:uc103_uc104_riattivazione_eliminazione_utente>
+) <fig:uc135_uc136_riattivazione_eliminazione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2728,9 +2728,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC137 — Configurazione chiavi API per l'Intelligenza Artificiale <uc137>
 #figure(
-  image("/src/shared/diagrammi/uc105_uc107_configurazione_layer_ai.svg", width: 90%),
+  image("/src/shared/diagrammi/uc137_uc140_configurazione_layer_ai.svg", width: 90%),
   caption: [UC137, UC138, UC139, UC140 — Configurazione e verifica del Layer AI],
-) <fig:uc105_uc107_configurazione_layer_ai>
+) <fig:uc137_uc140_configurazione_layer_ai>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2784,9 +2784,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC141 — Configurazione connessione al Gestionale ERP <uc141>
 #figure(
-  image("/src/shared/diagrammi/uc108_uc109_connessione_erp.svg", width: 90%),
+  image("/src/shared/diagrammi/uc141_uc143_connessione_erp.svg", width: 90%),
   caption: [UC141, UC142, UC143 — Configurazione e test connessione al Gestionale ERP],
-) <fig:uc108_uc109_connessione_erp>
+) <fig:uc141_uc143_connessione_erp>
 
 - *Attore principale*: Amministratore di Sistema
 - *Attore secondario*: Gestionale ERP#super[G]
@@ -2829,9 +2829,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC144 — Configurazione database relazionale di servizio (Raw Data Store) <uc144>
 #figure(
-  image("/src/shared/diagrammi/uc110_112_database_dw.svg", width: 90%),
+  image("/src/shared/diagrammi/uc144_uc146_database_dw.svg", width: 90%),
   caption: [UC144, UC145, UC146 — Configurazione Raw Data Store e Data Warehouse],
-) <fig:uc110_112_database_dw>
+) <fig:uc144_uc146_database_dw>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2871,9 +2871,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC147 — Visualizzazione catalogo metadati dello Star Schema#super[G] <uc147>
 #figure(
-  image("/src/shared/diagrammi/uc113_114_catalogo_metadati.svg", width: 90%),
+  image("/src/shared/diagrammi/uc147_uc148_catalogo_metadati.svg", width: 90%),
   caption: [UC147, UC148 — Consultazione e aggiornamento catalogo metadati],
-) <fig:uc113_114_catalogo_metadati>
+) <fig:uc147_uc148_catalogo_metadati>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2900,9 +2900,9 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 ==== UC149 — Configurazione pianificazione automatica ETL <uc149>
 #figure(
-  image("/src/shared/diagrammi/uc115_uc118_gestione_etl.svg", width: 90%),
+  image("/src/shared/diagrammi/uc149_uc153_gestione_etl.svg", width: 90%),
   caption: [UC149, UC150, UC151, UC152, UC152.1, UC152.2, UC152.3, UC153 — Gestione e monitoraggio pipeline ETL],
-) <fig:uc115_uc118_gestione_etl>
+) <fig:uc149_uc153_gestione_etl>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2998,9 +2998,9 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 
 ==== UC154 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc154>
 #figure(
-  image("/src/shared/diagrammi/uc119_uc120_estrazione_erp.svg", width: 90%),
+  image("/src/shared/diagrammi/uc154_uc155_estrazione_erp.svg", width: 90%),
   caption: [UC154, UC155 — Acquisizione dati grezzi dal Gestionale ERP],
-) <fig:uc119_uc120_estrazione_erp>
+) <fig:uc154_uc155_estrazione_erp>
 
 - *Attore principale*: Timer di sistema (Scheduler)
 - *Attore secondario*: Gestionale ERP#super[G]

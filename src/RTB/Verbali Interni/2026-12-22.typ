@@ -7,7 +7,7 @@
   ora-inizio: "18:00",
   ora-fine: "19:00",
   registro-modifiche: (
-    ("0.2.0", "27/12/2026", "Roberto Piovesan", "-", "Aggiornamento e correzioni ortografiche"),
+    ("0.2.0", "27/12/2026", "Roberto Piovesan", "Davide Loparco ", "Aggiornamento e correzioni ortografiche"),
     ("0.1.0", "26/12/2026", "Roberto Piovesan", "Davide Loparco", "Prima stesura del verbale interno del 22/12/2026"),
   ),
   odg: (

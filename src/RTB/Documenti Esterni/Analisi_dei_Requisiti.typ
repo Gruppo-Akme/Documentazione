@@ -7,7 +7,7 @@
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
-    ("0.7.0", "16/12/2026", "Roberto Piovesan", "-", "Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC)"),
+    ("0.7.0", "16/12/2026", "Roberto Piovesan", "Pietro Giulio Bassi", "Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC)"),
     ("0.6.1", "13/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Correzioni e controllo dell'integrità del documento."),
     ("0.6.0", "11/12/2026", "DaXin Chen", "Mattia Cadamuro", "Stesura casi d'uso UC125–UC139 con relativi diagrammi UML."),
     ("0.5.0", "09/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Stesura casi d'uso UC100–UC124 e relativi diagrammi UML."),
@@ -51,7 +51,7 @@ I destinatari principali del presente documento sono:
 *SmartDashboard* si configura come una piattaforma di Business Intelligence#super[G] (BI) self-service end-to-end potenziata da Intelligenza Artificiale (AI). Il sistema nasce dall'esigenza delle aziende operanti nella produzione e nella distribuzione di beni di consumo di liberare i dati operativi (ordini, vendite, movimenti di magazzino, logistica, marginalità) dai sistemi gestionali ERP#super[G], rendendoli immediatamente esplorabili dai decisori aziendali senza dover dipendere continuamente dal reparto IT per la creazione di nuovi report.
 
 Per garantire separazione delle responsabilità, manutenibilità ed evoluzione indipendente dei componenti, il sistema è concepito secondo un'architettura disaccoppiata a tre livelli principali:
-1. *Raw Data Store*: livello di ingestione e persistenza che acquisisce e storicizza una copia fedele dei dati grezzi provenienti dal gestionale ERP aziendale tramite connettori standard (ODBC) o middleware dedicato;
+1. *Raw Data Store*: livello di ingestione e persistenza che acquisisce e storicizza una copia fedele dei dati grezzi provenienti dal gestionale ERP aziendale tramite connettori standard (ODBC#super[G]) o middleware dedicato;
 2. *Data Warehouse#super[G]*: livello analitico alimentato da processi ETL#super[G] (estrazione, pulizia, normalizzazione e trasformazione), che organizza le informazioni secondo un modello dimensionale a stella (*star schema*) ottimizzato per interrogazioni analitiche ad alte prestazioni su motore colonnare (DuckDB#super[G]);
 3. *Web App e Layer AI*: livello applicativo composto da un backend che espone API REST#super[G] controllate (impedendo l'accesso diretto del frontend alla base dati) e da un frontend web responsive. Quest'ultimo ospita l'ambiente di costruzione self-service delle dashboard e un assistente conversazionale basato su Large Language Model (LLM#super[G]) per l'interrogazione in linguaggio naturale e l'interpretazione automatica dei dati.
 
@@ -131,13 +131,6 @@ Ogni caso d'uso è corredato da una descrizione testuale dettagliata che specifi
 - *Scenari di errore* (se presenti): riferimenti ai casi d'uso che modellano condizioni di fallimento, validazione non riuscita, permessi negati, incompatibilità o *edge case* che interrompono o deviano il flusso principale;
 - *Inclusioni* (se presenti): riferimenti a casi d'uso il cui comportamento è sempre incluso nell'esecuzione del caso d'uso corrente;
 - *Estensioni* (se presenti): riferimenti a casi d'uso che descrivono scenari alternativi o opzionali attivabili al verificarsi di specifiche condizioni.
-=== Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC) <sec:distinzione_uc_ec>
-
-Al fine di garantire maggiore chiarezza espositiva e mantenere il flusso funzionale privo di ridondanze, il presente documento adotta una netta separazione tra *Casi d'Uso* e *Scenari d'Errore*:
-
-- *Casi d'Uso (`UC` - Use Cases)*: descrivono esclusivamente le interazioni nominali, le funzionalità di valore per gli attori e le varianti operative o estensioni che fanno parte del normale comportamento atteso della piattaforma. Sono raccolti nella @sec:lista_casi_uso e raggruppati per attore principale.
-- *Scenari d'Errore (`EC` - Error Cases)*: raccolgono in modo centralizzato le condizioni di fallimento, validazione non riuscita, permessi negati, timeout, indisponibilità di servizi esterni o altri *edge case* che interrompono o deviano il flusso principale. Sono isolati nel capitolo @cap:scenari_errore e collegati in modo esplicito ai relativi casi d'uso base tramite la voce *Scenari di errore* e i riferimenti incrociati (`@uc...` / `@ec...`).
-
 === Struttura e convenzioni dei diagrammi UML <sec:convenzioni_diagrammi>
 
 Ogni gruppo di casi d'uso è corredato da un diagramma UML che ne sintetizza graficamente i confini del sistema, gli attori coinvolti e le relazioni tra le funzionalità. In particolare, vengono utilizzate le seguenti notazioni standard:
@@ -145,14 +138,14 @@ Ogni gruppo di casi d'uso è corredato da un diagramma UML che ne sintetizza gra
 - *Attori* (figure stilizzate): posti all'esterno del confine, indicano gli utenti o i sistemi che avviano o partecipano alle interazioni;
 - *Relazione `<<include>>`*: indica un caso d'uso il cui comportamento è sempre incluso ed eseguito all'interno del caso d'uso base;
 - *Relazione `<<extend>>`*: indica un comportamento opzionale o alternativo che estende il caso d'uso base al verificarsi di specifiche condizioni;
-- *Collegamento agli `EC` - Error Cases*: ove presenti, gli scenari d'errore vengono richiamati nella descrizione testuale per mantenere chiari i casi limite.
+- *Scenari di errore*: in conformità con la specifica UML 2.5.1, la relazione `<<extend>>` viene utilizzata esclusivamente per gli scenari alternativi che riconducono alle post-condizioni dello scenario principale e non per modellare errori che le sovrascrivono. Gli scenari di errore sono pertanto casi d'uso a tutti gli effetti, inclusi nella numerazione `UC`, ma nei diagrammi vengono collegati direttamente all'attore coinvolto senza frecce `<<extend>>` verso il caso d'uso base; il legame è espresso testualmente nella voce *Scenari di errore*. Per chiarezza espositiva, ogni caso d'uso compare nel proprio diagramma accanto a tutti i suoi scenari di errore.
 
-La @fig:esempio_diagramma mostra un esempio semplificato della struttura adottata nei diagrammi del documento:
+/*La @fig:esempio_diagramma mostra un esempio semplificato della struttura adottata nei diagrammi del documento:
 
 #figure(
   image("/src/shared/diagrammi/esempio_diagramma.svg", width: 80%),
   caption: [Esempio diagramma dei casi d'uso UML con attori, confine del sistema e relazioni di inclusione/estensione],
-) <fig:esempio_diagramma>
+) <fig:esempio_diagramma> */
 
 == Attori <sec:attori>
 
@@ -187,7 +180,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 
 #figure(
   image("/src/shared/diagrammi/uc1_autenticazione.svg", width: 90%),
-  caption: [UC1, UC1.1, UC1.2 — Autenticazione utente],
+  caption: [UC1, UC1.1, UC1.2, UC2, UC3, UC4 — Autenticazione utente],
 ) <fig:uc1_autenticazione>
 
 - *Attore principale*: Utente non autenticato
@@ -203,11 +196,11 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   3. L'Utente inserisce la propria password.
   4. L'Utente conferma l'invio delle credenziali e il sistema avvia la sessione autenticata.
 - *Scenari alternativi*:
-  - L'account richiede la verifica tramite autenticazione a due fattori (@uc2).
+  - L'account richiede la verifica tramite autenticazione a due fattori (@uc5).
 - *Scenari di errore*:
-  - @ec1 — Autenticazione non riuscita
-  - @ec2 — Accesso con account sospeso
-  - @ec3 — Sessione scaduta o token non valido
+  - @uc2 — Autenticazione non riuscita
+  - @uc3 — Accesso con account sospeso
+  - @uc4 — Sessione scaduta o token non valido
 - *Inclusioni*:
   - @uc1_1
   - @uc1_2
@@ -232,11 +225,49 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 - *Scenario principale*:
   1. L'Utente inserisce la propria password di accesso.
 
-==== UC2 — Autenticazione a due fattori (2FA) <uc2>
+==== UC2 — Autenticazione non riuscita <uc2>
+
+- *Attore principale*: Utente non autenticato
+- *Pre-condizioni*:
+  - L'Utente non è autenticato nel sistema.
+  - L'Utente ha tentato l'accesso inserendo un identificativo inesistente oppure una password errata.
+- *Post-condizioni*:
+  - Il sistema non autentica l'Utente e non avvia alcuna sessione.
+  - Il sistema mostra un messaggio di errore informativo senza esporre dettagli sensibili.
+- *Scenario principale*:
+  1. L'Utente invia credenziali non valide durante il tentativo di accesso.
+  2. Il sistema rileva la mancata corrispondenza delle credenziali.
+  3. L'Utente visualizza il messaggio di errore e rimane nella pagina di autenticazione.
+
+==== UC3 — Accesso con account sospeso <uc3>
+
+- *Attore principale*: Utente non autenticato
+- *Pre-condizioni*:
+  - L'Utente non è autenticato nel sistema.
+  - L'Utente ha inserito credenziali valide associate a un account temporaneamente sospeso.
+- *Post-condizioni*:
+  - Il sistema nega l'accesso alla piattaforma e non avvia alcuna sessione.
+  - Viene mostrato un messaggio informativo sullo stato di sospensione dell'account.
+- *Scenario principale*:
+  1. L'Utente tenta di autenticarsi con le credenziali di un account sospeso.
+  2. Il sistema rileva lo stato di sospensione e mostra l'avviso all'Utente.
+
+==== UC4 — Sessione scaduta o token non valido <uc4>
+
+- *Attore principale*: Utente non autenticato
+- *Pre-condizioni*:
+  - L'Utente disponeva di una sessione precedente il cui token di autenticazione è scaduto o è stato invalidato.
+- *Post-condizioni*:
+  - Il sistema nega l'accesso alle risorse protette e reindirizza l'Utente alla pagina di autenticazione.
+- *Scenario principale*:
+  1. L'Utente tenta di interagire con la piattaforma dopo la scadenza della sessione.
+  2. Il sistema rileva il token non valido o scaduto e richiede una nuova autenticazione (@uc1).
+
+==== UC5 — Autenticazione a due fattori (2FA) <uc5>
 
 #figure(
   image("/src/shared/diagrammi/uc2_3_2fa.svg", width: 90%),
-  caption: [UC2, UC3 — Autenticazione a due fattori (2FA)],
+  caption: [UC5, UC6, UC7, UC8 — Autenticazione a due fattori (2FA)],
 ) <fig:uc2_3_2fa>
 
 - *Attore principale*: Utente non autenticato
@@ -251,29 +282,51 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   2. L'Utente inserisce il codice ricevuto nell'apposito campo.
   3. Il sistema valida il codice e completa l'accesso alla piattaforma.
 - *Scenari alternativi*:
-  - L'Utente richiede il re-invio del codice 2FA (@uc3).
+  - L'Utente richiede il re-invio del codice 2FA (@uc6).
 - *Scenari di errore*:
-  - @ec4 — Codice 2FA errato
-  - @ec5 — Codice 2FA scaduto
+  - @uc7 — Codice 2FA errato
+  - @uc8 — Codice 2FA scaduto
 - *Estensioni*:
-  - @uc3
+  - @uc6
 
-==== UC3 — Re-invio codice 2FA <uc3>
+==== UC6 — Re-invio codice 2FA <uc6>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
-  - L'Utente è in attesa di completare la verifica 2FA (@uc2).
+  - L'Utente è in attesa di completare la verifica 2FA (@uc5).
 - *Post-condizioni*:
   - Il sistema genera un nuovo codice 2FA invalidando il precedente e lo invia all'Utente.
 - *Scenario principale*:
   1. L'Utente richiede il re-invio del codice di verifica.
   2. Il sistema genera un nuovo codice temporaneo e lo trasmette all'Utente.
 
-==== UC4 — Impostazione prima password <uc4>
+==== UC7 — Codice 2FA errato <uc7>
+
+- *Attore principale*: Utente non autenticato
+- *Pre-condizioni*:
+  - L'Utente ha superato il primo controllo delle credenziali e ha inserito un codice 2FA non corrispondente a quello generato.
+- *Post-condizioni*:
+  - Il sistema non completa l'autenticazione e mostra un messaggio di errore.
+- *Scenario principale*:
+  1. L'Utente invia un codice 2FA errato.
+  2. Il sistema rifiuta il codice e segnala l'errore all'Utente.
+
+==== UC8 — Codice 2FA scaduto <uc8>
+
+- *Attore principale*: Utente non autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inserito un codice 2FA corretto ma oltre il limite temporale di validità.
+- *Post-condizioni*:
+  - Il sistema non completa l'autenticazione e invita l'Utente a richiedere un nuovo codice.
+- *Scenario principale*:
+  1. L'Utente invia un codice 2FA scaduto.
+  2. Il sistema segnala la scadenza del codice temporaneo.
+
+==== UC9 — Impostazione prima password <uc9>
 
 #figure(
   image("/src/shared/diagrammi/uc4_impostazione_password.svg", width: 90%),
-  caption: [UC4, UC4.1, UC4.2 — Impostazione prima password],
+  caption: [UC9, UC9.1, UC9.2, UC10, UC11, UC12 — Impostazione prima password],
 ) <fig:uc4_impostazione_password>
 
 - *Attore principale*: Utente non autenticato
@@ -284,18 +337,18 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   - La password dell'Utente viene salvata in forma sicura e l'account risulta pronto per l'accesso.
 - *Scenario principale*:
   1. L'Utente apre il link di impostazione password ricevuto via email.
-  2. L'Utente inserisce la nuova password (@uc4_1).
-  3. L'Utente reinserisce la password per conferma (@uc4_2).
+  2. L'Utente inserisce la nuova password (@uc9_1).
+  3. L'Utente reinserisce la password per conferma (@uc9_2).
   4. Il sistema verifica i criteri di sicurezza e salva la password associandola all'account.
 - *Scenari di errore*:
-  - @ec6 — Password non coincidenti
-  - @ec7 — Password non conforme ai criteri di sicurezza
-  - @ec8 — Link di impostazione/reimpostazione password scaduto
+  - @uc10 — Password non coincidenti
+  - @uc11 — Password non conforme ai criteri di sicurezza
+  - @uc12 — Link di impostazione/reimpostazione password scaduto
 - *Inclusioni*:
-  - @uc4_1
-  - @uc4_2
+  - @uc9_1
+  - @uc9_2
 
-===== UC4.1 — Inserimento nuova password <uc4_1>
+===== UC9.1 — Inserimento nuova password <uc9_1>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -305,21 +358,54 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 - *Scenario principale*:
   1. L'Utente digita la nuova password scelta nell'apposito campo.
 
-===== UC4.2 — Conferma nuova password <uc4_2>
+===== UC9.2 — Conferma nuova password <uc9_2>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
-  - L'Utente ha inserito la nuova password (@uc4_1).
+  - L'Utente ha inserito la nuova password (@uc9_1).
 - *Post-condizioni*:
   - Il sistema riceve la password di conferma e ne verifica la corrispondenza con la nuova password.
 - *Scenario principale*:
   1. L'Utente reinserisce la nuova password nel campo di conferma.
 
-==== UC5 — Richiesta recupero password dimenticata <uc5>
+==== UC10 — Password non coincidenti <uc10>
+
+- *Attore principale*: Utente non autenticato / Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente sta impostando o modificando la password e ha inserito due valori differenti tra nuova password e campo di conferma.
+- *Post-condizioni*:
+  - Il sistema annulla il salvataggio della password e mostra un messaggio di errore.
+- *Scenario principale*:
+  1. L'Utente conferma l'invio di due password non coincidenti.
+  2. Il sistema rileva la discrepanza e mostra il messaggio di errore all'Utente.
+
+==== UC11 — Password non conforme ai criteri di sicurezza <uc11>
+
+- *Attore principale*: Utente non autenticato / Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inserito una nuova password (in fase di attivazione, ripristino o modifica) che non soddisfa i requisiti minimi di sicurezza previsti dalla piattaforma.
+- *Post-condizioni*:
+  - Il sistema annulla il salvataggio della password e mostra i criteri di sicurezza richiesti.
+- *Scenario principale*:
+  1. L'Utente invia una password non conforme ai criteri di sicurezza.
+  2. Il sistema blocca l'operazione e mostra il messaggio informativo con i requisiti da rispettare.
+
+==== UC12 — Link di impostazione/reimpostazione password scaduto <uc12>
+
+- *Attore principale*: Utente non autenticato
+- *Pre-condizioni*:
+  - L'Utente ha ricevuto un link temporaneo di impostazione o reimpostazione password il cui periodo di validità è trascorso.
+- *Post-condizioni*:
+  - Il sistema impedisce la procedura di impostazione/reimpostazione e mostra un messaggio di errore.
+- *Scenario principale*:
+  1. L'Utente accede tramite il link scaduto.
+  2. Il sistema verifica la scadenza del token e notifica l'impossibilità di proseguire.
+
+==== UC13 — Richiesta recupero password dimenticata <uc13>
 
 #figure(
   image("/src/shared/diagrammi/uc5_recupero_password.svg", width: 90%),
-  caption: [UC5, UC5.1 — Richiesta recupero password dimenticata],
+  caption: [UC13, UC13.1, UC14 — Richiesta recupero password dimenticata],
 ) <fig:uc5_recupero_password>
 
 - *Attore principale*: Utente non autenticato
@@ -329,14 +415,14 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   - Il sistema genera un link temporaneo di reimpostazione e lo invia all'indirizzo email dell'Utente.
 - *Scenario principale*:
   1. L'Utente seleziona l'opzione di recupero password dalla pagina di accesso.
-  2. L'Utente inserisce l'indirizzo email associato al proprio account (@uc5_1).
+  2. L'Utente inserisce l'indirizzo email associato al proprio account (@uc13_1).
   3. Il sistema verifica l'esistenza dell'account e invia l'email con il link di reimpostazione.
 - *Scenari di errore*:
-  - @ec6 — Email non associata ad alcun account
+  - @uc14 — Email non associata ad alcun account
 - *Inclusioni*:
-  - @uc5_1
+  - @uc13_1
 
-===== UC5.1 — Inserimento email per recupero <uc5_1>
+===== UC13.1 — Inserimento email per recupero <uc13_1>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -346,34 +432,45 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 - *Scenario principale*:
   1. L'Utente inserisce il proprio indirizzo email nell'apposito campo.
 
-==== UC6 — Reimpostazione password dimenticata <uc6>
+==== UC14 — Email non associata ad alcun account <uc14>
+
+- *Attore principale*: Utente non autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inviato una richiesta di recupero password inserendo un indirizzo email non presente nel sistema.
+- *Post-condizioni*:
+  - Il sistema non invia alcuna email di ripristino e informa l'Utente dell'esito della verifica.
+- *Scenario principale*:
+  1. L'Utente inserisce un indirizzo email non associato ad alcun account.
+  2. Il sistema rileva l'assenza dell'account e mostra il relativo messaggio informativo.
+
+==== UC15 — Reimpostazione password dimenticata <uc15>
 
 #figure(
   image("/src/shared/diagrammi/uc6_reimpostazione_password.svg", width: 90%),
-  caption: [UC6, UC6.1, UC6.2 — Reimpostazione password dimenticata],
+  caption: [UC15, UC15.1, UC15.2, UC10, UC11, UC12 — Reimpostazione password dimenticata],
 ) <fig:uc6_reimpostazione_password>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
   - L'Utente non è autenticato nel sistema.
-  - L'Utente ha ricevuto l'email di reimpostazione password (@uc5_1).
+  - L'Utente ha ricevuto l'email di reimpostazione password (@uc13_1).
 - *Post-condizioni*:
   - La password dell'Utente viene reimpostata in forma sicura.
   - Il sistema registra l'evento nei log di audit.
 - *Scenario principale*:
   1. L'Utente clicca sul link temporaneo di reimpostazione ricevuto via email.
-  2. L'Utente inserisce la nuova password (@uc6_1).
-  3. L'Utente inserisce la conferma della nuova password (@uc6_2).
+  2. L'Utente inserisce la nuova password (@uc15_1).
+  3. L'Utente inserisce la conferma della nuova password (@uc15_2).
   4. Il sistema verifica i criteri di sicurezza e aggiorna la password dell'account.
 - *Scenari di errore*:
-  - @ec7 — Password non coincidenti
-  - @ec8 — Password non conforme ai criteri di sicurezza
-  - @ec9 — Link di impostazione/reimpostazione password scaduto
+  - @uc10 — Password non coincidenti
+  - @uc11 — Password non conforme ai criteri di sicurezza
+  - @uc12 — Link di impostazione/reimpostazione password scaduto
 - *Inclusioni*:
-  - @uc6_1
-  - @uc6_2
+  - @uc15_1
+  - @uc15_2
 
-===== UC6.1 — Inserimento nuova password di ripristino <uc6_1>
+===== UC15.1 — Inserimento nuova password di ripristino <uc15_1>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
@@ -383,11 +480,11 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 - *Scenario principale*:
   1. L'Utente digita la nuova password desiderata nell'apposito campo.
 
-===== UC6.2 — Conferma nuova password di ripristino <uc6_2>
+===== UC15.2 — Conferma nuova password di ripristino <uc15_2>
 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
-  - L'Utente ha inserito la nuova password (@uc6_1).
+  - L'Utente ha inserito la nuova password (@uc15_1).
 - *Post-condizioni*:
   - Il sistema riceve la conferma e ne verifica la corrispondenza con la nuova password.
 - *Scenario principale*:
@@ -397,11 +494,11 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 
 L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piattaforma *SmartDashboard* e disponga di una sessione attiva. Corrisponde alla generalizzazione dei ruoli *Visualizzatore*, *Creatore* e *Amministratore di Sistema* per le funzionalità comuni di gestione sessione, profilo e interfaccia.
 
-==== UC7 — Modifica password <uc7>
+==== UC16 — Modifica password <uc16>
 
 #figure(
   image("/src/shared/diagrammi/uc7_modifica_password.svg", width: 90%),
-  caption: [UC7, UC7.1, UC7.2, UC7.3 — Modifica password],
+  caption: [UC16, UC16.1, UC16.2, UC16.3, UC17, UC10, UC11 — Modifica password],
 ) <fig:uc7_modifica_password>
 
 - *Attore principale*: Utente autenticato
@@ -411,19 +508,19 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
   - La password dell'Utente viene aggiornata al nuovo valore specificato.
 - *Scenario principale*:
   1. L'Utente accede alla sezione del proprio profilo e avvia la modifica della password.
-  2. L'Utente inserisce la vecchia password (@uc7_1).
-  3. L'Utente inserisce la nuova password (@uc7_2) e la relativa conferma (@uc7_3).
+  2. L'Utente inserisce la vecchia password (@uc16_1).
+  3. L'Utente inserisce la nuova password (@uc16_2) e la relativa conferma (@uc16_3).
   4. Il sistema verifica la vecchia password, controlla la validità della nuova e salva l'aggiornamento.
 - *Scenari di errore*:
-  - @ec10 — Vecchia password non corretta
-  - @ec7 — Password non coincidenti
-  - @ec8 — Password non conforme ai criteri di sicurezza
+  - @uc17 — Vecchia password non corretta
+  - @uc10 — Password non coincidenti
+  - @uc11 — Password non conforme ai criteri di sicurezza
 - *Inclusioni*:
-  - @uc7_1
-  - @uc7_2
-  - @uc7_3
+  - @uc16_1
+  - @uc16_2
+  - @uc16_3
 
-===== UC7.1 — Inserimento vecchia password <uc7_1>
+===== UC16.1 — Inserimento vecchia password <uc16_1>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -433,31 +530,42 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 - *Scenario principale*:
   1. L'Utente digita la propria password attuale nell'apposito campo.
 
-===== UC7.2 — Inserimento nuova password <uc7_2>
+===== UC16.2 — Inserimento nuova password <uc16_2>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha avviato la modifica della password (@uc7).
+  - L'Utente è autenticato nel sistema e ha avviato la modifica della password (@uc16).
 - *Post-condizioni*:
   - Il sistema riceve la nuova password inserita dall'Utente.
 - *Scenario principale*:
   1. L'Utente digita la nuova password desiderata nell'apposito campo.
 
-===== UC7.3 — Conferma nuova password <uc7_3>
+===== UC16.3 — Conferma nuova password <uc16_3>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente ha inserito la nuova password (@uc7_2).
+  - L'Utente ha inserito la nuova password (@uc16_2).
 - *Post-condizioni*:
   - Il sistema riceve la conferma e ne verifica la corrispondenza con la nuova password.
 - *Scenario principale*:
   1. L'Utente reinserisce la nuova password nel campo di conferma.
 
-==== UC8 — Disconnessione (Logout) <uc8>
+==== UC17 — Vecchia password non corretta <uc17>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha inserito una vecchia password errata durante la procedura di modifica (@uc16).
+- *Post-condizioni*:
+  - Il sistema annulla la modifica della password e mostra un messaggio di errore.
+- *Scenario principale*:
+  1. L'Utente invia una password attuale non corrispondente a quella registrata.
+  2. Il sistema rileva l'errore e notifica l'Utente senza modificare la password.
+
+==== UC18 — Disconnessione (Logout) <uc18>
 
 #figure(
   image("/src/shared/diagrammi/uc8_uc10_profilo.svg", width: 90%),
-  caption: [UC8, UC9, UC10 — Gestione sessione, profilo e tema dell'interfaccia],
+  caption: [UC18, UC19, UC20 — Gestione sessione, profilo e tema dell'interfaccia],
 ) <fig:uc8_uc10_profilo>
 
 - *Attore principale*: Utente autenticato
@@ -470,7 +578,7 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
   1. L'Utente seleziona il comando di disconnessione dall'interfaccia della web application.
   2. Il sistema termina la sessione utente lato server e rimuove i token di accesso attivi.
 
-==== UC9 — Visualizzazione profilo utente <uc9>
+==== UC19 — Visualizzazione profilo utente <uc19>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -481,7 +589,7 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
   1. L'Utente accede alla pagina del proprio profilo personale.
   2. Il sistema recupera e visualizza le informazioni associate all'account.
 
-==== UC10 — Selezione tema dell'interfaccia (Chiaro/Scuro) <uc10>
+==== UC20 — Selezione tema dell'interfaccia (Chiaro/Scuro) <uc20>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -498,11 +606,11 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
 
 Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, esplorazione dati, filtraggio, esportazione e interrogazione in sola lettura dell'assistente AI. Anche i ruoli *Creatore* e *Amministratore di Sistema* ereditano tali capacità di consultazione.
 
-==== UC11 — Consultazione lista delle dashboard accessibili <uc11>
+==== UC21 — Consultazione lista delle dashboard accessibili <uc21>
 
 #figure(
   image("/src/shared/diagrammi/uc11_uc15_lista_dashboard.svg", width: 90%),
-  caption: [UC11, UC12, UC12.1, UC12.2, UC12.3, UC13, UC14, UC15 — Consultazione e gestione della lista dashboard],
+  caption: [UC21, UC22, UC22.1, UC22.2, UC22.3, UC23, UC24, UC25 — Consultazione e gestione della lista dashboard],
 ) <fig:uc11_uc15_lista_dashboard>
 
 - *Attore principale*: Visualizzatore
@@ -512,34 +620,34 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - Il sistema mostra l'elenco aggiornato delle dashboard salvate accessibili all'Utente.
 - *Scenario principale*:
   1. L'Utente accede alla sezione principale dedicata all'elenco delle dashboard.
-  2. Il sistema recupera dal server le dashboard visibili per il profilo dell'Utente e le visualizza in elenco (@uc12).
+  2. Il sistema recupera dal server le dashboard visibili per il profilo dell'Utente e le visualizza in elenco (@uc22).
 - *Scenari alternativi*:
-  - L'Utente filtra l'elenco tramite ricerca per titolo (@uc13).
-  - L'Utente modifica il criterio di ordinamento dell'elenco (@uc14).
-  - Non sono presenti dashboard salvate o accessibili all'Utente (@uc15).
+  - L'Utente filtra l'elenco tramite ricerca per titolo (@uc23).
+  - L'Utente modifica il criterio di ordinamento dell'elenco (@uc24).
+  - Non sono presenti dashboard salvate o accessibili all'Utente (@uc25).
 - *Inclusioni*:
-  - @uc12
+  - @uc22
 - *Estensioni*:
-  - @uc13
-  - @uc14
-  - @uc15
+  - @uc23
+  - @uc24
+  - @uc25
 
-==== UC12 — Visualizzazione singola dashboard in lista <uc12>
+==== UC22 — Visualizzazione singola dashboard in lista <uc22>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc11).
+  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc21).
   - È disponibile almeno una dashboard visibile per l'Utente.
 - *Post-condizioni*:
   - L'Utente visualizza le informazioni sintetiche identificative della singola dashboard nell'elenco.
 - *Scenario principale*:
-  1. Il sistema renderizza l'elemento riepilogativo della dashboard mostrando il titolo (@uc12_1), la data di ultimo aggiornamento (@uc12_2) e il numero di widget contenuti (@uc12_3).
+  1. Il sistema renderizza l'elemento riepilogativo della dashboard mostrando il titolo (@uc22_1), la data di ultimo aggiornamento (@uc22_2) e il numero di widget contenuti (@uc22_3).
 - *Inclusioni*:
-  - @uc12_1
-  - @uc12_2
-  - @uc12_3
+  - @uc22_1
+  - @uc22_2
+  - @uc22_3
 
-===== UC12.1 — Visualizzazione titolo dashboard <uc12_1>
+===== UC22.1 — Visualizzazione titolo dashboard <uc22_1>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -549,7 +657,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema visualizza il titolo della dashboard all'interno della scheda o riga dell'elenco.
 
-===== UC12.2 — Visualizzazione data ultimo aggiornamento <uc12_2>
+===== UC22.2 — Visualizzazione data ultimo aggiornamento <uc22_2>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -559,7 +667,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema visualizza il riferimento temporale dell'ultimo salvataggio della dashboard.
 
-===== UC12.3 — Visualizzazione numero widget contenuti <uc12_3>
+===== UC22.3 — Visualizzazione numero widget contenuti <uc22_3>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -569,49 +677,49 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema visualizza il numero di widget presenti all'interno della dashboard.
 
-==== UC13 — Ricerca dashboard per titolo <uc13>
+==== UC23 — Ricerca dashboard per titolo <uc23>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc11).
+  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc21).
 - *Post-condizioni*:
   - L'elenco visualizzato viene filtrato mostrando esclusivamente le dashboard il cui titolo corrisponde ai criteri inseriti.
 - *Scenario principale*:
   1. L'Utente digita una parola chiave o una sottostringa nell'apposito campo di ricerca.
   2. Il sistema aggiorna dinamicamente l'elenco mostrando solo le dashboard pertinenti.
 
-==== UC14 — Ordinamento lista dashboard <uc14>
+==== UC24 — Ordinamento lista dashboard <uc24>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc11).
+  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc21).
 - *Post-condizioni*:
   - L'elenco delle dashboard viene riordinato secondo il criterio selezionato dall'Utente.
 - *Scenario principale*:
   1. L'Utente seleziona il criterio di ordinamento desiderato (ordine alfabetico per titolo oppure ordine cronologico per data di ultimo aggiornamento).
   2. Il sistema ridispone gli elementi dell'elenco coerentemente con l'ordinamento scelto.
 
-==== UC15 — Visualizzazione stato lista dashboard vuota <uc15>
+==== UC25 — Visualizzazione stato lista dashboard vuota <uc25>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente accede all'elenco delle dashboard (@uc11) ma non esistono ancora dashboard salvate o associate al proprio profilo.
+  - L'Utente accede all'elenco delle dashboard (@uc21) ma non esistono ancora dashboard salvate o associate al proprio profilo.
 - *Post-condizioni*:
   - Il sistema mostra una schermata informativa che segnala l'assenza di dashboard disponibili.
 - *Scenario principale*:
   1. Il sistema verifica l'assenza di dashboard visibili per l'Utente.
   2. L'Utente visualizza un messaggio informativo dedicato allo stato vuoto.
 
-==== UC16 — Visualizzazione dashboard in modalità consultazione <uc16>
+==== UC26 — Visualizzazione dashboard in modalità consultazione <uc26>
 
 #figure(
   image("/src/shared/diagrammi/uc16_uc18_consultazione_dashboard.svg", width: 90%),
-  caption: [UC16, UC17, UC18 — Visualizzazione e aggiornamento manuale della dashboard],
+  caption: [UC26, UC27, UC28, UC29 — Visualizzazione e aggiornamento manuale della dashboard],
 ) <fig:uc16_uc18_consultazione_dashboard>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha selezionato una dashboard dall'elenco (@uc11).
+  - L'Utente è autenticato nel sistema e ha selezionato una dashboard dall'elenco (@uc21).
 - *Post-condizioni*:
   - Il sistema renderizza la dashboard in modalità di sola lettura con tutti i widget configurati popolati dai dati del Data Warehouse#super[G].
 - *Scenario principale*:
@@ -619,15 +727,15 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema carica il layout della dashboard e interroga le API backend per ottenere i dati aggiornati di ciascun widget (vendite, margini, spedizioni, stato magazzino).
   3. L'Utente visualizza la dashboard completa in sola lettura.
 - *Scenari alternativi*:
-  - L'Utente consulta la dashboard da un dispositivo mobile (@uc17).
-  - L'Utente richiede l'aggiornamento manuale dei dati (@uc18).
+  - L'Utente consulta la dashboard da un dispositivo mobile (@uc27).
+  - L'Utente richiede l'aggiornamento manuale dei dati (@uc28).
 - *Scenari di errore*:
-  - @ec11 — Errore caricamento dati di un widget
+  - @uc29 — Errore caricamento dati di un widget
 - *Estensioni*:
-  - @uc17
-  - @uc18
+  - @uc27
+  - @uc28
 
-==== UC17 — Consultazione dashboard da dispositivo mobile <uc17>
+==== UC27 — Consultazione dashboard da dispositivo mobile <uc27>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -635,42 +743,53 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Post-condizioni*:
   - Il sistema presenta l'interfaccia mobile adattiva in sola lettura ottimizzata per schermi ridotti.
 - *Scenario principale*:
-  1. L'Utente apre una dashboard salvata dal proprio dispositivo mobile (@uc16).
+  1. L'Utente apre una dashboard salvata dal proprio dispositivo mobile (@uc26).
   2. Il sistema adatta automaticamente la disposizione dei widget in un layout verticale *responsive* ottimizzato per la consultazione da mobile.
 
-==== UC18 — Aggiornamento manuale dati dashboard (Refresh) <uc18>
+==== UC28 — Aggiornamento manuale dati dashboard (Refresh) <uc28>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16).
+  - L'Utente sta consultando una dashboard (@uc26).
 - *Post-condizioni*:
   - Tutti i widget della dashboard vengono ricaricati con i dati più recenti presenti nel Data Warehouse#super[G].
 - *Scenario principale*:
   1. L'Utente seleziona il comando di aggiornamento manuale (*Refresh*) nella barra degli strumenti della dashboard.
   2. Il sistema invia una nuova richiesta di interrogazione per tutti i widget attivi e aggiorna le visualizzazioni.
 
-==== UC19 — Visualizzazione widget Scheda KPI <uc19>
+==== UC29 — Errore caricamento dati di un widget <uc29>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26) e l'interrogazione ai dati di uno specifico widget fallisce o va in timeout.
+- *Post-condizioni*:
+  - Il sistema mostra un messaggio di errore circoscritto esclusivamente al widget interessato, garantendo la normale fruizione di tutti gli altri widget della dashboard (@uc26).
+- *Scenario principale*:
+  1. Il backend rileva un errore o un timeout durante l'esecuzione della query per un singolo widget della dashboard.
+  2. Il sistema visualizza un avviso informativo all'interno del riquadro del widget fallito senza bloccare il caricamento del resto della dashboard.
+
+==== UC30 — Visualizzazione widget Scheda KPI <uc30>
 
 #figure(
   image("/src/shared/diagrammi/uc19_uc21_widget_kpi_grafici.svg", width: 90%),
-  caption: [UC19, UC19.1, UC19.2, UC20, UC20.1, UC21, UC21.1 — Visualizzazione widget KPI e grafici standard],
+  caption: [UC30, UC30.1, UC30.2, UC31, UC31.1, UC32, UC32.1 — Visualizzazione widget KPI e grafici standard],
 ) <fig:uc19_uc21_widget_kpi_grafici>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget di tipo *Scheda KPI*.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Scheda KPI*.
 - *Post-condizioni*:
   - L'Utente visualizza l'indicatore sintetico di prestazione e, qualora abilitato sul widget, lo scostamento rispetto al periodo precedente.
 - *Scenario principale*:
-  1. Il sistema renderizza il widget *Scheda KPI* mostrando il titolo dell'indicatore e il valore sintetico principale (@uc19_1).
+  1. Il sistema renderizza il widget *Scheda KPI* mostrando il titolo dell'indicatore e il valore sintetico principale (@uc30_1).
 - *Scenari alternativi*:
-  - Se il confronto temporale è abilitato sulla scheda KPI, il sistema mostra anche lo scostamento rispetto al periodo precedente (@uc19_2).
+  - Se il confronto temporale è abilitato sulla scheda KPI, il sistema mostra anche lo scostamento rispetto al periodo precedente (@uc30_2).
 - *Inclusioni*:
-  - @uc19_1
+  - @uc30_1
 - *Estensioni*:
-  - @uc19_2
+  - @uc30_2
 
-===== UC19.1 — Visualizzazione valore sintetico KPI <uc19_1>
+===== UC30.1 — Visualizzazione valore sintetico KPI <uc30_1>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -680,172 +799,172 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema visualizza in evidenza il valore numerico sintetico dell'indicatore (es. fatturato totale, ordini evasi, tempi medi di consegna).
 
-===== UC19.2 — Visualizzazione variazione rispetto al periodo precedente <uc19_2>
+===== UC30.2 — Visualizzazione variazione rispetto al periodo precedente <uc30_2>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Il widget *Scheda KPI* (@uc19) ha il confronto temporale abilitato e dispone dei dati del periodo di riferimento.
+  - Il widget *Scheda KPI* (@uc30) ha il confronto temporale abilitato e dispone dei dati del periodo di riferimento.
 - *Post-condizioni*:
   - Il sistema mostra lo scostamento percentuale positivo o negativo rispetto al periodo precedente.
 - *Scenario principale*:
   1. Il sistema visualizza la variazione percentuale corredata da un indicatore visivo di tendenza (crescita o calo).
 
-==== UC20 — Visualizzazione widget Grafico a barre o a linee <uc20>
+==== UC31 — Visualizzazione widget Grafico a barre o a linee <uc31>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget di tipo *Grafico a barre* o *Grafico a linee*.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Grafico a barre* o *Grafico a linee*.
 - *Post-condizioni*:
   - L'Utente visualizza il confronto tra categorie o l'andamento temporale di una o più serie di dati (es. fatturato mensile, tempi di percorrenza) mediante barre proporzionali o linee tracciate sugli assi configurati.
 - *Scenario principale*:
   1. Il sistema renderizza il grafico a barre o a linee con assi, etichette e serie configurate.
 - *Scenari alternativi*:
-  - L'Utente ispeziona i valori puntuali delle singole barre o dei punti lungo la serie tramite tooltip (@uc20_1).
+  - L'Utente ispeziona i valori puntuali delle singole barre o dei punti lungo la serie tramite tooltip (@uc31_1).
 - *Estensioni*:
-  - @uc20_1
+  - @uc31_1
 
-===== UC20.1 — Ispezione valori o punti temporali tramite tooltip <uc20_1>
+===== UC31.1 — Ispezione valori o punti temporali tramite tooltip <uc31_1>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Un widget *Grafico a barre o a linee* (@uc20) è visualizzato nella dashboard.
+  - Un widget *Grafico a barre o a linee* (@uc31) è visualizzato nella dashboard.
 - *Post-condizioni*:
   - Il sistema mostra un riquadro informativo (*tooltip*) contenente la categoria o l'istante temporale e il valore numerico esatto della barra o del punto selezionato.
 - *Scenario principale*:
   1. L'Utente posiziona il puntatore (o tocca da dispositivo mobile) su una barra o in corrispondenza di un punto lungo la linea del grafico.
   2. Il sistema visualizza il tooltip con il riferimento (categoria o istante temporale) e i relativi dettagli numerici.
 
-==== UC21 — Visualizzazione widget Grafico a torta <uc21>
+==== UC32 — Visualizzazione widget Grafico a torta <uc32>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget di tipo *Grafico a torta* (o ad anello).
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Grafico a torta* (o ad anello).
 - *Post-condizioni*:
   - L'Utente visualizza la ripartizione percentuale di una misura suddivisa per categorie.
 - *Scenario principale*:
   1. Il sistema renderizza il grafico a torta suddividendo il totale in settori proporzionali ai valori di ciascuna categoria.
-  2. L'Utente consulta la legenda e le quote percentuali associate (@uc21_1).
+  2. L'Utente consulta la legenda e le quote percentuali associate (@uc32_1).
 - *Inclusioni*:
-  - @uc21_1
+  - @uc32_1
 
-===== UC21.1 — Visualizzazione legenda e percentuali <uc21_1>
+===== UC32.1 — Visualizzazione legenda e percentuali <uc32_1>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Un widget *Grafico a torta* (@uc21) è visualizzato nella dashboard.
+  - Un widget *Grafico a torta* (@uc32) è visualizzato nella dashboard.
 - *Post-condizioni*:
   - L'Utente legge le associazioni tra colori, etichette di categoria e relativo peso percentuale.
 - *Scenario principale*:
   1. Il sistema mostra la legenda del grafico e le percentuali (o i valori al passaggio del cursore) per ogni settore.
 
-==== UC22 — Visualizzazione widget Indicatore a quadrante (Gauge) <uc22>
+==== UC33 — Visualizzazione widget Indicatore a quadrante (Gauge) <uc33>
 
 #figure(
   image("/src/shared/diagrammi/uc22_uc26_widget_avanzati.svg", width: 90%),
-  caption: [UC22, UC23, UC23.1, UC23.2, UC24, UC24.1, UC25, UC25.1, UC26 — Visualizzazione widget avanzati e modalità focus],
+  caption: [UC33, UC34, UC34.1, UC34.2, UC35, UC35.1, UC36, UC36.1, UC37 — Visualizzazione widget avanzati e modalità focus],
 ) <fig:uc22_uc26_widget_avanzati>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget di tipo *Indicatore a quadrante (Gauge)*.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Indicatore a quadrante (Gauge)*.
 - *Post-condizioni*:
   - L'Utente visualizza il grado di raggiungimento di un valore target rispetto alle soglie configurate.
 - *Scenario principale*:
   1. Il sistema renderizza l'indicatore a quadrante mostrando il valore attuale, l'intervallo di riferimento e le fasce di soglia.
 
-==== UC23 — Visualizzazione widget Tabella standard <uc23>
+==== UC34 — Visualizzazione widget Tabella standard <uc34>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget di tipo *Tabella standard*.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Tabella standard*.
 - *Post-condizioni*:
   - L'Utente visualizza i dati analitici organizzati in righe e colonne.
 - *Scenario principale*:
   1. Il sistema renderizza la tabella con intestazioni di colonna e record restituiti dal Data Warehouse#super[G].
 - *Scenari alternativi*:
-  - L'Utente ordina i record cliccando sull'intestazione di una colonna (@uc23_1).
-  - L'Utente naviga tra le pagine dei record restituiti nella tabella (@uc23_2).
+  - L'Utente ordina i record cliccando sull'intestazione di una colonna (@uc34_1).
+  - L'Utente naviga tra le pagine dei record restituiti nella tabella (@uc34_2).
 - *Estensioni*:
-  - @uc23_1
-  - @uc23_2
+  - @uc34_1
+  - @uc34_2
 
-===== UC23.1 — Ordinamento colonne tabella <uc23_1>
+===== UC34.1 — Ordinamento colonne tabella <uc34_1>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Un widget *Tabella standard* (@uc23) è visualizzato nella dashboard.
+  - Un widget *Tabella standard* (@uc34) è visualizzato nella dashboard.
 - *Post-condizioni*:
   - Le righe della tabella vengono ordinate in senso crescente o decrescente rispetto alla colonna selezionata.
 - *Scenario principale*:
   1. L'Utente clicca sull'intestazione della colonna desiderata.
   2. Il sistema riordina i record visualizzati alternando l'ordinamento ascendente e discendente.
 
-===== UC23.2 — Paginazione tabella <uc23_2>
+===== UC34.2 — Paginazione tabella <uc34_2>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Un widget *Tabella standard* (@uc23) contiene un numero di record superiore al limite visualizzabile in una singola pagina.
+  - Un widget *Tabella standard* (@uc34) contiene un numero di record superiore al limite visualizzabile in una singola pagina.
 - *Post-condizioni*:
   - Il sistema visualizza la pagina di record richiesta dall'Utente.
 - *Scenario principale*:
   1. L'Utente utilizza i controlli di paginazione in calce alla tabella per spostarsi alla pagina successiva, precedente o specifica.
   2. Il sistema aggiorna il sottoinsieme di righe visualizzate.
 
-==== UC24 — Visualizzazione widget Tabella pivot <uc24>
+==== UC35 — Visualizzazione widget Tabella pivot <uc35>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget di tipo *Tabella pivot*.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Tabella pivot*.
 - *Post-condizioni*:
   - L'Utente visualizza una matrice multidimensionale con aggregazioni incrociate su righe, colonne e totali.
 - *Scenario principale*:
   1. Il sistema renderizza la tabella pivot calcolando i valori aggregati all'incrocio delle dimensioni configurate.
 - *Scenari alternativi*:
-  - L'Utente espande o comprime i raggruppamenti gerarchici della tabella pivot (@uc24_1).
+  - L'Utente espande o comprime i raggruppamenti gerarchici della tabella pivot (@uc35_1).
 - *Estensioni*:
-  - @uc24_1
+  - @uc35_1
 
-===== UC24.1 — Espansione e compressione livelli pivot <uc24_1>
+===== UC35.1 — Espansione e compressione livelli pivot <uc35_1>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Un widget *Tabella pivot* (@uc24) con dimensioni gerarchiche è visualizzato nella dashboard.
+  - Un widget *Tabella pivot* (@uc35) con dimensioni gerarchiche è visualizzato nella dashboard.
 - *Post-condizioni*:
   - Il livello di dettaglio delle righe o colonne della tabella pivot viene espanso o compresso.
 - *Scenario principale*:
   1. L'Utente clicca sul controllo di espansione/compressione accanto a un raggruppamento gerarchico.
   2. Il sistema mostra o nasconde i sottolivelli corrispondenti ricalcolando la vista.
 
-==== UC25 — Visualizzazione widget Mappa geografica <uc25>
+==== UC36 — Visualizzazione widget Mappa geografica <uc36>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget di tipo *Mappa geografica*.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget di tipo *Mappa geografica*.
 - *Post-condizioni*:
   - L'Utente visualizza la distribuzione territoriale delle metriche (regioni, province o aree di consegna) su mappa interattiva.
 - *Scenario principale*:
   1. Il sistema renderizza la mappa geografica colorando o marcando le aree territoriali in base all'intensità della metrica.
 - *Scenari alternativi*:
-  - L'Utente ispeziona i valori associati a una specifica area territoriale (@uc25_1).
+  - L'Utente ispeziona i valori associati a una specifica area territoriale (@uc36_1).
 - *Estensioni*:
-  - @uc25_1
+  - @uc36_1
 
-===== UC25.1 — Ispezione area geografica su mappa <uc25_1>
+===== UC36.1 — Ispezione area geografica su mappa <uc36_1>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Un widget *Mappa geografica* (@uc25) è visualizzato nella dashboard.
+  - Un widget *Mappa geografica* (@uc36) è visualizzato nella dashboard.
 - *Post-condizioni*:
   - Il sistema mostra il nome dell'area territoriale e il valore numerico della metrica corrispondente.
 - *Scenario principale*:
   1. L'Utente posiziona il cursore o seleziona una regione, provincia o punto di consegna sulla mappa.
   2. Il sistema visualizza il tooltip con i dettagli dell'area selezionata.
 
-==== UC26 — Visualizzazione widget a schermo intero (Focus) <uc26>
+==== UC37 — Visualizzazione widget a schermo intero (Focus) <uc37>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget.
 - *Post-condizioni*:
   - Il widget selezionato viene ingrandito temporaneamente a tutto schermo per agevolarne l'analisi dettagliata.
 - *Scenario principale*:
@@ -853,34 +972,34 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema apre il widget in modalità modale a tutto schermo mantenendone l'interattività.
   3. L'Utente può chiudere la vista *Focus* per tornare alla griglia completa della dashboard.
 
-==== UC27 — Applicazione filtri trasversali alla dashboard <uc27>
+==== UC38 — Applicazione filtri trasversali alla dashboard <uc38>
 
 #figure(
   image("/src/shared/diagrammi/uc27_uc30_filtri.svg", width: 90%),
-  caption: [UC27, UC28, UC29, UC30 — Applicazione di filtri trasversali alla dashboard],
+  caption: [UC38, UC39, UC40, UC41, UC42, UC47 — Applicazione di filtri trasversali alla dashboard],
 ) <fig:uc27_uc30_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16).
+  - L'Utente sta consultando una dashboard (@uc26).
 - *Post-condizioni*:
   - Tutti i widget compatibili della dashboard vengono aggiornati dinamicamente
-    in base ai criteri di filtro selezionati; eventuali widget non compatibili vengono gestiti secondo quanto previsto in @uc30.
+    in base ai criteri di filtro selezionati; eventuali widget non compatibili vengono gestiti secondo quanto previsto in @uc42.
 - *Scenario principale*:
   1. L'Utente interagisce con la barra dei filtri globali della dashboard, che espone esclusivamente i criteri ricavati dinamicamente dai metadati dei dati disponibili nella dashboard.
-  2. L'Utente imposta uno o più criteri di filtraggio (es. temporale @uc28 o dimensionale @uc30).
+  2. L'Utente imposta uno o più criteri di filtraggio (es. temporale @uc39 o dimensionale @uc42).
   3. Il sistema propaga i filtri in modo selettivo ai soli widget compatibili e ne aggiorna le visualizzazioni.
 - *Estensioni*:
-  - @uc28 — Filtro trasversale per intervallo o granularità temporale
-  - @uc29 — Filtro trasversale dinamico su dimensione o attributo disponibile
-  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
+  - @uc39 — Filtro trasversale per intervallo o granularità temporale
+  - @uc41 — Filtro trasversale dinamico su dimensione o attributo disponibile
+  - @uc42 — Adattamento dei widget a filtri non compatibili con i propri dati
 
-==== UC28 — Filtro trasversale per intervallo o granularità temporale <uc28>
+==== UC39 — Filtro trasversale per intervallo o granularità temporale <uc39>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) e intende filtrarne i dati
-    per periodo tramite la barra dei filtri globali (@uc27).
+  - L'Utente sta consultando una dashboard (@uc26) e intende filtrarne i dati
+    per periodo tramite la barra dei filtri globali (@uc38).
 - *Post-condizioni*:
   - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati
     relativi all'intervallo o alla selezione temporale impostata.
@@ -889,32 +1008,45 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente sceglie un periodo predefinito oppure specifica un intervallo o i valori temporali di interesse coerenti con la granularità disponibile.
   3. Il sistema applica il filtro temporale e aggiorna i widget compatibili della dashboard.
 - *Scenari di errore*:
-  - @ec12 — Intervallo temporale non valido
+  - @uc40 — Intervallo temporale non valido
 - *Estensioni*:
-  - @uc35 — Nessun dato disponibile per i filtri selezionati
+  - @uc47 — Nessun dato disponibile per i filtri selezionati
 
-==== UC29 — Filtro trasversale dinamico su dimensione o attributo disponibile <uc29>
+==== UC40 — Intervallo temporale non valido <uc40>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16).
+  - L'Utente sta impostando un filtro temporale (@uc39 o @uc44).
+  - La selezione temporale risulta incoerente (es. inizio successivo alla fine o non valido rispetto alla granularità temporale disponibile nei dati).
+- *Post-condizioni*:
+  - Il sistema impedisce l'applicazione del filtro non valido.
+  - I widget della dashboard mantengono i dati visualizzati in precedenza.
+- *Scenario principale*:
+  1. L'Utente specifica un intervallo o un criterio temporale con inizio successivo alla fine o incoerente con la granularità del dataset.
+  2. Il sistema rileva l'incoerenza della selezione temporale e blocca l'aggiornamento.
+  3. Il sistema mostra un messaggio di errore che segnala l'intervallo o la selezione non valida.
+
+==== UC41 — Filtro trasversale dinamico su dimensione o attributo disponibile <uc41>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente sta consultando una dashboard (@uc26).
   - La barra dei filtri globali espone le dimensioni e gli attributi rilevati automaticamente dai metadati dei widget della dashboard (es. *Canale*, *Mercato*, *Categoria articolo*, *Area*).
 - *Post-condizioni*:
-  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi ai valori selezionati per la dimensione filtrata; eventuali widget non compatibili vengono gestiti secondo @uc30.
+  - Tutti i widget compatibili della dashboard mostrano esclusivamente i dati relativi ai valori selezionati per la dimensione filtrata; eventuali widget non compatibili vengono gestiti secondo @uc42.
 - *Scenario principale*:
   1. L'Utente seleziona nella barra dei filtri globali una dimensione o un attributo disponibile tra quelli ricavati dinamicamente dai metadati della dashboard.
   2. L'Utente sceglie uno o più valori disponibili per tale dimensione (inclusi eventuali valori non classificati come *N/D*).
   3. Il sistema propaga il criterio in modo selettivo ai widget che includono la dimensione nei propri dati e aggiorna le relative visualizzazioni.
 - *Estensioni*:
-  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
-  - @uc35 — Nessun dato disponibile per i filtri selezionati
+  - @uc47 — Nessun dato disponibile per i filtri selezionati
 
-==== UC30 — Adattamento dei widget a filtri non compatibili con i propri dati <uc30>
+==== UC42 — Adattamento dei widget a filtri non compatibili con i propri dati <uc42>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) eterogenea in cui i widget si basano su sorgenti o schemi dati differenti.
-  - È stato applicato un filtro trasversale (@uc27 o @uc29) su una dimensione o attributo non presente nei dati di uno o più widget.
+  - L'Utente sta consultando una dashboard (@uc26) eterogenea in cui i widget si basano su sorgenti o schemi dati differenti.
+  - È stato applicato un filtro trasversale (@uc38 o @uc41) su una dimensione o attributo non presente nei dati di uno o più widget.
 - *Post-condizioni*:
   - I widget compatibili mostrano i dati filtrati secondo il criterio selezionato.
   - I widget non compatibili mantengono inalterata la propria visualizzazione ignorando il criterio non applicabile, accompagnati da un indicatore visivo che segnala la non applicabilità del filtro.
@@ -924,16 +1056,16 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   3. Per i widget privi della dimensione filtrata, il sistema mantiene la visualizzazione corrente e mostra un'indicazione visiva che segnala che il filtro trasversale non è applicabile a quel widget.
 
 
-==== UC31 — Filtro contestuale locale su singolo widget <uc31>
+==== UC43 — Filtro contestuale locale su singolo widget <uc43>
 
 #figure(
   image("/src/shared/diagrammi/uc31_uc35_filtro_singolo.svg", width: 90%),
-  caption: [UC31, UC35 — Filtro su singolo widget],
+  caption: [UC43, UC47 — Filtro su singolo widget],
 ) <fig:uc31_35_filtro_singolo>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget dotato di controlli di filtro locale, soglie sui valori o selettore dinamico di dimensione/misura esposta dal widget stesso.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget dotato di controlli di filtro locale, soglie sui valori o selettore dinamico di dimensione/misura esposta dal widget stesso.
 - *Post-condizioni*:
   - Il singolo widget selezionato aggiorna la propria visualizzazione in base ai criteri o alla dimensione locale impostata, lasciando inalterati tutti gli altri widget della dashboard.
 - *Scenario principale*:
@@ -941,35 +1073,35 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente imposta i criteri o seleziona la dimensione/valori di interesse direttamente sul widget.
   3. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato e ne aggiorna la visualizzazione senza impattare il resto della dashboard.
 - *Estensioni*:
-  - @uc35 — Nessun dato disponibile per i filtri selezionati
+  - @uc47 — Nessun dato disponibile per i filtri selezionati
 
-==== UC32 — Combinazione multipla di filtri trasversali <uc32>
+==== UC44 — Combinazione multipla di filtri trasversali <uc44>
 
 #figure(
   image("/src/shared/diagrammi/uc32_uc35_gestione_filtri.svg", width: 90%),
-  caption: [UC32, UC33, UC34, UC35 — Combinazione e gestione filtri attivi],
+  caption: [UC44, UC45, UC46, UC47, UC40 — Combinazione e gestione filtri attivi],
 ) <fig:uc32_35_gestione_filtri>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16).
+  - L'Utente sta consultando una dashboard (@uc26).
 - *Post-condizioni*:
   - Tutti i criteri di filtro vengono applicati simultaneamente in intersezione logica sui rispettivi widget compatibili; ogni widget mostra esclusivamente i dati che soddisfano congiuntamente i filtri attivi ad esso applicabili.
 - *Scenario principale*:
-  1. L'Utente imposta più criteri di filtro combinati, integrando filtri temporali adattivi (@uc28), filtri dimensionali dinamici (@uc29) ed eventuali filtri contestuali locali sui singoli widget (@uc30).
+  1. L'Utente imposta più criteri di filtro combinati, integrando filtri temporali adattivi (@uc39), filtri dimensionali dinamici (@uc41) ed eventuali filtri contestuali locali sui singoli widget (@uc42).
   2. Il sistema valuta la compatibilità di ciascun filtro con i metadati dei singoli widget, combina i criteri in intersezione logica ed esegue le interrogazioni verso il Data Warehouse#super[G].
   3. Il sistema aggiorna i widget della dashboard con i dati risultanti dall'intersezione dei filtri applicabili.
 - *Scenari di errore*:
-  - @ec12 — Intervallo temporale non valido
+  - @uc40 — Intervallo temporale non valido
 - *Estensioni*:
-  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
-  - @uc35 — Nessun dato disponibile per i filtri selezionati
+  - @uc42 — Adattamento dei widget a filtri non compatibili con i propri dati
+  - @uc47 — Nessun dato disponibile per i filtri selezionati
 
-==== UC33 — Rimozione singolo filtro trasversale <uc33>
+==== UC45 — Rimozione singolo filtro trasversale <uc45>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) su cui è attivo almeno un filtro trasversale.
+  - L'Utente sta consultando una dashboard (@uc26) su cui è attivo almeno un filtro trasversale.
 - *Post-condizioni*:
   - Il singolo criterio di filtro rimosso viene riportato al valore predefinito; gli altri filtri eventualmente attivi restano invariati e tutti i widget compatibili vengono ricalcolati di conseguenza.
 - *Scenario principale*:
@@ -977,11 +1109,11 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente rimuove o deseleziona il singolo filtro mantenendo invariati gli altri criteri attivi.
   3. Il sistema aggiorna i widget della dashboard applicando esclusivamente i filtri ancora attivi.
 
-==== UC34 — Reset completo dei filtri trasversali <uc34>
+==== UC46 — Reset completo dei filtri trasversali <uc46>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) con uno o più filtri trasversali modificati rispetto ai valori predefiniti.
+  - L'Utente sta consultando una dashboard (@uc26) con uno o più filtri trasversali modificati rispetto ai valori predefiniti.
 - *Post-condizioni*:
   - Tutti i filtri trasversali vengono ripristinati ai rispettivi valori predefiniti e tutti i widget si aggiornano di conseguenza.
 - *Scenario principale*:
@@ -989,11 +1121,11 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema reimposta simultaneamente tutti i filtri ai valori predefiniti della dashboard.
   3. Il sistema aggiorna tutti i widget della dashboard.
 
-==== UC35 — Nessun dato disponibile per i filtri selezionati <uc35>
+==== UC47 — Nessun dato disponibile per i filtri selezionati <uc47>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente ha applicato uno o più filtri temporali, dimensionali o locali (@uc28, @uc29, @uc30, @uc32 o @uc56).
+  - L'Utente ha applicato uno o più filtri temporali, dimensionali o locali (@uc39, @uc41, @uc42, @uc44 o @uc76).
   - I criteri selezionati non restituiscono alcun record dal Data Warehouse#super[G] nei widget interessati.
 - *Post-condizioni*:
   - Il sistema mostra uno stato informativo nei widget privi di risultati senza generare errori bloccanti.
@@ -1003,28 +1135,28 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema mostra nei widget interessati un messaggio informativo che segnala l'assenza di dati per i criteri selezionati.
   3. L'Utente può modificare o rimuovere i filtri applicati.
 
-==== UC36 — Esplorazione dei dati tramite drill-down <uc36>
+==== UC48 — Esplorazione dei dati tramite drill-down <uc48>
 
 #figure(
   image("/src/shared/diagrammi/uc36_uc37_drill_down_up.svg", width: 90%),
-  caption: [UC36, UC37 — Esplorazione dati tramite drill-down e drill-up],
+  caption: [UC48, UC49 — Esplorazione dati tramite drill-down e drill-up],
 ) <fig:uc36_uc37_drill_down_up>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget associato a una o più gerarchie dimensionali dichiarate nei metadati del Data Warehouse#super[G] (es. *Anno* → *Mese*, *Linea* → *Settore* → *Famiglia* → *Sottofamiglia* → *Articolo*, *Canale* → *Mercato*, *Paese* → *Regione* → *Provincia* → *Punto consegna*).
+  - L'Utente sta consultando una dashboard (@uc37) contenente almeno un widget associato a una o più gerarchie dimensionali dichiarate nei metadati del Data Warehouse#super[G] (es. *Anno* → *Mese*, *Linea* → *Settore* → *Famiglia* → *Sottofamiglia* → *Articolo*, *Canale* → *Mercato*, *Paese* → *Regione* → *Provincia* → *Punto consegna*).
 - *Post-condizioni*:
-  - Il widget mostra i dati al livello di dettaglio gerarchico immediatamente inferiore definito nei metadati per l'elemento selezionato; il sistema rende visibile il percorso gerarchico corrente per consentire la successiva risalita (@uc37).
+  - Il widget mostra i dati al livello di dettaglio gerarchico immediatamente inferiore definito nei metadati per l'elemento selezionato; il sistema rende visibile il percorso gerarchico corrente per consentire la successiva risalita (@uc49).
 - *Scenario principale*:
   1. L'Utente interagisce con un elemento di un widget (es. barra di un grafico, riga di una tabella pivot o area su mappa).
   2. Il sistema legge la gerarchia dichiarata nei metadati del widget, individua il livello gerarchico successivo associato all'elemento e interroga il Data Warehouse#super[G] per i dati di dettaglio.
   3. Il widget si aggiorna mostrando i valori al livello gerarchico inferiore.
 
-==== UC37 — Risalita gerarchica tramite drill-up <uc37>
+==== UC49 — Risalita gerarchica tramite drill-up <uc49>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente ha precedentemente eseguito almeno un'operazione di drill-down (@uc36) su un widget della dashboard corrente.
+  - L'Utente ha precedentemente eseguito almeno un'operazione di drill-down (@uc48) su un widget della dashboard corrente.
 - *Post-condizioni*:
   - Il widget torna a visualizzare il livello di aggregazione gerarchica precedente secondo la gerarchia dichiarata nei metadati.
 - *Scenario principale*:
@@ -1032,16 +1164,16 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema recupera dai metadati il livello gerarchico superiore e interroga i relativi dati aggregati.
   3. Il widget si aggiorna ripristinando la vista al livello di aggregazione precedente.
 
-==== UC38 — Esportazione dashboard in PDF <uc38>
+==== UC50 — Esportazione dashboard in PDF <uc50>
 
 #figure(
-  image("/src/shared/diagrammi/uc38_UC40_esportazione.svg", width: 90%),
-  caption: [UC38, UC39, UC40 — Esportazione contenuti e dati],
+  image("/src/shared/diagrammi/uc38_uc40_esportazione.svg", width: 90%),
+  caption: [UC50, UC51, UC52, UC53 — Esportazione contenuti e dati],
 ) <fig:uc38_40_esportazione>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16).
+  - L'Utente sta consultando una dashboard (@uc26).
 - *Post-condizioni*:
   - Il sistema genera un file `.pdf` che preserva layout, widget e stato dei filtri della dashboard corrente e ne avvia il download sul dispositivo dell'utente.
 - *Scenario principale*:
@@ -1049,13 +1181,13 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema elabora la vista corrente della dashboard, comprensiva di layout, visualizzazioni e filtri attivi.
   3. Il sistema genera il documento PDF e lo fornisce per il download all'Utente.
 - *Scenari di errore*:
-  - @ec13 — Errore durante l'esportazione
+  - @uc53 — Errore durante l'esportazione
 
-==== UC39 — Esportazione dati dashboard in Excel <uc39>
+==== UC51 — Esportazione dati dashboard in Excel <uc51>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16).
+  - L'Utente sta consultando una dashboard (@uc26).
 - *Post-condizioni*:
   - Il sistema genera un file `.xlsx` contenente i dati sottostanti ai widget della dashboard, coerenti con i filtri attivi, e ne avvia il download.
 - *Scenario principale*:
@@ -1063,13 +1195,13 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema raccoglie dal backend i dati sottostanti ai widget filtrati secondo lo stato corrente.
   3. Il sistema genera il file `.xlsx` e ne avvia il download sul dispositivo dell'Utente.
 - *Scenari di errore*:
-  - @ec13 — Errore durante l'esportazione
+  - @uc53 — Errore durante l'esportazione
 
-==== UC40 — Esportazione dati singolo widget <uc40>
+==== UC52 — Esportazione dati singolo widget <uc52>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget popolato.
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget popolato.
 - *Post-condizioni*:
   - Il sistema genera un file `.xlsx` o `.csv` contenente i dati specifici del widget selezionato, rispettando i filtri e l'eventuale livello di drill-down attivo, e ne avvia il download.
 - *Scenario principale*:
@@ -1077,18 +1209,31 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente seleziona la funzione di esportazione scegliendo il formato Excel (`.xlsx`) oppure CSV (`.csv`).
   3. Il sistema estrae i dati del singolo widget, genera il file nel formato richiesto e avvia il download.
 - *Scenari di errore*:
-  - @ec13 — Errore durante l'esportazione
+  - @uc53 — Errore durante l'esportazione
 
 
-==== UC41 — Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse <uc41>
+==== UC53 — Errore durante l'esportazione <uc53>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha avviato un'esportazione (@uc50, @uc51 o @uc52).
+  - Si è verificato un errore durante la generazione o il download del file.
+- *Post-condizioni*:
+  - L'esportazione viene interrotta in modo sicuro senza alterare lo stato della dashboard in consultazione.
+  - Il sistema mostra una notifica di errore all'Utente.
+- *Scenario principale*:
+  1. Il sistema rileva l'impossibilità di generare o trasferire correttamente il file di esportazione.
+  2. Il sistema interrompe la procedura e mostra una notifica di errore all'Utente.
+
+==== UC54 — Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse <uc54>
 #figure(
   image("/src/shared/diagrammi/uc41_uc42_stato_dashboard.svg", width: 90%),
-  caption: [UC41, UC42 — Stato dati del Data Warehouse e stato vuoto widget],
+  caption: [UC54, UC55 — Stato dati del Data Warehouse e stato vuoto widget],
 ) <fig:uc41_uc42_stato_dashboard>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16).
+  - L'Utente sta consultando una dashboard (@uc26).
 - *Post-condizioni*:
   - L'Utente visualizza nell'intestazione della dashboard il timestamp dell'ultima sincronizzazione completata dei dati dall'ERP#super[G] verso il Data Warehouse#super[G] e l'indicazione della copertura temporale effettiva dei dati disponibili (es. ultimo periodo caricato in caso di anno in corso parziale).
 - *Scenario principale*:
@@ -1096,25 +1241,25 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema legge i metadati dell'ultima esecuzione ETL#super[G] completata e l'estensione temporale dei dataset collegati, mostrando nell'intestazione della dashboard sia la data di ultimo aggiornamento sia l'eventuale copertura parziale dei periodi.
   3. L'Utente verifica lo stato di aggiornamento e la completezza temporale dei dati consultati.
 
-==== UC42 — Visualizzazione stato vuoto su widget privo di dati <uc42>
+==== UC55 — Visualizzazione stato vuoto su widget privo di dati <uc55>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) contenente almeno un widget configurato per il quale non sono presenti record nel Data Warehouse#super[G] (caso distinto dalla presenza di record con attributi non classificati *N/D* o privi di coordinate geografiche, che vengono invece regolarmente renderizzati).
+  - L'Utente sta consultando una dashboard (@uc26) contenente almeno un widget configurato per il quale non sono presenti record nel Data Warehouse#super[G] (caso distinto dalla presenza di record con attributi non classificati *N/D* o privi di coordinate geografiche, che vengono invece regolarmente renderizzati).
 - *Post-condizioni*:
   - Il widget completamente privo di record mostra un avviso grafico pulito (*empty state*) al posto di un riquadro vuoto o di un errore tecnico; i restanti widget della dashboard vengono renderizzati regolarmente.
 - *Scenario principale*:
   1. Il sistema carica i dati dei widget della dashboard e rileva che per un widget configurato la query non restituisce alcun record.
   2. Il sistema visualizza nel riquadro del widget interessato un'indicazione grafica chiara dell'assenza di dati.
 
-==== UC43 — Salvataggio combinazione filtri preferita <uc43>
+==== UC56 — Salvataggio combinazione filtri preferita <uc56>
 #figure(
   image("/src/shared/diagrammi/uc43_uc44_filtri_salvati.svg", width: 90%),
-  caption: [UC43, UC44, UC30, UC35 — Salvataggio e applicazione filtri preferiti],
+  caption: [UC56, UC57, UC42, UC47 — Salvataggio e applicazione filtri preferiti],
 ) <fig:uc43_44_filtri_salvati>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) e ha selezionato almeno un filtro trasversale.
+  - L'Utente sta consultando una dashboard (@uc26) e ha selezionato almeno un filtro trasversale.
 - *Post-condizioni*:
   - La combinazione corrente di filtri viene salvata lato server in formato parametrico generico (`identificatore dimensione/campo`, `operatore`, `valori`), associata all'account dell'Utente e alla dashboard corrente.
 - *Scenario principale*:
@@ -1122,10 +1267,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente seleziona l'opzione di salvataggio della combinazione di filtri e le assegna un nome identificativo.
   3. Il sistema serializza i criteri attivi mediante i rispettivi identificatori di dimensione/campo, operatori e valori, salva la configurazione lato server e conferma l'operazione all'Utente.
 
-==== UC44 — Applicazione combinazione filtri salvata <uc44>
+==== UC57 — Applicazione combinazione filtri salvata <uc57>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) per la quale dispone di almeno una combinazione di filtri salvata (@uc43).
+  - L'Utente sta consultando una dashboard (@uc26) per la quale dispone di almeno una combinazione di filtri salvata (@uc56).
 - *Post-condizioni*:
   - Tutti i criteri inclusi nella combinazione salvata compatibili con i metadati correnti vengono applicati alla barra dei filtri globali e propagati ai relativi widget; eventuali criteri riferiti a dimensioni non più disponibili vengono gestiti e segnalati all'Utente.
 - *Scenario principale*:
@@ -1133,19 +1278,19 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente seleziona con un clic la combinazione salvata desiderata.
   3. Il sistema verifica la disponibilità nei metadati di ciascuna dimensione salvata, applica i criteri compatibili aggiornando i relativi widget e segnala all'Utente eventuali filtri non più applicabili.
 - *Estensioni*:
-  - @uc30 — Adattamento dei widget a filtri non compatibili con i propri dati
-  - @uc35 — Nessun dato disponibile per i filtri selezionati
+  - @uc42 — Adattamento dei widget a filtri non compatibili con i propri dati
+  - @uc47 — Nessun dato disponibile per i filtri selezionati
 
-==== UC45 — Consultazione insight automatici sulla dashboard <uc45>
+==== UC58 — Consultazione insight automatici sulla dashboard <uc58>
 #figure(
   image("/src/shared/diagrammi/uc45_uc46_assistente_ai.svg", width: 90%),
-  caption: [UC45, UC46 — Assistente AI in modalità consultazione],
+  caption: [UC58, UC59 — Assistente AI in modalità consultazione],
 ) <fig:uc45_uc46_assistente_ai>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) con dati disponibili.
-  - Il layer AI#super[G] ha generato gli insight automatici sui dati visualizzati nella dashboard corrente, tenendo conto dei metadati di copertura temporale (@uc41).
+  - L'Utente sta consultando una dashboard (@uc26) con dati disponibili.
+  - Il layer AI#super[G] ha generato gli insight automatici sui dati visualizzati nella dashboard corrente, tenendo conto dei metadati di copertura temporale (@uc54).
 - *Post-condizioni*:
   - L'Utente legge nel riquadro dedicato i riassunti narrativi generati automaticamente dall'AI riguardo ad anomalie, scostamenti significativi, tendenze e stagionalità, contestualizzati rispetto all'effettiva estensione temporale dei dati.
 - *Scenario principale*:
@@ -1153,45 +1298,45 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema e il layer AI analizzano i dati visualizzati insieme ai metadati di copertura temporale (evitando falsi allarmi su periodi parziali), producendo riassunti narrativi con controlli di coerenza.
   3. L'Utente consulta nel riquadro degli *Insight automatici* le segnalazioni su anomalie, scostamenti, tendenze e stagionalità.
 
-==== UC46 — Richiesta spiegazione contestuale su un KPI o grafico <uc46>
+==== UC59 — Richiesta spiegazione contestuale su un KPI o grafico <uc59>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) con almeno un KPI#super[G] o grafico visualizzato.
+  - L'Utente sta consultando una dashboard (@uc26) con almeno un KPI#super[G] o grafico visualizzato.
   - Il pannello conversazionale dell'Assistente AI è disponibile in modalità consultazione.
 - *Post-condizioni*:
   - L'Utente riceve nel pannello conversazionale una spiegazione contestuale basata sui dati sottostanti al KPI o al grafico indicato e sui relativi metadati di copertura temporale; la configurazione e i widget della dashboard restano inalterati.
 - *Scenario principale*:
   1. L'Utente osserva un fenomeno o valore di interesse su un KPI o grafico della dashboard (es. un calo delle vendite o uno scostamento del margine).
-  2. L'Utente apre il pannello dell'Assistente AI (@uc75) e formula in linguaggio naturale (@uc84) una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
+  2. L'Utente apre il pannello dell'Assistente AI (@uc103) e formula in linguaggio naturale (@uc113) una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
   3. Il sistema elabora la richiesta tramite il layer AI operando esclusivamente sui dati e metadati della piattaforma (inclusa la copertura temporale dei periodi) e ne verifica la coerenza.
   4. L'Assistente AI mostra la spiegazione contestuale nel pannello conversazionale senza modificare la dashboard.
 
-==== UC47 — Pianificazione invio automatico reportistica <uc47>
+==== UC60 — Pianificazione invio automatico reportistica <uc60>
 #figure(
   image("/src/shared/diagrammi/uc47_pianificazione_invio_reportistica.svg", width: 90%),
-  caption: [UC47, UC47.1 — Pianificazione invio automatico reportistica],
+  caption: [UC60, UC60.1, UC61 — Pianificazione invio automatico reportistica],
 ) <fig:uc47_pianificazione_invio_reportistica>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema (con ruolo *Visualizzatore*, *Creatore* o *Amministratore di Sistema*) e sta consultando una dashboard salvata (@uc16).
+  - L'Utente è autenticato nel sistema (con ruolo *Visualizzatore*, *Creatore* o *Amministratore di Sistema*) e sta consultando una dashboard salvata (@uc26).
 - *Post-condizioni*:
   - Viene registrata lato server una pianificazione ricorrente che genera e invia automaticamente via email il report della dashboard (nel formato e con i filtri configurati) ai destinatari indicati secondo la cadenza stabilita.
 - *Scenario principale*:
   1. L'Utente seleziona il comando di pianificazione reportistica (es. *Pianifica invio* / *Report programmati*) nella barra degli strumenti della dashboard.
   2. Il sistema apre la finestra di configurazione della pianificazione.
-  3. L'Utente imposta frequenza e orario di esecuzione, formato del file allegato (PDF o Excel), combinazione di filtri da applicare e lista degli indirizzi email dei destinatari (@uc48_1).
+  3. L'Utente imposta frequenza e orario di esecuzione, formato del file allegato (PDF o Excel), combinazione di filtri da applicare e lista degli indirizzi email dei destinatari (@uc60_1).
   4. L'Utente conferma e salva la pianificazione.
   5. Il sistema valida i parametri inseriti, memorizza la schedulazione nel backend e notifica l'attivazione dell'invio automatico all'Utente.
 - *Scenari di errore*:
-  - @ec14 — Parametri di pianificazione report non validi
+  - @uc61 — Parametri di pianificazione report non validi
 - *Inclusioni*:
-  - @uc48_1 — Configurazione frequenza, formato e destinatari del report
+  - @uc60_1 — Configurazione frequenza, formato e destinatari del report
 
-===== UC47.1 — Configurazione frequenza, formato e destinatari del report <uc48_1>
+===== UC60.1 — Configurazione frequenza, formato e destinatari del report <uc60_1>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente ha aperto la finestra di pianificazione dell'invio automatico della reportistica (@uc47).
+  - L'Utente ha aperto la finestra di pianificazione dell'invio automatico della reportistica (@uc60).
 - *Post-condizioni*:
   - Il sistema acquisisce cadenza temporale, formato di esportazione, filtri predefiniti e indirizzi email dei destinatari del report.
 - *Scenario principale*:
@@ -1199,14 +1344,25 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Utente seleziona il formato del report allegato (`.pdf` oppure `.xlsx`) e i filtri trasversali da applicare ai dati.
   3. L'Utente inserisce uno o più indirizzi email dei destinatari del report.
 
+==== UC61 — Parametri di pianificazione report non validi <uc61>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha confermato una pianificazione di invio automatico (@uc60) con destinatari mancanti, indirizzi email malformati oppure parametri di frequenza incompleti.
+- *Post-condizioni*:
+  - La pianificazione non viene salvata e il sistema evidenzia i campi non validi nella finestra di configurazione.
+- *Scenario principale*:
+  1. Il sistema rileva che almeno un parametro obbligatorio è mancante o non rispetta il formato atteso.
+  2. Il sistema mostra un messaggio di errore esplicativo mantenendo aperta la maschera di configurazione per consentire la correzione.
+
 === Attore principale — Creatore (Editor) <sec:uc_creatore>
 
 Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modifica, duplicazione ed eliminazione delle dashboard, alla composizione e configurazione dei widget tramite editor *drag & drop*, nonché all'utilizzo proattivo dell'Assistente AI per la generazione di widget e suggerimenti di design. Oltre a tali funzionalità, eredita tutte le capacità di consultazione previste per l'*Utente autenticato* e il *Visualizzatore*. (Nota: in questa sezione rientrano anche le funzionalità conversazionali comuni dell'Assistente AI avviate da qualsiasi Utente autenticato e l'aggiornamento automatico degli insight in consultazione per il Visualizzatore.)
 
-==== UC48 — Creazione di una nuova dashboard self-service <uc48>
+==== UC62 — Creazione di una nuova dashboard self-service <uc62>
 #figure(
   image("/src/shared/diagrammi/uc48_creazione_dashboard.svg", width: 60%),
-  caption: [UC48 — Creazione di una nuova dashboard self-service],
+  caption: [UC62, UC63, UC64 — Creazione di una nuova dashboard self-service],
 ) <fig:uc48_creazione_dashboard>
 
 - *Attore principale*: Creatore
@@ -1221,13 +1377,37 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema genera un identificatore univoco per la dashboard e ne inizializza lo schema di configurazione.
   5. Il sistema reindirizza l'utente al canvas della nuova dashboard, attivando la modalità di costruzione / modifica e predisponendo la griglia reattiva e la libreria dei widget.
 - *Scenari di errore*:
-  - @ec15 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente
-  - @ec16 — Errore di inizializzazione o di comunicazione con le API di backend
+  - @uc63 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente
+  - @uc64 — Errore di inizializzazione o di comunicazione con le API di backend
 
-==== UC49 — Passaggio alla modalità costruzione/modifica (Edit) <uc49>
+==== UC63 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente <uc63>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato, ha lasciato il campo titolo vuoto e ha confermato la creazione della nuova dashboard.
+- *Post-condizioni*:
+  - La nuova dashboard non viene inizializzata, il sistema evidenzia l'errore nella maschera d'inserimento mantenendo i dati precedentemente digitati.
+- *Scenario principale*:
+  1. Il sistema rileva che il campo del titolo è vuoto, errato o viola il vincolo di unicità tra le dashboard dell'utente.
+  2. Il sistema mostra un messaggio di errore esplicativo nella maschera d'inserimento.
+  3. Il sistema mantiene aperta la maschera permettendo all'utente di inserire un titolo valido senza perdere i dati già digitati.
+
+==== UC64 — Errore di inizializzazione o di comunicazione con le API di backend <uc64>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato presso il sistema e ha confermato la creazione di una nuova dashboard nella maschera d'inserimento.
+- *Post-condizioni*:
+  - La nuova dashboard non viene inizializzata, il sistema notifica l'errore all'utente e mantiene la vista dell'elenco delle dashboard.
+- *Scenario principale*:
+  1. Il sistema rileva un errore di rete o un fallimento nella creazione della risorsa lato server.
+  2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
+  3. Il sistema annulla l'operazione e mantiene l'utente nella vista dell'elenco delle dashboard.
+
+==== UC65 — Passaggio alla modalità costruzione/modifica (Edit) <uc65>
 #figure(
   image("/src/shared/diagrammi/uc49_passaggio_modalita_costruzione_modifica.svg", width: 60%),
-  caption: [UC49 — Passaggio alla modalità costruzione/modifica (Edit)],
+  caption: [UC65, UC66, UC67 — Passaggio alla modalità costruzione/modifica (Edit)],
 ) <fig:uc49_passaggio_modalita_costruzione_modifica>
 
 - *Attore principale*: Creatore
@@ -1241,13 +1421,37 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema apre il pannello laterale contenente il catalogo/libreria dei widget disponibili per l'inserimento.
   4. Il sistema abilita i comandi di gestione della dashboard (pulsanti di salvataggio, Undo/Redo e l'Assistente AI in modalità designer).
 - *Scenari di errore*:
-  - @ec17 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata
-  - @ec18 — Errore nell'inizializzazione dell'ambiente di modifica
+  - @uc66 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata
+  - @uc67 — Errore nell'inizializzazione dell'ambiente di modifica
 
-==== UC50 — Rinomina dashboard <uc50>
+==== UC66 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata <uc66>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato presso il sistema e seleziona il comando di modifica per una dashboard per la quale non possiede i permessi di scrittura.
+- *Post-condizioni*:
+  - L'interfaccia non commuta in modalità di modifica e la dashboard rimane fruibile esclusivamente in sola lettura.
+- *Scenario principale*:
+  1. Il sistema rileva che l'utente non possiede i permessi di scrittura sulla dashboard selezionata.
+  2. Il sistema mantiene disabilitato o non mostra il pulsante di modifica nella barra degli strumenti.
+  3. Il sistema notifica all'utente che la dashboard è fruibile esclusivamente in modalità di consultazione.
+
+==== UC67 — Errore nell'inizializzazione dell'ambiente di modifica <uc67>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato presso il sistema e ha richiesto l'attivazione della modalità di modifica su una dashboard.
+- *Post-condizioni*:
+  - L'ambiente di composizione non viene inizializzato; il sistema notifica l'errore e mantiene la dashboard nella vista di consultazione.
+- *Scenario principale*:
+  1. Il sistema rileva un errore nel caricamento dei componenti grafici o nell'inizializzazione della griglia reattiva e della libreria dei widget.
+  2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
+  3. Il sistema annulla l'operazione mantenendo la dashboard nello stato di consultazione (sola lettura).
+
+==== UC68 — Rinomina dashboard <uc68>
 #figure(
   image("/src/shared/diagrammi/uc50_rinomina_dashboard.svg", width: 60%),
-  caption: [UC50 — Rinomina dashboard],
+  caption: [UC68, UC69, UC70 — Rinomina dashboard],
 ) <fig:uc50_rinomina_dashboard>
 
 - *Attore principale*: Creatore
@@ -1262,13 +1466,37 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema convalida il titolo inserito ed invia la richiesta di aggiornamento alle API di backend.
   5. Il sistema aggiorna il titolo della dashboard nell'interfaccia e notifica l'avvenuto salvataggio all'utente.
 - *Scenari di errore*:
-  - @ec19 — Titolo della dashboard mancante, non valido o già in uso
-  - @ec20 — Errore di comunicazione con le API di backend durante la rinomina
+  - @uc69 — Titolo della dashboard mancante, non valido o già in uso
+  - @uc70 — Errore di comunicazione con le API di backend durante la rinomina
 
-==== UC51 — Duplicazione dashboard esistente <uc51>
+==== UC69 — Titolo della dashboard mancante, non valido o già in uso <uc69>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato presso il sistema e sta effettuando la modifica del titolo di una dashboard (@uc68).
+- *Post-condizioni*:
+  - Il titolo della dashboard non viene aggiornato; il sistema evidenzia l'errore nell'interfaccia mantenendo il titolo precedente.
+- *Scenario principale*:
+  1. Il sistema rileva che il nuovo titolo inserito è vuoto o viola il vincolo di unicità tra le dashboard dell'utente.
+  2. Il sistema mostra un messaggio di errore esplicativo in corrispondenza del campo di testo.
+  3. Il sistema mantiene aperto il campo di inserimento, consentendo all'utente di inserire un nuovo titolo valido o di annullare l'operazione.
+
+==== UC70 — Errore di comunicazione con le API di backend durante la rinomina <uc70>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato e ha confermato l'inserimento di un nuovo titolo per la dashboard (@uc68).
+- *Post-condizioni*:
+  - Il titolo della dashboard non viene aggiornato lato server; il sistema notifica l'errore all'utente e ripristina il titolo precedente nell'interfaccia.
+- *Scenario principale*:
+  1. Il sistema rileva un errore di rete o un fallimento nel salvataggio della risorsa lato server.
+  2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
+  3. Il sistema annulla l'operazione di rinomina e ripristina il titolo originario della dashboard.
+
+==== UC71 — Duplicazione dashboard esistente <uc71>
 #figure(
   image("/src/shared/diagrammi/uc51_duplicazione_dashboard.svg", width: 90%),
-  caption: [UC51, UC51.1 — Duplicazione dashboard esistente],
+  caption: [UC71, UC71.1 — Duplicazione dashboard esistente],
 ) <fig:uc51_duplicazione_dashboard>
 
 - *Attore principale*: Creatore
@@ -1283,23 +1511,23 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. Il sistema salva la nuova dashboard.
   5. Il sistema notifica l'avvenuta duplicazione e rende disponibile la nuova dashboard nell'elenco (oppure vi reindirizza l'utente).
 - *Estensioni*:
-  - Al passo 3, il titolo generato è già in uso per un'altra dashboard dello stesso utente (@uc52_1).
+  - Al passo 3, il titolo generato è già in uso per un'altra dashboard dello stesso utente (@uc71_1).
 
-===== UC51.1 — Risoluzione automatica del conflitto di titolo <uc52_1>
+===== UC71.1 — Risoluzione automatica del conflitto di titolo <uc71_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente sta duplicando una dashboard (@uc51) e il titolo generato dal sistema è già in uso per un'altra sua dashboard.
+  - L'utente sta duplicando una dashboard (@uc71) e il titolo generato dal sistema è già in uso per un'altra sua dashboard.
 - *Post-condizioni*:
   - La nuova dashboard ha un titolo diverso da quello di tutte le altre dashboard dell'utente.
 - *Scenario principale*:
   1. Il sistema rileva che il titolo generato coincide con quello di un'altra dashboard dell'utente.
   2. Il sistema aggiunge al titolo un numero progressivo tra parentesi (es. "Copia di [Titolo Originale] (1)"), incrementandolo finché il titolo risulta univoco.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc51), che prosegue dal passo 4 con il titolo risolto.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc71), che prosegue dal passo 4 con il titolo risolto.
 
-==== UC52 — Eliminazione dashboard <uc52>
+==== UC72 — Eliminazione dashboard <uc72>
 #figure(
   image("/src/shared/diagrammi/uc52_eliminazione_dashboard.svg", width: 90%),
-  caption: [UC52, UC52.1, UC52.1.1 — Eliminazione dashboard],
+  caption: [UC72, UC72.1, UC72.1.1 — Eliminazione dashboard],
 ) <fig:uc52_eliminazione_dashboard>
 
 - *Attore principale*: Creatore
@@ -1309,43 +1537,43 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   - La dashboard è eliminata definitivamente dal sistema e non compare più nell'elenco delle dashboard dell'utente.
 - *Scenario principale*:
   1. L'utente seleziona il comando di eliminazione della dashboard desiderata (es. pulsante "Elimina" / icona a cestino).
-  2. Il sistema richiede la conferma dell'operazione (@uc53_1).
+  2. Il sistema richiede la conferma dell'operazione (@uc72_1).
   3. L'utente conferma l'eliminazione.
   4. Il sistema elimina la dashboard.
   5. Il sistema rimuove la dashboard dall'elenco e mostra un messaggio di conferma dell'avvenuta eliminazione.
 - *Inclusioni*:
-  - Conferma eliminazione dashboard (@uc53_1).
+  - Conferma eliminazione dashboard (@uc72_1).
 - *Scenari alternativi*:
-  - Al passo 3, l'utente annulla l'operazione: il sistema non modifica la dashboard e termina il caso d'uso (@uc53_1_1).
+  - Al passo 3, l'utente annulla l'operazione: il sistema non modifica la dashboard e termina il caso d'uso (@uc72_1_1).
 
-===== UC52.1 — Conferma eliminazione dashboard <uc53_1>
+===== UC72.1 — Conferma eliminazione dashboard <uc72_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato il comando di eliminazione per una propria dashboard salvata (@uc52).
+  - L'utente è autenticato e ha selezionato il comando di eliminazione per una propria dashboard salvata (@uc72).
 - *Post-condizioni*:
   - Il sistema ha acquisito la conferma esplicita dell'utente all'eliminazione della dashboard.
 - *Scenario principale*:
   1. Il sistema mostra una finestra di dialogo di avviso che richiede conferma esplicita prima di eliminare la dashboard.
   2. L'utente seleziona il pulsante di conferma (es. "Elimina definitivamente").
-  3. Il sistema registra la conferma e restituisce il controllo al caso d'uso principale (@uc52).
+  3. Il sistema registra la conferma e restituisce il controllo al caso d'uso principale (@uc72).
 - *Estensioni*:
-  - L'utente annulla l'operazione di eliminazione (@uc53_1_1).
+  - L'utente annulla l'operazione di eliminazione (@uc72_1_1).
 
-====== UC52.1.1 — Annullamento eliminazione dashboard <uc53_1_1>
+====== UC72.1.1 — Annullamento eliminazione dashboard <uc72_1_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e si trova nella finestra di dialogo di conferma dell'eliminazione (@uc53_1).
+  - L'utente è autenticato e si trova nella finestra di dialogo di conferma dell'eliminazione (@uc72_1).
 - *Post-condizioni*:
   - Nessuna modifica è apportata alla dashboard; la finestra di dialogo è chiusa.
 - *Scenario principale*:
   1. L'utente seleziona il pulsante di annullamento (es. "Annulla") o chiude la finestra di dialogo.
   2. Il sistema chiude la finestra senza modificare la dashboard.
-  3. Il sistema interrompe il caso d'uso di eliminazione (@uc52) e la dashboard resta invariata nell'elenco.
+  3. Il sistema interrompe il caso d'uso di eliminazione (@uc72) e la dashboard resta invariata nell'elenco.
 
-==== UC53 — Composizione e personalizzazione widget tramite drag & drop <uc53>
+==== UC73 — Composizione e personalizzazione widget tramite drag & drop <uc73>
 #figure(
   image("/src/shared/diagrammi/uc53_uc66_composizione_personalizzazione_widget_drag_drop.svg", width: 90%),
-  caption: [UC53, UC54, UC56, UC57, UC60, UC61, UC62, UC63, UC64, UC65, UC66 — Composizione e personalizzazione widget tramite drag & drop],
+  caption: [UC73, UC74, UC76, UC77, UC78, UC79, UC83, UC84, UC85, UC86, UC87, UC88, UC89, UC90, UC91 — Composizione e personalizzazione widget tramite drag & drop],
 ) <fig:uc53_uc66_composizione_personalizzazione_widget_drag_drop>
 
 - *Attore principale*: Creatore
@@ -1354,29 +1582,29 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Post-condizioni*:
   - La dashboard contiene uno o più widget posizionati sulla griglia e configurati secondo le scelte dell'utente.
 - *Scenario principale*:
-  1. L'utente consulta la libreria dei widget (@uc54).
-  2. L'utente trascina un widget dalla libreria sulla griglia (@uc56).
-  3. L'utente seleziona la sorgente dati del widget (@uc60).
-  4. L'utente configura le metriche e le relative aggregazioni (@uc61).
-  5. L'utente configura le dimensioni di raggruppamento (@uc62).
+  1. L'utente consulta la libreria dei widget (@uc74).
+  2. L'utente trascina un widget dalla libreria sulla griglia (@uc76).
+  3. L'utente seleziona la sorgente dati del widget (@uc83).
+  4. L'utente configura le metriche e le relative aggregazioni (@uc84).
+  5. L'utente configura le dimensioni di raggruppamento (@uc85).
   6. Il sistema mostra il widget configurato nella griglia.
 - *Inclusioni*:
-  - Consultazione libreria dei widget (@uc54).
-  - Aggiunta widget tramite drag & drop sul canvas (@uc56).
-  - Selezione tabella/cubo dati dal catalogo metadati (@uc60).
-  - Configurazione metriche e funzioni di aggregazione (@uc61).
-  - Configurazione dimensioni di raggruppamento (@uc62).
+  - Consultazione libreria dei widget (@uc74).
+  - Aggiunta widget tramite drag & drop sul canvas (@uc76).
+  - Selezione tabella/cubo dati dal catalogo metadati (@uc83).
+  - Configurazione metriche e funzioni di aggregazione (@uc84).
+  - Configurazione dimensioni di raggruppamento (@uc85).
 - *Estensioni*:
-  - L'utente riposiziona un widget sulla griglia (@uc57).
-  - L'utente imposta filtri locali sul widget (@uc63).
-  - L'utente personalizza titolo e descrizione del widget (@uc64).
-  - L'utente personalizza stile e formattazione del widget (@uc65).
-  - L'utente configura il confronto temporale su una scheda KPI (@uc66).
+  - L'utente riposiziona un widget sulla griglia (@uc78).
+  - L'utente imposta filtri locali sul widget (@uc86).
+  - L'utente personalizza titolo e descrizione del widget (@uc88).
+  - L'utente personalizza stile e formattazione del widget (@uc89).
+  - L'utente configura il confronto temporale su una scheda KPI (@uc90).
 
-==== UC54 — Consultazione libreria dei widget <uc54>
+==== UC74 — Consultazione libreria dei widget <uc74>
 #figure(
   image("/src/shared/diagrammi/uc54_uc55_consultazione_libreria_widget.svg", width: 90%),
-  caption: [UC54, UC55 — Consultazione e filtraggio della libreria dei widget],
+  caption: [UC74, UC75 — Consultazione e filtraggio della libreria dei widget],
 ) <fig:uc54_uc55_consultazione_libreria_widget>
 
 - *Attore principale*: Creatore
@@ -1389,12 +1617,12 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema mostra i widget disponibili, raggruppati per tipologia (es. scheda KPI, grafico a barre, grafico a linee, tabella).
   3. L'utente scorre il catalogo per esaminare i widget.
 - *Estensioni*:
-  - L'utente cerca o filtra i widget nella libreria (@uc55).
+  - L'utente cerca o filtra i widget nella libreria (@uc75).
 
-==== UC55 — Ricerca o filtraggio widget nella libreria <uc55>
+==== UC75 — Ricerca o filtraggio widget nella libreria <uc75>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e sta visualizzando la libreria dei widget (@uc54).
+  - L'utente è autenticato e sta visualizzando la libreria dei widget (@uc74).
 - *Post-condizioni*:
   - La libreria mostra solo i widget che corrispondono ai criteri indicati dall'utente.
 - *Scenario principale*:
@@ -1403,15 +1631,15 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenari alternativi*:
   - Nessun widget corrisponde ai criteri: il sistema mostra un messaggio che indica l'assenza di risultati.
 
-==== UC56 — Aggiunta widget tramite drag & drop sul canvas <uc56>
+==== UC76 — Aggiunta widget tramite drag & drop sul canvas <uc76>
 #figure(
   image("/src/shared/diagrammi/uc56_uc59_aggiunta_widget_tramite_drag_drop.svg", width: 90%),
-  caption: [UC56, UC59 — Aggiunta widget tramite drag & drop sul canvas],
+  caption: [UC76, UC77, UC82 — Aggiunta widget tramite drag & drop sul canvas],
 ) <fig:uc56_uc59_aggiunta_widget_tramite_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, si trova nell'editor di una propria dashboard e sta visualizzando la libreria dei widget (@uc54).
+  - L'utente è autenticato, si trova nell'editor di una propria dashboard e sta visualizzando la libreria dei widget (@uc74).
 - *Post-condizioni*:
   - Un nuovo widget, non ancora configurato, è presente sulla griglia nella posizione di rilascio.
 - *Scenario principale*:
@@ -1419,16 +1647,28 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema evidenzia l'area in cui il widget può essere rilasciato.
   3. L'utente rilascia il widget nell'area evidenziata.
   4. Il sistema inserisce il widget nella griglia.
-  5. Il sistema adatta il layout agli altri widget presenti (@uc59).
+  5. Il sistema adatta il layout agli altri widget presenti (@uc82).
 - *Scenari di errore*:
-  - @ec21 — Rilascio del widget fuori dalla griglia
+  - @uc77 — Rilascio del widget fuori dalla griglia
 - *Inclusioni*:
-  - Adattamento automatico layout su griglia reattiva (@uc59).
+  - Adattamento automatico layout su griglia reattiva (@uc82).
 
-==== UC57 — Riposizionamento widget sulla griglia <uc57>
+==== UC77 — Rilascio del widget fuori dalla griglia <uc77>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta trascinando un widget dalla libreria verso la griglia durante l'aggiunta di un widget (@uc76).
+- *Post-condizioni*:
+  - Nessun widget viene aggiunto e la dashboard resta invariata.
+- *Scenario principale*:
+  1. Il sistema rileva che il widget è stato rilasciato fuori dall'area della griglia.
+  2. Il sistema annulla l'operazione di inserimento.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc76), lasciando la dashboard invariata.
+
+==== UC78 — Riposizionamento widget sulla griglia <uc78>
 #figure(
   image("/src/shared/diagrammi/uc57_uc59_riposizionamento_widget_sulla_griglia_reattiva.svg", width: 90%),
-  caption: [UC57, UC59 — Riposizionamento widget sulla griglia],
+  caption: [UC78, UC79, UC82 — Riposizionamento widget sulla griglia],
 ) <fig:uc57_uc59_riposizionamento_widget_sulla_griglia_reattiva>
 
 - *Attore principale*: Creatore
@@ -1441,16 +1681,28 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema mostra un'anteprima della nuova posizione.
   3. L'utente rilascia il widget.
   4. Il sistema aggiorna la posizione del widget.
-  5. Il sistema adatta il layout agli altri widget presenti (@uc59).
+  5. Il sistema adatta il layout agli altri widget presenti (@uc82).
 - *Scenari di errore*:
-  - @ec22 — Rilascio del widget in una posizione non valida
+  - @uc79 — Rilascio del widget in una posizione non valida
 - *Inclusioni*:
-  - Adattamento automatico layout su griglia reattiva (@uc59).
+  - Adattamento automatico layout su griglia reattiva (@uc82).
 
-==== UC58 — Ridimensionamento widget sulla griglia <uc58>
+==== UC79 — Rilascio del widget in una posizione non valida <uc79>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta trascinando un widget già presente sulla griglia durante il riposizionamento (@uc78).
+- *Post-condizioni*:
+  - Il widget torna nella posizione originale e la dashboard resta invariata.
+- *Scenario principale*:
+  1. Il sistema rileva che il widget è stato rilasciato in una posizione non valida.
+  2. Il sistema annulla il riposizionamento e riporta il widget nella posizione originale.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc78).
+
+==== UC80 — Ridimensionamento widget sulla griglia <uc80>
 #figure(
   image("/src/shared/diagrammi/uc58_uc59_ridimensionamento_widget.svg", width: 90%),
-  caption: [UC58, UC59 — Ridimensionamento widget sulla griglia],
+  caption: [UC80, UC81, UC82 — Ridimensionamento widget sulla griglia],
 ) <fig:uc58_uc59_ridimensionamento_widget>
 
 - *Attore principale*: Creatore
@@ -1463,13 +1715,25 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema mostra un'anteprima delle nuove dimensioni.
   3. L'utente rilascia il controllo di ridimensionamento.
   4. Il sistema aggiorna larghezza e altezza del widget.
-  5. Il sistema adatta il layout agli altri widget presenti (@uc59).
+  5. Il sistema adatta il layout agli altri widget presenti (@uc82).
 - *Scenari di errore*:
-  - @ec23 — Dimensioni del widget fuori dai limiti consentiti
+  - @uc81 — Dimensioni del widget fuori dai limiti consentiti
 - *Inclusioni*:
-  - Adattamento automatico layout su griglia reattiva (@uc59).
+  - Adattamento automatico layout su griglia reattiva (@uc82).
 
-==== UC59 — Adattamento automatico layout su griglia reattiva <uc59>
+==== UC81 — Dimensioni del widget fuori dai limiti consentiti <uc81>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta ridimensionando un widget presente sulla griglia (@uc80) e le dimensioni richieste superano il limite minimo o massimo consentito.
+- *Post-condizioni*:
+  - Il widget assume la dimensione del limite consentito più vicino a quella richiesta.
+- *Scenario principale*:
+  1. Il sistema rileva che le dimensioni richieste superano il limite minimo o massimo consentito.
+  2. Il sistema applica al widget il limite più vicino alle dimensioni richieste.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc80), che prosegue dal passo 4 con le dimensioni risolte.
+
+==== UC82 — Adattamento automatico layout su griglia reattiva <uc82>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - La dashboard contiene almeno un widget sulla griglia e si è verificato un evento che modifica il layout (aggiunta, spostamento o ridimensionamento di un widget, oppure cambio di risoluzione dello schermo).
@@ -1480,10 +1744,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema ricalcola la posizione dei widget interessati.
   3. Il sistema aggiorna la visualizzazione della griglia.
 
-==== UC60 — Selezione tabella/cubo dati dal catalogo metadati <uc60>
+==== UC83 — Selezione tabella/cubo dati dal catalogo metadati <uc83>
 #figure(
   image("/src/shared/diagrammi/uc60_selezione_tabella_cubo_dati_da_metadati.svg", width: 90%),
-  caption: [UC60, UC60.1 — Selezione tabella/cubo dati dal catalogo metadati],
+  caption: [UC83, UC83.1 — Selezione tabella/cubo dati dal catalogo metadati],
 ) <fig:uc60_selezione_tabella_cubo_dati_da_metadati>
 
 - *Attore principale*: Creatore
@@ -1497,25 +1761,25 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'utente seleziona la sorgente da associare al widget.
   4. Il sistema associa la sorgente al widget e rende disponibili le sue metriche e dimensioni.
 - *Scenari alternativi*:
-  - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc60_1).
+  - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc83_1).
 - *Estensioni*:
-  - @uc60_1 — Cambio di sorgente dati con configurazione già presente
+  - @uc83_1 — Cambio di sorgente dati con configurazione già presente
 
-===== UC60.1 — Cambio di sorgente dati con configurazione già presente <uc60_1>
+===== UC83.1 — Cambio di sorgente dati con configurazione già presente <uc83_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente sta selezionando la sorgente dati di un widget (@uc60) e il widget ha già una sorgente associata.
+  - L'utente sta selezionando la sorgente dati di un widget (@uc83) e il widget ha già una sorgente associata.
 - *Post-condizioni*:
   - Il widget è associato alla nuova sorgente e non contiene più metriche, dimensioni e filtri incompatibili con essa.
 - *Scenario principale*:
-  1. Il sistema rileva che il widget ha già una sorgente dati associata e che l'utente ne ha scelta un'altra.
+  1. Il sistema rileva che il widget ha già una sorgente dati associata e che l'utente ne ha scelto un'altra.
   2. Il sistema rimuove dal widget le metriche, le dimensioni e i filtri non compatibili con la nuova sorgente.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc60), che prosegue dal passo 4 con la nuova sorgente.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc83), che prosegue dal passo 4 con la nuova sorgente.
 
-==== UC61 — Configurazione metriche e funzioni di aggregazione <uc61>
+==== UC84 — Configurazione metriche e funzioni di aggregazione <uc84>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc60).
+  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc83).
 - *Post-condizioni*:
   - Il widget ha almeno una metrica con la relativa funzione di aggregazione.
 - *Scenario principale*:
@@ -1524,10 +1788,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Per ciascuna misura, l'utente sceglie la funzione di aggregazione (es. somma, media, conteggio, minimo, massimo).
   4. Il sistema registra la configurazione e aggiorna l'anteprima del widget.
 
-==== UC62 — Configurazione dimensioni di raggruppamento <uc62>
+==== UC85 — Configurazione dimensioni di raggruppamento <uc85>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc60).
+  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc83).
 - *Post-condizioni*:
   - Il widget ha le dimensioni analitiche scelte dall'utente associate ai propri assi o alle proprie categorie.
 - *Scenario principale*:
@@ -1536,10 +1800,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'utente assegna ciascuna dimensione a un asse o a una categoria del widget, ove previsto dalla tipologia.
   4. Il sistema registra la configurazione e aggiorna l'anteprima del widget.
 
-==== UC63 — Configurazione filtri locali del widget <uc63>
+==== UC86 — Configurazione filtri locali del widget <uc86>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc60).
+  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc83).
 - *Post-condizioni*:
   - Il widget applica le condizioni di filtro impostate dall'utente; gli altri widget della dashboard non sono influenzati.
 - *Scenario principale*:
@@ -1549,9 +1813,21 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. L'utente conferma il filtro.
   5. Il sistema applica il filtro al widget e aggiorna l'anteprima.
 - *Scenari di errore*:
-  - @ec24 — Valore del filtro non valido per il campo scelto
+  - @uc87 — Valore del filtro non valido per il campo scelto
 
-==== UC64 — Personalizzazione titolo e descrizione del widget <uc64>
+==== UC87 — Valore del filtro non valido per il campo scelto <uc87>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta configurando un filtro locale del widget (@uc86) e ha confermato un valore non valido per il campo scelto.
+- *Post-condizioni*:
+  - Il filtro non viene applicato; il widget resta invariato.
+- *Scenario principale*:
+  1. Il sistema rileva che il valore inserito non è valido per il campo scelto.
+  2. Il sistema segnala l'errore con un messaggio esplicativo in corrispondenza del valore inserito.
+  3. Il sistema mantiene aperta la sezione dei filtri, permettendo all'utente di correggere il valore o di annullare l'operazione.
+
+==== UC88 — Personalizzazione titolo e descrizione del widget <uc88>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - L'utente è autenticato e ha selezionato un widget presente sulla griglia.
@@ -1563,7 +1839,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'utente inserisce o modifica, facoltativamente, il sottotitolo esplicativo.
   4. Il sistema aggiorna l'intestazione del widget.
 
-==== UC65 — Personalizzazione stile e formattazione widget <uc65>
+==== UC89 — Personalizzazione stile e formattazione widget <uc89>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - L'utente è autenticato e ha selezionato un widget presente sulla griglia.
@@ -1576,10 +1852,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. L'utente definisce le eventuali soglie visive (es. colore diverso oltre un valore limite).
   5. Il sistema aggiorna l'aspetto del widget.
 
-==== UC66 — Configurazione confronto temporale su scheda KPI <uc66>
+==== UC90 — Configurazione confronto temporale su scheda KPI <uc90>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, ha selezionato una scheda KPI e ha configurato almeno una metrica (@uc61).
+  - L'utente è autenticato, ha selezionato una scheda KPI e ha configurato almeno una metrica (@uc84).
 - *Post-condizioni*:
   - La scheda KPI mostra la variazione della metrica rispetto al periodo di confronto scelto.
 - *Scenario principale*:
@@ -1588,68 +1864,91 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema calcola la variazione rispetto al periodo di confronto.
   4. Il sistema mostra la variazione sulla scheda KPI.
 - *Scenari di errore*:
-  - @ec25 — Sorgente dati priva di dimensione temporale
+  - @uc91 — Sorgente dati priva di dimensione temporale
 
-==== UC67 — Configurazione righe, colonne e valori per tabella pivot <uc67>
+==== UC91 — Sorgente dati priva di dimensione temporale <uc91>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta configurando il confronto temporale di una scheda KPI (@uc90) e la sorgente dati associata al widget non dispone di una dimensione temporale.
+- *Post-condizioni*:
+  - Il confronto temporale non viene abilitato e la scheda KPI resta invariata.
+- *Scenario principale*:
+  1. Il sistema rileva che la sorgente dati del widget non dispone di una dimensione temporale.
+  2. Il sistema segnala all'utente che il confronto temporale non è disponibile per la sorgente selezionata.
+  3. Il sistema interrompe il caso d'uso di configurazione (@uc90) lasciando la scheda KPI invariata.
+
+==== UC92 — Configurazione righe, colonne e valori per tabella pivot <uc92>
 #figure(
   image("/src/shared/diagrammi/uc67_configurazione_tabella_pivot.svg", width: 90%),
-  caption: [UC67, UC67.1, UC67.2, UC67.3 — Configurazione righe, colonne e valori per tabella pivot],
+  caption: [UC92, UC92.1, UC92.2, UC92.3, UC93 — Configurazione righe, colonne e valori per tabella pivot],
 ) <fig:uc67_configurazione_tabella_pivot>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Tabella pivot* sulla griglia con una sorgente dati associata (@uc60).
+  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Tabella pivot* sulla griglia con una sorgente dati associata (@uc83).
 - *Post-condizioni*:
   - La tabella pivot mostra la matrice multidimensionale con le dimensioni assegnate agli assi di riga/colonna e le misure aggregate nelle celle.
 - *Scenario principale*:
   1. L'Utente apre la sezione di configurazione strutturale del widget *Tabella pivot*.
-  2. L'Utente associa una o più dimensioni analitiche all'asse delle *Righe* (@uc67_1).
-  3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc67_2).
-  4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc67_3).
+  2. L'Utente associa una o più dimensioni analitiche all'asse delle *Righe* (@uc92_1).
+  3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc92_2).
+  4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc92_3).
   5. Il sistema calcola le aggregazioni incrociate e i totali parziali/generali, aggiornando l'anteprima della tabella pivot.
 - *Scenari di errore*:
-  - @ec26 — Configurazione tabella pivot incompleta
+  - @uc93 — Configurazione tabella pivot incompleta
 - *Inclusioni*:
-  - @uc67_1
-  - @uc67_2
-  - @uc67_3
+  - @uc92_1
+  - @uc92_2
+  - @uc92_3
 
-===== UC67.1 — Associazione dimensioni alle righe <uc67_1>
+===== UC92.1 — Associazione dimensioni alle righe <uc92_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc67).
+  - L'Utente sta configurando una *Tabella pivot* (@uc92).
 - *Post-condizioni*:
   - Le dimensioni selezionate sono assegnate all'asse delle righe della tabella pivot.
 - *Scenario principale*:
   1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. area geografica, linea di prodotto) e le assegna all'area *Righe*.
 
-===== UC67.2 — Associazione dimensioni alle colonne <uc67_2>
+===== UC92.2 — Associazione dimensioni alle colonne <uc92_2>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc67).
+  - L'Utente sta configurando una *Tabella pivot* (@uc92).
 - *Post-condizioni*:
   - Le dimensioni selezionate sono assegnate all'asse delle colonne della tabella pivot.
 - *Scenario principale*:
   1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. anno, trimestre) e le assegna all'area *Colonne*.
 
-===== UC67.3 — Configurazione metriche e aggregazioni nelle celle <uc67_3>
+===== UC92.3 — Configurazione metriche e aggregazioni nelle celle <uc92_3>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc67).
+  - L'Utente sta configurando una *Tabella pivot* (@uc92).
 - *Post-condizioni*:
   - Almeno una metrica con la relativa funzione di aggregazione è associata ai valori delle celle della tabella pivot.
 - *Scenario principale*:
   1. L'Utente seleziona una o più misure numeriche e ne imposta la funzione di aggregazione (es. somma, media, conteggio) nell'area *Valori*.
 
-==== UC68 — Configurazione livello geografico per mappa <uc68>
+==== UC93 — Configurazione tabella pivot incompleta <uc93>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta configurando una *Tabella pivot* (@uc92) senza aver specificato almeno una metrica o una dimensione di raggruppamento.
+- *Post-condizioni*:
+  - Il sistema non esegue l'interrogazione analitica e segnala i campi obbligatori mancanti.
+- *Scenario principale*:
+  1. Il sistema rileva che mancano le metriche o le dimensioni necessarie per costruire la matrice pivot.
+  2. Il sistema mostra un messaggio indicativo nell'anteprima del widget invitando a completare la configurazione.
+
+==== UC94 — Configurazione livello geografico per mappa <uc94>
 #figure(
   image("/src/shared/diagrammi/uc68_configurazione_livello_geografico_mappa.svg", width: 60%),
-  caption: [UC68 — Configurazione livello geografico per mappa],
+  caption: [UC94, UC95 — Configurazione livello geografico per mappa],
 ) <fig:uc68_configurazione_livello_geografico_mappa>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Mappa geografica* sulla griglia con una sorgente dati associata (@uc60).
+  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Mappa geografica* sulla griglia con una sorgente dati associata (@uc83).
 - *Post-condizioni*:
   - Il widget *Mappa geografica* visualizza i dati aggregati secondo la granularità territoriale selezionata (nazione, regione o provincia).
 - *Scenario principale*:
@@ -1658,44 +1957,55 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'Utente imposta il livello di granularità territoriale desiderato (*Nazione*, *Regione* o *Provincia*).
   4. Il sistema aggrega la metrica configurata al livello geografico scelto e aggiorna la resa visiva della mappa.
 - *Scenari di errore*:
-  - @ec27 — Sorgente dati priva di attributi geografici compatibili
+  - @uc95 — Sorgente dati priva di attributi geografici compatibili
 
-==== UC69 — Duplicazione widget sul canvas <uc69>
+==== UC95 — Sorgente dati priva di attributi geografici compatibili <uc95>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente sta configurando un widget *Mappa geografica* (@uc94) su una sorgente dati priva di dimensioni territoriali riconosciute.
+- *Post-condizioni*:
+  - La mappa non viene popolata e il sistema notifica l'incompatibilità della sorgente dati.
+- *Scenario principale*:
+  1. Il sistema rileva che la sorgente dati non dispone di campi geografici mappabili.
+  2. Il sistema mostra un messaggio di avviso all'interno del pannello di configurazione del widget.
+
+==== UC96 — Duplicazione widget sul canvas <uc96>
 #figure(
   image("/src/shared/diagrammi/uc69_uc71_gestione_canvas.svg", width: 90%),
-  caption: [UC69, UC70, UC71, UC59 — Gestione widget e anteprima dashboard sul canvas],
+  caption: [UC96, UC97, UC98, UC82 — Gestione widget e anteprima dashboard sul canvas],
 ) <fig:uc69_uc71_gestione_canvas>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc49) e sulla griglia è presente almeno un widget configurato.
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc65) e sulla griglia è presente almeno un widget configurato.
 - *Post-condizioni*:
   - Un nuovo widget identico per tipologia, sorgente dati, metriche, dimensioni, filtri locali e stile viene aggiunto sulla griglia della stessa dashboard.
 - *Scenario principale*:
   1. L'Utente apre il menu contestuale di un widget presente sulla griglia.
   2. L'Utente seleziona il comando di duplicazione (*Duplica widget*).
   3. Il sistema clona la configurazione completa del widget e inserisce la copia sulla griglia in una posizione libera adiacente.
-  4. Il sistema adatta il layout della griglia reattiva (@uc59).
+  4. Il sistema adatta il layout della griglia reattiva (@uc82).
 - *Inclusioni*:
-  - @uc59
+  - @uc82
 
-==== UC70 — Rimozione widget dal canvas <uc70>
+==== UC97 — Rimozione widget dal canvas <uc97>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc49) e sulla griglia è presente almeno un widget.
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc65) e sulla griglia è presente almeno un widget.
 - *Post-condizioni*:
   - Il widget selezionato viene rimosso dalla griglia della dashboard e la sua configurazione non è più presente nella sessione di modifica corrente.
 - *Scenario principale*:
   1. L'Utente seleziona il comando di rimozione (es. icona cestino o *Rimuovi widget*) sull'intestazione del widget da eliminare.
   2. Il sistema rimuove il widget dal canvas della dashboard.
-  3. Il sistema ricalcola la disposizione dei widget rimanenti sulla griglia reattiva (@uc59).
+  3. Il sistema ricalcola la disposizione dei widget rimanenti sulla griglia reattiva (@uc82).
 - *Inclusioni*:
-  - @uc59
+  - @uc82
 
-==== UC71 — Anteprima dashboard in costruzione <uc71>
+==== UC98 — Anteprima dashboard in costruzione <uc98>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e si trova in modalità costruzione/modifica (@uc49) di una dashboard.
+  - L'Utente è autenticato nel sistema e si trova in modalità costruzione/modifica (@uc65) di una dashboard.
 - *Post-condizioni*:
   - L'interfaccia mostra temporaneamente la resa grafica e interattiva della dashboard come apparirebbe in modalità consultazione, senza alterare né persistere definitivamente le modifiche non ancora salvate.
 - *Scenario principale*:
@@ -1704,15 +2014,15 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'Utente verifica l'impaginazione e il comportamento interattivo dei widget.
   4. L'Utente chiude la modalità anteprima per tornare all'ambiente di modifica.
 
-==== UC72 — Salvataggio configurazione dashboard lato server <uc72>
+==== UC99 — Salvataggio configurazione dashboard lato server <uc99>
 #figure(
   image("/src/shared/diagrammi/uc72_salvataggio_configurazione_dashboard.svg", width: 60%),
-  caption: [UC72 — Salvataggio configurazione dashboard lato server],
+  caption: [UC99, UC100 — Salvataggio configurazione dashboard lato server],
 ) <fig:uc72_salvataggio_configurazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc49) e ha apportato una o più modifiche alla dashboard.
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc65) e ha apportato una o più modifiche alla dashboard.
 - *Post-condizioni*:
   - La configurazione completa della dashboard (titolo, layout, posizioni, dimensioni, impostazioni dei widget e filtri predefiniti) viene persistita lato server e risulta disponibile alle successive aperture.
 - *Scenario principale*:
@@ -1721,129 +2031,140 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il backend valida e salva la configurazione nel database applicativo, aggiornando la data di ultima modifica.
   4. Il sistema mostra una notifica di avvenuto salvataggio e azzera l'indicatore di modifiche non salvate.
 - *Scenari di errore*:
-  - @ec28 — Errore durante il salvataggio della dashboard
+  - @uc100 — Errore durante il salvataggio della dashboard
 
-==== UC73 — Annullamento modifiche non salvate <uc73>
+==== UC100 — Errore durante il salvataggio della dashboard <uc100>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha avviato il salvataggio della dashboard (@uc99), ma si verifica un errore di comunicazione o di validazione lato server.
+- *Post-condizioni*:
+  - Le modifiche non vengono perse sul client e l'indicatore di modifiche non salvate rimane attivo.
+- *Scenario principale*:
+  1. Il sistema rileva il fallimento della richiesta di salvataggio verso le API backend.
+  2. Il sistema mostra una notifica di errore all'Utente mantenendo intatto lo stato corrente nell'editor.
+
+==== UC101 — Annullamento modifiche non salvate <uc101>
 #figure(
   image("/src/shared/diagrammi/uc73_annullamento_modifiche_non_salvate.svg", width: 90%),
-  caption: [UC73, UC73.1, UC73.1.1 — Annullamento modifiche non salvate],
+  caption: [UC101, UC101.1, UC101.1.1 — Annullamento modifiche non salvate],
 ) <fig:uc73_annullamento_modifiche_non_salvate>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc49) e ha effettuato modifiche non ancora salvate rispetto all'ultima versione persistita.
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc65) e ha effettuato modifiche non ancora salvate rispetto all'ultima versione persistita.
 - *Post-condizioni*:
   - Tutte le modifiche apportate nella sessione di editing corrente vengono scartate e la dashboard viene ripristinata all'ultima versione salvata sul server.
 - *Scenario principale*:
   1. L'Utente seleziona il comando *Annulla modifiche* (o *Ripristina ultima versione*) nella barra degli strumenti dell'editor.
-  2. Il sistema richiede conferma dell'intenzione di scartare le modifiche correnti (@uc74_1).
+  2. Il sistema richiede conferma dell'intenzione di scartare le modifiche correnti (@uc101_1).
   3. L'Utente conferma l'operazione.
   4. Il sistema ricarica l'ultima configurazione salvata lato server e aggiorna il canvas.
 - *Scenari alternativi*:
-  - Al passo 3, l'Utente annulla l'operazione nella finestra di dialogo mantenendo le modifiche nell'editor (@uc74_1_1).
+  - Al passo 3, l'Utente annulla l'operazione nella finestra di dialogo mantenendo le modifiche nell'editor (@uc101_1_1).
 - *Inclusioni*:
-  - @uc74_1
+  - @uc101_1
 
-===== UC73.1 — Conferma scarto modifiche non salvate <uc74_1>
+===== UC101.1 — Conferma scarto modifiche non salvate <uc101_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente ha selezionato il comando di annullamento delle modifiche non salvate (@uc73).
+  - L'Utente ha selezionato il comando di annullamento delle modifiche non salvate (@uc101).
 - *Post-condizioni*:
   - Il sistema acquisisce la conferma esplicita dell'Utente a scartare le modifiche correnti.
 - *Scenario principale*:
   1. Il sistema mostra una finestra di dialogo avvisando che tutte le modifiche non salvate andranno perse.
   2. L'Utente conferma l'operazione (es. selezionando *Scarta modifiche*).
-  3. Il sistema registra la conferma e restituisce il controllo al caso d'uso principale (@uc73).
+  3. Il sistema registra la conferma e restituisce il controllo al caso d'uso principale (@uc101).
 - *Estensioni*:
-  - @uc74_1_1
+  - @uc101_1_1
 
-====== UC73.1.1 — Annullamento dello scarto delle modifiche <uc74_1_1>
+====== UC101.1.1 — Annullamento dello scarto delle modifiche <uc101_1_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta visualizzando la finestra di dialogo di conferma scarto modifiche (@uc74_1).
+  - L'Utente sta visualizzando la finestra di dialogo di conferma scarto modifiche (@uc101_1).
 - *Post-condizioni*:
   - La finestra di dialogo viene chiusa e le modifiche correnti nell'editor restano intatte.
 - *Scenario principale*:
   1. L'Utente seleziona il comando *Annulla* nella finestra di dialogo.
-  2. Il sistema chiude l'avviso e interrompe l'annullamento (@uc73) lasciando invariato il canvas.
+  2. Il sistema chiude l'avviso e interrompe l'annullamento (@uc101) lasciando invariato il canvas.
 
-==== UC74 — Avviso di uscita con modifiche non salvate <uc74>
+==== UC102 — Avviso di uscita con modifiche non salvate <uc102>
 #figure(
   image("/src/shared/diagrammi/uc74_avviso_uscita_modifiche_non_salvate.svg", width: 90%),
-  caption: [UC74, UC74.1, UC74.2 — Avviso di uscita con modifiche non salvate],
+  caption: [UC102, UC102.1, UC102.2 — Avviso di uscita con modifiche non salvate],
 ) <fig:uc74_avviso_uscita_modifiche_non_salvate>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc49) e sono presenti modifiche non ancora salvate (@uc72).
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc65) e sono presenti modifiche non ancora salvate (@uc99).
 - *Post-condizioni*:
   - Il sistema impedisce la perdita accidentale del lavoro chiedendo conferma esplicita prima di abbandonare l'editor.
 - *Scenario principale*:
   1. L'Utente tenta di uscire dall'editor (es. tornando all'elenco dashboard, chiudendo la scheda del browser o passando alla consultazione senza salvare).
   2. Il sistema rileva la presenza di modifiche non salvate e blocca temporaneamente la navigazione.
   3. Il sistema mostra una finestra di dialogo di conferma avvisando che le modifiche non salvate andranno perse.
-  4. L'Utente sceglie se confermare l'uscita (@uc75_1) oppure annullarla per restare nell'editor (@uc75_2).
+  4. L'Utente sceglie se confermare l'uscita (@uc102_1) oppure annullarla per restare nell'editor (@uc102_2).
 - *Estensioni*:
-  - @uc75_1
-  - @uc75_2
+  - @uc102_1
+  - @uc102_2
 
-===== UC74.1 — Conferma uscita senza salvare <uc75_1>
+===== UC102.1 — Conferma uscita senza salvare <uc102_1>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc74).
+  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc102).
 - *Post-condizioni*:
   - Le modifiche non salvate vengono scartate e il sistema completa la navigazione richiesta dall'Utente.
 - *Scenario principale*:
   1. L'Utente seleziona l'opzione di uscita senza salvare.
   2. Il sistema scarta lo stato temporaneo dell'editor e reindirizza l'Utente alla destinazione selezionata.
 
-===== UC74.2 — Annullamento uscita e ritorno all'editor <uc75_2>
+===== UC102.2 — Annullamento uscita e ritorno all'editor <uc102_2>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc74).
+  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc102).
 - *Post-condizioni*:
   - La navigazione viene interrotta e l'Utente rimane nell'editor con tutte le modifiche correnti intatte.
 - *Scenario principale*:
   1. L'Utente seleziona il comando *Annulla* (o *Resta nell'editor*).
   2. Il sistema chiude la finestra di dialogo mantenendo attiva la sessione di modifica.
 
-==== UC75 — Apertura pannello conversazionale dell'Assistente AI <uc75>
+==== UC103 — Apertura pannello conversazionale dell'Assistente AI <uc103>
 #figure(
   image("/src/shared/diagrammi/uc75_uc78_gestione_pannello_ai.svg", width: 90%),
-  caption: [UC75, UC76, UC77, UC78, UC59 — Gestione pannello conversazionale dell'Assistente AI],
+  caption: [UC103, UC104, UC105, UC106, UC82 — Gestione pannello conversazionale dell'Assistente AI],
 ) <fig:uc75_uc78_gestione_pannello_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione (@uc16) o modifica (@uc49).
+  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione (@uc26) o modifica (@uc65).
 - *Post-condizioni*:
   - Il pannello laterale dell'Assistente AI è visibile e pronto a ricevere richieste in linguaggio naturale contestualizzate alla dashboard corrente.
 - *Scenario principale*:
   1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
-  2. Il sistema apre il pannello conversazionale affiancato al canvas, adattando lo spazio visivo dei widget sulla griglia reattiva (@uc59).
+  2. Il sistema apre il pannello conversazionale affiancato al canvas, adattando lo spazio visivo dei widget sulla griglia reattiva (@uc82).
   3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.
 - *Inclusioni*:
-  - @uc59
+  - @uc82
 
-==== UC76 — Chiusura pannello conversazionale dell'Assistente AI <uc76>
+==== UC104 — Chiusura pannello conversazionale dell'Assistente AI <uc104>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e sta visualizzando una dashboard in modalità consultazione (@uc16) o modifica (@uc49).
-  - Il pannello laterale dell'Assistente AI risulta attualmente aperto (@uc75).
+  - L'Utente è autenticato nel sistema e sta visualizzando una dashboard in modalità consultazione (@uc26) o modifica (@uc65).
+  - Il pannello laterale dell'Assistente AI risulta attualmente aperto (@uc103).
 - *Post-condizioni*:
-  - Il pannello conversazionale dell'Assistente AI viene chiuso e il canvas della dashboard riacquista l'intera larghezza disponibile, adattando il layout dei widget (@uc59).
-  - Lo storico dei messaggi della sessione corrente rimane conservato per un'eventuale riapertura successiva (@uc75).
+  - Il pannello conversazionale dell'Assistente AI viene chiuso e il canvas della dashboard riacquista l'intera larghezza disponibile, adattando il layout dei widget (@uc82).
+  - Lo storico dei messaggi della sessione corrente rimane conservato per un'eventuale riapertura successiva (@uc103).
 - *Scenario principale*:
   1. L'Utente seleziona il comando di chiusura (es. icona *Chiudi* o pulsante *Assistente AI*) sull'intestazione del pannello conversazionale o nella barra degli strumenti.
   2. Il sistema chiude il pannello laterale preservando in memoria lo stato della sessione conversazionale attiva.
-  3. Il sistema espande il canvas della dashboard alla larghezza completa e ridispone i widget sulla griglia reattiva (@uc59).
+  3. Il sistema espande il canvas della dashboard alla larghezza completa e ridispone i widget sulla griglia reattiva (@uc82).
 - *Inclusioni*:
-  - @uc59
+  - @uc82
 
-==== UC77 — Consultazione storico messaggi con l'Assistente AI <uc77>
+==== UC105 — Consultazione storico messaggi con l'Assistente AI <uc105>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, ha aperto una dashboard e il pannello dell'Assistente AI#super[G] è visibile (@uc75).
+  - L'Utente è autenticato nel sistema, ha aperto una dashboard e il pannello dell'Assistente AI#super[G] è visibile (@uc103).
   - Nella sessione conversazionale attiva sono presenti messaggi scambiati in precedenza tra l'Utente e l'Assistente AI.
 - *Post-condizioni*:
   - L'Utente visualizza in ordine cronologico i prompt inviati, le risposte testuali e le eventuali anteprime o riferimenti ai widget generati nella sessione.
@@ -1852,10 +2173,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema visualizza in sequenza cronologica i messaggi dell'Utente e le relative risposte dell'Assistente AI, distinguendo mittente, contenuto e riferimento temporale.
   3. L'Utente consulta i messaggi precedenti per rivedere le analisi già eseguite o proseguire l'interazione.
 
-==== UC78 — Azzeramento contesto conversazione AI <uc78>
+==== UC106 — Azzeramento contesto conversazione AI <uc106>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, ha aperto il pannello dell'Assistente AI#super[G] (@uc75) ed è presente una conversazione attiva con almeno un messaggio scambiato.
+  - L'Utente è autenticato nel sistema, ha aperto il pannello dell'Assistente AI#super[G] (@uc103) ed è presente una conversazione attiva con almeno un messaggio scambiato.
 - *Post-condizioni*:
   - La cronologia dei messaggi nella vista corrente viene ripulita e il contesto conversazionale dell'LLM#super[G] viene reinizializzato, lasciando invariati i widget già presenti sulla dashboard.
 - *Scenario principale*:
@@ -1863,74 +2184,85 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema svuota l'area dei messaggi della sessione corrente e azzera la memoria dei turni precedenti inoltrata al layer AI.
   3. Il sistema ripresenta la vista iniziale del pannello con i suggerimenti contestualizzati alla dashboard attiva, senza alterare i widget già inseriti o salvati sul canvas.
 
-==== UC79 — Generazione widget tramite AI <uc79>
+==== UC107 — Generazione widget tramite AI <uc107>
 #figure(
   image("/src/shared/diagrammi/uc79_uc83_generazione_widget_ai.svg", width: 90%),
-  caption: [UC79, UC80, UC81, UC82, UC83, UC59 — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
+  caption: [UC107, UC108, UC109, UC110, UC111, UC112, UC82 — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
 ) <fig:uc79_uc83_generazione_widget_ai>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato con ruolo *Creatore* (o *Amministratore di Sistema*), si trova in modalità costruzione/modifica (@uc49) e ha inviato un prompt analitico valido nell'Assistente AI (@uc84).
+  - L'Utente è autenticato con ruolo *Creatore* (o *Amministratore di Sistema*), si trova in modalità costruzione/modifica (@uc65) e ha inviato un prompt analitico valido nell'Assistente AI (@uc113).
 - *Post-condizioni*:
   - Il layer AI traduce la richiesta in linguaggio naturale in una specifica strutturata di widget (tipologia, sorgente dati, metriche, aggregazioni, dimensioni ed eventuali filtri), validata rispetto al catalogo metadati del Data Warehouse.
 - *Scenario principale*:
-  1. Il layer AI riceve il prompt dell'Utente (@uc84) corredato dai metadati dello schema dimensionale del Data Warehouse.
+  1. Il layer AI riceve il prompt dell'Utente (@uc113) corredato dai metadati dello schema dimensionale del Data Warehouse.
   2. Il modello LLM interpreta l'intento analitico (es. andamento temporale, confronto tra categorie, ripartizione o indicatore sintetico) e determina la tipologia di widget, le misure, le dimensioni di raggruppamento e gli eventuali filtri.
   3. Il backend verifica la coerenza sintattica e semantica della configurazione generata rispetto al catalogo metadati ed esegue l'interrogazione analitica in sola lettura sul Data Warehouse.
-  4. Il sistema restituisce la proposta di widget generata per la visualizzazione in anteprima (@uc80).
+  4. Il sistema restituisce la proposta di widget generata per la visualizzazione in anteprima (@uc109).
 - *Scenari alternativi*:
-  - La richiesta risulta ambigua o priva di parametri essenziali per configurare il widget (@uc85).
+  - La richiesta risulta ambigua o priva di parametri essenziali per configurare il widget (@uc115).
 - *Scenari di errore*:
-  - @ec30 — Richiesta AI su dati non disponibili nel modello
+  - @uc108 — Richiesta AI su dati non disponibili nel modello
 - *Inclusioni*:
-  - @uc80 — Visualizzazione anteprima widget generato dall'AI
+  - @uc109 — Visualizzazione anteprima widget generato dall'AI
 
-==== UC80 — Visualizzazione anteprima widget generato dall'AI <uc80>
+==== UC108 — Richiesta AI su dati non disponibili nel modello <uc108>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - Il layer AI ha completato con successo la generazione e la validazione di una proposta di widget (@uc79).
+  - Il Creatore ha avviato la generazione di un widget tramite AI (@uc107) richiedendo metriche, attributi o dimensioni non esposti nel modello dimensionale (Star Schema) corrente.
+- *Post-condizioni*:
+  - L'Assistente AI interrompe la creazione del widget e notifica l'Utente circa l'assenza delle metriche o dimensioni richieste nel modello dati, suggerendo le entità compatibili disponibili.
+- *Scenario principale*:
+  1. Durante la mappatura semantica della richiesta sul modello dimensionale (@uc107), il layer AI rileva che una o più metriche o dimensioni indicate non sono definite nello schema analitico.
+  2. Il sistema annulla la generazione dell'anteprima ed espone in chat un messaggio informativo che chiarisce quali elementi non sono modellati e quali dimensioni/misure alternative sono interrogabili.
+
+==== UC109 — Visualizzazione anteprima widget generato dall'AI <uc109>
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il layer AI ha completato con successo la generazione e la validazione di una proposta di widget (@uc107).
 - *Post-condizioni*:
   - L'Utente visualizza all'interno del pannello conversazionale un'anteprima interattiva del widget proposto, popolata con i dati reali del Data Warehouse, prima dell'inserimento nella dashboard.
 - *Scenario principale*:
   1. Il sistema riceve la configurazione validata del widget e i relativi dati restituiti dal backend.
   2. Il sistema renderizza nel messaggio di risposta dell'Assistente AI un riquadro di anteprima contenente il grafico o indicatore proposto, il titolo suggerito e una sintesi dei parametri configurati (sorgente, metrica, dimensione).
-  3. Il sistema rende disponibili i controlli per confermare l'inserimento (@uc81), richiedere modifiche tramite chat (@uc82) oppure scartare la proposta (@uc83).
+  3. Il sistema rende disponibili i controlli per confermare l'inserimento (@uc110), richiedere modifiche tramite chat (@uc111) oppure scartare la proposta (@uc112).
 - *Estensioni*:
-  - @uc81 — Conferma e inserimento widget generato dall'AI
-  - @uc82 — Raffinamento iterativo del widget tramite chat
-  - @uc83 — Rifiuto o scarto dell'anteprima widget proposta
+  - @uc110 — Conferma e inserimento widget generato dall'AI
+  - @uc111 — Raffinamento iterativo del widget tramite chat
+  - @uc112 — Rifiuto o scarto dell'anteprima widget proposta
 
-==== UC81 — Conferma e inserimento widget generato dall'AI <uc81>
+==== UC110 — Conferma e inserimento widget generato dall'AI <uc110>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è in modalità costruzione/modifica (@uc49) e sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc80).
+  - L'Utente è in modalità costruzione/modifica (@uc65) e sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc109).
 - *Post-condizioni*:
   - Il widget proposto viene inserito sulla griglia reattiva della dashboard corrente come componente nativo modificabile, mantenendo invariati gli altri widget presenti.
 - *Scenario principale*:
   1. L'Utente seleziona il comando di conferma (es. *Aggiungi alla dashboard* / *Inserisci widget*) nel riquadro di anteprima.
   2. Il sistema istanzia il widget sulla griglia reattiva della dashboard applicando la configurazione generata dall'AI.
-  3. Il sistema adatta automaticamente la disposizione dei widget sulla griglia (@uc59) e segnala la presenza di modifiche non ancora salvate.
+  3. Il sistema adatta automaticamente la disposizione dei widget sulla griglia (@uc82) e segnala la presenza di modifiche non ancora salvate.
   4. Il sistema conferma in chat l'avvenuto inserimento del widget sul canvas.
 - *Inclusioni*:
-  - @uc59 — Adattamento automatico layout su griglia reattiva
+  - @uc82 — Adattamento automatico layout su griglia reattiva
 
-==== UC82 — Raffinamento iterativo del widget tramite chat <uc82>
+==== UC111 — Raffinamento iterativo del widget tramite chat <uc111>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc80).
+  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc109).
 - *Post-condizioni*:
   - La configurazione del widget proposto viene aggiornata secondo le nuove istruzioni espresse in linguaggio naturale e viene mostrata una nuova anteprima aggiornata.
 - *Scenario principale*:
-  1. L'Utente invia un messaggio di follow-up nel pannello AI specificando le modifiche desiderate al widget proposto (es. cambio tipologia di grafico, modifica del raggruppamento, aggiunta di un filtro o variazione del titolo) (@uc84).
+  1. L'Utente invia un messaggio di follow-up nel pannello AI specificando le modifiche desiderate al widget proposto (es. cambio tipologia di grafico, modifica del raggruppamento, aggiunta di un filtro o variazione del titolo) (@uc113).
   2. Il layer AI elabora la richiesta integrando la configurazione del widget precedente presente nel contesto conversazionale.
   3. Il backend valida la configurazione aggiornata e ricalcola i dati sul Data Warehouse.
-  4. Il sistema mostra nella chat la nuova anteprima aggiornata del widget (@uc80), pronta per essere confermata (@uc81), ulteriormente affinata o scartata (@uc83).
+  4. Il sistema mostra nella chat la nuova anteprima aggiornata del widget (@uc109), pronta per essere confermata (@uc110), ulteriormente affinata o scartata (@uc112).
 
-==== UC83 — Rifiuto o scarto dell'anteprima widget proposta <uc83>
+==== UC112 — Rifiuto o scarto dell'anteprima widget proposta <uc112>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc80).
+  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc109).
 - *Post-condizioni*:
   - La proposta di widget viene scartata senza apportare alcuna modifica al canvas della dashboard.
 - *Scenario principale*:
@@ -1938,15 +2270,15 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema contrassegna la proposta come scartata disabilitando i comandi di inserimento associati.
   3. Il canvas della dashboard rimane invariato e l'Utente può formulare una nuova richiesta in chat.
 
-==== UC84 — Invio prompt in linguaggio naturale <uc84>
+==== UC113 — Invio prompt in linguaggio naturale <uc113>
 #figure(
   image("/src/shared/diagrammi/uc84_uc87_prompt_e_chiarimenti_ai.svg", width: 90%),
-  caption: [UC84, UC85, UC86, UC87 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
+  caption: [UC113, UC114, UC115, UC116, UC117 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
 ) <fig:uc84_uc87_prompt_e_chiarimenti_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha aperto il pannello conversazionale dell'Assistente AI (@uc75).
+  - L'Utente è autenticato nel sistema e ha aperto il pannello conversazionale dell'Assistente AI (@uc103).
 - *Post-condizioni*:
   - Il prompt testuale dell'Utente viene acquisito, registrato nello storico della conversazione e inoltrato al layer AI unitamente al contesto operativo della dashboard attiva (ruolo utente, sorgenti dati e filtri correnti).
 - *Scenario principale*:
@@ -1955,75 +2287,86 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema verifica che il messaggio non sia vuoto, lo aggiunge alla cronologia della chat e mostra un indicatore di elaborazione in corso.
   4. Il sistema trasmette il prompt e il contesto della dashboard alle API di backend del layer AI.
 - *Scenari alternativi*:
-  - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc85).
+  - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc115).
 - *Scenari di errore*:
-  - @ec29 — Errore di elaborazione o timeout dell'Assistente AI
+  - @uc114 — Errore di elaborazione o timeout dell'Assistente AI
 - *Estensioni*:
-  - @uc85 — Rilevamento richiesta all'Assistente AI ambigua o incompleta
+  - @uc115 — Rilevamento richiesta all'Assistente AI ambigua o incompleta
 
-==== UC85 — Rilevamento richiesta all'Assistente AI ambigua o incompleta <uc85>
+==== UC114 — Errore di elaborazione o timeout dell'Assistente AI <uc114>
+
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente ha inviato un prompt in linguaggio naturale all'Assistente AI (@uc84).
+  - L'Utente ha inviato un prompt in linguaggio naturale (@uc113), ma il servizio AI restituisce un errore o non risponde entro il tempo limite previsto.
+- *Post-condizioni*:
+  - Il sistema segnala il mancato completamento dell'elaborazione senza alterare lo stato della dashboard e consente di riprovare.
+- *Scenario principale*:
+  1. Il backend rileva un errore tecnico del provider LLM o un timeout durante l'elaborazione della richiesta.
+  2. Il sistema mostra un messaggio di errore informativo nella chat e riabilita il campo di input per permettere un nuovo invio.
+
+==== UC115 — Rilevamento richiesta all'Assistente AI ambigua o incompleta <uc115>
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente ha inviato un prompt in linguaggio naturale all'Assistente AI (@uc113).
   - Il testo della richiesta presenta ambiguità semantiche (es. termini riconducibili a più misure o dimensioni del Data Warehouse) oppure omette parametri essenziali per produrre una risposta o un widget univoco.
 - *Post-condizioni*:
-  - Il sistema sospende l'esecuzione della query o la generazione diretta del widget, evitando assunzioni arbitrarie, e attiva la richiesta di chiarimento verso l'Utente (@uc86).
+  - Il sistema sospende l'esecuzione della query o la generazione diretta del widget, evitando assunzioni arbitrarie, e attiva la richiesta di chiarimento verso l'Utente (@uc116).
 - *Scenario principale*:
   1. Il layer AI analizza il prompt ricevuto rispetto al catalogo metadati e al contesto della dashboard attiva.
   2. Il sistema rileva che la richiesta è sottospecificata o ammette più interpretazioni valide (es. ambiguità tra *fatturato netto* e *margine lordo*, oppure assenza della dimensione di raggruppamento).
-  3. Il sistema interrompe la generazione diretta e avvia il flusso di chiarimento conversazionale (@uc86).
+  3. Il sistema interrompe la generazione diretta e avvia il flusso di chiarimento conversazionale (@uc116).
 - *Inclusioni*:
-  - @uc86 — Richiesta di chiarimento da parte dell'Assistente AI
+  - @uc116 — Richiesta di chiarimento da parte dell'Assistente AI
 
-==== UC86 — Richiesta di chiarimento da parte dell'Assistente AI <uc86>
+==== UC116 — Richiesta di chiarimento da parte dell'Assistente AI <uc116>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - Il sistema ha rilevato un'ambiguità o un'incompletezza nel prompt inviato dall'Utente (@uc85).
+  - Il sistema ha rilevato un'ambiguità o un'incompletezza nel prompt inviato dall'Utente (@uc115).
 - *Post-condizioni*:
-  - L'Assistente AI mostra un messaggio con domande mirate e opzioni suggerite; alla risposta dell'Utente (@uc87), l'elaborazione riprende integrando il contesto chiarito.
+  - L'Assistente AI mostra un messaggio con domande mirate e opzioni suggerite; alla risposta dell'Utente (@uc117), l'elaborazione riprende integrando il contesto chiarito.
 - *Scenario principale*:
   1. L'Assistente AI formula nel pannello conversazionale una domanda di chiarimento sintetica che esplicita le alternative disponibili.
-  2. L'Utente risponde selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale (@uc87).
-  3. Il layer AI combina il prompt originario con il chiarimento fornito e completa l'elaborazione richiesta (spiegazione contestuale @uc46 oppure generazione del widget @uc79).
+  2. L'Utente risponde selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale (@uc117).
+  3. Il layer AI combina il prompt originario con il chiarimento fornito e completa l'elaborazione richiesta (spiegazione contestuale @uc59 oppure generazione del widget @uc107).
 - *Estensioni*:
-  - @uc87 — Risposta dell'utente alle domande di chiarimento AI
+  - @uc117 — Risposta dell'utente alle domande di chiarimento AI
 
-==== UC87 — Risposta dell'utente alle domande di chiarimento AI <uc87>
+==== UC117 — Risposta dell'utente alle domande di chiarimento AI <uc117>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Assistente AI ha posto una domanda di chiarimento in chat a fronte di una richiesta ambigua o incompleta (@uc86).
+  - L'Assistente AI ha posto una domanda di chiarimento in chat a fronte di una richiesta ambigua o incompleta (@uc116).
 - *Post-condizioni*:
   - I dettagli forniti dall'Utente vengono acquisiti e associati al contesto del prompt originario, consentendo all'Assistente AI di completare l'interrogazione o generare il widget richiesto.
 - *Scenario principale*:
-  1. L'Utente legge le domande o le opzioni proposte dall'Assistente AI nel pannello conversazionale (@uc86).
+  1. L'Utente legge le domande o le opzioni proposte dall'Assistente AI nel pannello conversazionale (@uc116).
   2. L'Utente seleziona una delle opzioni suggerite oppure inserisce una risposta testuale con i parametri mancanti (es. periodo temporale, metrica o dimensione di raggruppamento).
   3. Il sistema trasmette il chiarimento al layer AI, che risolve l'ambiguità e riprende l'esecuzione del flusso richiesto.
 
-==== UC88 — Aggiornamento insight automatici al cambio dei filtri <uc88>
+==== UC118 — Aggiornamento insight automatici al cambio dei filtri <uc118>
 #figure(
   image("/src/shared/diagrammi/uc88_uc90_insight_ai.svg", width: 90%),
-  caption: [UC88, UC89, UC90 — Generazione e aggiornamento automatico degli insight AI],
+  caption: [UC118, UC119, UC120 — Generazione e aggiornamento automatico degli insight AI],
 ) <fig:uc88_uc90_insight_ai>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando o modificando una dashboard (@uc16, @uc48 o @uc49) con dati disponibili e riquadro degli insight automatici attivo (@uc45).
-  - Il layer AI e i metadati di copertura temporale (@uc41) sono disponibili per la dashboard corrente.
+  - L'Utente sta consultando o modificando una dashboard (@uc26, @uc62 o @uc65) con dati disponibili e riquadro degli insight automatici attivo (@uc58).
+  - Il layer AI e i metadati di copertura temporale (@uc54) sono disponibili per la dashboard corrente.
 - *Post-condizioni*:
-  - Gli insight automatici visualizzati nella dashboard risultano riallineati al perimetro filtrato e includono i rilevamenti aggiornati di anomalie/scostamenti (@uc89) e tendenze/stagionalità (@uc90).
+  - Gli insight automatici visualizzati nella dashboard risultano riallineati al perimetro filtrato e includono i rilevamenti aggiornati di anomalie/scostamenti (@uc119) e tendenze/stagionalità (@uc120).
 - *Scenario principale*:
-  1. L'Utente applica, modifica o rimuove uno o più filtri sulla dashboard (filtri trasversali @uc27, temporali @uc28, dimensionali @uc29, combinazioni multiple @uc32 o reset @uc34).
+  1. L'Utente applica, modifica o rimuove uno o più filtri sulla dashboard (filtri trasversali @uc38, temporali @uc39, dimensionali @uc41, combinazioni multiple @uc44 o reset @uc46).
   2. Il sistema rileva l'aggiornamento dei dati visualizzati sui widget compatibili e invoca il layer AI per ricalcolare gli insight sul nuovo set di dati.
-  3. Il sistema esegue il rilevamento automatico di anomalie e scostamenti (@uc89) e di tendenze e stagionalità (@uc90), verificando la coerenza rispetto alla copertura temporale.
+  3. Il sistema esegue il rilevamento automatico di anomalie e scostamenti (@uc119) e di tendenze e stagionalità (@uc120), verificando la coerenza rispetto alla copertura temporale.
   4. Il sistema aggiorna il riquadro degli insight automatici con i nuovi testi contestualizzati.
 - *Inclusioni*:
-  - @uc89 — Rilevamento automatico anomalie e scostamenti (Insight)
-  - @uc90 — Rilevamento automatico tendenze e stagionalità (Insight)
+  - @uc119 — Rilevamento automatico anomalie e scostamenti (Insight)
+  - @uc120 — Rilevamento automatico tendenze e stagionalità (Insight)
 
-==== UC89 — Rilevamento automatico anomalie e scostamenti (Insight) <uc89>
+==== UC119 — Rilevamento automatico anomalie e scostamenti (Insight) <uc119>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc45 o @uc88).
+  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc58 o @uc118).
   - I dati analitici e i metadati di copertura temporale dei periodi sono accessibili al layer AI.
 - *Post-condizioni*:
   - Il sistema ha individuato le eventuali anomalie e gli scostamenti significativi nei dati correnti (es. cali di margine, picchi nei tempi di consegna o scostamenti rispetto ai periodi di confronto), tenendo conto dei periodi parziali, rendendoli disponibili per la visualizzazione.
@@ -2032,10 +2375,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema verifica i metadati di copertura temporale per evitare falsi allarmi su periodi parziali o incompleti.
   3. Il sistema identifica anomalie o scostamenti rilevanti e genera i relativi riassunti narrativi verificati per coerenza.
 
-==== UC90 — Rilevamento automatico tendenze e stagionalità (Insight) <uc90>
+==== UC120 — Rilevamento automatico tendenze e stagionalità (Insight) <uc120>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc45 o @uc88).
+  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc58 o @uc118).
   - I dati esaminati presentano una copertura temporale e una granularità idonee all'analisi evolutiva.
 - *Post-condizioni*:
   - Il sistema ha estratto le principali tendenze evolutive e i pattern stagionali nei dati correnti (es. andamenti di vendita o ciclicità per periodo/linea), rendendoli disponibili per il riquadro degli insight.
@@ -2044,58 +2387,72 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema tiene conto della copertura temporale effettiva dei periodi per non distorcere l'interpretazione di trend e ricorrenze stagionali.
   3. Il sistema sintetizza tendenze e stagionalità significative in brevi riassunti narrativi coerenti con i dati.
 
-==== UC91 — Proposta proattiva di widget pertinenti (Designer) <uc91>
+==== UC121 — Proposta proattiva di widget pertinenti (Designer) <uc121>
 #figure(
   image("/src/shared/diagrammi/uc91_uc94_assistente_designer.svg", width: 90%),
-  caption: [UC91, UC92, UC93, UC94 — Assistente Designer proattivo],
+  caption: [UC121, UC122, UC123, UC124, UC125 — Assistente Designer proattivo],
 ) <fig:uc91_uc94_assistente_designer>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - Il *Creatore* è in modalità di costruzione o modifica di una dashboard (@uc48 o @uc49) con il pannello dell'Assistente AI attivo (@uc75).
-  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc92) e il servizio LLM è operativo.
+  - Il *Creatore* è in modalità di costruzione o modifica di una dashboard (@uc62 o @uc65) con il pannello dell'Assistente AI attivo (@uc103).
+  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc123) e il servizio LLM è operativo.
 - *Post-condizioni*:
-  - All'interno del pannello di chat viene mostrato un suggerimento contestuale con la proposta di uno o più widget pertinenti (es. margine per linea di prodotto, monitoraggio ordini in calo, tempi di consegna o stato magazzino), in attesa di conferma (@uc93) o rifiuto (@uc94) da parte del *Creatore*.
+  - All'interno del pannello di chat viene mostrato un suggerimento contestuale con la proposta di uno o più widget pertinenti (es. margine per linea di prodotto, monitoraggio ordini in calo, tempi di consegna o stato magazzino), in attesa di conferma (@uc124) o rifiuto (@uc125) da parte del *Creatore*.
 - *Scenario principale*:
-  1. A seguito dell'analisi del contesto della dashboard (@uc92), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
+  1. A seguito dell'analisi del contesto della dashboard (@uc123), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
   2. Il sistema presenta nel pannello conversazionale una proposta chiara che spiega il valore del widget suggerito rispetto ai contenuti già presenti.
-  3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc93) oppure declinarla (@uc94).
+  3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc124) oppure declinarla (@uc125).
 - *Scenari di errore*:
-  - @ec31 — Gestione errore o timeout del servizio LLM
+  - @uc122 — Gestione errore o timeout del servizio LLM
 - *Inclusioni*:
-  - @uc92 — Analisi contesto dashboard da parte dell'Assistente Designer
+  - @uc123 — Analisi contesto dashboard da parte dell'Assistente Designer
 - *Estensioni*:
-  - @uc93 — Accettazione suggerimento dell'Assistente Designer
-  - @uc94 — Rifiuto suggerimento dell'Assistente Designer
+  - @uc124 — Accettazione suggerimento dell'Assistente Designer
+  - @uc125 — Rifiuto suggerimento dell'Assistente Designer
 
-==== UC92 — Analisi contesto dashboard da parte dell'Assistente Designer <uc92>
+==== UC122 — Gestione errore o timeout del servizio LLM <uc122>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - Il *Creatore* sta componendo o modificando una dashboard (@uc48 o @uc49) e ha attivato il supporto dell'Assistente AI (@uc75).
-  - I metadati del catalogo del Data Warehouse (tabelle dei fatti e dimensioni come vendite, margini, ordini, spedizioni, magazzino, prodotti, clienti e copertura temporale @uc41) sono accessibili al layer AI.
+  - È in corso un'elaborazione del layer AI legata all'Assistente Designer (@uc121 o @uc123).
+  - Il servizio LLM non è raggiungibile, va in timeout oppure la risposta generata non supera i controlli di coerenza sintattica o semantica.
 - *Post-condizioni*:
-  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc91).
+  - Il sistema gestisce l'anomalia in modo non bloccante, preservando lo stato della dashboard e della sessione utente.
+  - Il *Creatore* riceve una segnalazione chiara dell'errore e può riprovare o procedere manualmente.
+- *Scenario principale*:
+  1. Il sistema rileva l'indisponibilità del servizio LLM, il superamento del timeout configurato o l'esito negativo dei controlli di coerenza sulla risposta.
+  2. Il sistema interrompe in sicurezza l'elaborazione AI e impedisce l'applicazione di configurazioni non valide o incoerenti.
+  3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare tramite l'editor *drag & drop* (@uc73).
+
+==== UC123 — Analisi contesto dashboard da parte dell'Assistente Designer <uc123>
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il *Creatore* sta componendo o modificando una dashboard (@uc62 o @uc65) e ha attivato il supporto dell'Assistente AI (@uc103).
+  - I metadati del catalogo del Data Warehouse (tabelle dei fatti e dimensioni come vendite, margini, ordini, spedizioni, magazzino, prodotti, clienti e copertura temporale @uc54) sono accessibili al layer AI.
+- *Post-condizioni*:
+  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc121).
 - *Scenario principale*:
   1. Il sistema legge la configurazione della dashboard corrente, includendo i widget già posizionati sul canvas e i relativi campi/filtri attivi.
   2. L'Assistente Designer incrocia tali informazioni con i metadati delle sorgenti disponibili nel Data Warehouse e con la copertura temporale dei dati.
-  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc91).
+  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc121).
 
-==== UC93 — Accettazione suggerimento dell'Assistente Designer <uc93>
+==== UC124 — Accettazione suggerimento dell'Assistente Designer <uc124>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Assistente Designer ha formulato una proposta proattiva di widget nella chat (@uc92).
+  - L'Assistente Designer ha formulato una proposta proattiva di widget nella chat (@uc123).
   - Il *Creatore* conferma l'inserimento nella dashboard del widget proposto.
 - *Post-condizioni*:
-  - Il widget suggerito viene generato e aggiunto direttamente nella dashboard senza richiedere *drag & drop* manuale, adattando il layout della griglia reattiva (@uc59) e restando in attesa del salvataggio della dashboard (@uc72).
+  - Il widget suggerito viene generato e aggiunto direttamente nella dashboard senza richiedere *drag & drop* manuale, adattando il layout della griglia reattiva (@uc82) e restando in attesa del salvataggio della dashboard (@uc99).
 - *Scenario principale*:
   1. Il *Creatore* conferma esplicitamente il suggerimento proposto dall'Assistente Designer nella chat.
   2. Il sistema valida la configurazione del widget rispetto ai dati e ai metadati del Data Warehouse ed esegue l'interrogazione tramite il backend.
-  3. Il sistema inserisce automaticamente il widget nella dashboard, aggiorna la griglia reattiva (@uc59) e mostra la nuova visualizzazione popolata.
+  3. Il sistema inserisce automaticamente il widget nella dashboard, aggiorna la griglia reattiva (@uc82) e mostra la nuova visualizzazione popolata.
 
-==== UC94 — Rifiuto suggerimento dell'Assistente Designer <uc94>
+==== UC125 — Rifiuto suggerimento dell'Assistente Designer <uc125>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Assistente Designer ha mostrato una proposta proattiva di widget nella chat (@uc92).
+  - L'Assistente Designer ha mostrato una proposta proattiva di widget nella chat (@uc123).
   - Il *Creatore* declina la proposta dell'Assistente Designer.
 - *Post-condizioni*:
   - Il widget suggerito non viene inserito nella dashboard e la configurazione corrente rimane invariata.
@@ -2103,16 +2460,16 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. Il *Creatore* seleziona l'opzione di rifiuto o ignora la proposta presentata dall'Assistente Designer nella chat.
   2. Il sistema chiude o archivia il suggerimento corrente senza apportare modifiche al canvas o ai widget della dashboard.
-  3. Il *Creatore* può continuare la costruzione della dashboard o inviare nuove richieste all'Assistente AI (@uc84).
+  3. Il *Creatore* può continuare la costruzione della dashboard o inviare nuove richieste all'Assistente AI (@uc113).
 
 === Attore principale — Amministratore di Sistema (Tecnico IT) <sec:uc_amministratore_di_sistema>
 
 L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi per la gestione delle utenze e dei ruoli, la configurazione sicura delle chiavi API del layer AI, l'amministrazione delle sorgenti dati e del motore analitico, la supervisione delle pipeline ETL#super[G] e il monitoraggio degli audit log e dello stato della piattaforma. Oltre a tali funzionalità amministrative e tecniche, eredita le capacità di consultazione e fruizione previste per l'*Utente autenticato* e il *Visualizzatore*.
 
-==== UC95 — Visualizzazione dashboard amministrativa <uc95>
+==== UC126 — Visualizzazione dashboard amministrativa <uc126>
 #figure(
   image("/src/shared/diagrammi/uc95_uc98_dashboard_lista_utenti.svg", width: 90%),
-  caption: [UC95, UC96, UC97, UC98 — Dashboard amministrativa e gestione lista utenti],
+  caption: [UC126, UC127, UC128, UC128.1, UC128.2, UC128.3, UC129 — Dashboard#super[G] amministrativa e gestione lista utenti],
 ) <fig:uc95_uc98_dashboard_lista_utenti>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2125,67 +2482,67 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il sistema recupera tramite API backend i dati di sintesi su utenze, connettività verso il gestionale ERP e il Data Warehouse, stato delle pipeline ETL, configurazione del layer AI e attività recenti.
   3. Il sistema presenta la dashboard amministrativa aggiornata.
 
-==== UC96 — Visualizzazione lista utenti <uc96>
+==== UC127 — Visualizzazione lista utenti <uc127>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo.
 - *Post-condizioni*:
-  - L'*Amministratore di Sistema* visualizza l'elenco degli account registrati sulla piattaforma con le relative informazioni sintetiche (@uc97).
+  - L'*Amministratore di Sistema* visualizza l'elenco degli account registrati sulla piattaforma con le relative informazioni sintetiche (@uc128).
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* accede alla sezione di gestione utenti.
   2. Il sistema interroga il backend e carica l'elenco degli utenti registrati salvati nel database relazionale di servizio.
-  3. Il sistema mostra la lista utenti, includendo per ciascun account i dettagli sintetici (@uc97).
+  3. Il sistema mostra la lista utenti, includendo per ciascun account i dettagli sintetici (@uc128).
 - *Inclusioni*:
-  - @uc97 — Visualizzazione singolo utente in lista
+  - @uc128 — Visualizzazione singolo utente in lista
 
-==== UC97 — Visualizzazione singolo utente in lista <uc97>
+==== UC128 — Visualizzazione singolo utente in lista <uc128>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc96) ed è presente almeno un account registrato.
+  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc127) ed è presente almeno un account registrato.
 - *Post-condizioni*:
-  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc97_1), ruolo assegnato (@uc97_2) e stato dell'account (@uc97_3).
+  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc128_1), ruolo assegnato (@uc128_2) e stato dell'account (@uc128_3).
 - *Scenario principale*:
   1. Il sistema renderizza ciascuna riga o scheda dell'elenco utenti a partire dai dati restituiti dal backend.
-  2. Il sistema espone l'indirizzo email dell'utente (@uc97_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc97_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc97_3).
+  2. Il sistema espone l'indirizzo email dell'utente (@uc128_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc128_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc128_3).
 - *Inclusioni*:
-  - @uc97_1 — Visualizzazione email utente
-  - @uc97_2 — Visualizzazione ruolo utente
-  - @uc97_3 — Visualizzazione stato account
+  - @uc128_1 — Visualizzazione email utente
+  - @uc128_2 — Visualizzazione ruolo utente
+  - @uc128_3 — Visualizzazione stato account
 
-===== UC97.1 — Visualizzazione email utente <uc97_1>
+===== UC128.1 — Visualizzazione email utente <uc128_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc97).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc128).
 - *Post-condizioni*:
   - L'indirizzo email associato all'account dell'utente è visibile all'*Amministratore di Sistema*.
 - *Scenario principale*:
   1. Il sistema legge l'indirizzo email dell'account dal record utente.
   2. Il sistema mostra l'indirizzo email nel dettaglio sintetico dell'utente in elenco.
 
-===== UC97.2 — Visualizzazione ruolo utente <uc97_2>
+===== UC128.2 — Visualizzazione ruolo utente <uc128_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc97).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc128).
 - *Post-condizioni*:
   - Il ruolo assegnato all'account (*Visualizzatore*, *Creatore* o *Amministratore*) è visibile all'*Amministratore di Sistema*.
 - *Scenario principale*:
   1. Il sistema legge il ruolo assegnato all'account dell'utente.
   2. Il sistema mostra il ruolo corrispondente (*Visualizzatore*, *Creatore* o *Amministratore*) nel dettaglio dell'utente in elenco.
 
-===== UC97.3 — Visualizzazione stato account <uc97_3>
+===== UC128.3 — Visualizzazione stato account <uc128_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc97).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc128).
 - *Post-condizioni*:
   - Lo stato corrente dell'account (*attivo* o *sospeso*) è visibile all'*Amministratore di Sistema*.
 - *Scenario principale*:
   1. Il sistema legge lo stato operativo dell'account dell'utente.
   2. Il sistema mostra l'indicazione dello stato (*attivo* o *sospeso*) nel dettaglio dell'utente in elenco.
 
-==== UC98 — Ricerca e filtraggio lista utenti <uc98>
+==== UC129 — Ricerca e filtraggio lista utenti <uc129>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc96).
+  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc127).
 - *Post-condizioni*:
   - L'elenco visualizzato mostra esclusivamente gli utenti che soddisfano i criteri di ricerca testuale o i filtri impostati (per email, ruolo o stato dell'account).
 - *Scenario principale*:
@@ -2193,52 +2550,66 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il sistema filtra i record in base ai criteri indicati e aggiorna l'elenco degli utenti mostrati.
   3. L'*Amministratore di Sistema* consulta i risultati filtrati o reimposta i criteri per tornare all'elenco completo.
 
-==== UC99 — Creazione nuovo account utente <uc99>
+==== UC130 — Creazione nuovo account utente <uc130>
 #figure(
   image("/src/shared/diagrammi/uc99_uc100_creazione_ruoli_utente.svg", width: 90%),
-  caption: [UC99, UC99.1, UC99.2, UC100 — Creazione account e gestione ruoli utente],
+  caption: [UC130, UC130.1, UC130.2, UC131, UC132 — Creazione account e gestione ruoli utente],
 ) <fig:uc99_uc100_creazione_ruoli_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
 - *Post-condizioni*:
-  - Viene creato un nuovo account utente nel sistema con indirizzo email e ruolo assegnato (*Visualizzatore*, *Creatore* o *Amministratore*), in attesa dell'impostazione della password iniziale tramite email (@uc4) e con invio della relativa notifica/link.
+  - Viene creato un nuovo account utente nel sistema con indirizzo email e ruolo assegnato (*Visualizzatore*, *Creatore* o *Amministratore*), in attesa dell'impostazione della password iniziale tramite email (@uc9) e con invio della relativa notifica/link.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* avvia la procedura di creazione di un nuovo account utente.
-  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc99_1).
-  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc99_2).
-  4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc4).
+  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc130_1).
+  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc130_2).
+  4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc9).
 - *Scenari di errore*:
-  - @ec32 — Email già utilizzata in creazione utente
+  - @uc131 — Email già utilizzata in creazione utente
 - *Inclusioni*:
-  - @uc99_1 — Inserimento email nuovo utente
-  - @uc99_2 — Assegnazione ruolo nuovo utente
+  - @uc130_1 — Inserimento email nuovo utente
+  - @uc130_2 — Assegnazione ruolo nuovo utente
 
-===== UC99.1 — Inserimento email nuovo utente <uc99_1>
+===== UC130.1 — Inserimento email nuovo utente <uc130_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la creazione di un nuovo account utente (@uc99).
+  - È in corso la creazione di un nuovo account utente (@uc130).
 - *Post-condizioni*:
   - L'indirizzo email del nuovo utente è acquisito e validato formalmente per la registrazione dell'account.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* digita l'indirizzo email da associare al nuovo account.
-  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@ec32).
+  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@uc131).
 
-===== UC99.2 — Assegnazione ruolo nuovo utente <uc99_2>
+===== UC130.2 — Assegnazione ruolo nuovo utente <uc130_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la creazione di un nuovo account utente (@uc99).
+  - È in corso la creazione di un nuovo account utente (@uc130).
 - *Post-condizioni*:
   - Il ruolo selezionato (*Visualizzatore*, *Creatore* o *Amministratore*) è associato al nuovo account per determinarne i permessi sulla piattaforma.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* seleziona il ruolo da attribuire al nuovo utente tra *Visualizzatore* (sola consultazione, filtri, esportazioni e interrogazione in sola lettura dell'assistente AI), *Creatore* (consultazione più creazione, modifica ed eliminazione dashboard e uso dell'Assistente AI per generare/inserire widget) o *Amministratore* (gestione utenze, configurazione chiavi API AI, sorgenti dati, ETL e audit).
   2. Il sistema associa il ruolo scelto alla configurazione del nuovo account.
 
-==== UC100 — Modifica ruolo e permessi utente <uc100>
+==== UC131 — Email già utilizzata in creazione utente <uc131>
+
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed ha individuato un account esistente nella lista utenti (@uc96).
+  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc130) e ha inserito un indirizzo email (@uc130_1).
+  - L'indirizzo email inserito è già associato a un altro account registrato sulla piattaforma.
+- *Post-condizioni*:
+  - La registrazione del nuovo account viene bloccata e l'account esistente resta invariato.
+  - L'*Amministratore di Sistema* riceve una segnalazione chiara del conflitto sull'indirizzo email.
+- *Scenario principale*:
+  1. Il sistema rileva che l'indirizzo email inserito corrisponde già a un account presente nel database relazionale di servizio.
+  2. Il sistema blocca la creazione del nuovo utente.
+  3. Il sistema mostra un messaggio di errore che informa che l'indirizzo email è già in uso, consentendo di indicarne uno differente.
+
+==== UC132 — Modifica ruolo e permessi utente <uc132>
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed ha individuato un account esistente nella lista utenti (@uc127).
 - *Post-condizioni*:
   - Il ruolo dell'utente selezionato viene aggiornato tra *Visualizzatore*, *Creatore* e *Amministratore* e i relativi permessi applicativi risultano effettivi sulle successive operazioni e richieste API.
 - *Scenario principale*:
@@ -2246,124 +2617,124 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* sceglie il nuovo ruolo tra *Visualizzatore*, *Creatore* o *Amministratore* e conferma l'aggiornamento.
   3. Il sistema aggiorna il ruolo dell'utente sul server e applica i permessi corrispondenti alle sue sessioni e richieste API.
 
-==== UC101 — Reset password utente da parte dell'Amministratore <uc101>
+==== UC133 — Reset password utente da parte dell'Amministratore <uc133>
 #figure(
   image("/src/shared/diagrammi/uc101_uc102_reset_sospensione_utente.svg", width: 90%),
-  caption: [UC101, UC101.1, UC102, UC102.1 — Reset password e sospensione account utente],
+  caption: [UC133, UC133.1, UC134, UC134.1 — Reset password e sospensione account utente],
 ) <fig:uc101_uc102_reset_sospensione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
 - *Post-condizioni*:
-  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc102_1).
+  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc134_1).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc96) e avvia la procedura di reset della password.
-  2. Il sistema richiede conferma dell'operazione di reset (@uc101_1).
-  3. L'*Amministratore di Sistema* conferma il reset della password (@uc101_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc127) e avvia la procedura di reset della password.
+  2. Il sistema richiede conferma dell'operazione di reset (@uc133_1).
+  3. L'*Amministratore di Sistema* conferma il reset della password (@uc133_1).
   4. Il sistema avvia il ripristino della password per l'account selezionato (inviando il link di reimpostazione o generando la password temporanea) e aggiorna lo stato delle credenziali sul server.
 - *Inclusioni*:
-  - @uc101_1 — Conferma reset password utente
+  - @uc133_1 — Conferma reset password utente
 
-===== UC101.1 — Conferma reset password utente <uc101_1>
+===== UC133.1 — Conferma reset password utente <uc133_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato il reset della password per un account utente selezionato (@uc101).
+  - L'*Amministratore di Sistema* ha avviato il reset della password per un account utente selezionato (@uc133).
 - *Post-condizioni*:
   - L'operazione di reset della password è confermata e viene eseguita sul sistema.
 - *Scenario principale*:
   1. Il sistema espone una richiesta di conferma esplicita per il reset della password dell'utente selezionato.
   2. L'*Amministratore di Sistema* conferma l'operazione, consentendo al sistema di procedere con il ripristino della password.
 
-==== UC102 — Sospensione account utente <uc102>
+==== UC134 — Sospensione account utente <uc134>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
   - L'account utente selezionato non risulta già sospeso.
 - *Post-condizioni*:
-  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc97_3), impedendo nuovi accessi (@ec2).
+  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc128_3), impedendo nuovi accessi (@uc3).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente attivo dalla lista utenti (@uc96) e avvia la sospensione dell'account.
-  2. Il sistema richiede conferma della sospensione dell'account (@uc102_1).
-  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc102_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente attivo dalla lista utenti (@uc127) e avvia la sospensione dell'account.
+  2. Il sistema richiede conferma della sospensione dell'account (@uc134_1).
+  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc134_1).
   4. Il sistema imposta lo stato dell'account su *sospeso* nel database relazionale di servizio e disabilita temporaneamente l'accesso dell'utente.
 - *Inclusioni*:
-  - @uc102_1 — Conferma sospensione utente
+  - @uc134_1 — Conferma sospensione utente
 
-===== UC102.1 — Conferma sospensione utente <uc102_1>
+===== UC134.1 — Conferma sospensione utente <uc134_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato la sospensione di un account utente selezionato (@uc102).
+  - L'*Amministratore di Sistema* ha avviato la sospensione di un account utente selezionato (@uc134).
 - *Post-condizioni*:
   - La sospensione dell'account utente è confermata e il sistema procede a disabilitare temporaneamente l'accesso.
 - *Scenario principale*:
   1. Il sistema richiede conferma esplicita prima di sospendere l'account utente selezionato.
   2. L'*Amministratore di Sistema* conferma la sospensione, permettendo al sistema di aggiornare lo stato dell'account a *sospeso*.
 
-==== UC103 — Riattivazione account utente <uc103>
+==== UC135 — Riattivazione account utente <uc135>
 #figure(
   image("/src/shared/diagrammi/uc103_uc104_riattivazione_eliminazione_utente.svg", width: 90%),
-  caption: [UC103, UC103.1, UC104, UC104.1 — Riattivazione ed eliminazione account utente],
+  caption: [UC135, UC135.1, UC136, UC136.1 — Riattivazione ed eliminazione account utente],
 ) <fig:uc103_uc104_riattivazione_eliminazione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
-  - L'account utente selezionato risulta in stato *sospeso* (@uc97_3).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
+  - L'account utente selezionato risulta in stato *sospeso* (@uc128_3).
 - *Post-condizioni*:
-  - L'account utente selezionato torna allo stato *attivo* (@uc97_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
+  - L'account utente selezionato torna allo stato *attivo* (@uc128_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente sospeso dalla lista utenti (@uc96) e avvia la riattivazione dell'account.
-  2. Il sistema richiede conferma della riattivazione dell'account (@uc103_1).
-  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc103_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente sospeso dalla lista utenti (@uc127) e avvia la riattivazione dell'account.
+  2. Il sistema richiede conferma della riattivazione dell'account (@uc135_1).
+  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc135_1).
   4. Il sistema imposta lo stato dell'account su *attivo* nel database relazionale di servizio e riabilita l'accesso dell'utente.
 - *Inclusioni*:
-  - @uc103_1 — Conferma riattivazione utente
+  - @uc135_1 — Conferma riattivazione utente
 
-===== UC103.1 — Conferma riattivazione utente <uc103_1>
+===== UC135.1 — Conferma riattivazione utente <uc135_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato la riattivazione di un account utente sospeso (@uc103).
+  - L'*Amministratore di Sistema* ha avviato la riattivazione di un account utente sospeso (@uc135).
 - *Post-condizioni*:
   - La riattivazione dell'account utente è confermata e il sistema procede a ripristinare l'accesso.
 - *Scenario principale*:
   1. Il sistema richiede conferma esplicita prima di riattivare l'account utente selezionato.
   2. L'*Amministratore di Sistema* conferma la riattivazione, permettendo al sistema di aggiornare lo stato dell'account ad *attivo*.
 
-==== UC104 — Eliminazione account utente <uc104>
+==== UC136 — Eliminazione account utente <uc136>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc96).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
   - Esiste un account utente selezionato da rimuovere definitivamente.
 - *Post-condizioni*:
-  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc104_1), e non può più accedere alla piattaforma.
+  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc136_1), e non può più accedere alla piattaforma.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc96) e avvia l'eliminazione definitiva dell'account.
-  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc104_1).
-  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc104_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc127) e avvia l'eliminazione definitiva dell'account.
+  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc136_1).
+  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc136_1).
   4. Il sistema rimuove definitivamente l'account dal database relazionale di servizio e invalida eventuali sessioni attive associate.
 - *Inclusioni*:
-  - @uc104_1 — Conferma eliminazione utente
+  - @uc136_1 — Conferma eliminazione utente
 
-===== UC104.1 — Conferma eliminazione utente <uc104_1>
+===== UC136.1 — Conferma eliminazione utente <uc136_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato l'eliminazione di un account utente selezionato (@uc104).
+  - L'*Amministratore di Sistema* ha avviato l'eliminazione di un account utente selezionato (@uc136).
 - *Post-condizioni*:
   - L'eliminazione definitiva dell'account utente è confermata e il sistema procede alla rimozione.
 - *Scenario principale*:
   1. Il sistema richiede conferma esplicita prima di eliminare definitivamente l'account utente selezionato.
   2. L'*Amministratore di Sistema* conferma l'eliminazione, permettendo al sistema di procedere con la rimozione dell'account.
 
-==== UC105 — Configurazione chiavi API per l'Intelligenza Artificiale <uc105>
+==== UC137 — Configurazione chiavi API per l'Intelligenza Artificiale <uc137>
 #figure(
   image("/src/shared/diagrammi/uc105_uc107_configurazione_layer_ai.svg", width: 90%),
-  caption: [UC105, UC106, UC107 — Configurazione e verifica del Layer AI],
+  caption: [UC137, UC138, UC139, UC140 — Configurazione e verifica del Layer AI],
 ) <fig:uc105_uc107_configurazione_layer_ai>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del sistema o del Layer AI (@uc95).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del sistema o del Layer AI (@uc126).
 - *Post-condizioni*:
   - La chiave API del provider LLM commerciale selezionato viene salvata o ruotata in sicurezza sul lato server senza esporla al frontend o nei repository, risultando disponibile per le successive chiamate del Layer AI.
 - *Scenario principale*:
@@ -2371,26 +2742,26 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* inserisce la chiave API richiesta e avvia il salvataggio.
   3. Il sistema memorizza la chiave in modo sicuro sul server e conferma l'avvenuta configurazione.
 - *Scenari di errore*:
-  - @ec33 — Errore o chiave API AI non valida
+  - @uc140 — Errore o chiave API AI non valida
 
-==== UC106 — Test connettività API Layer AI <uc106>
+==== UC138 — Test connettività API Layer AI <uc138>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc95).
-  - Risulta configurata almeno una chiave API per il provider LLM selezionato (@uc105).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc126).
+  - Risulta configurata almeno una chiave API per il provider LLM selezionato (@uc137).
 - *Post-condizioni*:
   - Il sistema notifica all'*Amministratore di Sistema* l'esito della verifica di raggiungibilità e autenticazione verso il servizio LLM.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* avvia il test di connettività verso l'API del Layer AI.
-  2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc107).
+  2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc139).
   3. Il sistema riceve riscontro positivo dal servizio LLM e mostra l'esito favorevole del test.
 - *Scenari di errore*:
-  - @ec33 — Errore o chiave API AI non valida
+  - @uc140 — Errore o chiave API AI non valida
 
-==== UC107 — Configurazione parametri operativi Layer AI <uc107>
+==== UC139 — Configurazione parametri operativi Layer AI <uc139>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc95).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc126).
 - *Post-condizioni*:
   - I parametri operativi del Layer AI (modello LLM selezionato, timeout delle richieste e limiti di utilizzo) vengono salvati sul server e applicati alle successive elaborazioni dell'assistente.
 - *Scenario principale*:
@@ -2398,10 +2769,23 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* imposta il modello LLM da utilizzare, il timeout delle richieste e gli eventuali limiti di utilizzo.
   3. Il sistema valida i parametri inseriti, li salva lato server e conferma l'aggiornamento della configurazione.
 
-==== UC108 — Configurazione connessione al Gestionale ERP <uc108>
+==== UC140 — Errore o chiave API AI non valida <uc140>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'*Amministratore di Sistema* sta salvando una chiave API (@uc137) oppure eseguendo un test di connettività API del Layer AI (@uc138).
+  - La chiave API inserita o configurata è scaduta, errata o priva di quota (oppure la verifica del servizio LLM non va a buon fine).
+- *Post-condizioni*:
+  - Il sistema impedisce l'attivazione di una configurazione non valida o segnala l'anomalia senza esporre la chiave in chiaro o bloccare la piattaforma.
+- *Scenario principale*:
+  1. Il sistema rileva che la chiave API è scaduta, errata, priva di quota o non supera la verifica con il provider LLM.
+  2. Il sistema blocca l'operazione o registra l'esito negativo del test.
+  3. Il sistema notifica all'*Amministratore di Sistema* l'errore riscontrato.
+
+==== UC141 — Configurazione connessione al Gestionale ERP <uc141>
 #figure(
   image("/src/shared/diagrammi/uc108_uc109_connessione_erp.svg", width: 90%),
-  caption: [UC108, UC109 — Configurazione e test connessione al Gestionale ERP],
+  caption: [UC141, UC142, UC143 — Configurazione e test connessione al Gestionale ERP],
 ) <fig:uc108_uc109_connessione_erp>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2409,19 +2793,19 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema con privilegi amministrativi.
 - *Post-condizioni*:
-  - I parametri di connessione al gestionale ERP (connettore ODBC o endpoint del middleware JSON, credenziali e intervallo di sincronizzazione) vengono salvati lato server in forma sicura.
+  - I parametri di connessione al gestionale ERP (connettore ODBC o endpoint del middleware JSON#super[G], credenziali e intervallo di sincronizzazione) vengono salvati lato server in forma sicura.
 - *Scenario principale*:
   1. L'Amministratore accede alla sezione di configurazione delle sorgenti dati.
   2. L'Amministratore seleziona la modalità di integrazione con il gestionale ERP (connettore ODBC oppure middleware JSON).
   3. L'Amministratore inserisce o aggiorna i parametri di connessione e le relative credenziali.
   4. L'Amministratore salva la configurazione.
 
-==== UC109 — Test connessione al Gestionale ERP <uc109>
+==== UC142 — Test connessione al Gestionale ERP <uc142>
 - *Attore principale*: Amministratore di Sistema
 - *Attore secondario*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - I parametri di connessione al gestionale ERP sono stati inseriti o salvati (@uc108).
+  - I parametri di connessione al gestionale ERP sono stati inseriti o salvati (@uc141).
 - *Post-condizioni*:
   - Il sistema verifica la raggiungibilità della sorgente ERP e mostra l'esito positivo della connessione.
 - *Scenario principale*:
@@ -2429,25 +2813,37 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il backend tenta l'handshake e l'autenticazione verso il connettore ODBC o il middleware JSON configurato.
   3. Il sistema conferma che la sorgente ERP è raggiungibile e operativa.
 - *Scenari di errore*:
-  - @ec34 — Errore di connessione al Gestionale ERP
+  - @uc143 — Errore di connessione al Gestionale ERP
 
-==== UC110 — Configurazione database relazionale di servizio (Raw Data Store) <uc110>
+==== UC143 — Errore di connessione al Gestionale ERP <uc143>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore ha avviato un test di connessione verso il gestionale ERP (@uc142).
+  - La connessione non è riuscita per irraggiungibilità dell'host, timeout o credenziali non valide.
+- *Post-condizioni*:
+  - Il sistema segnala il fallimento del test mostrando i dettagli diagnostici dell'errore.
+- *Scenario principale*:
+  1. Il sistema rileva il fallimento del tentativo di connessione verso l'ERP.
+  2. L'Amministratore visualizza il messaggio di errore con la causa diagnostica rilevata.
+
+==== UC144 — Configurazione database relazionale di servizio (Raw Data Store) <uc144>
 #figure(
   image("/src/shared/diagrammi/uc110_112_database_dw.svg", width: 90%),
-  caption: [UC110, UC111, UC112 — Configurazione Raw Data Store e Data Warehouse],
+  caption: [UC144, UC145, UC146 — Configurazione Raw Data Store e Data Warehouse],
 ) <fig:uc110_112_database_dw>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
 - *Post-condizioni*:
-  - La configurazione del database relazionale di servizio (es. PostgreSQL, MySQL o MariaDB) destinato al *Raw Data Store* e alla persistenza delle configurazioni utente viene salvata lato server.
+  - La configurazione del database relazionale di servizio (es. PostgreSQL#super[G], MySQL o MariaDB#super[G]) destinato al *Raw Data Store* e alla persistenza delle configurazioni utente viene salvata lato server.
 - *Scenario principale*:
   1. L'Amministratore accede alle impostazioni di persistenza dati.
   2. L'Amministratore seleziona il DBMS relazionale e inserisce host, porta, nome del database e credenziali di accesso.
   3. L'Amministratore conferma e salva la configurazione.
 
-==== UC111 — Selezione e configurazione motore analitico (Supporto Multi-Database) <uc111>
+==== UC145 — Selezione e configurazione motore analitico (Supporto Multi-Database) <uc145>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
@@ -2459,11 +2855,11 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   3. L'Amministratore inserisce il percorso del file analitico o i parametri di connessione del database selezionato.
   4. L'Amministratore salva la configurazione.
 
-==== UC112 — Test connessione al Data Warehouse <uc112>
+==== UC146 — Test connessione al Data Warehouse <uc146>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - Il motore analitico del Data Warehouse#super[G] è stato configurato (@uc111).
+  - Il motore analitico del Data Warehouse#super[G] è stato configurato (@uc145).
 - *Post-condizioni*:
   - Il sistema verifica l'operatività del motore analitico selezionato e restituisce l'esito del controllo.
 - *Scenario principale*:
@@ -2473,10 +2869,10 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Scenari di errore*:
   - Il motore analitico non è raggiungibile o i parametri sono errati: il sistema mostra un messaggio di errore diagnostico senza alterare la configurazione salvata.
 
-==== UC113 — Visualizzazione catalogo metadati dello Star Schema <uc113>
+==== UC147 — Visualizzazione catalogo metadati dello Star Schema#super[G] <uc147>
 #figure(
   image("/src/shared/diagrammi/uc113_114_catalogo_metadati.svg", width: 90%),
-  caption: [UC113, UC114 — Consultazione e aggiornamento catalogo metadati],
+  caption: [UC147, UC148 — Consultazione e aggiornamento catalogo metadati],
 ) <fig:uc113_114_catalogo_metadati>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2489,29 +2885,29 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore accede alla sezione dedicata al catalogo dei metadati.
   2. Il sistema interroga lo schema del Data Warehouse e visualizza le tabelle, le relazioni e i tipi di dato disponibili.
 
-==== UC114 — Aggiornamento catalogo metadati per il layer AI <uc114>
+==== UC148 — Aggiornamento catalogo metadati per il layer AI <uc148>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema e il Data Warehouse#super[G] è connesso e contiene lo schema dimensionale (*star schema*).
 - *Post-condizioni*:
   - Le descrizioni semantiche e gli alias dei campi e delle tabelle dello *star schema* vengono aggiornati e resi disponibili al layer AI#super[G] per migliorare l'interpretazione delle richieste in linguaggio naturale.
 - *Scenario principale*:
-  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc113).
+  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc147).
   2. L'Amministratore inserisce o modifica la descrizione semantica di dominio (es. vendite, margini, tempi di sosta, stato magazzino).
   3. L'Amministratore salva l'aggiornamento dei metadati.
 - *Inclusioni*:
-  - @uc113
+  - @uc147
 
-==== UC115 — Configurazione pianificazione automatica ETL <uc115>
+==== UC149 — Configurazione pianificazione automatica ETL <uc149>
 #figure(
   image("/src/shared/diagrammi/uc115_uc118_gestione_etl.svg", width: 90%),
-  caption: [UC115, UC116, UC117, UC118, UC118.1, UC118.2, UC118.3 — Gestione e monitoraggio pipeline ETL],
+  caption: [UC149, UC150, UC151, UC152, UC152.1, UC152.2, UC152.3, UC153 — Gestione e monitoraggio pipeline ETL],
 ) <fig:uc115_uc118_gestione_etl>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - Le connessioni al *Raw Data Store* (@uc110) e al Data Warehouse#super[G] (@uc111) sono configurate.
+  - Le connessioni al *Raw Data Store* (@uc144) e al Data Warehouse#super[G] (@uc145) sono configurate.
 - *Post-condizioni*:
   - La schedulazione automatica della pipeline ETL#super[G] viene salvata e attivata secondo la frequenza impostata.
 - *Scenario principale*:
@@ -2519,7 +2915,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'Amministratore imposta l'intervallo o l'orario di esecuzione automatica dei flussi di trasformazione.
   3. L'Amministratore salva la pianificazione.
 
-==== UC116 — Avvio manuale pipeline ETL <uc116>
+==== UC150 — Avvio manuale pipeline ETL <uc150>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
@@ -2530,7 +2926,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore seleziona il comando di esecuzione immediata della pipeline ETL.
   2. Il sistema accoda e avvia il processo ETL mostrando lo stato di avanzamento.
 
-==== UC117 — Visualizzazione storico esecuzioni ETL <uc117>
+==== UC151 — Visualizzazione storico esecuzioni ETL <uc151>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
@@ -2540,65 +2936,76 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore accede alla sezione dedicata allo storico delle esecuzioni ETL.
   2. Il sistema recupera e visualizza la lista dei job eseguiti ordinati dal più recente al meno recente.
 - *Inclusioni*:
-  - @uc118
+  - @uc152
 
-==== UC118 — Visualizzazione dettagli singola esecuzione ETL <uc118>
+==== UC152 — Visualizzazione dettagli singola esecuzione ETL <uc152>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta consultando lo storico delle esecuzioni ETL (@uc117) ed è presente almeno un job eseguito.
+  - L'Amministratore sta consultando lo storico delle esecuzioni ETL (@uc151) ed è presente almeno un job eseguito.
 - *Post-condizioni*:
   - Per ogni esecuzione ETL mostrata (o selezionata) nello storico, il sistema espone i dettagli completi relativi a timestamp, esito e numero di record elaborati.
 - *Scenario principale*:
   1. Il sistema recupera i dettagli riepilogativi dell'esecuzione ETL dalla lista storica.
-  2. Il sistema visualizza timestamp di avvio e fine (@uc118_1), esito (@uc118_2) e conteggio dei record elaborati (@uc118_3).
+  2. Il sistema visualizza timestamp di avvio e fine (@uc152_1), esito (@uc152_2) e conteggio dei record elaborati (@uc152_3).
 - *Scenari di errore*:
-  - @ec35 — Visualizzazione log errori ETL
+  - @uc153 — Visualizzazione log errori ETL
 - *Inclusioni*:
-  - @uc118_1
-  - @uc118_2
-  - @uc118_3
+  - @uc152_1
+  - @uc152_2
+  - @uc152_3
 
-===== UC118.1 — Visualizzazione timestamp avvio e fine ETL <uc118_1>
+===== UC152.1 — Visualizzazione timestamp avvio e fine ETL <uc152_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc118).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc152).
 - *Post-condizioni*:
   - Il sistema mostra data e ora di avvio e di conclusione (o durata) del job selezionato.
 - *Scenario principale*:
   1. L'Amministratore visualizza gli istanti temporali di esecuzione del job ETL.
 
-===== UC118.2 — Visualizzazione esito esecuzione ETL <uc118_2>
+===== UC152.2 — Visualizzazione esito esecuzione ETL <uc152_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc118).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc152).
 - *Post-condizioni*:
   - Il sistema mostra lo stato finale o corrente dell'esecuzione (*completato*, *in corso* o *fallito*).
 - *Scenario principale*:
   1. L'Amministratore visualizza l'esito del job ETL.
 
-===== UC118.3 — Visualizzazione numero record elaborati <uc118_3>
+===== UC152.3 — Visualizzazione numero record elaborati <uc152_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc118).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc152).
 - *Post-condizioni*:
   - Il sistema mostra il numero di record estratti dal *Raw Data Store*, trasformati e caricati nel Data Warehouse#super[G].
 - *Scenario principale*:
   1. L'Amministratore visualizza i contatori dei record elaborati dal job ETL.
 
+==== UC153 — Visualizzazione log errori ETL <uc153>
+
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore sta visualizzando un'esecuzione ETL fallita (@uc152).
+- *Post-condizioni*:
+  - Il sistema mostra il registro dettagliato degli errori e degli eventuali record anomali rilevati durante l'esecuzione.
+- *Scenario principale*:
+  1. L'Amministratore seleziona la visualizzazione dei log di errore del job fallito.
+  2. Il sistema mostra le segnalazioni tecniche e i riferimenti ai record che hanno causato l'anomalia.
+
 === Attori esterni e automatici — Gestionale ERP e Timer di sistema <sec:uc_gestionale_erp>
 
 Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Data Store*: in modalità *pull* (ODBC) il flusso è avviato periodicamente dal *Timer di sistema (Scheduler)* con il *Gestionale ERP* come attore secondario, mentre in modalità *push* (middleware JSON) l'interazione è avviata dal *Gestionale ERP*.
 
-==== UC119 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc119>
+==== UC154 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc154>
 #figure(
   image("/src/shared/diagrammi/uc119_uc120_estrazione_erp.svg", width: 90%),
-  caption: [UC119, UC120 — Acquisizione dati grezzi dal Gestionale ERP],
+  caption: [UC154, UC155 — Acquisizione dati grezzi dal Gestionale ERP],
 ) <fig:uc119_uc120_estrazione_erp>
 
 - *Attore principale*: Timer di sistema (Scheduler)
 - *Attore secondario*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - La connessione ODBC verso il gestionale ERP e il relativo intervallo di sincronizzazione sono configurati e attivi (@uc108).
+  - La connessione ODBC verso il gestionale ERP e il relativo intervallo di sincronizzazione sono configurati e attivi (@uc141).
 - *Post-condizioni*:
   - I dati operativi grezzi estratti dal gestionale vengono acquisiti dal livello di ingestione e storicizzati fedelmente nel *Raw Data Store*.
 - *Scenario principale*:
@@ -2608,10 +3015,10 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 - *Scenari di errore*:
   - La sorgente ERP non è raggiungibile o restituisce un errore: il ciclo di estrazione viene interrotto in sicurezza e l'errore viene registrato nei log di sistema.
 
-==== UC120 — Ricezione dati grezzi da Gestionale ERP via middleware JSON <uc120>
+==== UC155 — Ricezione dati grezzi da Gestionale ERP via middleware JSON <uc155>
 - *Attore principale*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - L'integrazione tramite middleware JSON è configurata e attiva (@uc108).
+  - L'integrazione tramite middleware JSON è configurata e attiva (@uc141).
 - *Post-condizioni*:
   - I payload JSON ricevuti dal middleware vengono validati sintatticamente e storicizzati fedelmente nel *Raw Data Store*.
 - *Scenario principale*:
@@ -2619,461 +3026,3 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il sistema riceve i flussi JSON e li archivia fedelmente nel database relazionale di servizio (*Raw Data Store*).
 - *Scenari di errore*:
   - Il payload ricevuto risulta malformato o incompleto: il sistema rifiuta il pacchetto anomalo e registra l'errore per l'Amministratore.
-
-= Scenari d'Errore<cap:scenari_errore>
-
-== EC1 — Autenticazione non riuscita <ec1>
-
-- *Caso d'uso base*: UC1 — Autenticazione utente — @uc1
-- *Attore principale*: Utente non autenticato
-- *Pre-condizioni*:
-  - L'Utente non è autenticato nel sistema.
-  - L'Utente ha tentato l'accesso inserendo un identificativo inesistente oppure una password errata.
-- *Post-condizioni*:
-  - Il sistema non autentica l'Utente e non avvia alcuna sessione.
-  - Il sistema mostra un messaggio di errore informativo senza esporre dettagli sensibili.
-- *Scenario principale*:
-  1. L'Utente invia credenziali non valide durante il tentativo di accesso.
-  2. Il sistema rileva la mancata corrispondenza delle credenziali.
-  3. L'Utente visualizza il messaggio di errore e rimane nella pagina di autenticazione.
-
-== EC2 — Accesso con account sospeso <ec2>
-
-- *Caso d'uso base*: UC1 — Autenticazione utente — @uc1
-- *Attore principale*: Utente non autenticato
-- *Pre-condizioni*:
-  - L'Utente non è autenticato nel sistema.
-  - L'Utente ha inserito credenziali valide associate a un account temporaneamente sospeso.
-- *Post-condizioni*:
-  - Il sistema nega l'accesso alla piattaforma e non avvia alcuna sessione.
-  - Viene mostrato un messaggio informativo sullo stato di sospensione dell'account.
-- *Scenario principale*:
-  1. L'Utente tenta di autenticarsi con le credenziali di un account sospeso.
-  2. Il sistema rileva lo stato di sospensione e mostra l'avviso all'Utente.
-
-== EC3 — Sessione scaduta o token non valido <ec3>
-
-- *Caso d'uso base*: UC1 — Autenticazione utente — @uc1
-- *Attore principale*: Utente non autenticato
-- *Pre-condizioni*:
-  - L'Utente disponeva di una sessione precedente il cui token di autenticazione è scaduto o è stato invalidato.
-- *Post-condizioni*:
-  - Il sistema nega l'accesso alle risorse protette e reindirizza l'Utente alla pagina di autenticazione.
-- *Scenario principale*:
-  1. L'Utente tenta di interagire con la piattaforma dopo la scadenza della sessione.
-  2. Il sistema rileva il token non valido o scaduto e richiede una nuova autenticazione (@uc1).
-
-== EC4 — Codice 2FA errato <ec4>
-
-- *Caso d'uso base*: UC3 — Autenticazione a due fattori — @uc2
-- *Attore principale*: Utente non autenticato
-- *Pre-condizioni*:
-  - L'Utente ha superato il primo controllo delle credenziali e ha inserito un codice 2FA non corrispondente a quello generato.
-- *Post-condizioni*:
-  - Il sistema non completa l'autenticazione e mostra un messaggio di errore.
-- *Scenario principale*:
-  1. L'Utente invia un codice 2FA errato.
-  2. Il sistema rifiuta il codice e segnala l'errore all'Utente.
-
-== EC5 — Codice 2FA scaduto <ec5>
-
-- *Caso d'uso base*: UC3 — Autenticazione a due fattori — @uc2
-- *Attore principale*: Utente non autenticato
-- *Pre-condizioni*:
-  - L'Utente ha inserito un codice 2FA corretto ma oltre il limite temporale di validità.
-- *Post-condizioni*:
-  - Il sistema non completa l'autenticazione e invita l'Utente a richiedere un nuovo codice.
-- *Scenario principale*:
-  1. L'Utente invia un codice 2FA scaduto.
-  2. Il sistema segnala la scadenza del codice temporaneo.
-
-== EC6 — Email non associata ad alcun account <ec6>
-
-- *Caso d'uso base*: UC5 — Recupero password — @uc5
-- *Attore principale*: Utente non autenticato
-- *Pre-condizioni*:
-  - L'Utente ha inviato una richiesta di recupero password inserendo un indirizzo email non presente nel sistema.
-- *Post-condizioni*:
-  - Il sistema non invia alcuna email di ripristino e informa l'Utente dell'esito della verifica.
-- *Scenario principale*:
-  1. L'Utente inserisce un indirizzo email non associato ad alcun account.
-  2. Il sistema rileva l'assenza dell'account e mostra il relativo messaggio informativo.
-
-== EC7 — Password non coincidenti <ec7>
-
-- *Caso d'uso base*: UC5 — Recupero password — @uc5
-- *Attore principale*: Utente non autenticato / Utente autenticato
-- *Pre-condizioni*:
-  - L'Utente sta impostando o modificando la password e ha inserito due valori differenti tra nuova password e campo di conferma.
-- *Post-condizioni*:
-  - Il sistema annulla il salvataggio della password e mostra un messaggio di errore.
-- *Scenario principale*:
-  1. L'Utente conferma l'invio di due password non coincidenti.
-  2. Il sistema rileva la discrepanza e mostra il messaggio di errore all'Utente.
-
-== EC8 — Password non conforme ai criteri di sicurezza <ec8>
-
-- *Caso d'uso base*: UC5 — Recupero password — @uc5
-- *Attore principale*: Utente non autenticato / Utente autenticato
-- *Pre-condizioni*:
-  - L'Utente ha inserito una nuova password (in fase di attivazione, ripristino o modifica) che non soddisfa i requisiti minimi di sicurezza previsti dalla piattaforma.
-- *Post-condizioni*:
-  - Il sistema annulla il salvataggio della password e mostra i criteri di sicurezza richiesti.
-- *Scenario principale*:
-  1. L'Utente invia una password non conforme ai criteri di sicurezza.
-  2. Il sistema blocca l'operazione e mostra il messaggio informativo con i requisiti da rispettare.
-
-== EC9 — Link di impostazione/reimpostazione password scaduto <ec9>
-
-- *Caso d'uso base*: UC5 — Recupero password — @uc5
-- *Attore principale*: Utente non autenticato
-- *Pre-condizioni*:
-  - L'Utente ha ricevuto un link temporaneo di impostazione o reimpostazione password il cui periodo di validità è trascorso.
-- *Post-condizioni*:
-  - Il sistema impedisce la procedura di impostazione/reimpostazione e mostra un messaggio di errore.
-- *Scenario principale*:
-  1. L'Utente accede tramite il link scaduto.
-  2. Il sistema verifica la scadenza del token e notifica l'impossibilità di proseguire.
-
-== EC10 — Vecchia password non corretta <ec10>
-
-- *Caso d'uso base*: UC5 — Recupero password — @uc5
-- *Attore principale*: Utente autenticato
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha inserito una vecchia password errata durante la procedura di modifica (@uc7).
-- *Post-condizioni*:
-  - Il sistema annulla la modifica della password e mostra un messaggio di errore.
-- *Scenario principale*:
-  1. L'Utente invia una password attuale non corrispondente a quella registrata.
-  2. Il sistema rileva l'errore e notifica l'Utente senza modificare la password.
-
-== EC11 — Errore caricamento dati di un widget <ec11>
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente sta consultando una dashboard (@uc16) e l'interrogazione ai dati di uno specifico widget fallisce o va in timeout.
-- *Post-condizioni*:
-  - Il sistema mostra un messaggio di errore circoscritto esclusivamente al widget interessato, garantendo la normale fruizione di tutti gli altri widget della dashboard (@uc16).
-- *Scenario principale*:
-  1. Il backend rileva un errore o un timeout durante l'esecuzione della query per un singolo widget della dashboard.
-  2. Il sistema visualizza un avviso informativo all'interno del riquadro del widget fallito senza bloccare il caricamento del resto della dashboard.
-
-== EC12 — Intervallo temporale non valido <ec12>
-
-- *Caso d'uso base*: UC28 — Filtro trasversale per intervallo o granularità temporale — @uc28
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente sta impostando un filtro temporale (@uc28 o @uc33).
-  - La selezione temporale risulta incoerente (es. inizio successivo alla fine o non valido rispetto alla granularità temporale disponibile nei dati).
-- *Post-condizioni*:
-  - Il sistema impedisce l'applicazione del filtro non valido.
-  - I widget della dashboard mantengono i dati visualizzati in precedenza.
-- *Scenario principale*:
-  1. L'Utente specifica un intervallo o un criterio temporale con inizio successivo alla fine o incoerente con la granularità del dataset.
-  2. Il sistema rileva l'incoerenza della selezione temporale e blocca l'aggiornamento.
-  3. Il sistema mostra un messaggio di errore che segnala l'intervallo o la selezione non valida.
-
-  == EC13 — Errore durante l'esportazione <ec13>
-
-- *Casi d'uso base*: 
-  - UC38 — Esportazione dashboard in PDF — @uc38, 
-  - UC39 — Esportazione dashboard in Excel — @uc39, 
-  - UC40 — Esportazione dati singolo widget — @uc40
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente ha avviato un'esportazione (@uc38, @uc39 o @uc40).
-  - Si è verificato un errore durante la generazione o il download del file.
-- *Post-condizioni*:
-  - L'esportazione viene interrotta in modo sicuro senza alterare lo stato della dashboard in consultazione.
-  - Il sistema mostra una notifica di errore all'Utente.
-- *Scenario principale*:
-  1. Il sistema rileva l'impossibilità di generare o trasferire correttamente il file di esportazione.
-  2. Il sistema interrompe la procedura e mostra una notifica di errore all'Utente.
-
-== EC14 — Parametri di pianificazione report non validi <ec14>
-
-- *Caso d'uso base*: UC47 — Pianificazione invio automatico reportistica — @uc47
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente ha confermato una pianificazione di invio automatico (@uc47) con destinatari mancanti, indirizzi email malformati oppure parametri di frequenza incompleti.
-- *Post-condizioni*:
-  - La pianificazione non viene salvata e il sistema evidenzia i campi non validi nella finestra di configurazione.
-- *Scenario principale*:
-  1. Il sistema rileva che almeno un parametro obbligatorio è mancante o non rispetta il formato atteso.
-  2. Il sistema mostra un messaggio di errore esplicativo mantenendo aperta la maschera di configurazione per consentire la correzione.
-
-== EC15 — Titolo della dashboard mancante, non valido o già in uso per lo stesso utente <ec15>
-
-- *Caso d'uso base*: UC48 — Creazione di una nuova dashboard self-service — @uc48
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato, ha lasciato il campo titolo vuoto e ha confermato la creazione della nuova dashboard.
-- *Post-condizioni*:
-  - La nuova dashboard non viene inizializzata, il sistema evidenzia l'errore nella maschera d'inserimento mantenendo i dati precedentemente digitati.
-- *Scenario principale*:
-  1. Il sistema rileva che il campo del titolo è vuoto, errato o viola il vincolo di unicità tra le dashboard dell'utente.
-  2. Il sistema mostra un messaggio di errore esplicativo nella maschera d'inserimento.
-  3. Il sistema mantiene aperta la maschera permettendo all'utente di inserire un titolo valido senza perdere i dati già digitati.
-
-== EC16 — Errore di inizializzazione o di comunicazione con le API di backend <ec16>
-
-- *Caso d'uso base*: UC48 — Creazione di una nuova dashboard self-service — @uc48
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e ha confermato la creazione di una nuova dashboard nella maschera d'inserimento.
-- *Post-condizioni*:
-  - La nuova dashboard non viene inizializzata, il sistema notifica l'errore all'utente e mantiene la vista dell'elenco delle dashboard.
-- *Scenario principale*:
-  1. Il sistema rileva un errore di rete o un fallimento nella creazione della risorsa lato server.
-  2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
-  3. Il sistema annulla l'operazione e mantiene l'utente nella vista dell'elenco delle dashboard.
-
-== EC17 — L'utente non dispone dei permessi di modifica sulla dashboard selezionata <ec17>
-
-- *Caso d'uso base*: UC49 — Passaggio alla modalità costruzione/modifica (Edit) — @uc49
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e seleziona il comando di modifica per una dashboard per la quale non possiede i permessi di scrittura.
-- *Post-condizioni*:
-  - L'interfaccia non commuta in modalità di modifica e la dashboard rimane fruibile esclusivamente in sola lettura.
-- *Scenario principale*:
-  1. Il sistema rileva che l'utente non possiede i permessi di scrittura sulla dashboard selezionata.
-  2. Il sistema mantiene disabilitato o non mostra il pulsante di modifica nella barra degli strumenti.
-  3. Il sistema notifica all'utente che la dashboard è fruibile esclusivamente in modalità di consultazione.
-
-== EC18 — Errore nell'inizializzazione dell'ambiente di modifica <ec18>
-
-- *Caso d'uso base*: UC49 — Passaggio alla modalità costruzione/modifica (Edit) — @uc49
-- *Attore primario*: Utente autenticato.
-- *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e ha richiesto l'attivazione della modalità di modifica su una dashboard.
-- *Post-condizioni*:
-  - L'ambiente di composizione non viene inizializzato; il sistema notifica l'errore e mantiene la dashboard nella vista di consultazione.
-- *Scenario principale*:
-  1. Il sistema rileva un errore nel caricamento dei componenti grafici o nell'inizializzazione della griglia reattiva e della libreria dei widget.
-  2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
-  3. Il sistema annulla l'operazione mantenendo la dashboard nello stato di consultazione (sola lettura).
-
-== EC19 — Titolo della dashboard mancante, non valido o già in uso <ec19>
-
-- *Caso d'uso base*: UC50 — Rinomina dashboard — @uc50
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e sta effettuando la modifica del titolo di una dashboard (@uc50).
-- *Post-condizioni*:
-  - Il titolo della dashboard non viene aggiornato; il sistema evidenzia l'errore nell'interfaccia mantenendo il titolo precedente.
-- *Scenario principale*:
-  1. Il sistema rileva che il nuovo titolo inserito è vuoto o viola il vincolo di unicità tra le dashboard dell'utente.
-  2. Il sistema mostra un messaggio di errore esplicativo in corrispondenza del campo di testo.
-  3. Il sistema mantiene aperto il campo di inserimento, consentendo all'utente di inserire un nuovo titolo valido o di annullare l'operazione.
-
-== EC20 — Errore di comunicazione con le API di backend durante la rinomina <ec20>
-
-- *Caso d'uso base*: UC50 — Rinomina dashboard — @uc50
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato e ha confermato l'inserimento di un nuovo titolo per la dashboard (@uc50).
-- *Post-condizioni*:
-  - Il titolo della dashboard non viene aggiornato lato server; il sistema notifica l'errore all'utente e ripristina il titolo precedente nell'interfaccia.
-- *Scenario principale*:
-  1. Il sistema rileva un errore di rete o un fallimento nel salvataggio della risorsa lato server.
-  2. Il sistema notifica l'errore all'utente tramite un messaggio d'avviso.
-  3. Il sistema annulla l'operazione di rinomina e ripristina il titolo originario della dashboard.
-
-== EC21 — Rilascio del widget fuori dalla griglia <ec21>
-
-- *Caso d'uso base*: UC56 — Aggiunta widget tramite drag & drop sul canvas — @uc56
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta trascinando un widget dalla libreria verso la griglia durante l'aggiunta di un widget (@uc56).
-- *Post-condizioni*:
-  - Nessun widget viene aggiunto e la dashboard resta invariata.
-- *Scenario principale*:
-  1. Il sistema rileva che il widget è stato rilasciato fuori dall'area della griglia.
-  2. Il sistema annulla l'operazione di inserimento.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc56), lasciando la dashboard invariata.
-
-== EC22 — Rilascio del widget in una posizione non valida <ec22>
-
-- *Caso d'uso base*: UC57 — Riposizionamento widget sulla griglia — @uc57
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta trascinando un widget già presente sulla griglia durante il riposizionamento (@uc57).
-- *Post-condizioni*:
-  - Il widget torna nella posizione originale e la dashboard resta invariata.
-- *Scenario principale*:
-  1. Il sistema rileva che il widget è stato rilasciato in una posizione non valida.
-  2. Il sistema annulla il riposizionamento e riporta il widget nella posizione originale.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc57).
-
-== EC23 — Dimensioni del widget fuori dai limiti consentiti <ec23>
-
-- *Caso d'uso base*: UC58 — Ridimensionamento widget sulla griglia — @uc58
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta ridimensionando un widget presente sulla griglia (@uc58) e le dimensioni richieste superano il limite minimo o massimo consentito.
-- *Post-condizioni*:
-  - Il widget assume la dimensione del limite consentito più vicino a quella richiesta.
-- *Scenario principale*:
-  1. Il sistema rileva che le dimensioni richieste superano il limite minimo o massimo consentito.
-  2. Il sistema applica al widget il limite più vicino alle dimensioni richieste.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc58), che prosegue dal passo 4 con le dimensioni risolte.
-
-== EC24 — Valore del filtro non valido per il campo scelto <ec24>
-
-- *Caso d'uso base*: UC63 — Configurazione filtri locali del widget — @uc63
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta configurando un filtro locale del widget (@uc63) e ha confermato un valore non valido per il campo scelto.
-- *Post-condizioni*:
-  - Il filtro non viene applicato; il widget resta invariato.
-- *Scenario principale*:
-  1. Il sistema rileva che il valore inserito non è valido per il campo scelto.
-  2. Il sistema segnala l'errore con un messaggio esplicativo in corrispondenza del valore inserito.
-  3. Il sistema mantiene aperta la sezione dei filtri, permettendo all'utente di correggere il valore o di annullare l'operazione.
-
-== EC25 — Sorgente dati priva di dimensione temporale <ec25>
-
-- *Caso d'uso base*: UC66 — Configurazione confronto temporale su scheda KPI — @uc66
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta configurando il confronto temporale di una scheda KPI (@uc66) e la sorgente dati associata al widget non dispone di una dimensione temporale.
-- *Post-condizioni*:
-  - Il confronto temporale non viene abilitato e la scheda KPI resta invariata.
-- *Scenario principale*:
-  1. Il sistema rileva che la sorgente dati del widget non dispone di una dimensione temporale.
-  2. Il sistema segnala all'utente che il confronto temporale non è disponibile per la sorgente selezionata.
-  3. Il sistema interrompe il caso d'uso di configurazione (@uc66) lasciando la scheda KPI invariata.
-
-== EC26 — Configurazione tabella pivot incompleta <ec26>
-
-- *Caso d'uso base*: UC67 — Configurazione righe, colonne e valori per tabella pivot — @uc67
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc67) senza aver specificato almeno una metrica o una dimensione di raggruppamento.
-- *Post-condizioni*:
-  - Il sistema non esegue l'interrogazione analitica e segnala i campi obbligatori mancanti.
-- *Scenario principale*:
-  1. Il sistema rileva che mancano le metriche o le dimensioni necessarie per costruire la matrice pivot.
-  2. Il sistema mostra un messaggio indicativo nell'anteprima del widget invitando a completare la configurazione.
-
-== EC27 — Sorgente dati priva di attributi geografici compatibili <ec27>
-
-- *Caso d'uso base*: UC68 — Configurazione livello geografico per mappa — @uc68
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente sta configurando un widget *Mappa geografica* (@uc68) su una sorgente dati priva di dimensioni territoriali riconosciute.
-- *Post-condizioni*:
-  - La mappa non viene popolata e il sistema notifica l'incompatibilità della sorgente dati.
-- *Scenario principale*:
-  1. Il sistema rileva che la sorgente dati non dispone di campi geografici mappabili.
-  2. Il sistema mostra un messaggio di avviso all'interno del pannello di configurazione del widget.
-
-== EC28 — Errore durante il salvataggio della dashboard <ec28>
-
-- *Caso d'uso base*: UC72 — Salvataggio configurazione dashboard lato server — @uc72
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente ha avviato il salvataggio della dashboard (@uc72), ma si verifica un errore di comunicazione o di validazione lato server.
-- *Post-condizioni*:
-  - Le modifiche non vengono perse sul client e l'indicatore di modifiche non salvate rimane attivo.
-- *Scenario principale*:
-  1. Il sistema rileva il fallimento della richiesta di salvataggio verso le API backend.
-  2. Il sistema mostra una notifica di errore all'Utente mantenendo intatto lo stato corrente nell'editor.
-
-#pagebreak()
-
-== EC29 — Errore di elaborazione o timeout dell'Assistente AI <ec29>
-
-- *Caso d'uso base*: UC84 — Invio prompt in linguaggio naturale — @uc84
-- *Attore principale*: Utente autenticato
-- *Pre-condizioni*:
-  - L'Utente ha inviato un prompt in linguaggio naturale (@uc84), ma il servizio AI restituisce un errore o non risponde entro il tempo limite previsto.
-- *Post-condizioni*:
-  - Il sistema segnala il mancato completamento dell'elaborazione senza alterare lo stato della dashboard e consente di riprovare.
-- *Scenario principale*:
-  1. Il backend rileva un errore tecnico del provider LLM o un timeout durante l'elaborazione della richiesta.
-  2. Il sistema mostra un messaggio di errore informativo nella chat e riabilita il campo di input per permettere un nuovo invio.
-
-== EC30 — Richiesta AI su dati non disponibili nel modello <ec30>
-
-- *Caso d'uso base*: UC79 — Generazione widget tramite AI — @uc79
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - Il Creatore ha avviato la generazione di un widget tramite AI (@uc79) richiedendo metriche, attributi o dimensioni non esposti nel modello dimensionale (Star Schema) corrente.
-- *Post-condizioni*:
-  - L'Assistente AI interrompe la creazione del widget e notifica l'Utente circa l'assenza delle metriche o dimensioni richieste nel modello dati, suggerendo le entità compatibili disponibili.
-- *Scenario principale*:
-  1. Durante la mappatura semantica della richiesta sul modello dimensionale (@uc79), il layer AI rileva che una o più metriche o dimensioni indicate non sono definite nello schema analitico.
-  2. Il sistema annulla la generazione dell'anteprima ed espone in chat un messaggio informativo che chiarisce quali elementi non sono modellati e quali dimensioni/misure alternative sono interrogabili.
-
-== EC31 — Gestione errore o timeout del servizio LLM <ec31>
-
-- *Caso d'uso base*: UC92 — Proposta proattiva di widget pertinenti (Designer) — @uc92
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - È in corso un'elaborazione del layer AI legata all'Assistente Designer (@uc91 o @uc92).
-  - Il servizio LLM non è raggiungibile, va in timeout oppure la risposta generata non supera i controlli di coerenza sintattica o semantica.
-- *Post-condizioni*:
-  - Il sistema gestisce l'anomalia in modo non bloccante, preservando lo stato della dashboard e della sessione utente.
-  - Il *Creatore* riceve una segnalazione chiara dell'errore e può riprovare o procedere manualmente.
-- *Scenario principale*:
-  1. Il sistema rileva l'indisponibilità del servizio LLM, il superamento del timeout configurato o l'esito negativo dei controlli di coerenza sulla risposta.
-  2. Il sistema interrompe in sicurezza l'elaborazione AI e impedisce l'applicazione di configurazioni non valide o incoerenti.
-  3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare tramite l'editor *drag & drop* (@uc53).
-
-== EC32 — Email già utilizzata in creazione utente <ec32>
-
-- *Caso d'uso base*: UC99 — Creazione nuovo account utente — @uc99
-- *Attore principale*: Amministratore di Sistema
-- *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc99) e ha inserito un indirizzo email (@uc99_1).
-  - L'indirizzo email inserito è già associato a un altro account registrato sulla piattaforma.
-- *Post-condizioni*:
-  - La registrazione del nuovo account viene bloccata e l'account esistente resta invariato.
-  - L'*Amministratore di Sistema* riceve una segnalazione chiara del conflitto sull'indirizzo email.
-- *Scenario principale*:
-  1. Il sistema rileva che l'indirizzo email inserito corrisponde già a un account presente nel database relazionale di servizio.
-  2. Il sistema blocca la creazione del nuovo utente.
-  3. Il sistema mostra un messaggio di errore che informa che l'indirizzo email è già in uso, consentendo di indicarne uno differente.
-
-== EC33 — Errore o chiave API AI non valida <ec33>
-
-- *Casi d'uso base*:
-  - UC105 — Configurazione chiavi API per l'Intelligenza Artificiale — @uc105
-  - UC106 — Test connettività API Layer AI — @uc106
-- *Attore principale*: Amministratore di Sistema
-- *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta salvando una chiave API (@uc105) oppure eseguendo un test di connettività API del Layer AI (@uc106).
-  - La chiave API inserita o configurata è scaduta, errata o priva di quota (oppure la verifica del servizio LLM non va a buon fine).
-- *Post-condizioni*:
-  - Il sistema impedisce l'attivazione di una configurazione non valida o segnala l'anomalia senza esporre la chiave in chiaro o bloccare la piattaforma.
-- *Scenario principale*:
-  1. Il sistema rileva che la chiave API è scaduta, errata, priva di quota o non supera la verifica con il provider LLM.
-  2. Il sistema blocca l'operazione o registra l'esito negativo del test.
-  3. Il sistema notifica all'*Amministratore di Sistema* l'errore riscontrato.
-
-== EC34 — Errore di connessione al Gestionale ERP <ec34>
-
-- *Caso d'uso base*: UC109 — Test connessione al Gestionale ERP — @uc109
-- *Attore principale*: Amministratore di Sistema
-- *Pre-condizioni*:
-  - L'Amministratore ha avviato un test di connessione verso il gestionale ERP (@uc109).
-  - La connessione non è riuscita per irraggiungibilità dell'host, timeout o credenziali non valide.
-- *Post-condizioni*:
-  - Il sistema segnala il fallimento del test mostrando i dettagli diagnostici dell'errore.
-- *Scenario principale*:
-  1. Il sistema rileva il fallimento del tentativo di connessione verso l'ERP.
-  2. L'Amministratore visualizza il messaggio di errore con la causa diagnostica rilevata.
-
-== EC35 — Visualizzazione log errori ETL <ec35>
-
-- *Caso d'uso base*: UC118 — Visualizzazione dettagli singola esecuzione ETL — @uc118
-- *Attore principale*: Amministratore di Sistema
-- *Pre-condizioni*:
-  - L'Amministratore sta visualizzando un'esecuzione ETL fallita (@uc118).
-- *Post-condizioni*:
-  - Il sistema mostra il registro dettagliato degli errori e degli eventuali record anomali rilevati durante l'esecuzione.
-- *Scenario principale*:
-  1. L'Amministratore seleziona la visualizzazione dei log di errore del job fallito.
-  2. Il sistema mostra le segnalazioni tecniche e i riferimenti ai record che hanno causato l'anomalia.

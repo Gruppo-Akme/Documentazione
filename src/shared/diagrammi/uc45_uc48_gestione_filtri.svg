@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="522" viewBox="0 0 940 522" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+  <marker id="genArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="940" height="522" fill="#ffffff"/>
+<rect x="175" y="24" width="735" height="474" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="542.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<circle cx="78.0" cy="238.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="247.0" x2="78.0" y2="271.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="64.0" y1="256.0" x2="92.0" y2="256.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="271.0" x2="67.0" y2="290.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="271.0" x2="89.0" y2="290.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="78.0" y="306.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
+<line x1="102.0" y1="261.0" x2="239.1" y2="127.3" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="261.0" x2="222.7" y2="217.5" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="261.0" x2="222.7" y2="304.5" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="261.0" x2="239.1" y2="394.7" stroke="#334155" stroke-width="1.2"/>
+<line x1="464.3" y1="111.8" x2="618.2" y2="146.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="501.5" y="121.9" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="541.3" y="132.1" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="742.5" y1="337.0" x2="742.5" y2="188.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="706.0" y="255.5" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="742.5" y="265.7" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+<ellipse cx="342.5" cy="108.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="105.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC45 — Combinazione multipla di</text>
+<text x="342.5" y="118.5" text-anchor="middle" font-size="10.5" fill="#0f172a">filtri trasversali</text>
+<ellipse cx="342.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="206.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC46 — Rimozione singolo filtro</text>
+<text x="342.5" y="220.4" text-anchor="middle" font-size="10.5" fill="#0f172a">trasversale</text>
+<ellipse cx="342.5" cy="312.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="308.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC47 — Reset completo dei filtri</text>
+<text x="342.5" y="322.4" text-anchor="middle" font-size="10.5" fill="#0f172a">trasversali</text>
+<ellipse cx="342.5" cy="414.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="410.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC41 — Intervallo temporale non</text>
+<text x="342.5" y="424.4" text-anchor="middle" font-size="10.5" fill="#0f172a">valido</text>
+<ellipse cx="742.5" cy="150.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="146.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC39 — Applicazione filtri</text>
+<text x="742.5" y="160.4" text-anchor="middle" font-size="10.5" fill="#0f172a">trasversali alla dashboard</text>
+<ellipse cx="742.5" cy="375.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="742.5" y="371.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC48 — Nessun dato disponibile</text>
+<text x="742.5" y="385.4" text-anchor="middle" font-size="10.5" fill="#0f172a">per i filtri selezionati</text>
+</svg>

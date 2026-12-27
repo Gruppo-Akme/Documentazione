@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="420" viewBox="0 0 540 420" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="540" height="420" fill="#ffffff"/>
+<rect x="175" y="24" width="335" height="372" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="342.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="210.0" x2="272.7" y2="137.6" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="210.0" x2="220.0" y2="210.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="210.0" x2="272.7" y2="282.4" stroke="#334155" stroke-width="1.2"/>
+<circle cx="78.0" cy="187.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="196.0" x2="78.0" y2="220.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="64.0" y1="205.0" x2="92.0" y2="205.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="220.0" x2="67.0" y2="239.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="220.0" x2="89.0" y2="239.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="78.0" y="255.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Amministratore di</text>
+<text x="78.0" y="268.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Sistema</text>
+<ellipse cx="342.5" cy="108.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="98.5" text-anchor="middle" font-size="10.5" fill="#0f172a">UC145 — Configurazione database</text>
+<text x="342.5" y="112.0" text-anchor="middle" font-size="10.5" fill="#0f172a">relazionale di servizio (Raw</text>
+<text x="342.5" y="125.5" text-anchor="middle" font-size="10.5" fill="#0f172a">Data Store)</text>
+<ellipse cx="342.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="200.5" text-anchor="middle" font-size="10.5" fill="#0f172a">UC146 — Selezione e</text>
+<text x="342.5" y="214.0" text-anchor="middle" font-size="10.5" fill="#0f172a">configurazione motore analitico</text>
+<text x="342.5" y="227.5" text-anchor="middle" font-size="10.5" fill="#0f172a">(Supporto Multi-Database)</text>
+<ellipse cx="342.5" cy="312.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="342.5" y="309.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC147 — Test connessione al Data</text>
+<text x="342.5" y="322.8" text-anchor="middle" font-size="10.5" fill="#0f172a">Warehouse</text>
+</svg>

@@ -7,7 +7,9 @@
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
-    ("0.8.1", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 21 a 58 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin"),
+    ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 107 a 119 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
+    ("0.8.2", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 59 a 107 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore"),
+    ("0.8.1", "27/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 21 a 58 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin"),
     ("0.8.0", "26/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Reintegrazione degli EC come UC, revisione complessiva, correzione della logica degli EC e varie correzioni logiche)"),
     ("0.7.0", "16/12/2026", "Roberto Piovesan", "Pietro Giulio Bassi", "Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC)"),
     ("0.6.1", "13/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Correzioni e controllo dell'integrità del documento."),
@@ -1356,7 +1358,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   image("/src/shared/diagrammi/uc66_uc67_assistente_ai.svg", width: 90%),
-  caption: [UC66, UC67 — Assistente AI in modalità consultazione],
+  caption: [UC66, UC67, UC67.1 — Assistente AI in modalità consultazione],
 ) <fig:uc66_uc67_assistente_ai>
 
 - *Attore principale*: Visualizzatore
@@ -1380,9 +1382,26 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - L'Utente riceve nel pannello conversazionale una spiegazione contestuale basata sui dati sottostanti al KPI o al grafico indicato e sui relativi metadati di copertura temporale; la configurazione e i widget della dashboard restano inalterati.
 - *Scenario principale*:
   1. L'Utente osserva un fenomeno o valore di interesse su un KPI o grafico della dashboard (es. un calo delle vendite o uno scostamento del margine).
-  2. L'Utente apre il pannello dell'Assistente AI /*(@uc108) */e formula in linguaggio naturale /*(@uc118)*/ una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
+  2. L'Utente apre il pannello dell'Assistente AI (@uc108) e formula in linguaggio naturale una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
   3. Il sistema elabora la richiesta tramite il layer AI operando esclusivamente sui dati e metadati della piattaforma (inclusa la copertura temporale dei periodi) e ne verifica la coerenza.
   4. L'Assistente AI mostra la spiegazione contestuale nel pannello conversazionale senza modificare la dashboard.
+- *Scenari alternativi*:
+  - La domanda formulata dall'Utente risulta ambigua o priva di parametri essenziali per identificare univocamente l'indicatore, la dimensione o il periodo di riferimento (@uc67_1).
+- *Estensioni*:
+  - @uc67_1 — Disambiguazione del prompt tramite chat con l'Assistente AI
+
+===== UC67.1 — Disambiguazione del prompt tramite chat con l'Assistente AI <uc67_1>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha aperto il pannello conversazionale dell'Assistente AI (@uc108) e ha inviato un prompt in linguaggio naturale che presenta ambiguità semantiche (es. termini riconducibili a più misure o dimensioni del Data Warehouse#super[G]) oppure omette parametri essenziali (es. metrica, dimensione di raggruppamento o intervallo temporale) per produrre una risposta o una configurazione univoca (@uc67 oppure @uc114).
+- *Post-condizioni*:
+  - L'Assistente AI ha chiarito le ambiguità mediante uno scambio conversazionale mirato e ha acquisito i parametri mancanti associandoli al prompt originario, consentendo al sistema di proseguire con l'elaborazione richiesta (@uc67 oppure @uc114).
+- *Scenario principale*:
+  1. Il layer AI analizza il prompt ricevuto rispetto al catalogo metadati e al contesto della dashboard attiva, rilevando che la richiesta è sottospecificata o ammette più interpretazioni valide.
+  2. L'Assistente AI sospende la generazione diretta (evitando assunzioni arbitrarie) e formula nel pannello conversazionale una domanda di chiarimento sintetica che esplicita le opzioni o i parametri disponibili.
+  3. L'Utente risponde in chat selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale.
+  4. Il sistema combina il prompt originario con il chiarimento fornito dall'Utente e restituisce il contesto disambiguato al flusso chiamante (@uc67 oppure @uc114) per completare l'elaborazione.
 
 ==== UC68 — Pianificazione invio automatico reportistica <uc68>
 
@@ -2175,173 +2194,12 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 
 
+==== UC108 — Apertura pannello conversazionale dell'Assistente AI <uc108>
 
-
-  /*
-
-==== UC104 — Duplicazione widget sul canvas <uc104>
 #figure(
-  image("/src/shared/diagrammi/uc104_uc106_gestione_canvas.svg", width: 90%),
-  caption: [UC104None, UC105None, UC106None, UC90None — Gestione widget e anteprima dashboard sul canvas],
-) <fig:uc97_uc99_gestione_canvas>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e sulla griglia è presente almeno un widget configurato.
-- *Post-condizioni*:
-  - Un nuovo widget identico per tipologia, sorgente dati, metriche, dimensioni, filtri locali e stile viene aggiunto sulla griglia della stessa dashboard.
-- *Scenario principale*:
-  1. L'Utente apre il menu contestuale di un widget presente sulla griglia.
-  2. L'Utente seleziona il comando di duplicazione (*Duplica widget*).
-  3. Il sistema clona la configurazione completa del widget e inserisce la copia sulla griglia in una posizione libera adiacente.
-  4. Il sistema adatta il layout della griglia reattiva (@uc90).
-- *Inclusioni*:
-  - @uc90
-
-==== UC105 — Rimozione widget dal canvas <uc105>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e sulla griglia è presente almeno un widget.
-- *Post-condizioni*:
-  - Il widget selezionato viene rimosso dalla griglia della dashboard e la sua configurazione non è più presente nella sessione di modifica corrente.
-- *Scenario principale*:
-  1. L'Utente seleziona il comando di rimozione (es. icona cestino o *Rimuovi widget*) sull'intestazione del widget da eliminare.
-  2. Il sistema rimuove il widget dal canvas della dashboard.
-  3. Il sistema ricalcola la disposizione dei widget rimanenti sulla griglia reattiva (@uc90).
-- *Inclusioni*:
-  - @uc90
-
-==== UC106 — Anteprima dashboard in costruzione <uc106>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e si trova in modalità costruzione/modifica (@uc73) di una dashboard.
-- *Post-condizioni*:
-  - L'interfaccia mostra temporaneamente la resa grafica e interattiva della dashboard come apparirebbe in modalità consultazione, senza alterare né persistere definitivamente le modifiche non ancora salvate.
-- *Scenario principale*:
-  1. L'Utente seleziona il comando *Anteprima* nella barra degli strumenti dell'editor.
-  2. Il sistema nasconde temporaneamente la libreria dei widget e le maniglie di modifica, rendendo attivi i filtri trasversali e le interazioni di consultazione.
-  3. L'Utente verifica l'impaginazione e il comportamento interattivo dei widget.
-  4. L'Utente chiude la modalità anteprima per tornare all'ambiente di modifica.
-
-==== UC107 — Salvataggio configurazione dashboard lato server <uc107>
-#figure(
-  image("/src/shared/diagrammi/uc107_uc108_salvataggio_configurazione_dashboard.svg", width: 60%),
-  caption: [UC107None, UC108None — Salvataggio configurazione dashboard lato server],
-) <fig:uc100_uc101_salvataggio_configurazione_dashboard>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e ha apportato una o più modifiche alla dashboard.
-- *Post-condizioni*:
-  - La configurazione completa della dashboard (titolo, layout, posizioni, dimensioni, impostazioni dei widget e filtri predefiniti) viene persistita lato server e risulta disponibile alle successive aperture.
-- *Scenario principale*:
-  1. L'Utente seleziona il comando *Salva* nella barra degli strumenti dell'editor.
-  2. Il sistema serializza lo stato corrente della dashboard e lo invia alle API di backend.
-  3. Il backend valida e salva la configurazione nel database applicativo, aggiornando la data di ultima modifica.
-  4. Il sistema mostra una notifica di avvenuto salvataggio e azzera l'indicatore di modifiche non salvate.
-- *Scenari di errore*:
-  - @uc108 — Errore durante il salvataggio della dashboard
-
-==== UC108 — Errore durante il salvataggio della dashboard <uc108>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente ha avviato il salvataggio della dashboard (@uc107), ma si verifica un errore di comunicazione o di validazione lato server.
-- *Post-condizioni*:
-  - Le modifiche non vengono perse sul client e l'indicatore di modifiche non salvate rimane attivo.
-- *Scenario principale*:
-  1. Il sistema rileva il fallimento della richiesta di salvataggio verso le API backend.
-  2. Il sistema mostra una notifica di errore all'Utente mantenendo intatto lo stato corrente nell'editor.
-
-==== UC109 — Annullamento modifiche non salvate <uc109>
-#figure(
-  image("/src/shared/diagrammi/uc102_annullamento_modifiche_non_salvate.svg", width: 90%),
-  caption: [UC109None, UC109.1, UC109.1.1 — Annullamento modifiche non salvate],
-) <fig:uc102_annullamento_modifiche_non_salvate>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e ha effettuato modifiche non ancora salvate rispetto all'ultima versione persistita.
-- *Post-condizioni*:
-  - Tutte le modifiche apportate nella sessione di editing corrente vengono scartate e la dashboard viene ripristinata all'ultima versione salvata sul server.
-- *Scenario principale*:
-  1. L'Utente seleziona il comando *Annulla modifiche* (o *Ripristina ultima versione*) nella barra degli strumenti dell'editor.
-  2. Il sistema richiede conferma dell'intenzione di scartare le modifiche correnti (@uc109_1).
-  3. L'Utente conferma l'operazione.
-  4. Il sistema ricarica l'ultima configurazione salvata lato server e aggiorna il canvas.
-- *Scenari alternativi*:
-  - Al passo 3, l'Utente annulla l'operazione nella finestra di dialogo mantenendo le modifiche nell'editor (@uc109_1_1).
-- *Inclusioni*:
-  - @uc109_1
-
-===== UC109.1 — Conferma scarto modifiche non salvate <uc109_1>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente ha selezionato il comando di annullamento delle modifiche non salvate (@uc109).
-- *Post-condizioni*:
-  - Il sistema acquisisce la conferma esplicita dell'Utente a scartare le modifiche correnti.
-- *Scenario principale*:
-  1. Il sistema mostra una finestra di dialogo avvisando che tutte le modifiche non salvate andranno perse.
-  2. L'Utente conferma l'operazione (es. selezionando *Scarta modifiche*).
-  3. Il sistema registra la conferma e restituisce il controllo al caso d'uso principale (@uc109).
-- *Estensioni*:
-  - @uc109_1_1
-
-====== UC102.1.1 — Annullamento dello scarto delle modifiche <uc109_1_1>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente sta visualizzando la finestra di dialogo di conferma scarto modifiche (@uc109_1).
-- *Post-condizioni*:
-  - La finestra di dialogo viene chiusa e le modifiche correnti nell'editor restano intatte.
-- *Scenario principale*:
-  1. L'Utente seleziona il comando *Annulla* nella finestra di dialogo.
-  2. Il sistema chiude l'avviso e interrompe l'annullamento (@uc109) lasciando invariato il canvas.
-
-==== UC110 — Avviso di uscita con modifiche non salvate <uc110>
-#figure(
-  image("/src/shared/diagrammi/uc103_avviso_uscita_modifiche_non_salvate.svg", width: 90%),
-  caption: [UC110None, UC110.1, UC110.2 — Avviso di uscita con modifiche non salvate],
-) <fig:uc103_avviso_uscita_modifiche_non_salvate>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e sono presenti modifiche non ancora salvate (@uc107).
-- *Post-condizioni*:
-  - Il sistema impedisce la perdita accidentale del lavoro chiedendo conferma esplicita prima di abbandonare l'editor.
-- *Scenario principale*:
-  1. L'Utente tenta di uscire dall'editor (es. tornando all'elenco dashboard, chiudendo la scheda del browser o passando alla consultazione senza salvare).
-  2. Il sistema rileva la presenza di modifiche non salvate e blocca temporaneamente la navigazione.
-  3. Il sistema mostra una finestra di dialogo di conferma avvisando che le modifiche non salvate andranno perse.
-  4. L'Utente sceglie se confermare l'uscita (@uc110_1) oppure annullarla per restare nell'editor (@uc110_2).
-- *Estensioni*:
-  - @uc110_1
-  - @uc110_2
-
-===== UC110.1 — Conferma uscita senza salvare <uc110_1>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc110).
-- *Post-condizioni*:
-  - Le modifiche non salvate vengono scartate e il sistema completa la navigazione richiesta dall'Utente.
-- *Scenario principale*:
-  1. L'Utente seleziona l'opzione di uscita senza salvare.
-  2. Il sistema scarta lo stato temporaneo dell'editor e reindirizza l'Utente alla destinazione selezionata.
-
-===== UC110.2 — Annullamento uscita e ritorno all'editor <uc110_2>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'Utente visualizza l'avviso di uscita con modifiche non salvate (@uc110).
-- *Post-condizioni*:
-  - La navigazione viene interrotta e l'Utente rimane nell'editor con tutte le modifiche correnti intatte.
-- *Scenario principale*:
-  1. L'Utente seleziona il comando *Annulla* (o *Resta nell'editor*).
-  2. Il sistema chiude la finestra di dialogo mantenendo attiva la sessione di modifica.
-
-==== UC111 — Apertura pannello conversazionale dell'Assistente AI <uc111>
-#figure(
-  image("/src/shared/diagrammi/uc111_uc114_gestione_pannello_ai.svg", width: 90%),
-  caption: [UC111None, UC112None, UC113None, UC114None, UC90None — Gestione pannello conversazionale dell'Assistente AI],
-) <fig:uc104_uc107_gestione_pannello_ai>
+  image("/src/shared/diagrammi/uc108_uc111_gestione_pannello_ai.svg", width: 90%),
+  caption: [UC108, UC109, UC110, UC111, UC89 — Gestione pannello conversazionale dell'Assistente AI],
+) <fig:uc108_uc111_gestione_pannello_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
@@ -2350,30 +2208,40 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   - Il pannello laterale dell'Assistente AI è visibile e pronto a ricevere richieste in linguaggio naturale contestualizzate alla dashboard corrente.
 - *Scenario principale*:
   1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
-  2. Il sistema apre il pannello conversazionale affiancato al canvas, adattando lo spazio visivo dei widget sulla griglia reattiva (@uc90).
+  2. Il sistema apre il pannello conversazionale affiancato al canvas.
   3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.
-- *Inclusioni*:
-  - @uc90
+- *Scenari alternativi*:
+  - L'apertura o la chiusura del pannello ridimensiona l'area disponibile del canvas, attivando l'adattamento automatico del layout sulla griglia reattiva (@uc89).
+  - L'Utente chiude il pannello conversazionale dell'Assistente AI (@uc109).
+  - L'Utente consulta lo storico dei messaggi scambiati nella sessione (@uc110).
+  - L'Utente azzera il contesto della conversazione AI (@uc111).
+- *Estensioni*:
+  - @uc89 — Adattamento automatico layout su griglia reattiva
+  - @uc109 — Chiusura pannello conversazionale dell'Assistente AI
+  - @uc110 — Consultazione storico messaggi con l'Assistente AI
+  - @uc111 — Azzeramento contesto conversazione AI
 
-==== UC112 — Chiusura pannello conversazionale dell'Assistente AI <uc112>
+==== UC109 — Chiusura pannello conversazionale dell'Assistente AI <uc109>
+
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
   - L'Utente è autenticato nel sistema e sta visualizzando una dashboard in modalità consultazione (@uc27) o modifica (@uc73).
-  - Il pannello laterale dell'Assistente AI risulta attualmente aperto (@uc111).
+  - Il pannello laterale dell'Assistente AI risulta attualmente aperto (@uc108).
 - *Post-condizioni*:
-  - Il pannello conversazionale dell'Assistente AI viene chiuso e il canvas della dashboard riacquista l'intera larghezza disponibile, adattando il layout dei widget (@uc90).
-  - Lo storico dei messaggi della sessione corrente rimane conservato per un'eventuale riapertura successiva (@uc111).
+  - Il pannello conversazionale dell'Assistente AI viene chiuso e il canvas della dashboard riacquista l'intera larghezza disponibile, adattando il layout dei widget (@uc89).
+  - Lo storico dei messaggi della sessione corrente rimane conservato per un'eventuale riapertura successiva (@uc108).
 - *Scenario principale*:
   1. L'Utente seleziona il comando di chiusura (es. icona *Chiudi* o pulsante *Assistente AI*) sull'intestazione del pannello conversazionale o nella barra degli strumenti.
   2. Il sistema chiude il pannello laterale preservando in memoria lo stato della sessione conversazionale attiva.
-  3. Il sistema espande il canvas della dashboard alla larghezza completa e ridispone i widget sulla griglia reattiva (@uc90).
+  3. Il sistema espande il canvas della dashboard alla larghezza completa e ridispone i widget sulla griglia reattiva (@uc89).
 - *Inclusioni*:
-  - @uc90
+  - @uc89 — Adattamento automatico layout su griglia reattiva
 
-==== UC113 — Consultazione storico messaggi con l'Assistente AI <uc113>
+==== UC110 — Consultazione storico messaggi con l'Assistente AI <uc110>
+
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, ha aperto una dashboard e il pannello dell'Assistente AI#super[G] è visibile (@uc111).
+  - L'Utente è autenticato nel sistema, ha aperto una dashboard e il pannello dell'Assistente AI#super[G] è visibile (@uc108).
   - Nella sessione conversazionale attiva sono presenti messaggi scambiati in precedenza tra l'Utente e l'Assistente AI.
 - *Post-condizioni*:
   - L'Utente visualizza in ordine cronologico i prompt inviati, le risposte testuali e le eventuali anteprime o riferimenti ai widget generati nella sessione.
@@ -2382,10 +2250,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema visualizza in sequenza cronologica i messaggi dell'Utente e le relative risposte dell'Assistente AI, distinguendo mittente, contenuto e riferimento temporale.
   3. L'Utente consulta i messaggi precedenti per rivedere le analisi già eseguite o proseguire l'interazione.
 
-==== UC114 — Azzeramento contesto conversazione AI <uc114>
+==== UC111 — Azzeramento contesto conversazione AI <uc111>
+
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, ha aperto il pannello dell'Assistente AI#super[G] (@uc111) ed è presente una conversazione attiva con almeno un messaggio scambiato.
+  - L'Utente è autenticato nel sistema, ha aperto il pannello dell'Assistente AI#super[G] (@uc108) ed è presente una conversazione attiva con almeno un messaggio scambiato.
 - *Post-condizioni*:
   - La cronologia dei messaggi nella vista corrente viene ripulita e il contesto conversazionale dell'LLM#super[G] viene reinizializzato, lasciando invariati i widget già presenti sulla dashboard.
 - *Scenario principale*:
@@ -2393,101 +2262,174 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema svuota l'area dei messaggi della sessione corrente e azzera la memoria dei turni precedenti inoltrata al layer AI.
   3. Il sistema ripresenta la vista iniziale del pannello con i suggerimenti contestualizzati alla dashboard attiva, senza alterare i widget già inseriti o salvati sul canvas.
 
-==== UC115 — Generazione widget tramite AI <uc115>
+==== UC112 — Conversazione con l'AI per la generazione di widget <uc112>
+
 #figure(
-  image("/src/shared/diagrammi/uc115_uc120_generazione_widget_ai.svg", width: 90%),
-  caption: [UC115None, UC116None, UC117None, UC118None, UC119None, UC120None, UC90None — Generazione, anteprima, raffinamento e inserimento widget tramite AI],
-) <fig:uc108_uc113_generazione_widget_ai>
+  image("/src/shared/diagrammi/uc112_uc119_generazione_widget_ai.svg", width: 95%),
+  caption: [UC112, UC112.1, UC112.2, UC113, UC114, UC115, UC116, UC117, UC118, UC119, UC67.1, UC89 — Conversazione con l'AI per la generazione di widget],
+) <fig:uc112_uc119_generazione_widget_ai>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato con ruolo *Creatore* (o *Amministratore di Sistema*), si trova in modalità costruzione/modifica (@uc73) e ha inviato un prompt analitico valido nell'Assistente AI (@uc121).
+  - L'Utente è autenticato con ruolo *Creatore* (o *Amministratore di Sistema*), si trova in modalità costruzione/modifica (@uc73) e ha aperto il pannello conversazionale dell'Assistente AI (@uc108).
 - *Post-condizioni*:
-  - Il layer AI traduce la richiesta in linguaggio naturale in una specifica strutturata di widget (tipologia, sorgente dati, metriche, aggregazioni, dimensioni ed eventuali filtri), validata rispetto al catalogo metadati del Data Warehouse.
+  - La conversazione con l'Utente riguardo alla richiesta iniziale di generare un widget si conclude con esito certo, determinando alternativamente l'inserimento del widget generato nella griglia reattiva della dashboard (@uc116) oppure il mancato inserimento del widget nella dashboard (@uc117).
 - *Scenario principale*:
-  1. Il layer AI riceve il prompt dell'Utente (@uc121) corredato dai metadati dello schema dimensionale del Data Warehouse.
-  2. Il modello LLM interpreta l'intento analitico (es. andamento temporale, confronto tra categorie, ripartizione o indicatore sintetico) e determina la tipologia di widget, le misure, le dimensioni di raggruppamento e gli eventuali filtri.
-  3. Il backend verifica la coerenza sintattica e semantica della configurazione generata rispetto al catalogo metadati ed esegue l'interrogazione analitica in sola lettura sul Data Warehouse.
-  4. Il sistema restituisce la proposta di widget generata per la visualizzazione in anteprima (@uc117).
+  1. L'Utente avvia la conversazione nel pannello dell'Assistente AI inviando un prompt in linguaggio naturale per richiedere la generazione di un widget (@uc112_1).
+  2. Il layer AI interpreta la richiesta rispetto ai metadati dello schema dimensionale del Data Warehouse#super[G], valida la specifica generata ed esegue l'interrogazione analitica in sola lettura.
+  3. Il sistema mostra all'Utente l'anteprima del widget generato dall'AI nel pannello conversazionale, chiede conferma dell'anteprima e raccoglie la risposta dell'Utente (@uc112_2).
+  4. In base all'esito della conversazione e alla risposta raccolta dall'Utente, il flusso converge alternativamente verso la conclusione con inserimento confermato nella dashboard (@uc116) oppure verso la conclusione con inserimento non confermato nella dashboard (@uc117).
 - *Scenari alternativi*:
-  - La richiesta risulta ambigua o priva di parametri essenziali per configurare il widget (@uc123).
+  - Dopo aver visualizzato l'anteprima (@uc112_2), l'Utente richiede modifiche iterando il raffinamento del widget tramite chat (@uc115); al termine dell'elaborazione viene rieseguita la visualizzazione dell'anteprima (@uc112_2), rientrando nel ciclo conversazionale di @uc112 fino a convergere su @uc116 o @uc117.
 - *Scenari di errore*:
-  - @uc116 — Richiesta AI su dati non disponibili nel modello
+  - @uc118 — Richiesta AI su dati non disponibili nel modello
+  - @uc119 — Errore di elaborazione o timeout dell'Assistente AI
 - *Inclusioni*:
-  - @uc117 — Visualizzazione anteprima widget generato dall'AI
-
-==== UC116 — Richiesta AI su dati non disponibili nel modello <uc116>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - Il Creatore ha avviato la generazione di un widget tramite AI (@uc115) richiedendo metriche, attributi o dimensioni non esposti nel modello dimensionale (Star Schema) corrente.
-- *Post-condizioni*:
-  - L'Assistente AI interrompe la creazione del widget e notifica l'Utente circa l'assenza delle metriche o dimensioni richieste nel modello dati, suggerendo le entità compatibili disponibili.
-- *Scenario principale*:
-  1. Durante la mappatura semantica della richiesta sul modello dimensionale (@uc115), il layer AI rileva che una o più metriche o dimensioni indicate non sono definite nello schema analitico.
-  2. Il sistema annulla la generazione dell'anteprima ed espone in chat un messaggio informativo che chiarisce quali elementi non sono modellati e quali dimensioni/misure alternative sono interrogabili.
-
-==== UC117 — Visualizzazione anteprima widget generato dall'AI <uc117>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - Il layer AI ha completato con successo la generazione e la validazione di una proposta di widget (@uc115).
-- *Post-condizioni*:
-  - L'Utente visualizza all'interno del pannello conversazionale un'anteprima interattiva del widget proposto, popolata con i dati reali del Data Warehouse, prima dell'inserimento nella dashboard.
-- *Scenario principale*:
-  1. Il sistema riceve la configurazione validata del widget e i relativi dati restituiti dal backend.
-  2. Il sistema renderizza nel messaggio di risposta dell'Assistente AI un riquadro di anteprima contenente il grafico o indicatore proposto, il titolo suggerito e una sintesi dei parametri configurati (sorgente, metrica, dimensione).
-  3. Il sistema rende disponibili i controlli per confermare l'inserimento (@uc118), richiedere modifiche tramite chat (@uc119) oppure scartare la proposta (@uc120).
+  - @uc112_1 — Invio prompt in linguaggio naturale
+  - @uc112_2 — Visualizzazione anteprima widget generato dall'AI
 - *Estensioni*:
-  - @uc118 — Conferma e inserimento widget generato dall'AI
-  - @uc119 — Raffinamento iterativo del widget tramite chat
-  - @uc120 — Rifiuto o scarto dell'anteprima widget proposta
+  - @uc115 — Raffinamento iterativo del widget tramite chat *(Punto di estensione: al termine di @uc112_2, qualora l'Utente richieda modifiche al widget proposto; al termine dell'elaborazione di @uc115 viene rieseguita la visualizzazione dell'anteprima @uc112_2, facendo rientrare il flusso nel ciclo di @uc112 fino a convergere su @uc116 o @uc117)*
+- *Generalizzazioni*:
+  - @uc116 — Conversazione con l'AI per la generazione di widget con inserimento confermato nella dashboard
+  - @uc117 — Conversazione con l'AI per la generazione di widget con inserimento non confermato nella dashboard
 
-==== UC118 — Conferma e inserimento widget generato dall'AI <uc118>
+===== UC112.1 — Invio prompt in linguaggio naturale <uc112_1>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è in modalità costruzione/modifica (@uc73) e sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc117).
+  - L'Utente si trova in modalità costruzione/modifica (@uc73), ha aperto il pannello conversazionale dell'Assistente AI (@uc108) e ha avviato una conversazione per la generazione di un widget (@uc112).
 - *Post-condizioni*:
-  - Il widget proposto viene inserito sulla griglia reattiva della dashboard corrente come componente nativo modificabile, mantenendo invariati gli altri widget presenti.
+  - Il prompt testuale dell'Utente viene acquisito, registrato nello storico della conversazione e inoltrato al layer AI unitamente al contesto della dashboard attiva, risultando specializzato alternativamente come prompt non ambiguo (@uc113) oppure come prompt ambiguo (@uc114).
 - *Scenario principale*:
-  1. L'Utente seleziona il comando di conferma (es. *Aggiungi alla dashboard* / *Inserisci widget*) nel riquadro di anteprima.
-  2. Il sistema istanzia il widget sulla griglia reattiva della dashboard applicando la configurazione generata dall'AI.
-  3. Il sistema adatta automaticamente la disposizione dei widget sulla griglia (@uc90) e segnala la presenza di modifiche non ancora salvate.
-  4. Il sistema conferma in chat l'avvenuto inserimento del widget sul canvas.
+  1. L'Utente digita una richiesta in linguaggio naturale nel campo di testo del pannello AI descrivendo il widget desiderato (oppure seleziona uno dei suggerimenti proposti) e ne conferma l'invio.
+  2. Il sistema verifica che il messaggio non sia vuoto, lo aggiunge alla cronologia della chat e lo trasmette al layer AI insieme ai metadati dello schema dimensionale del Data Warehouse#super[G].
+  3. Il layer AI valuta la chiarezza semantica e la completezza dei parametri del prompt: se la richiesta è univoca e completa, l'invio si specializza in prompt non ambiguo (@uc113); se invece presenta ambiguità o parametri mancanti, l'invio si specializza in prompt ambiguo (@uc114).
+- *Scenari di errore*:
+  - @uc118 — Richiesta AI su dati non disponibili nel modello
+  - @uc119 — Errore di elaborazione o timeout dell'Assistente AI
+- *Generalizzazioni*:
+  - @uc113 — Invio prompt in linguaggio naturale non ambiguo
+  - @uc114 — Invio prompt in linguaggio naturale ambiguo
+
+===== UC112.2 — Visualizzazione anteprima widget generato dall'AI <uc112_2>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il layer AI ha completato con successo la generazione e la validazione della configurazione di un widget e il backend ha restituito i relativi dati analitici (@uc112 oppure @uc115).
+- *Post-condizioni*:
+  - L'Utente visualizza nel pannello conversazionale l'anteprima del widget proposto popolata con i dati reali del Data Warehouse#super[G] e il sistema ha chiesto conferma dell'anteprima raccogliendo la risposta dell'Utente (conferma di inserimento, richiesta di raffinamento o rifiuto) senza eseguire ulteriori operazioni sul canvas della dashboard.
+- *Scenario principale*:
+  1. Il sistema riceve la configurazione validata del widget e i relativi dati restituiti dall'interrogazione analitica al Data Warehouse#super[G].
+  2. Il sistema renderizza nel messaggio di risposta dell'Assistente AI il riquadro di anteprima del widget proposto (comprensivo di grafico o indicatore, titolo suggerito e sintesi dei parametri configurati) e chiede all'Utente la conferma dell'anteprima.
+  3. Il sistema rende disponibili i controlli per confermare l'inserimento nella dashboard, richiedere modifiche tramite chat oppure rifiutare la proposta, raccogliendo la risposta dell'Utente senza effettuare ulteriori operazioni.
+
+==== UC113 — Invio prompt in linguaggio naturale non ambiguo <uc113>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha inviato un prompt in linguaggio naturale per la generazione di un widget (@uc112_1).
+  - Il testo della richiesta individua in modo univoco e completo gli elementi analitici necessari (tipologia di visualizzazione o intento analitico, misure e dimensioni) rispetto ai metadati del Data Warehouse#super[G].
+- *Post-condizioni*:
+  - Il prompt non ambiguo viene acquisito direttamente dal layer AI senza necessità di chiarimenti preliminari, consentendo di procedere alla generazione e validazione della proposta di widget (@uc112).
+- *Scenario principale*:
+  1. Il layer AI analizza il prompt ricevuto (@uc112_1) e verifica che tutti i parametri necessari per determinare sorgente dati, metriche, aggregazioni e dimensioni siano univocamente identificabili nel catalogo metadati.
+  2. Il sistema valida l'assenza di ambiguità semantiche e inoltra direttamente l'intento analitico alla fase di generazione della specifica del widget (@uc112).
+- *Scenari di errore*:
+  - @uc118 — Richiesta AI su dati non disponibili nel modello
+  - @uc119 — Errore di elaborazione o timeout dell'Assistente AI
+
+==== UC114 — Invio prompt in linguaggio naturale ambiguo <uc114>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha inviato un prompt in linguaggio naturale per la generazione di un widget (@uc112_1).
+  - Il testo della richiesta presenta ambiguità semantiche (es. termini riconducibili a più misure o dimensioni del Data Warehouse#super[G]) oppure omette parametri essenziali per configurare un widget univoco.
+- *Post-condizioni*:
+  - L'ambiguità del prompt viene risolta tramite disambiguazione conversazionale (@uc67_1) e il prompt chiarito viene inoltrato al layer AI per generare la specifica del widget (@uc112).
+- *Scenario principale*:
+  1. Il layer AI analizza il prompt ricevuto (@uc112_1) rispetto al catalogo metadati e rileva che la richiesta è sottospecificata o ammette più interpretazioni valide.
+  2. Il sistema attiva la disambiguazione del prompt tramite chat con l'Assistente AI (@uc67_1), formulando domande mirate all'Utente e acquisendo i parametri di chiarimento.
+  3. Una volta risolte le ambiguità, il sistema combina il prompt originario con le precisazioni raccolte e restituisce il contesto univoco al flusso di generazione del widget (@uc112).
+- *Scenari di errore*:
+  - @uc118 — Richiesta AI su dati non disponibili nel modello
+  - @uc119 — Errore di elaborazione o timeout dell'Assistente AI
 - *Inclusioni*:
-  - @uc90 — Adattamento automatico layout su griglia reattiva
+  - @uc67_1 — Disambiguazione del prompt tramite chat con l'Assistente AI
 
-==== UC119 — Raffinamento iterativo del widget tramite chat <uc119>
+==== UC115 — Raffinamento iterativo del widget tramite chat <uc115>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc117).
+  - L'Utente è impegnato in una conversazione con l'AI per la generazione di un widget (@uc112) e ha visualizzato l'anteprima del widget proposto nel pannello conversazionale (@uc112_2), scegliendo di richiederne una modifica anziché confermare o rifiutare l'inserimento.
 - *Post-condizioni*:
-  - La configurazione del widget proposto viene aggiornata secondo le nuove istruzioni espresse in linguaggio naturale e viene mostrata una nuova anteprima aggiornata.
+  - La configurazione del widget proposto viene aggiornata secondo le istruzioni espresse in chat e al termine dell'elaborazione viene rieseguita la visualizzazione dell'anteprima (@uc112_2), facendo rientrare il flusso nel ciclo conversazionale di @uc112 fino a convergere su @uc116 o @uc117.
 - *Scenario principale*:
-  1. L'Utente invia un messaggio di follow-up nel pannello AI specificando le modifiche desiderate al widget proposto (es. cambio tipologia di grafico, modifica del raggruppamento, aggiunta di un filtro o variazione del titolo) (@uc121).
-  2. Il layer AI elabora la richiesta integrando la configurazione del widget precedente presente nel contesto conversazionale.
-  3. Il backend valida la configurazione aggiornata e ricalcola i dati sul Data Warehouse.
-  4. Il sistema mostra nella chat la nuova anteprima aggiornata del widget (@uc117), pronta per essere confermata (@uc118), ulteriormente affinata o scartata (@uc120).
+  1. Dopo aver esaminato l'anteprima proposta (@uc112_2), l'Utente invia un messaggio di follow-up nel pannello conversazionale specificando le modifiche desiderate al widget (es. cambio tipologia di grafico, modifica del raggruppamento, aggiunta di un filtro o variazione del titolo).
+  2. Il layer AI elabora la richiesta integrando la configurazione del widget precedente presente nel contesto della conversazione.
+  3. Il backend valida la configurazione aggiornata rispetto al catalogo metadati ed esegue nuovamente l'interrogazione analitica in sola lettura sul Data Warehouse#super[G].
+  4. Al termine dell'elaborazione viene rieseguita la visualizzazione dell'anteprima aggiornata del widget (@uc112_2), così il flusso rientra nel ciclo di @uc112 fino a convergere sull'inserimento confermato (@uc116) oppure sull'inserimento non confermato (@uc117).
+- *Scenari di errore*:
+  - @uc118 — Richiesta AI su dati non disponibili nel modello
+  - @uc119 — Errore di elaborazione o timeout dell'Assistente AI
 
-==== UC120 — Rifiuto o scarto dell'anteprima widget proposta <uc120>
+==== UC116 — Conversazione con l'AI per la generazione di widget con inserimento confermato nella dashboard <uc116>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta visualizzando l'anteprima di un widget generato dall'AI nel pannello conversazionale (@uc117).
+  - L'Utente ha completato la generazione (ed eventuale raffinamento) di un widget tramite conversazione con l'AI (@uc112) e, durante la visualizzazione dell'anteprima (@uc112_2), ha confermato l'inserimento del widget nella dashboard.
 - *Post-condizioni*:
-  - La proposta di widget viene scartata senza apportare alcuna modifica al canvas della dashboard.
+  - La conversazione relativa alla richiesta iniziale di generazione del widget si conclude positivamente e il widget proposto viene istanziato sulla griglia reattiva della dashboard corrente come componente nativo modificabile, adattando il layout (@uc89) e segnalando la presenza di modifiche non salvate.
 - *Scenario principale*:
-  1. L'Utente seleziona il comando di rifiuto (es. *Scarta* / *Annulla*) sul riquadro di anteprima del widget proposto.
-  2. Il sistema contrassegna la proposta come scartata disabilitando i comandi di inserimento associati.
-  3. Il canvas della dashboard rimane invariato e l'Utente può formulare una nuova richiesta in chat.
+  1. A seguito della conferma dell'anteprima raccolta dall'Utente (@uc112_2), il sistema istanzia il widget sulla griglia reattiva della dashboard applicando la configurazione validata dall'AI.
+  2. Il sistema adatta automaticamente la disposizione dei widget sulla griglia reattiva (@uc89) e attiva l'indicatore di modifiche non ancora salvate.
+  3. Il sistema conferma in chat l'avvenuto inserimento del widget sul canvas, concludendo la conversazione.
+- *Inclusioni*:
+  - @uc89 — Adattamento automatico layout su griglia reattiva
 
-==== UC121 — Invio prompt in linguaggio naturale <uc121>
+==== UC117 — Conversazione con l'AI per la generazione di widget con inserimento non confermato nella dashboard <uc117>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha avviato una conversazione con l'AI per la generazione di un widget (@uc112) e, a fronte dell'anteprima proposta (@uc112_2), ha rifiutato/scartato la proposta oppure ha scelto di non confermare l'inserimento nella dashboard.
+- *Post-condizioni*:
+  - La conversazione relativa alla richiesta iniziale di generazione del widget si conclude senza apportare alcuna modifica al canvas della dashboard, lasciando invariati i widget preesistenti.
+- *Scenario principale*:
+  1. A seguito della risposta negativa o dello scarto espresso dall'Utente sull'anteprima proposta (@uc112_2), il sistema annulla la procedura di inserimento del widget.
+  2. Il sistema contrassegna la proposta come non confermata disabilitando i comandi di inserimento associati.
+  3. Il canvas della dashboard rimane invariato e la conversazione corrente termina rendendo il pannello AI disponibile per eventuali nuove richieste.
+
+==== UC118 — Richiesta AI su dati non disponibili nel modello <uc118>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il *Creatore* ha avviato una conversazione per la generazione di un widget tramite AI (@uc112, incluse le fasi @uc112_1, @uc113, @uc114 o @uc115) richiedendo metriche, attributi o dimensioni non esposti nel modello dimensionale (*Star Schema*#super[G]) corrente.
+- *Post-condizioni*:
+  - L'Assistente AI interrompe la creazione del widget senza modificare la dashboard e notifica l'Utente circa l'assenza delle metriche o dimensioni richieste nel modello dati, suggerendo le entità compatibili disponibili.
+- *Scenario principale*:
+  1. Durante la mappatura semantica della richiesta sul modello dimensionale del Data Warehouse#super[G], il layer AI rileva che una o più metriche o dimensioni indicate non sono definite nello schema analitico.
+  2. Il sistema annulla la generazione o l'aggiornamento dell'anteprima ed espone in chat un messaggio informativo che chiarisce quali elementi non sono modellati e quali dimensioni/misure alternative sono interrogabili.
+
+==== UC119 — Errore di elaborazione o timeout dell'Assistente AI <uc119>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - Il *Creatore* ha inviato un prompt o una richiesta di raffinamento nell'ambito della conversazione per la generazione di un widget (@uc112, @uc112_1 o @uc115), ma il servizio AI restituisce un errore o non risponde entro il tempo limite previsto.
+- *Post-condizioni*:
+  - Il sistema segnala il mancato completamento dell'elaborazione senza alterare lo stato della dashboard e consente di riprovare.
+- *Scenario principale*:
+  1. Il backend rileva un errore tecnico del provider LLM#super[G], una risposta non valida rispetto ai controlli di coerenza oppure il superamento del timeout configurato durante l'elaborazione della richiesta.
+  2. Il sistema interrompe in sicurezza l'elaborazione corrente e mostra un messaggio di errore informativo nel pannello conversazionale, riabilitando il campo di input per consentire un nuovo tentativo.
+
+/*
+==== UC118 — Invio prompt in linguaggio naturale <uc118>
 #figure(
-  image("/src/shared/diagrammi/uc121_uc125_prompt_e_chiarimenti_ai.svg", width: 90%),
-  caption: [UC121None, UC122None, UC123None, UC124None, UC125None — Invio prompt in linguaggio naturale e gestione richieste ambigue],
-) <fig:uc114_uc118_prompt_e_chiarimenti_ai>
+  image("/src/shared/diagrammi/uc118_uc122_prompt_e_chiarimenti_ai.svg", width: 90%),
+  caption: [UC118, UC119, UC120, UC121, UC122 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
+) <fig:uc118_uc122_prompt_e_chiarimenti_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha aperto il pannello conversazionale dell'Assistente AI (@uc111).
+  - L'Utente è autenticato nel sistema e ha aperto il pannello conversazionale dell'Assistente AI (@uc108).
 - *Post-condizioni*:
   - Il prompt testuale dell'Utente viene acquisito, registrato nello storico della conversazione e inoltrato al layer AI unitamente al contesto operativo della dashboard attiva (ruolo utente, sorgenti dati e filtri correnti).
 - *Scenario principale*:
@@ -2496,86 +2438,86 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema verifica che il messaggio non sia vuoto, lo aggiunge alla cronologia della chat e mostra un indicatore di elaborazione in corso.
   4. Il sistema trasmette il prompt e il contesto della dashboard alle API di backend del layer AI.
 - *Scenari alternativi*:
-  - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc123).
+  - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc120).
 - *Scenari di errore*:
-  - @uc122 — Errore di elaborazione o timeout dell'Assistente AI
+  - @uc119 — Errore di elaborazione o timeout dell'Assistente AI
 - *Estensioni*:
-  - @uc123 — Rilevamento richiesta all'Assistente AI ambigua o incompleta
+  - @uc120 — Rilevamento richiesta all'Assistente AI ambigua o incompleta
 
-==== UC122 — Errore di elaborazione o timeout dell'Assistente AI <uc122>
+==== UC119 — Errore di elaborazione o timeout dell'Assistente AI <uc119>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente ha inviato un prompt in linguaggio naturale (@uc121), ma il servizio AI restituisce un errore o non risponde entro il tempo limite previsto.
+  - L'Utente ha inviato un prompt in linguaggio naturale (@uc118), ma il servizio AI restituisce un errore o non risponde entro il tempo limite previsto.
 - *Post-condizioni*:
   - Il sistema segnala il mancato completamento dell'elaborazione senza alterare lo stato della dashboard e consente di riprovare.
 - *Scenario principale*:
   1. Il backend rileva un errore tecnico del provider LLM o un timeout durante l'elaborazione della richiesta.
   2. Il sistema mostra un messaggio di errore informativo nella chat e riabilita il campo di input per permettere un nuovo invio.
 
-==== UC123 — Rilevamento richiesta all'Assistente AI ambigua o incompleta <uc123>
+==== UC120 — Rilevamento richiesta all'Assistente AI ambigua o incompleta <uc120>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente ha inviato un prompt in linguaggio naturale all'Assistente AI (@uc121).
+  - L'Utente ha inviato un prompt in linguaggio naturale all'Assistente AI (@uc118).
   - Il testo della richiesta presenta ambiguità semantiche (es. termini riconducibili a più misure o dimensioni del Data Warehouse) oppure omette parametri essenziali per produrre una risposta o un widget univoco.
 - *Post-condizioni*:
-  - Il sistema sospende l'esecuzione della query o la generazione diretta del widget, evitando assunzioni arbitrarie, e attiva la richiesta di chiarimento verso l'Utente (@uc124).
+  - Il sistema sospende l'esecuzione della query o la generazione diretta del widget, evitando assunzioni arbitrarie, e attiva la richiesta di chiarimento verso l'Utente (@uc121).
 - *Scenario principale*:
   1. Il layer AI analizza il prompt ricevuto rispetto al catalogo metadati e al contesto della dashboard attiva.
   2. Il sistema rileva che la richiesta è sottospecificata o ammette più interpretazioni valide (es. ambiguità tra *fatturato netto* e *margine lordo*, oppure assenza della dimensione di raggruppamento).
-  3. Il sistema interrompe la generazione diretta e avvia il flusso di chiarimento conversazionale (@uc124).
+  3. Il sistema interrompe la generazione diretta e avvia il flusso di chiarimento conversazionale (@uc121).
 - *Inclusioni*:
-  - @uc124 — Richiesta di chiarimento da parte dell'Assistente AI
+  - @uc121 — Richiesta di chiarimento da parte dell'Assistente AI
 
-==== UC124 — Richiesta di chiarimento da parte dell'Assistente AI <uc124>
+==== UC121 — Richiesta di chiarimento da parte dell'Assistente AI <uc121>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - Il sistema ha rilevato un'ambiguità o un'incompletezza nel prompt inviato dall'Utente (@uc123).
+  - Il sistema ha rilevato un'ambiguità o un'incompletezza nel prompt inviato dall'Utente (@uc120).
 - *Post-condizioni*:
-  - L'Assistente AI mostra un messaggio con domande mirate e opzioni suggerite; alla risposta dell'Utente (@uc125), l'elaborazione riprende integrando il contesto chiarito.
+  - L'Assistente AI mostra un messaggio con domande mirate e opzioni suggerite; alla risposta dell'Utente (@uc122), l'elaborazione riprende integrando il contesto chiarito.
 - *Scenario principale*:
   1. L'Assistente AI formula nel pannello conversazionale una domanda di chiarimento sintetica che esplicita le alternative disponibili.
-  2. L'Utente risponde selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale (@uc125).
-  3. Il layer AI combina il prompt originario con il chiarimento fornito e completa l'elaborazione richiesta (spiegazione contestuale @uc67 oppure generazione del widget @uc115).
+  2. L'Utente risponde selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale (@uc122).
+  3. Il layer AI combina il prompt originario con il chiarimento fornito e completa l'elaborazione richiesta (spiegazione contestuale @uc67 oppure generazione del widget @uc112).
 - *Estensioni*:
-  - @uc125 — Risposta dell'utente alle domande di chiarimento AI
+  - @uc122 — Risposta dell'utente alle domande di chiarimento AI
 
-==== UC125 — Risposta dell'utente alle domande di chiarimento AI <uc125>
+==== UC122 — Risposta dell'utente alle domande di chiarimento AI <uc122>
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Assistente AI ha posto una domanda di chiarimento in chat a fronte di una richiesta ambigua o incompleta (@uc124).
+  - L'Assistente AI ha posto una domanda di chiarimento in chat a fronte di una richiesta ambigua o incompleta (@uc121).
 - *Post-condizioni*:
   - I dettagli forniti dall'Utente vengono acquisiti e associati al contesto del prompt originario, consentendo all'Assistente AI di completare l'interrogazione o generare il widget richiesto.
 - *Scenario principale*:
-  1. L'Utente legge le domande o le opzioni proposte dall'Assistente AI nel pannello conversazionale (@uc124).
+  1. L'Utente legge le domande o le opzioni proposte dall'Assistente AI nel pannello conversazionale (@uc121).
   2. L'Utente seleziona una delle opzioni suggerite oppure inserisce una risposta testuale con i parametri mancanti (es. periodo temporale, metrica o dimensione di raggruppamento).
   3. Il sistema trasmette il chiarimento al layer AI, che risolve l'ambiguità e riprende l'esecuzione del flusso richiesto.
 
-==== UC126 — Aggiornamento insight automatici al cambio dei filtri <uc126>
+==== UC123 — Aggiornamento insight automatici al cambio dei filtri <uc123>
 #figure(
-  image("/src/shared/diagrammi/uc126_uc128_insight_ai.svg", width: 90%),
-  caption: [UC126None, UC127None, UC128None — Generazione e aggiornamento automatico degli insight AI],
-) <fig:uc119_uc121_insight_ai>
+  image("/src/shared/diagrammi/uc123_uc125_insight_ai.svg", width: 90%),
+  caption: [UC123, UC124, UC125 — Generazione e aggiornamento automatico degli insight AI],
+) <fig:uc123_uc125_insight_ai>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando o modificando una dashboard (@uc27, @uc70 o @uc73) con dati disponibili e riquadro degli insight automatici attivo (@uc66).
   - Il layer AI e i metadati di copertura temporale (@uc27_1) sono disponibili per la dashboard corrente.
 - *Post-condizioni*:
-  - Gli insight automatici visualizzati nella dashboard risultano riallineati al perimetro filtrato e includono i rilevamenti aggiornati di anomalie/scostamenti (@uc127) e tendenze/stagionalità (@uc128).
+  - Gli insight automatici visualizzati nella dashboard risultano riallineati al perimetro filtrato e includono i rilevamenti aggiornati di anomalie/scostamenti (@uc124) e tendenze/stagionalità (@uc125).
 - *Scenario principale*:
   1. L'Utente applica, modifica o rimuove uno o più filtri sulla dashboard (filtri trasversali @uc47, temporali @uc48, dimensionali @uc50, combinazioni multiple @uc56 o reset @uc58).
   2. Il sistema rileva l'aggiornamento dei dati visualizzati sui widget compatibili e invoca il layer AI per ricalcolare gli insight sul nuovo set di dati.
-  3. Il sistema esegue il rilevamento automatico di anomalie e scostamenti (@uc127) e di tendenze e stagionalità (@uc128), verificando la coerenza rispetto alla copertura temporale.
+  3. Il sistema esegue il rilevamento automatico di anomalie e scostamenti (@uc124) e di tendenze e stagionalità (@uc125), verificando la coerenza rispetto alla copertura temporale.
   4. Il sistema aggiorna il riquadro degli insight automatici con i nuovi testi contestualizzati.
 - *Inclusioni*:
-  - @uc127 — Rilevamento automatico anomalie e scostamenti (Insight)
-  - @uc128 — Rilevamento automatico tendenze e stagionalità (Insight)
+  - @uc124 — Rilevamento automatico anomalie e scostamenti (Insight)
+  - @uc125 — Rilevamento automatico tendenze e stagionalità (Insight)
 
-==== UC127 — Rilevamento automatico anomalie e scostamenti (Insight) <uc127>
+==== UC124 — Rilevamento automatico anomalie e scostamenti (Insight) <uc124>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc66 o @uc126).
+  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc66 o @uc123).
   - I dati analitici e i metadati di copertura temporale dei periodi sono accessibili al layer AI.
 - *Post-condizioni*:
   - Il sistema ha individuato le eventuali anomalie e gli scostamenti significativi nei dati correnti (es. cali di margine, picchi nei tempi di consegna o scostamenti rispetto ai periodi di confronto), tenendo conto dei periodi parziali, rendendoli disponibili per la visualizzazione.
@@ -2584,10 +2526,10 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema verifica i metadati di copertura temporale per evitare falsi allarmi su periodi parziali o incompleti.
   3. Il sistema identifica anomalie o scostamenti rilevanti e genera i relativi riassunti narrativi verificati per coerenza.
 
-==== UC128 — Rilevamento automatico tendenze e stagionalità (Insight) <uc128>
+==== UC125 — Rilevamento automatico tendenze e stagionalità (Insight) <uc125>
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc66 o @uc126).
+  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc66 o @uc123).
   - I dati esaminati presentano una copertura temporale e una granularità idonee all'analisi evolutiva.
 - *Post-condizioni*:
   - Il sistema ha estratto le principali tendenze evolutive e i pattern stagionali nei dati correnti (es. andamenti di vendita o ciclicità per periodo/linea), rendendoli disponibili per il riquadro degli insight.
@@ -2596,35 +2538,35 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema tiene conto della copertura temporale effettiva dei periodi per non distorcere l'interpretazione di trend e ricorrenze stagionali.
   3. Il sistema sintetizza tendenze e stagionalità significative in brevi riassunti narrativi coerenti con i dati.
 
-==== UC129 — Proposta proattiva di widget pertinenti (Designer) <uc129>
+==== UC126 — Proposta proattiva di widget pertinenti (Designer) <uc126>
 #figure(
-  image("/src/shared/diagrammi/uc129_uc133_assistente_designer.svg", width: 90%),
-  caption: [UC129None, UC130None, UC131None, UC132None, UC133None — Assistente Designer proattivo],
-) <fig:uc122_uc126_assistente_designer>
+  image("/src/shared/diagrammi/uc126_uc130_assistente_designer.svg", width: 90%),
+  caption: [UC126, UC127, UC128, UC129, UC130 — Assistente Designer proattivo],
+) <fig:uc126_uc130_assistente_designer>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - Il *Creatore* è in modalità di costruzione o modifica di una dashboard (@uc70 o @uc73) con il pannello dell'Assistente AI attivo (@uc111).
-  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc131) e il servizio LLM è operativo.
+  - Il *Creatore* è in modalità di costruzione o modifica di una dashboard (@uc70 o @uc73) con il pannello dell'Assistente AI attivo (@uc108).
+  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc128) e il servizio LLM è operativo.
 - *Post-condizioni*:
-  - All'interno del pannello di chat viene mostrato un suggerimento contestuale con la proposta di uno o più widget pertinenti (es. margine per linea di prodotto, monitoraggio ordini in calo, tempi di consegna o stato magazzino), in attesa di conferma (@uc132) o rifiuto (@uc133) da parte del *Creatore*.
+  - All'interno del pannello di chat viene mostrato un suggerimento contestuale con la proposta di uno o più widget pertinenti (es. margine per linea di prodotto, monitoraggio ordini in calo, tempi di consegna o stato magazzino), in attesa di conferma (@uc129) o rifiuto (@uc130) da parte del *Creatore*.
 - *Scenario principale*:
-  1. A seguito dell'analisi del contesto della dashboard (@uc131), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
+  1. A seguito dell'analisi del contesto della dashboard (@uc128), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
   2. Il sistema presenta nel pannello conversazionale una proposta chiara che spiega il valore del widget suggerito rispetto ai contenuti già presenti.
-  3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc132) oppure declinarla (@uc133).
+  3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc129) oppure declinarla (@uc130).
 - *Scenari di errore*:
-  - @uc130 — Gestione errore o timeout del servizio LLM
+  - @uc127 — Gestione errore o timeout del servizio LLM
 - *Inclusioni*:
-  - @uc131 — Analisi contesto dashboard da parte dell'Assistente Designer
+  - @uc128 — Analisi contesto dashboard da parte dell'Assistente Designer
 - *Estensioni*:
-  - @uc132 — Accettazione suggerimento dell'Assistente Designer
-  - @uc133 — Rifiuto suggerimento dell'Assistente Designer
+  - @uc129 — Accettazione suggerimento dell'Assistente Designer
+  - @uc130 — Rifiuto suggerimento dell'Assistente Designer
 
-==== UC130 — Gestione errore o timeout del servizio LLM <uc130>
+==== UC127 — Gestione errore o timeout del servizio LLM <uc127>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - È in corso un'elaborazione del layer AI legata all'Assistente Designer (@uc129 o @uc131).
+  - È in corso un'elaborazione del layer AI legata all'Assistente Designer (@uc126 o @uc128).
   - Il servizio LLM non è raggiungibile, va in timeout oppure la risposta generata non supera i controlli di coerenza sintattica o semantica.
 - *Post-condizioni*:
   - Il sistema gestisce l'anomalia in modo non bloccante, preservando lo stato della dashboard e della sessione utente.
@@ -2632,36 +2574,36 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. Il sistema rileva l'indisponibilità del servizio LLM, il superamento del timeout configurato o l'esito negativo dei controlli di coerenza sulla risposta.
   2. Il sistema interrompe in sicurezza l'elaborazione AI e impedisce l'applicazione di configurazioni non valide o incoerenti.
-  3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare tramite l'editor *drag & drop* (@uc81).
+  3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare tramite l'editor *drag & drop* (@uc82).
 
-==== UC131 — Analisi contesto dashboard da parte dell'Assistente Designer <uc131>
+==== UC128 — Analisi contesto dashboard da parte dell'Assistente Designer <uc128>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - Il *Creatore* sta componendo o modificando una dashboard (@uc70 o @uc73) e ha attivato il supporto dell'Assistente AI (@uc111).
+  - Il *Creatore* sta componendo o modificando una dashboard (@uc70 o @uc73) e ha attivato il supporto dell'Assistente AI (@uc108).
   - I metadati del catalogo del Data Warehouse (tabelle dei fatti e dimensioni come vendite, margini, ordini, spedizioni, magazzino, prodotti, clienti e copertura temporale @uc27_1) sono accessibili al layer AI.
 - *Post-condizioni*:
-  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc129).
+  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc126).
 - *Scenario principale*:
   1. Il sistema legge la configurazione della dashboard corrente, includendo i widget già posizionati sul canvas e i relativi campi/filtri attivi.
   2. L'Assistente Designer incrocia tali informazioni con i metadati delle sorgenti disponibili nel Data Warehouse e con la copertura temporale dei dati.
-  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc129).
+  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc126).
 
-==== UC132 — Accettazione suggerimento dell'Assistente Designer <uc132>
+==== UC129 — Accettazione suggerimento dell'Assistente Designer <uc129>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Assistente Designer ha formulato una proposta proattiva di widget nella chat (@uc131).
+  - L'Assistente Designer ha formulato una proposta proattiva di widget nella chat (@uc128).
   - Il *Creatore* conferma l'inserimento nella dashboard del widget proposto.
 - *Post-condizioni*:
-  - Il widget suggerito viene generato e aggiunto direttamente nella dashboard senza richiedere *drag & drop* manuale, adattando il layout della griglia reattiva (@uc90) e restando in attesa del salvataggio della dashboard (@uc107).
+  - Il widget suggerito viene generato e aggiunto direttamente nella dashboard senza richiedere *drag & drop* manuale, adattando il layout della griglia reattiva (@uc89) e restando in attesa del salvataggio della dashboard (@uc104).
 - *Scenario principale*:
   1. Il *Creatore* conferma esplicitamente il suggerimento proposto dall'Assistente Designer nella chat.
   2. Il sistema valida la configurazione del widget rispetto ai dati e ai metadati del Data Warehouse ed esegue l'interrogazione tramite il backend.
-  3. Il sistema inserisce automaticamente il widget nella dashboard, aggiorna la griglia reattiva (@uc90) e mostra la nuova visualizzazione popolata.
+  3. Il sistema inserisce automaticamente il widget nella dashboard, aggiorna la griglia reattiva (@uc89) e mostra la nuova visualizzazione popolata.
 
-==== UC133 — Rifiuto suggerimento dell'Assistente Designer <uc133>
+==== UC130 — Rifiuto suggerimento dell'Assistente Designer <uc130>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Assistente Designer ha mostrato una proposta proattiva di widget nella chat (@uc131).
+  - L'Assistente Designer ha mostrato una proposta proattiva di widget nella chat (@uc128).
   - Il *Creatore* declina la proposta dell'Assistente Designer.
 - *Post-condizioni*:
   - Il widget suggerito non viene inserito nella dashboard e la configurazione corrente rimane invariata.
@@ -2669,17 +2611,17 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. Il *Creatore* seleziona l'opzione di rifiuto o ignora la proposta presentata dall'Assistente Designer nella chat.
   2. Il sistema chiude o archivia il suggerimento corrente senza apportare modifiche al canvas o ai widget della dashboard.
-  3. Il *Creatore* può continuare la costruzione della dashboard o inviare nuove richieste all'Assistente AI (@uc121).
+  3. Il *Creatore* può continuare la costruzione della dashboard o inviare nuove richieste all'Assistente AI (@uc118).
 
 === Attore principale — Amministratore di Sistema (Tecnico IT) <sec:uc_amministratore_di_sistema>
 
 L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi per la gestione delle utenze e dei ruoli, la configurazione sicura delle chiavi API del layer AI, l'amministrazione delle sorgenti dati e del motore analitico, la supervisione delle pipeline ETL#super[G] e il monitoraggio degli audit log e dello stato della piattaforma. Oltre a tali funzionalità amministrative e tecniche, eredita le capacità di consultazione e fruizione previste per l'*Utente autenticato* e il *Visualizzatore*.
 
-==== UC134 — Visualizzazione dashboard amministrativa <uc134>
+==== UC131 — Visualizzazione dashboard amministrativa <uc131>
 #figure(
-  image("/src/shared/diagrammi/uc134_uc137_dashboard_lista_utenti.svg", width: 90%),
-  caption: [UC134None, UC135None, UC136None, UC136.1, UC136.2, UC136.3, UC137None — Dashboard#super[G] amministrativa e gestione lista utenti],
-) <fig:uc127_uc130_dashboard_lista_utenti>
+  image("/src/shared/diagrammi/uc131_uc134_dashboard_lista_utenti.svg", width: 90%),
+  caption: [UC131, UC132, UC133, UC133.1, UC133.2, UC133.3, UC134 — Dashboard#super[G] amministrativa e gestione lista utenti],
+) <fig:uc131_uc134_dashboard_lista_utenti>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -2691,67 +2633,67 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il sistema recupera tramite API backend i dati di sintesi su utenze, connettività verso il gestionale ERP e il Data Warehouse, stato delle pipeline ETL, configurazione del layer AI e attività recenti.
   3. Il sistema presenta la dashboard amministrativa aggiornata.
 
-==== UC135 — Visualizzazione lista utenti <uc135>
+==== UC132 — Visualizzazione lista utenti <uc132>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo.
 - *Post-condizioni*:
-  - L'*Amministratore di Sistema* visualizza l'elenco degli account registrati sulla piattaforma con le relative informazioni sintetiche (@uc136).
+  - L'*Amministratore di Sistema* visualizza l'elenco degli account registrati sulla piattaforma con le relative informazioni sintetiche (@uc133).
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* accede alla sezione di gestione utenti.
   2. Il sistema interroga il backend e carica l'elenco degli utenti registrati salvati nel database relazionale di servizio.
-  3. Il sistema mostra la lista utenti, includendo per ciascun account i dettagli sintetici (@uc136).
+  3. Il sistema mostra la lista utenti, includendo per ciascun account i dettagli sintetici (@uc133).
 - *Inclusioni*:
-  - @uc136 — Visualizzazione singolo utente in lista
+  - @uc133 — Visualizzazione singolo utente in lista
 
-==== UC136 — Visualizzazione singolo utente in lista <uc136>
+==== UC133 — Visualizzazione singolo utente in lista <uc133>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc135) ed è presente almeno un account registrato.
+  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc132) ed è presente almeno un account registrato.
 - *Post-condizioni*:
-  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc136_1), ruolo assegnato (@uc136_2) e stato dell'account (@uc136_3).
+  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc133_1), ruolo assegnato (@uc133_2) e stato dell'account (@uc133_3).
 - *Scenario principale*:
   1. Il sistema renderizza ciascuna riga o scheda dell'elenco utenti a partire dai dati restituiti dal backend.
-  2. Il sistema espone l'indirizzo email dell'utente (@uc136_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc136_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc136_3).
+  2. Il sistema espone l'indirizzo email dell'utente (@uc133_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc133_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc133_3).
 - *Inclusioni*:
-  - @uc136_1 — Visualizzazione email utente
-  - @uc136_2 — Visualizzazione ruolo utente
-  - @uc136_3 — Visualizzazione stato account
+  - @uc133_1 — Visualizzazione email utente
+  - @uc133_2 — Visualizzazione ruolo utente
+  - @uc133_3 — Visualizzazione stato account
 
-===== UC136.1 — Visualizzazione email utente <uc136_1>
+===== UC133.1 — Visualizzazione email utente <uc133_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc136).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc133).
 - *Post-condizioni*:
   - L'indirizzo email associato all'account dell'utente è visibile all'*Amministratore di Sistema*.
 - *Scenario principale*:
   1. Il sistema legge l'indirizzo email dell'account dal record utente.
   2. Il sistema mostra l'indirizzo email nel dettaglio sintetico dell'utente in elenco.
 
-===== UC136.2 — Visualizzazione ruolo utente <uc136_2>
+===== UC133.2 — Visualizzazione ruolo utente <uc133_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc136).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc133).
 - *Post-condizioni*:
   - Il ruolo assegnato all'account (*Visualizzatore*, *Creatore* o *Amministratore*) è visibile all'*Amministratore di Sistema*.
 - *Scenario principale*:
   1. Il sistema legge il ruolo assegnato all'account dell'utente.
   2. Il sistema mostra il ruolo corrispondente (*Visualizzatore*, *Creatore* o *Amministratore*) nel dettaglio dell'utente in elenco.
 
-===== UC136.3 — Visualizzazione stato account <uc136_3>
+===== UC133.3 — Visualizzazione stato account <uc133_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc136).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc133).
 - *Post-condizioni*:
   - Lo stato corrente dell'account (*attivo* o *sospeso*) è visibile all'*Amministratore di Sistema*.
 - *Scenario principale*:
   1. Il sistema legge lo stato operativo dell'account dell'utente.
   2. Il sistema mostra l'indicazione dello stato (*attivo* o *sospeso*) nel dettaglio dell'utente in elenco.
 
-==== UC137 — Ricerca e filtraggio lista utenti <uc137>
+==== UC134 — Ricerca e filtraggio lista utenti <uc134>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc135).
+  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc132).
 - *Post-condizioni*:
   - L'elenco visualizzato mostra esclusivamente gli utenti che soddisfano i criteri di ricerca testuale o i filtri impostati (per email, ruolo o stato dell'account).
 - *Scenario principale*:
@@ -2759,53 +2701,53 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il sistema filtra i record in base ai criteri indicati e aggiorna l'elenco degli utenti mostrati.
   3. L'*Amministratore di Sistema* consulta i risultati filtrati o reimposta i criteri per tornare all'elenco completo.
 
-==== UC138 — Creazione nuovo account utente <uc138>
+==== UC135 — Creazione nuovo account utente <uc135>
 #figure(
-  image("/src/shared/diagrammi/uc138_uc140_creazione_ruoli_utente.svg", width: 90%),
-  caption: [UC138None, UC138.1, UC138.2, UC139None, UC140None — Creazione account e gestione ruoli utente],
-) <fig:uc131_uc133_creazione_ruoli_utente>
+  image("/src/shared/diagrammi/uc135_uc137_creazione_ruoli_utente.svg", width: 90%),
+  caption: [UC135, UC135.1, UC135.2, UC136, UC137 — Creazione account e gestione ruoli utente],
+) <fig:uc135_uc137_creazione_ruoli_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc135).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
 - *Post-condizioni*:
   - Viene creato un nuovo account utente nel sistema con indirizzo email e ruolo assegnato (*Visualizzatore*, *Creatore* o *Amministratore*), in attesa dell'impostazione della password iniziale tramite email (@uc9) e con invio della relativa notifica/link.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* avvia la procedura di creazione di un nuovo account utente.
-  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc138_1).
-  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc138_2).
+  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc135_1).
+  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc135_2).
   4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc9).
 - *Scenari di errore*:
-  - @uc139 — Email già utilizzata in creazione utente
+  - @uc136 — Email già utilizzata in creazione utente
 - *Inclusioni*:
-  - @uc138_1 — Inserimento email nuovo utente
-  - @uc138_2 — Assegnazione ruolo nuovo utente
+  - @uc135_1 — Inserimento email nuovo utente
+  - @uc135_2 — Assegnazione ruolo nuovo utente
 
-===== UC138.1 — Inserimento email nuovo utente <uc138_1>
+===== UC135.1 — Inserimento email nuovo utente <uc135_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la creazione di un nuovo account utente (@uc138).
+  - È in corso la creazione di un nuovo account utente (@uc135).
 - *Post-condizioni*:
   - L'indirizzo email del nuovo utente è acquisito e validato formalmente per la registrazione dell'account.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* digita l'indirizzo email da associare al nuovo account.
-  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@uc139).
+  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@uc136).
 
-===== UC138.2 — Assegnazione ruolo nuovo utente <uc138_2>
+===== UC135.2 — Assegnazione ruolo nuovo utente <uc135_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la creazione di un nuovo account utente (@uc138).
+  - È in corso la creazione di un nuovo account utente (@uc135).
 - *Post-condizioni*:
   - Il ruolo selezionato (*Visualizzatore*, *Creatore* o *Amministratore*) è associato al nuovo account per determinarne i permessi sulla piattaforma.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* seleziona il ruolo da attribuire al nuovo utente tra *Visualizzatore* (sola consultazione, filtri, esportazioni e interrogazione in sola lettura dell'assistente AI), *Creatore* (consultazione più creazione, modifica ed eliminazione dashboard e uso dell'Assistente AI per generare/inserire widget) o *Amministratore* (gestione utenze, configurazione chiavi API AI, sorgenti dati, ETL e audit).
   2. Il sistema associa il ruolo scelto alla configurazione del nuovo account.
 
-==== UC139 — Email già utilizzata in creazione utente <uc139>
+==== UC136 — Email già utilizzata in creazione utente <uc136>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc138) e ha inserito un indirizzo email (@uc138_1).
+  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc135) e ha inserito un indirizzo email (@uc135_1).
   - L'indirizzo email inserito è già associato a un altro account registrato sulla piattaforma.
 - *Post-condizioni*:
   - La registrazione del nuovo account viene bloccata e l'account esistente resta invariato.
@@ -2815,10 +2757,10 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il sistema blocca la creazione del nuovo utente.
   3. Il sistema mostra un messaggio di errore che informa che l'indirizzo email è già in uso, consentendo di indicarne uno differente.
 
-==== UC140 — Modifica ruolo e permessi utente <uc140>
+==== UC137 — Modifica ruolo e permessi utente <uc137>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed ha individuato un account esistente nella lista utenti (@uc135).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed ha individuato un account esistente nella lista utenti (@uc132).
 - *Post-condizioni*:
   - Il ruolo dell'utente selezionato viene aggiornato tra *Visualizzatore*, *Creatore* e *Amministratore* e i relativi permessi applicativi risultano effettivi sulle successive operazioni e richieste API.
 - *Scenario principale*:
@@ -2826,124 +2768,124 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* sceglie il nuovo ruolo tra *Visualizzatore*, *Creatore* o *Amministratore* e conferma l'aggiornamento.
   3. Il sistema aggiorna il ruolo dell'utente sul server e applica i permessi corrispondenti alle sue sessioni e richieste API.
 
-==== UC141 — Reset password utente da parte dell'Amministratore <uc141>
+==== UC138 — Reset password utente da parte dell'Amministratore <uc138>
 #figure(
-  image("/src/shared/diagrammi/uc141_uc142_reset_sospensione_utente.svg", width: 90%),
-  caption: [UC141None, UC141.1, UC142None, UC142.1 — Reset password e sospensione account utente],
-) <fig:uc134_uc135_reset_sospensione_utente>
+  image("/src/shared/diagrammi/uc138_uc139_reset_sospensione_utente.svg", width: 90%),
+  caption: [UC138, UC138.1, UC139, UC139.1 — Reset password e sospensione account utente],
+) <fig:uc138_uc139_reset_sospensione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc135).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
 - *Post-condizioni*:
-  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc141_1).
+  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc138_1).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc135) e avvia la procedura di reset della password.
-  2. Il sistema richiede conferma dell'operazione di reset (@uc141_1).
-  3. L'*Amministratore di Sistema* conferma il reset della password (@uc141_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc132) e avvia la procedura di reset della password.
+  2. Il sistema richiede conferma dell'operazione di reset (@uc138_1).
+  3. L'*Amministratore di Sistema* conferma il reset della password (@uc138_1).
   4. Il sistema avvia il ripristino della password per l'account selezionato (inviando il link di reimpostazione o generando la password temporanea) e aggiorna lo stato delle credenziali sul server.
 - *Inclusioni*:
-  - @uc141_1 — Conferma reset password utente
+  - @uc138_1 — Conferma reset password utente
 
-===== UC141.1 — Conferma reset password utente <uc141_1>
+===== UC138.1 — Conferma reset password utente <uc138_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato il reset della password per un account utente selezionato (@uc141).
+  - L'*Amministratore di Sistema* ha avviato il reset della password per un account utente selezionato (@uc138).
 - *Post-condizioni*:
   - L'operazione di reset della password è confermata e viene eseguita sul sistema.
 - *Scenario principale*:
   1. Il sistema espone una richiesta di conferma esplicita per il reset della password dell'utente selezionato.
   2. L'*Amministratore di Sistema* conferma l'operazione, consentendo al sistema di procedere con il ripristino della password.
 
-==== UC142 — Sospensione account utente <uc142>
+==== UC139 — Sospensione account utente <uc139>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc135).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
   - L'account utente selezionato non risulta già sospeso.
 - *Post-condizioni*:
-  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc136_3), impedendo nuovi accessi (@uc3).
+  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc133_3), impedendo nuovi accessi (@uc3).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente attivo dalla lista utenti (@uc135) e avvia la sospensione dell'account.
-  2. Il sistema richiede conferma della sospensione dell'account (@uc142_1).
-  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc142_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente attivo dalla lista utenti (@uc132) e avvia la sospensione dell'account.
+  2. Il sistema richiede conferma della sospensione dell'account (@uc139_1).
+  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc139_1).
   4. Il sistema imposta lo stato dell'account su *sospeso* nel database relazionale di servizio e disabilita temporaneamente l'accesso dell'utente.
 - *Inclusioni*:
-  - @uc142_1 — Conferma sospensione utente
+  - @uc139_1 — Conferma sospensione utente
 
-===== UC142.1 — Conferma sospensione utente <uc142_1>
+===== UC139.1 — Conferma sospensione utente <uc139_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato la sospensione di un account utente selezionato (@uc142).
+  - L'*Amministratore di Sistema* ha avviato la sospensione di un account utente selezionato (@uc139).
 - *Post-condizioni*:
   - La sospensione dell'account utente è confermata e il sistema procede a disabilitare temporaneamente l'accesso.
 - *Scenario principale*:
   1. Il sistema richiede conferma esplicita prima di sospendere l'account utente selezionato.
   2. L'*Amministratore di Sistema* conferma la sospensione, permettendo al sistema di aggiornare lo stato dell'account a *sospeso*.
 
-==== UC143 — Riattivazione account utente <uc143>
+==== UC140 — Riattivazione account utente <uc140>
 #figure(
-  image("/src/shared/diagrammi/uc143_uc144_riattivazione_eliminazione_utente.svg", width: 90%),
-  caption: [UC143None, UC143.1, UC144None, UC144.1 — Riattivazione ed eliminazione account utente],
-) <fig:uc136_uc137_riattivazione_eliminazione_utente>
+  image("/src/shared/diagrammi/uc140_uc141_riattivazione_eliminazione_utente.svg", width: 90%),
+  caption: [UC140, UC140.1, UC141, UC141.1 — Riattivazione ed eliminazione account utente],
+) <fig:uc140_uc141_riattivazione_eliminazione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc135).
-  - L'account utente selezionato risulta in stato *sospeso* (@uc136_3).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
+  - L'account utente selezionato risulta in stato *sospeso* (@uc133_3).
 - *Post-condizioni*:
-  - L'account utente selezionato torna allo stato *attivo* (@uc136_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
+  - L'account utente selezionato torna allo stato *attivo* (@uc133_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente sospeso dalla lista utenti (@uc135) e avvia la riattivazione dell'account.
-  2. Il sistema richiede conferma della riattivazione dell'account (@uc143_1).
-  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc143_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente sospeso dalla lista utenti (@uc132) e avvia la riattivazione dell'account.
+  2. Il sistema richiede conferma della riattivazione dell'account (@uc140_1).
+  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc140_1).
   4. Il sistema imposta lo stato dell'account su *attivo* nel database relazionale di servizio e riabilita l'accesso dell'utente.
 - *Inclusioni*:
-  - @uc143_1 — Conferma riattivazione utente
+  - @uc140_1 — Conferma riattivazione utente
 
-===== UC143.1 — Conferma riattivazione utente <uc143_1>
+===== UC140.1 — Conferma riattivazione utente <uc140_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato la riattivazione di un account utente sospeso (@uc143).
+  - L'*Amministratore di Sistema* ha avviato la riattivazione di un account utente sospeso (@uc140).
 - *Post-condizioni*:
   - La riattivazione dell'account utente è confermata e il sistema procede a ripristinare l'accesso.
 - *Scenario principale*:
   1. Il sistema richiede conferma esplicita prima di riattivare l'account utente selezionato.
   2. L'*Amministratore di Sistema* conferma la riattivazione, permettendo al sistema di aggiornare lo stato dell'account ad *attivo*.
 
-==== UC144 — Eliminazione account utente <uc144>
+==== UC141 — Eliminazione account utente <uc141>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc135).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
   - Esiste un account utente selezionato da rimuovere definitivamente.
 - *Post-condizioni*:
-  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc144_1), e non può più accedere alla piattaforma.
+  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc141_1), e non può più accedere alla piattaforma.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc135) e avvia l'eliminazione definitiva dell'account.
-  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc144_1).
-  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc144_1).
+  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc132) e avvia l'eliminazione definitiva dell'account.
+  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc141_1).
+  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc141_1).
   4. Il sistema rimuove definitivamente l'account dal database relazionale di servizio e invalida eventuali sessioni attive associate.
 - *Inclusioni*:
-  - @uc144_1 — Conferma eliminazione utente
+  - @uc141_1 — Conferma eliminazione utente
 
-===== UC144.1 — Conferma eliminazione utente <uc144_1>
+===== UC141.1 — Conferma eliminazione utente <uc141_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato l'eliminazione di un account utente selezionato (@uc144).
+  - L'*Amministratore di Sistema* ha avviato l'eliminazione di un account utente selezionato (@uc141).
 - *Post-condizioni*:
   - L'eliminazione definitiva dell'account utente è confermata e il sistema procede alla rimozione.
 - *Scenario principale*:
   1. Il sistema richiede conferma esplicita prima di eliminare definitivamente l'account utente selezionato.
   2. L'*Amministratore di Sistema* conferma l'eliminazione, permettendo al sistema di procedere con la rimozione dell'account.
 
-==== UC145 — Configurazione chiavi API per l'Intelligenza Artificiale <uc145>
+==== UC142 — Configurazione chiavi API per l'Intelligenza Artificiale <uc142>
 #figure(
-  image("/src/shared/diagrammi/uc145_uc148_configurazione_layer_ai.svg", width: 90%),
-  caption: [UC145None, UC146None, UC147None, UC148None — Configurazione e verifica del Layer AI],
-) <fig:uc138_uc141_configurazione_layer_ai>
+  image("/src/shared/diagrammi/uc142_uc145_configurazione_layer_ai.svg", width: 90%),
+  caption: [UC142, UC143, UC144, UC145 — Configurazione e verifica del Layer AI],
+) <fig:uc142_uc145_configurazione_layer_ai>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del sistema o del Layer AI (@uc134).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del sistema o del Layer AI (@uc131).
 - *Post-condizioni*:
   - La chiave API del provider LLM commerciale selezionato viene salvata o ruotata in sicurezza sul lato server senza esporla al frontend o nei repository, risultando disponibile per le successive chiamate del Layer AI.
 - *Scenario principale*:
@@ -2951,26 +2893,26 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* inserisce la chiave API richiesta e avvia il salvataggio.
   3. Il sistema memorizza la chiave in modo sicuro sul server e conferma l'avvenuta configurazione.
 - *Scenari di errore*:
-  - @uc148 — Errore o chiave API AI non valida
+  - @uc145 — Errore o chiave API AI non valida
 
-==== UC146 — Test connettività API Layer AI <uc146>
+==== UC143 — Test connettività API Layer AI <uc143>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc134).
-  - Risulta configurata almeno una chiave API per il provider LLM selezionato (@uc145).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc131).
+  - Risulta configurata almeno una chiave API per il provider LLM selezionato (@uc142).
 - *Post-condizioni*:
   - Il sistema notifica all'*Amministratore di Sistema* l'esito della verifica di raggiungibilità e autenticazione verso il servizio LLM.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* avvia il test di connettività verso l'API del Layer AI.
-  2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc147).
+  2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc144).
   3. Il sistema riceve riscontro positivo dal servizio LLM e mostra l'esito favorevole del test.
 - *Scenari di errore*:
-  - @uc148 — Errore o chiave API AI non valida
+  - @uc145 — Errore o chiave API AI non valida
 
-==== UC147 — Configurazione parametri operativi Layer AI <uc147>
+==== UC144 — Configurazione parametri operativi Layer AI <uc144>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc134).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc131).
 - *Post-condizioni*:
   - I parametri operativi del Layer AI (modello LLM selezionato, timeout delle richieste e limiti di utilizzo) vengono salvati sul server e applicati alle successive elaborazioni dell'assistente.
 - *Scenario principale*:
@@ -2978,11 +2920,11 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'*Amministratore di Sistema* imposta il modello LLM da utilizzare, il timeout delle richieste e gli eventuali limiti di utilizzo.
   3. Il sistema valida i parametri inseriti, li salva lato server e conferma l'aggiornamento della configurazione.
 
-==== UC148 — Errore o chiave API AI non valida <uc148>
+==== UC145 — Errore o chiave API AI non valida <uc145>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta salvando una chiave API (@uc145) oppure eseguendo un test di connettività API del Layer AI (@uc146).
+  - L'*Amministratore di Sistema* sta salvando una chiave API (@uc142) oppure eseguendo un test di connettività API del Layer AI (@uc143).
   - La chiave API inserita o configurata è scaduta, errata o priva di quota (oppure la verifica del servizio LLM non va a buon fine).
 - *Post-condizioni*:
   - Il sistema impedisce l'attivazione di una configurazione non valida o segnala l'anomalia senza esporre la chiave in chiaro o bloccare la piattaforma.
@@ -2991,11 +2933,11 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il sistema blocca l'operazione o registra l'esito negativo del test.
   3. Il sistema notifica all'*Amministratore di Sistema* l'errore riscontrato.
 
-==== UC149 — Configurazione connessione al Gestionale ERP <uc149>
+==== UC146 — Configurazione connessione al Gestionale ERP <uc146>
 #figure(
-  image("/src/shared/diagrammi/uc149_uc151_connessione_erp.svg", width: 90%),
-  caption: [UC149None, UC150None, UC151None — Configurazione e test connessione al Gestionale ERP],
-) <fig:uc142_uc144_connessione_erp>
+  image("/src/shared/diagrammi/uc146_uc148_connessione_erp.svg", width: 90%),
+  caption: [UC146, UC147, UC148 — Configurazione e test connessione al Gestionale ERP],
+) <fig:uc146_uc148_connessione_erp>
 
 - *Attore principale*: Amministratore di Sistema
 - *Attore secondario*: Gestionale ERP#super[G]
@@ -3009,12 +2951,12 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   3. L'Amministratore inserisce o aggiorna i parametri di connessione e le relative credenziali.
   4. L'Amministratore salva la configurazione.
 
-==== UC150 — Test connessione al Gestionale ERP <uc150>
+==== UC147 — Test connessione al Gestionale ERP <uc147>
 - *Attore principale*: Amministratore di Sistema
 - *Attore secondario*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - I parametri di connessione al gestionale ERP sono stati inseriti o salvati (@uc149).
+  - I parametri di connessione al gestionale ERP sono stati inseriti o salvati (@uc146).
 - *Post-condizioni*:
   - Il sistema verifica la raggiungibilità della sorgente ERP e mostra l'esito positivo della connessione.
 - *Scenario principale*:
@@ -3022,13 +2964,13 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il backend tenta l'handshake e l'autenticazione verso il connettore ODBC o il middleware JSON configurato.
   3. Il sistema conferma che la sorgente ERP è raggiungibile e operativa.
 - *Scenari di errore*:
-  - @uc151 — Errore di connessione al Gestionale ERP
+  - @uc148 — Errore di connessione al Gestionale ERP
 
-==== UC151 — Errore di connessione al Gestionale ERP <uc151>
+==== UC148 — Errore di connessione al Gestionale ERP <uc148>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore ha avviato un test di connessione verso il gestionale ERP (@uc150).
+  - L'Amministratore ha avviato un test di connessione verso il gestionale ERP (@uc147).
   - La connessione non è riuscita per irraggiungibilità dell'host, timeout o credenziali non valide.
 - *Post-condizioni*:
   - Il sistema segnala il fallimento del test mostrando i dettagli diagnostici dell'errore.
@@ -3036,11 +2978,11 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. Il sistema rileva il fallimento del tentativo di connessione verso l'ERP.
   2. L'Amministratore visualizza il messaggio di errore con la causa diagnostica rilevata.
 
-==== UC152 — Configurazione database relazionale di servizio (Raw Data Store) <uc152>
+==== UC149 — Configurazione database relazionale di servizio (Raw Data Store) <uc149>
 #figure(
-  image("/src/shared/diagrammi/uc152_uc154_database_dw.svg", width: 90%),
-  caption: [UC152None, UC153None, UC154None — Configurazione Raw Data Store e Data Warehouse],
-) <fig:uc145_uc147_database_dw>
+  image("/src/shared/diagrammi/uc149_uc151_database_dw.svg", width: 90%),
+  caption: [UC149, UC150, UC151 — Configurazione Raw Data Store e Data Warehouse],
+) <fig:uc149_uc151_database_dw>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -3052,7 +2994,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'Amministratore seleziona il DBMS relazionale e inserisce host, porta, nome del database e credenziali di accesso.
   3. L'Amministratore conferma e salva la configurazione.
 
-==== UC153 — Selezione e configurazione motore analitico (Supporto Multi-Database) <uc153>
+==== UC150 — Selezione e configurazione motore analitico (Supporto Multi-Database) <uc150>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
@@ -3064,11 +3006,11 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   3. L'Amministratore inserisce il percorso del file analitico o i parametri di connessione del database selezionato.
   4. L'Amministratore salva la configurazione.
 
-==== UC154 — Test connessione al Data Warehouse <uc154>
+==== UC151 — Test connessione al Data Warehouse <uc151>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - Il motore analitico del Data Warehouse#super[G] è stato configurato (@uc153).
+  - Il motore analitico del Data Warehouse#super[G] è stato configurato (@uc150).
 - *Post-condizioni*:
   - Il sistema verifica l'operatività del motore analitico selezionato e restituisce l'esito del controllo.
 - *Scenario principale*:
@@ -3078,11 +3020,11 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Scenari di errore*:
   - Il motore analitico non è raggiungibile o i parametri sono errati: il sistema mostra un messaggio di errore diagnostico senza alterare la configurazione salvata.
 
-==== UC155 — Visualizzazione catalogo metadati dello Star Schema#super[G] <uc155>
+==== UC152 — Visualizzazione catalogo metadati dello Star Schema#super[G] <uc152>
 #figure(
-  image("/src/shared/diagrammi/uc155_uc156_catalogo_metadati.svg", width: 90%),
-  caption: [UC155None, UC156None — Consultazione e aggiornamento catalogo metadati],
-) <fig:uc148_uc149_catalogo_metadati>
+  image("/src/shared/diagrammi/uc152_uc153_catalogo_metadati.svg", width: 90%),
+  caption: [UC152, UC153 — Consultazione e aggiornamento catalogo metadati],
+) <fig:uc152_uc153_catalogo_metadati>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
@@ -3094,29 +3036,29 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore accede alla sezione dedicata al catalogo dei metadati.
   2. Il sistema interroga lo schema del Data Warehouse e visualizza le tabelle, le relazioni e i tipi di dato disponibili.
 
-==== UC156 — Aggiornamento catalogo metadati per il layer AI <uc156>
+==== UC153 — Aggiornamento catalogo metadati per il layer AI <uc153>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema e il Data Warehouse#super[G] è connesso e contiene lo schema dimensionale (*star schema*).
 - *Post-condizioni*:
   - Le descrizioni semantiche e gli alias dei campi e delle tabelle dello *star schema* vengono aggiornati e resi disponibili al layer AI#super[G] per migliorare l'interpretazione delle richieste in linguaggio naturale.
 - *Scenario principale*:
-  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc155).
+  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc152).
   2. L'Amministratore inserisce o modifica la descrizione semantica di dominio (es. vendite, margini, tempi di sosta, stato magazzino).
   3. L'Amministratore salva l'aggiornamento dei metadati.
 - *Inclusioni*:
-  - @uc155
+  - @uc152
 
-==== UC157 — Configurazione pianificazione automatica ETL <uc157>
+==== UC154 — Configurazione pianificazione automatica ETL <uc154>
 #figure(
-  image("/src/shared/diagrammi/uc157_uc161_gestione_etl.svg", width: 90%),
-  caption: [UC157None, UC158None, UC159None, UC160None, UC160.1, UC160.2, UC160.3, UC161None — Gestione e monitoraggio pipeline ETL],
-) <fig:uc150_uc154_gestione_etl>
+  image("/src/shared/diagrammi/uc154_uc158_gestione_etl.svg", width: 90%),
+  caption: [UC154, UC155, UC156, UC157, UC157.1, UC157.2, UC157.3, UC158 — Gestione e monitoraggio pipeline ETL],
+) <fig:uc154_uc158_gestione_etl>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - Le connessioni al *Raw Data Store* (@uc152) e al Data Warehouse#super[G] (@uc153) sono configurate.
+  - Le connessioni al *Raw Data Store* (@uc149) e al Data Warehouse#super[G] (@uc150) sono configurate.
 - *Post-condizioni*:
   - La schedulazione automatica della pipeline ETL#super[G] viene salvata e attivata secondo la frequenza impostata.
 - *Scenario principale*:
@@ -3124,7 +3066,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. L'Amministratore imposta l'intervallo o l'orario di esecuzione automatica dei flussi di trasformazione.
   3. L'Amministratore salva la pianificazione.
 
-==== UC158 — Avvio manuale pipeline ETL <uc158>
+==== UC155 — Avvio manuale pipeline ETL <uc155>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
@@ -3135,7 +3077,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore seleziona il comando di esecuzione immediata della pipeline ETL.
   2. Il sistema accoda e avvia il processo ETL mostrando lo stato di avanzamento.
 
-==== UC159 — Visualizzazione storico esecuzioni ETL <uc159>
+==== UC156 — Visualizzazione storico esecuzioni ETL <uc156>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
@@ -3145,56 +3087,56 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore accede alla sezione dedicata allo storico delle esecuzioni ETL.
   2. Il sistema recupera e visualizza la lista dei job eseguiti ordinati dal più recente al meno recente.
 - *Inclusioni*:
-  - @uc160
+  - @uc157
 
-==== UC160 — Visualizzazione dettagli singola esecuzione ETL <uc160>
+==== UC157 — Visualizzazione dettagli singola esecuzione ETL <uc157>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta consultando lo storico delle esecuzioni ETL (@uc159) ed è presente almeno un job eseguito.
+  - L'Amministratore sta consultando lo storico delle esecuzioni ETL (@uc156) ed è presente almeno un job eseguito.
 - *Post-condizioni*:
   - Per ogni esecuzione ETL mostrata (o selezionata) nello storico, il sistema espone i dettagli completi relativi a timestamp, esito e numero di record elaborati.
 - *Scenario principale*:
   1. Il sistema recupera i dettagli riepilogativi dell'esecuzione ETL dalla lista storica.
-  2. Il sistema visualizza timestamp di avvio e fine (@uc160_1), esito (@uc160_2) e conteggio dei record elaborati (@uc160_3).
+  2. Il sistema visualizza timestamp di avvio e fine (@uc157_1), esito (@uc157_2) e conteggio dei record elaborati (@uc157_3).
 - *Scenari di errore*:
-  - @uc161 — Visualizzazione log errori ETL
+  - @uc158 — Visualizzazione log errori ETL
 - *Inclusioni*:
-  - @uc160_1
-  - @uc160_2
-  - @uc160_3
+  - @uc157_1
+  - @uc157_2
+  - @uc157_3
 
-===== UC160.1 — Visualizzazione timestamp avvio e fine ETL <uc160_1>
+===== UC157.1 — Visualizzazione timestamp avvio e fine ETL <uc157_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc160).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc157).
 - *Post-condizioni*:
   - Il sistema mostra data e ora di avvio e di conclusione (o durata) del job selezionato.
 - *Scenario principale*:
   1. L'Amministratore visualizza gli istanti temporali di esecuzione del job ETL.
 
-===== UC160.2 — Visualizzazione esito esecuzione ETL <uc160_2>
+===== UC157.2 — Visualizzazione esito esecuzione ETL <uc157_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc160).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc157).
 - *Post-condizioni*:
   - Il sistema mostra lo stato finale o corrente dell'esecuzione (*completato*, *in corso* o *fallito*).
 - *Scenario principale*:
   1. L'Amministratore visualizza l'esito del job ETL.
 
-===== UC160.3 — Visualizzazione numero record elaborati <uc160_3>
+===== UC157.3 — Visualizzazione numero record elaborati <uc157_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc160).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc157).
 - *Post-condizioni*:
   - Il sistema mostra il numero di record estratti dal *Raw Data Store*, trasformati e caricati nel Data Warehouse#super[G].
 - *Scenario principale*:
   1. L'Amministratore visualizza i contatori dei record elaborati dal job ETL.
 
-==== UC161 — Visualizzazione log errori ETL <uc161>
+==== UC158 — Visualizzazione log errori ETL <uc158>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando un'esecuzione ETL fallita (@uc160).
+  - L'Amministratore sta visualizzando un'esecuzione ETL fallita (@uc157).
 - *Post-condizioni*:
   - Il sistema mostra il registro dettagliato degli errori e degli eventuali record anomali rilevati durante l'esecuzione.
 - *Scenario principale*:
@@ -3205,16 +3147,16 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 
 Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Data Store*: in modalità *pull* (ODBC) il flusso è avviato periodicamente dal *Timer di sistema (Scheduler)* con il *Gestionale ERP* come attore secondario, mentre in modalità *push* (middleware JSON) l'interazione è avviata dal *Gestionale ERP*.
 
-==== UC162 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc162>
+==== UC159 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc159>
 #figure(
-  image("/src/shared/diagrammi/uc162_uc163_estrazione_erp.svg", width: 90%),
-  caption: [UC162None, UC163None — Acquisizione dati grezzi dal Gestionale ERP],
-) <fig:uc155_uc156_estrazione_erp>
+  image("/src/shared/diagrammi/uc159_uc160_estrazione_erp.svg", width: 90%),
+  caption: [UC159, UC160 — Acquisizione dati grezzi dal Gestionale ERP],
+) <fig:uc159_uc160_estrazione_erp>
 
 - *Attore principale*: Timer di sistema (Scheduler)
 - *Attore secondario*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - La connessione ODBC verso il gestionale ERP e il relativo intervallo di sincronizzazione sono configurati e attivi (@uc149).
+  - La connessione ODBC verso il gestionale ERP e il relativo intervallo di sincronizzazione sono configurati e attivi (@uc146).
 - *Post-condizioni*:
   - I dati operativi grezzi estratti dal gestionale vengono acquisiti dal livello di ingestione e storicizzati fedelmente nel *Raw Data Store*.
 - *Scenario principale*:
@@ -3224,10 +3166,10 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 - *Scenari di errore*:
   - La sorgente ERP non è raggiungibile o restituisce un errore: il ciclo di estrazione viene interrotto in sicurezza e l'errore viene registrato nei log di sistema.
 
-==== UC163 — Ricezione dati grezzi da Gestionale ERP via middleware JSON <uc163>
+==== UC160 — Ricezione dati grezzi da Gestionale ERP via middleware JSON <uc160>
 - *Attore principale*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - L'integrazione tramite middleware JSON è configurata e attiva (@uc149).
+  - L'integrazione tramite middleware JSON è configurata e attiva (@uc146).
 - *Post-condizioni*:
   - I payload JSON ricevuti dal middleware vengono validati sintatticamente e storicizzati fedelmente nel *Raw Data Store*.
 - *Scenario principale*:

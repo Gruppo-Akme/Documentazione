@@ -1,19 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" font-family="DejaVu Sans, Arial, sans-serif">
-<rect x="0" y="0" width="880" height="340" fill="#ffffff" />
-<rect x="175" y="24" width="675" height="292" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
-<text x="512.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
-<circle cx="78.0" cy="147.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
-<line x1="78.0" y1="156.0" x2="78.0" y2="180.0" stroke="#1e293b" stroke-width="1.4" />
-<line x1="64.0" y1="165.0" x2="92.0" y2="165.0" stroke="#1e293b" stroke-width="1.4" />
-<line x1="78.0" y1="180.0" x2="67.0" y2="199.0" stroke="#1e293b" stroke-width="1.4" />
-<line x1="78.0" y1="180.0" x2="89.0" y2="199.0" stroke="#1e293b" stroke-width="1.4" />
-<text x="78.0" y="215.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
-<line x1="102.0" y1="168.0" x2="352.0" y2="115.0" stroke="#334155" stroke-width="1.2" />
-<line x1="102.0" y1="172.0" x2="352.0" y2="225.0" stroke="#334155" stroke-width="1.2" />
-<ellipse cx="495.0" cy="112.0" rx="145.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="495.0" y="108.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC66 — Consultazione insight</text>
-<text x="495.0" y="122.4" text-anchor="middle" font-size="10.5" fill="#0f172a">automatici sulla dashboard</text>
-<ellipse cx="495.0" cy="228.0" rx="145.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="495.0" y="224.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC67 — Richiesta spiegazione</text>
-<text x="495.0" y="238.4" text-anchor="middle" font-size="10.5" fill="#0f172a">contestuale su un KPI o grafico</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5" />
+  </marker>
+  <marker id="genArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="960" height="380" fill="#ffffff" />
+<rect x="175" y="24" width="755" height="332" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+<text x="552.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="195.0" x2="249.6" y2="134.9" stroke="#334155" stroke-width="1.2" />
+<line x1="102.0" y1="195.0" x2="244.8" y2="255.1" stroke="#334155" stroke-width="1.2" />
+<line x1="610.0" y1="265.0" x2="520.0" y2="265.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+<rect x="528.0" y="243.0" width="74.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
+<text x="565.0" y="253.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+<circle cx="74.0" cy="172.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
+<line x1="74.0" y1="181.0" x2="74.0" y2="205.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="60.0" y1="190.0" x2="88.0" y2="190.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="74.0" y1="205.0" x2="63.0" y2="224.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="74.0" y1="205.0" x2="85.0" y2="224.0" stroke="#1e293b" stroke-width="1.4" />
+<text x="74.0" y="240.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
+<ellipse cx="380.0" cy="125.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="380.0" y="122.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC66 — Consultazione insight</text>
+<text x="380.0" y="135.6" text-anchor="middle" font-size="10.5" fill="#0f172a">automatici sulla dashboard</text>
+<ellipse cx="380.0" cy="265.0" rx="140.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="380.0" y="262.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC67 — Richiesta spiegazione</text>
+<text x="380.0" y="275.6" text-anchor="middle" font-size="10.5" fill="#0f172a">contestuale su un KPI o grafico</text>
+<ellipse cx="755.0" cy="265.0" rx="145.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="755.0" y="255.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC67.1 — Disambiguazione del</text>
+<text x="755.0" y="268.9" text-anchor="middle" font-size="10.5" fill="#0f172a">prompt tramite chat con</text>
+<text x="755.0" y="282.4" text-anchor="middle" font-size="10.5" fill="#0f172a">l'Assistente AI</text>
 </svg>

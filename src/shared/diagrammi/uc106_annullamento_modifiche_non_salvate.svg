@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="760" height="230" fill="#ffffff" />
+<rect x="175" y="24" width="555" height="182" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+<text x="452.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<circle cx="78.0" cy="97.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="106.0" x2="78.0" y2="130.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="64.0" y1="115.0" x2="92.0" y2="115.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="130.0" x2="67.0" y2="149.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="130.0" x2="89.0" y2="149.0" stroke="#1e293b" stroke-width="1.4" />
+<text x="78.0" y="165.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
+<line x1="102.0" y1="120.0" x2="305.0" y2="120.0" stroke="#334155" stroke-width="1.2" />
+<ellipse cx="455.0" cy="120.0" rx="150.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="455.0" y="116.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC106 — Annullamento modifiche</text>
+<text x="455.0" y="130.4" text-anchor="middle" font-size="10.5" fill="#0f172a">non salvate</text>
+</svg>

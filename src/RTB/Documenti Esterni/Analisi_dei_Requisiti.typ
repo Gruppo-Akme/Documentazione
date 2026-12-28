@@ -1351,12 +1351,13 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema rileva l'impossibilità di generare o trasferire correttamente il file di esportazione.
   2. Il sistema interrompe la procedura e mostra una notifica di errore all'Utente.
-/*
+
 ==== UC66 — Consultazione insight automatici sulla dashboard <uc66>
+
 #figure(
   image("/src/shared/diagrammi/uc66_uc67_assistente_ai.svg", width: 90%),
-  caption: [UC66None, UC67None — Assistente AI in modalità consultazione],
-) <fig:uc59_uc60_assistente_ai>
+  caption: [UC66, UC67 — Assistente AI in modalità consultazione],
+) <fig:uc66_uc67_assistente_ai>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1370,6 +1371,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   3. L'Utente consulta nel riquadro degli *Insight automatici* le segnalazioni su anomalie, scostamenti, tendenze e stagionalità.
 
 ==== UC67 — Richiesta spiegazione contestuale su un KPI o grafico <uc67>
+
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc27) con almeno un KPI#super[G] o grafico visualizzato.
@@ -1378,15 +1380,16 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - L'Utente riceve nel pannello conversazionale una spiegazione contestuale basata sui dati sottostanti al KPI o al grafico indicato e sui relativi metadati di copertura temporale; la configurazione e i widget della dashboard restano inalterati.
 - *Scenario principale*:
   1. L'Utente osserva un fenomeno o valore di interesse su un KPI o grafico della dashboard (es. un calo delle vendite o uno scostamento del margine).
-  2. L'Utente apre il pannello dell'Assistente AI (@uc111) e formula in linguaggio naturale (@uc121) una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
+  2. L'Utente apre il pannello dell'Assistente AI /*(@uc108) */e formula in linguaggio naturale /*(@uc118)*/ una domanda di approfondimento relativa all'indicatore o al grafico selezionato.
   3. Il sistema elabora la richiesta tramite il layer AI operando esclusivamente sui dati e metadati della piattaforma (inclusa la copertura temporale dei periodi) e ne verifica la coerenza.
   4. L'Assistente AI mostra la spiegazione contestuale nel pannello conversazionale senza modificare la dashboard.
 
 ==== UC68 — Pianificazione invio automatico reportistica <uc68>
+
 #figure(
   image("/src/shared/diagrammi/uc68_uc69_pianificazione_invio_reportistica.svg", width: 90%),
-  caption: [UC68None, UC68.1, UC69None — Pianificazione invio automatico reportistica],
-) <fig:uc61_uc62_pianificazione_invio_reportistica>
+  caption: [UC68, UC68.1, UC69 — Pianificazione invio automatico reportistica],
+) <fig:uc68_uc69_pianificazione_invio_reportistica>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
@@ -1405,6 +1408,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - @uc68_1 — Configurazione frequenza, formato e destinatari del report
 
 ===== UC68.1 — Configurazione frequenza, formato e destinatari del report <uc68_1>
+
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente ha aperto la finestra di pianificazione dell'invio automatico della reportistica (@uc68).
@@ -1426,15 +1430,18 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   1. Il sistema rileva che almeno un parametro obbligatorio è mancante o non rispetta il formato atteso.
   2. Il sistema mostra un messaggio di errore esplicativo mantenendo aperta la maschera di configurazione per consentire la correzione.
 
+#pagebreak()
+
 === Attore principale — Creatore (Editor) <sec:uc_creatore>
 
-Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modifica, duplicazione ed eliminazione delle dashboard, alla composizione e configurazione dei widget tramite editor *drag & drop*, nonché all'utilizzo proattivo dell'Assistente AI per la generazione di widget e suggerimenti di design. Oltre a tali funzionalità, eredita tutte le capacità di consultazione previste per l'*Utente autenticato* e il *Visualizzatore*. (Nota: in questa sezione rientrano anche le funzionalità conversazionali comuni dell'Assistente AI avviate da qualsiasi Utente autenticato e l'aggiornamento automatico degli insight in consultazione per il Visualizzatore.)
+Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modifica, duplicazione ed eliminazione delle dashboard, alla composizione e configurazione dei widget tramite editor *drag & drop*, nonché all'utilizzo proattivo dell'Assistente AI per la generazione di widget e suggerimenti di design. Oltre a tali funzionalità, eredita tutte le capacità di consultazione previste per l'*Utente autenticato* e il *Visualizzatore*.
 
 ==== UC70 — Creazione di una nuova dashboard self-service <uc70>
+
 #figure(
-  image("/src/shared/diagrammi/uc70_uc72_creazione_dashboard.svg", width: 60%),
-  caption: [UC70None, UC71None, UC72None — Creazione di una nuova dashboard self-service],
-) <fig:uc63_uc65_creazione_dashboard>
+  image("/src/shared/diagrammi/uc70_uc72_creazione_dashboard.svg", width: 90%),
+  caption: [UC70, UC71, UC72 — Creazione di una nuova dashboard self-service],
+) <fig:uc70_uc72_creazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1455,7 +1462,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, ha lasciato il campo titolo vuoto e ha confermato la creazione della nuova dashboard.
+  - L'utente è autenticato, ha lasciato il campo titolo vuoto o ha inserito un titolo non valido o già utilizzato e ha confermato la creazione della nuova dashboard (@uc70).
 - *Post-condizioni*:
   - La nuova dashboard non viene inizializzata, il sistema evidenzia l'errore nella maschera d'inserimento mantenendo i dati precedentemente digitati.
 - *Scenario principale*:
@@ -1467,7 +1474,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e ha confermato la creazione di una nuova dashboard nella maschera d'inserimento.
+  - L'utente è autenticato presso il sistema e ha confermato la creazione di una nuova dashboard nella maschera d'inserimento (@uc70).
 - *Post-condizioni*:
   - La nuova dashboard non viene inizializzata, il sistema notifica l'errore all'utente e mantiene la vista dell'elenco delle dashboard.
 - *Scenario principale*:
@@ -1476,14 +1483,15 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema annulla l'operazione e mantiene l'utente nella vista dell'elenco delle dashboard.
 
 ==== UC73 — Passaggio alla modalità costruzione/modifica (Edit) <uc73>
+
 #figure(
-  image("/src/shared/diagrammi/uc73_uc75_passaggio_modalita_costruzione_modifica.svg", width: 60%),
-  caption: [UC73None, UC74None, UC75None — Passaggio alla modalità costruzione/modifica (Edit)],
-) <fig:uc66_uc68_passaggio_modalita_costruzione_modifica>
+  image("/src/shared/diagrammi/uc73_uc75_passaggio_modalita_costruzione_modifica.svg", width: 90%),
+  caption: [UC73, UC74, UC75 — Passaggio alla modalità costruzione/modifica (Edit)],
+) <fig:uc73_uc75_passaggio_modalita_costruzione_modifica>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e si trova nella vista di consultazione (sola lettura) di una dashboard esistente.
+  - L'utente è autenticato e si trova nella vista di consultazione (sola lettura) di una dashboard esistente (@uc27).
 - *Post-condizioni*:
   - L'interfaccia commuta in modalità di costruzione / modifica, abilitando la griglia reattiva sul canvas, la libreria dei widget e i comandi per la gestione del layout.
 - *Scenario principale*:
@@ -1511,7 +1519,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e ha richiesto l'attivazione della modalità di modifica su una dashboard.
+  - L'utente è autenticato presso il sistema e ha richiesto l'attivazione della modalità di modifica su una dashboard (@uc73).
 - *Post-condizioni*:
   - L'ambiente di composizione non viene inizializzato; il sistema notifica l'errore e mantiene la dashboard nella vista di consultazione.
 - *Scenario principale*:
@@ -1520,10 +1528,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema annulla l'operazione mantenendo la dashboard nello stato di consultazione (sola lettura).
 
 ==== UC76 — Rinomina dashboard <uc76>
+
 #figure(
-  image("/src/shared/diagrammi/uc76_uc78_rinomina_dashboard.svg", width: 60%),
-  caption: [UC76None, UC77None, UC78None — Rinomina dashboard],
-) <fig:uc69_uc71_rinomina_dashboard>
+  image("/src/shared/diagrammi/uc76_uc78_rinomina_dashboard.svg", width: 90%),
+  caption: [UC76, UC77, UC78 — Rinomina dashboard],
+) <fig:uc76_uc78_rinomina_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1565,10 +1574,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema annulla l'operazione di rinomina e ripristina il titolo originario della dashboard.
 
 ==== UC79 — Duplicazione dashboard esistente <uc79>
+
 #figure(
-  image("/src/shared/diagrammi/uc72_duplicazione_dashboard.svg", width: 90%),
-  caption: [UC79None, UC79.1 — Duplicazione dashboard esistente],
-) <fig:uc72_duplicazione_dashboard>
+  image("/src/shared/diagrammi/uc79_uc80_duplicazione_dashboard.svg", width: 90%),
+  caption: [UC79, UC80 — Duplicazione dashboard esistente],
+) <fig:uc79_uc80_duplicazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1581,10 +1591,13 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema assegna alla copia il titolo "Copia di [Titolo Originale]".
   4. Il sistema salva la nuova dashboard.
   5. Il sistema notifica l'avvenuta duplicazione e rende disponibile la nuova dashboard nell'elenco (oppure vi reindirizza l'utente).
+- *Scenari alternativi*:
+  - Al passo 3, il titolo generato è già in uso per un'altra dashboard dello stesso utente (@uc80).
 - *Estensioni*:
-  - Al passo 3, il titolo generato è già in uso per un'altra dashboard dello stesso utente (@uc79_1).
+  - @uc80 — Risoluzione automatica del conflitto di titolo
 
-===== UC79.1 — Risoluzione automatica del conflitto di titolo <uc79_1>
+==== UC80 — Risoluzione automatica del conflitto di titolo <uc80>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - L'utente sta duplicando una dashboard (@uc79) e il titolo generato dal sistema è già in uso per un'altra sua dashboard.
@@ -1595,11 +1608,12 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema aggiunge al titolo un numero progressivo tra parentesi (es. "Copia di [Titolo Originale] (1)"), incrementandolo finché il titolo risulta univoco.
   3. Il sistema restituisce il controllo al caso d'uso principale (@uc79), che prosegue dal passo 4 con il titolo risolto.
 
-==== UC80 — Eliminazione dashboard <uc80>
+==== UC81 — Eliminazione dashboard <uc81>
+
 #figure(
-  image("/src/shared/diagrammi/uc73_eliminazione_dashboard.svg", width: 90%),
-  caption: [UC80None, UC80.1, UC80.1.1 — Eliminazione dashboard],
-) <fig:uc73_eliminazione_dashboard>
+  image("/src/shared/diagrammi/uc81_eliminazione_dashboard.svg", width: 90%),
+  caption: [UC81 — Eliminazione dashboard],
+) <fig:uc81_eliminazione_dashboard>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
@@ -1608,109 +1622,74 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   - La dashboard è eliminata definitivamente dal sistema e non compare più nell'elenco delle dashboard dell'utente.
 - *Scenario principale*:
   1. L'utente seleziona il comando di eliminazione della dashboard desiderata (es. pulsante "Elimina" / icona a cestino).
-  2. Il sistema richiede la conferma dell'operazione (@uc80_1).
-  3. L'utente conferma l'eliminazione.
-  4. Il sistema elimina la dashboard.
-  5. Il sistema rimuove la dashboard dall'elenco e mostra un messaggio di conferma dell'avvenuta eliminazione.
-- *Inclusioni*:
-  - Conferma eliminazione dashboard (@uc80_1).
-- *Scenari alternativi*:
-  - Al passo 3, l'utente annulla l'operazione: il sistema non modifica la dashboard e termina il caso d'uso (@uc80_1_1).
+  2. Il sistema mostra una finestra di dialogo di conferma dell'operazione.
+  3. L'utente conferma l'eliminazione selezionando il pulsante di conferma (qualora l'utente annulli l'operazione o chiuda la finestra di dialogo, il sistema chiude l'avviso mantenendo invariata la dashboard e terminando il caso d'uso).
+  4. Il sistema rimuove definitivamente la dashboard e aggiorna l'elenco mostrando una conferma dell'avvenuta eliminazione.
 
-===== UC80.1 — Conferma eliminazione dashboard <uc80_1>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato il comando di eliminazione per una propria dashboard salvata (@uc80).
-- *Post-condizioni*:
-  - Il sistema ha acquisito la conferma esplicita dell'utente all'eliminazione della dashboard.
-- *Scenario principale*:
-  1. Il sistema mostra una finestra di dialogo di avviso che richiede conferma esplicita prima di eliminare la dashboard.
-  2. L'utente seleziona il pulsante di conferma (es. "Elimina definitivamente").
-  3. Il sistema registra la conferma e restituisce il controllo al caso d'uso principale (@uc80).
-- *Estensioni*:
-  - L'utente annulla l'operazione di eliminazione (@uc80_1_1).
+==== UC82 — Composizione e personalizzazione widget tramite drag & drop <uc82>
 
-====== UC73.1.1 — Annullamento eliminazione dashboard <uc80_1_1>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato e si trova nella finestra di dialogo di conferma dell'eliminazione (@uc80_1).
-- *Post-condizioni*:
-  - Nessuna modifica è apportata alla dashboard; la finestra di dialogo è chiusa.
-- *Scenario principale*:
-  1. L'utente seleziona il pulsante di annullamento (es. "Annulla") o chiude la finestra di dialogo.
-  2. Il sistema chiude la finestra senza modificare la dashboard.
-  3. Il sistema interrompe il caso d'uso di eliminazione (@uc80) e la dashboard resta invariata nell'elenco.
-
-==== UC81 — Composizione e personalizzazione widget tramite drag & drop <uc81>
 #figure(
-  image("/src/shared/diagrammi/uc81_uc99_composizione_personalizzazione_widget_drag_drop.svg", width: 90%),
-  caption: [UC81None, UC82None, UC84None, UC85None, UC86None, UC87None, UC91None, UC92None, UC93None, UC94None, UC95None, UC96None, UC97None, UC98None, UC99None — Composizione e personalizzazione widget tramite drag & drop],
-) <fig:uc74_uc92_composizione_personalizzazione_widget_drag_drop>
+  image("/src/shared/diagrammi/uc82_uc95_composizione_personalizzazione_widget_drag_drop.svg", width: 90%),
+  caption: [UC82, UC82.1, UC82.2, UC82.3, UC82.4, UC82.5, UC85, UC87, UC91, UC93, UC94, UC95 — Composizione e personalizzazione widget tramite drag & drop],
+) <fig:uc82_uc95_composizione_personalizzazione_widget_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e ha aperto l'editor di una propria dashboard.
+  - L'utente è autenticato presso il sistema e ha aperto l'editor di una propria dashboard (@uc70 o @uc73).
 - *Post-condizioni*:
   - La dashboard contiene uno o più widget posizionati sulla griglia e configurati secondo le scelte dell'utente.
 - *Scenario principale*:
-  1. L'utente consulta la libreria dei widget (@uc82).
-  2. L'utente trascina un widget dalla libreria sulla griglia (@uc84).
-  3. L'utente seleziona la sorgente dati del widget (@uc91).
-  4. L'utente configura le metriche e le relative aggregazioni (@uc92).
-  5. L'utente configura le dimensioni di raggruppamento (@uc93).
+  1. L'utente consulta la libreria dei widget (@uc82_1).
+  2. L'utente trascina un widget dalla libreria sulla griglia (@uc82_2).
+  3. L'utente seleziona la sorgente dati del widget (@uc82_3).
+  4. L'utente configura le metriche e le relative aggregazioni (@uc82_4).
+  5. L'utente configura le dimensioni di raggruppamento (@uc82_5).
   6. Il sistema mostra il widget configurato nella griglia.
 - *Inclusioni*:
-  - Consultazione libreria dei widget (@uc82).
-  - Aggiunta widget tramite drag & drop sul canvas (@uc84).
-  - Selezione tabella/cubo dati dal catalogo metadati (@uc91).
-  - Configurazione metriche e funzioni di aggregazione (@uc92).
-  - Configurazione dimensioni di raggruppamento (@uc93).
+  - @uc82_1 — Consultazione libreria dei widget
+  - @uc82_2 — Aggiunta widget tramite drag & drop sul canvas
+  - @uc82_3 — Selezione tabella/cubo dati dal catalogo metadati
+  - @uc82_4 — Configurazione metriche e funzioni di aggregazione
+  - @uc82_5 — Configurazione dimensioni di raggruppamento
 - *Estensioni*:
-  - L'utente riposiziona un widget sulla griglia (@uc86).
-  - L'utente imposta filtri locali sul widget (@uc94).
-  - L'utente personalizza titolo e descrizione del widget (@uc96).
-  - L'utente personalizza stile e formattazione del widget (@uc97).
-  - L'utente configura il confronto temporale su una scheda KPI (@uc98).
+  - @uc85 — Riposizionamento widget sulla griglia
+  - @uc87 — Ridimensionamento widget sulla griglia
+  - @uc91 — Configurazione filtri locali del widget
+  - @uc93 — Personalizzazione titolo e descrizione del widget
+  - @uc94 — Personalizzazione stile e formattazione widget
+  - @uc95 — Configurazione confronto temporale su scheda KPI
 
-==== UC82 — Consultazione libreria dei widget <uc82>
+===== UC82.1 — Consultazione libreria dei widget <uc82_1>
+
 #figure(
-  image("/src/shared/diagrammi/uc82_uc83_consultazione_libreria_widget.svg", width: 90%),
-  caption: [UC82None, UC83None — Consultazione e filtraggio della libreria dei widget],
-) <fig:uc75_uc76_consultazione_libreria_widget>
+  image("/src/shared/diagrammi/uc82_1_uc83_consultazione_libreria_widget.svg", width: 90%),
+  caption: [UC82, UC82.1, UC83 — Consultazione e filtraggio della libreria dei widget],
+) <fig:uc82_1_uc83_consultazione_libreria_widget>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e si trova nell'editor di una propria dashboard.
+  - L'utente è autenticato e si trova nell'editor di una propria dashboard (@uc82).
 - *Post-condizioni*:
   - L'utente visualizza l'elenco dei widget disponibili nella libreria.
 - *Scenario principale*:
   1. L'utente apre il pannello laterale della libreria dei widget.
   2. Il sistema mostra i widget disponibili, raggruppati per tipologia (es. scheda KPI, grafico a barre, grafico a linee, tabella).
   3. L'utente scorre il catalogo per esaminare i widget.
-- *Estensioni*:
-  - L'utente cerca o filtra i widget nella libreria (@uc83).
-
-==== UC83 — Ricerca o filtraggio widget nella libreria <uc83>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato e sta visualizzando la libreria dei widget (@uc82).
-- *Post-condizioni*:
-  - La libreria mostra solo i widget che corrispondono ai criteri indicati dall'utente.
-- *Scenario principale*:
-  1. L'utente inserisce un testo di ricerca oppure seleziona una tipologia di widget.
-  2. Il sistema aggiorna l'elenco mostrando solo i widget corrispondenti.
 - *Scenari alternativi*:
-  - Nessun widget corrisponde ai criteri: il sistema mostra un messaggio che indica l'assenza di risultati.
+  - L'utente cerca o filtra i widget nella libreria (@uc83).
+- *Estensioni*:
+  - @uc83 — Ricerca o filtraggio widget nella libreria
 
-==== UC84 — Aggiunta widget tramite drag & drop sul canvas <uc84>
+===== UC82.2 — Aggiunta widget tramite drag & drop sul canvas <uc82_2>
+
 #figure(
-  image("/src/shared/diagrammi/uc84_uc85_aggiunta_widget_tramite_drag_drop.svg", width: 90%),
-  caption: [UC84None, UC85None, UC90None — Aggiunta widget tramite drag & drop sul canvas],
-) <fig:uc77_uc78_aggiunta_widget_tramite_drag_drop>
+  image("/src/shared/diagrammi/uc82_2_uc84_uc89_aggiunta_widget_tramite_drag_drop.svg", width: 90%),
+  caption: [UC82, UC82.2, UC84, UC89 — Aggiunta widget tramite drag & drop sul canvas],
+) <fig:uc82_2_uc84_uc89_aggiunta_widget_tramite_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, si trova nell'editor di una propria dashboard e sta visualizzando la libreria dei widget (@uc82).
+  - L'utente è autenticato, si trova nell'editor di una propria dashboard e sta visualizzando la libreria dei widget (@uc82_1).
 - *Post-condizioni*:
   - Un nuovo widget, non ancora configurato, è presente sulla griglia nella posizione di rilascio.
 - *Scenario principale*:
@@ -1718,139 +1697,39 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema evidenzia l'area in cui il widget può essere rilasciato.
   3. L'utente rilascia il widget nell'area evidenziata.
   4. Il sistema inserisce il widget nella griglia.
-  5. Il sistema adatta il layout agli altri widget presenti (@uc90).
+  5. Il sistema adatta il layout agli altri widget presenti (@uc89).
 - *Scenari di errore*:
-  - @uc85 — Rilascio del widget fuori dalla griglia
+  - @uc84 — Rilascio del widget fuori dalla griglia
 - *Inclusioni*:
-  - Adattamento automatico layout su griglia reattiva (@uc90).
+  - @uc89 — Adattamento automatico layout su griglia reattiva
 
-==== UC85 — Rilascio del widget fuori dalla griglia <uc85>
+===== UC82.3 — Selezione tabella/cubo dati dal catalogo metadati <uc82_3>
 
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta trascinando un widget dalla libreria verso la griglia durante l'aggiunta di un widget (@uc84).
-- *Post-condizioni*:
-  - Nessun widget viene aggiunto e la dashboard resta invariata.
-- *Scenario principale*:
-  1. Il sistema rileva che il widget è stato rilasciato fuori dall'area della griglia.
-  2. Il sistema annulla l'operazione di inserimento.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc84), lasciando la dashboard invariata.
-
-==== UC86 — Riposizionamento widget sulla griglia <uc86>
 #figure(
-  image("/src/shared/diagrammi/uc86_uc87_riposizionamento_widget_sulla_griglia_reattiva.svg", width: 90%),
-  caption: [UC86None, UC87None, UC90None — Riposizionamento widget sulla griglia],
-) <fig:uc79_uc80_riposizionamento_widget_sulla_griglia_reattiva>
+  image("/src/shared/diagrammi/uc82_3_uc90_selezione_tabella_cubo_dati_da_metadati.svg", width: 90%),
+  caption: [UC82, UC82.3, UC90 — Selezione tabella/cubo dati dal catalogo metadati],
+) <fig:uc82_3_uc90_selezione_tabella_cubo_dati_da_metadati>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e nella griglia della dashboard è presente almeno un widget.
-- *Post-condizioni*:
-  - Il widget selezionato si trova nella nuova posizione scelta dall'utente.
-- *Scenario principale*:
-  1. L'utente seleziona un widget presente sulla griglia e lo trascina.
-  2. Il sistema mostra un'anteprima della nuova posizione.
-  3. L'utente rilascia il widget.
-  4. Il sistema aggiorna la posizione del widget.
-  5. Il sistema adatta il layout agli altri widget presenti (@uc90).
-- *Scenari di errore*:
-  - @uc87 — Rilascio del widget in una posizione non valida
-- *Inclusioni*:
-  - Adattamento automatico layout su griglia reattiva (@uc90).
-
-==== UC87 — Rilascio del widget in una posizione non valida <uc87>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta trascinando un widget già presente sulla griglia durante il riposizionamento (@uc86).
-- *Post-condizioni*:
-  - Il widget torna nella posizione originale e la dashboard resta invariata.
-- *Scenario principale*:
-  1. Il sistema rileva che il widget è stato rilasciato in una posizione non valida.
-  2. Il sistema annulla il riposizionamento e riporta il widget nella posizione originale.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc86).
-
-==== UC88 — Ridimensionamento widget sulla griglia <uc88>
-#figure(
-  image("/src/shared/diagrammi/uc88_uc89_ridimensionamento_widget.svg", width: 90%),
-  caption: [UC88None, UC89None, UC90None — Ridimensionamento widget sulla griglia],
-) <fig:uc81_uc82_ridimensionamento_widget>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato e nella griglia della dashboard è presente almeno un widget.
-- *Post-condizioni*:
-  - Il widget selezionato ha la larghezza e l'altezza scelte dall'utente.
-- *Scenario principale*:
-  1. L'utente seleziona un widget e trascina uno dei suoi bordi o angoli.
-  2. Il sistema mostra un'anteprima delle nuove dimensioni.
-  3. L'utente rilascia il controllo di ridimensionamento.
-  4. Il sistema aggiorna larghezza e altezza del widget.
-  5. Il sistema adatta il layout agli altri widget presenti (@uc90).
-- *Scenari di errore*:
-  - @uc89 — Dimensioni del widget fuori dai limiti consentiti
-- *Inclusioni*:
-  - Adattamento automatico layout su griglia reattiva (@uc90).
-
-==== UC89 — Dimensioni del widget fuori dai limiti consentiti <uc89>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente sta ridimensionando un widget presente sulla griglia (@uc88) e le dimensioni richieste superano il limite minimo o massimo consentito.
-- *Post-condizioni*:
-  - Il widget assume la dimensione del limite consentito più vicino a quella richiesta.
-- *Scenario principale*:
-  1. Il sistema rileva che le dimensioni richieste superano il limite minimo o massimo consentito.
-  2. Il sistema applica al widget il limite più vicino alle dimensioni richieste.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc88), che prosegue dal passo 4 con le dimensioni risolte.
-
-==== UC90 — Adattamento automatico layout su griglia reattiva <uc90>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - La dashboard contiene almeno un widget sulla griglia e si è verificato un evento che modifica il layout (aggiunta, spostamento o ridimensionamento di un widget, oppure cambio di risoluzione dello schermo).
-- *Post-condizioni*:
-  - I widget sono disposti sulla griglia senza sovrapposizioni e nel rispetto dei vincoli del layout reattivo.
-- *Scenario principale*:
-  1. Il sistema rileva l'evento che modifica il layout.
-  2. Il sistema ricalcola la posizione dei widget interessati.
-  3. Il sistema aggiorna la visualizzazione della griglia.
-
-==== UC91 — Selezione tabella/cubo dati dal catalogo metadati <uc91>
-#figure(
-  image("/src/shared/diagrammi/uc84_selezione_tabella_cubo_dati_da_metadati.svg", width: 90%),
-  caption: [UC91None, UC91.1 — Selezione tabella/cubo dati dal catalogo metadati],
-) <fig:uc84_selezione_tabella_cubo_dati_da_metadati>
-
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato un widget presente sulla griglia.
+  - L'utente è autenticato e ha selezionato un widget presente sulla griglia (@uc82).
 - *Post-condizioni*:
   - Il widget è associato alla sorgente dati scelta e le relative metriche e dimensioni sono disponibili per la configurazione.
 - *Scenario principale*:
   1. L'utente apre la sezione di configurazione dei dati del widget.
-  2. Il sistema mostra il catalogo delle sorgenti del Data Warehouse (es. vendite, ordini, spedizioni, magazzino).
+  2. Il sistema mostra il catalogo delle sorgenti del Data Warehouse#super[G] (es. vendite, ordini, spedizioni, magazzino).
   3. L'utente seleziona la sorgente da associare al widget.
   4. Il sistema associa la sorgente al widget e rende disponibili le sue metriche e dimensioni.
 - *Scenari alternativi*:
-  - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc91_1).
+  - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc90).
 - *Estensioni*:
-  - @uc91_1 — Cambio di sorgente dati con configurazione già presente
+  - @uc90 — Cambio di sorgente dati con configurazione già presente
 
-===== UC91.1 — Cambio di sorgente dati con configurazione già presente <uc91_1>
+===== UC82.4 — Configurazione metriche e funzioni di aggregazione <uc82_4>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente sta selezionando la sorgente dati di un widget (@uc91) e il widget ha già una sorgente associata.
-- *Post-condizioni*:
-  - Il widget è associato alla nuova sorgente e non contiene più metriche, dimensioni e filtri incompatibili con essa.
-- *Scenario principale*:
-  1. Il sistema rileva che il widget ha già una sorgente dati associata e che l'utente ne ha scelto un'altra.
-  2. Il sistema rimuove dal widget le metriche, le dimensioni e i filtri non compatibili con la nuova sorgente.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc91), che prosegue dal passo 4 con la nuova sorgente.
-
-==== UC92 — Configurazione metriche e funzioni di aggregazione <uc92>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc91).
+  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc82_3).
 - *Post-condizioni*:
   - Il widget ha almeno una metrica con la relativa funzione di aggregazione.
 - *Scenario principale*:
@@ -1859,10 +1738,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Per ciascuna misura, l'utente sceglie la funzione di aggregazione (es. somma, media, conteggio, minimo, massimo).
   4. Il sistema registra la configurazione e aggiorna l'anteprima del widget.
 
-==== UC93 — Configurazione dimensioni di raggruppamento <uc93>
+===== UC82.5 — Configurazione dimensioni di raggruppamento <uc82_5>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc91).
+  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc82_3).
 - *Post-condizioni*:
   - Il widget ha le dimensioni analitiche scelte dall'utente associate ai propri assi o alle proprie categorie.
 - *Scenario principale*:
@@ -1871,10 +1751,130 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'utente assegna ciascuna dimensione a un asse o a una categoria del widget, ove previsto dalla tipologia.
   4. Il sistema registra la configurazione e aggiorna l'anteprima del widget.
 
-==== UC94 — Configurazione filtri locali del widget <uc94>
+==== UC83 — Ricerca o filtraggio widget nella libreria <uc83>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc91).
+  - L'utente è autenticato e sta visualizzando la libreria dei widget (@uc82_1).
+- *Post-condizioni*:
+  - La libreria mostra solo i widget che corrispondono ai criteri indicati dall'utente.
+- *Scenario principale*:
+  1. L'utente inserisce un testo di ricerca oppure seleziona una tipologia di widget.
+  2. Il sistema aggiorna l'elenco mostrando solo i widget corrispondenti.
+- *Scenari alternativi*:
+  - Nessun widget corrisponde ai criteri: il sistema mostra un messaggio che indica l'assenza di risultati.
+
+==== UC84 — Rilascio del widget fuori dalla griglia <uc84>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta trascinando un widget dalla libreria verso la griglia durante l'aggiunta di un widget (@uc82_2).
+- *Post-condizioni*:
+  - Nessun widget viene aggiunto e la dashboard resta invariata.
+- *Scenario principale*:
+  1. Il sistema rileva che il widget è stato rilasciato fuori dall'area della griglia.
+  2. Il sistema annulla l'operazione di inserimento.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc82_2), lasciando la dashboard invariata.
+
+==== UC85 — Riposizionamento widget sulla griglia <uc85>
+
+#figure(
+  image("/src/shared/diagrammi/uc85_uc86_uc89_riposizionamento_widget_sulla_griglia_reattiva.svg", width: 90%),
+  caption: [UC82, UC85, UC86, UC89 — Riposizionamento widget sulla griglia],
+) <fig:uc85_uc86_uc89_riposizionamento_widget_sulla_griglia_reattiva>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato, si trova nell'editor della dashboard (@uc82) e nella griglia è presente almeno un widget.
+- *Post-condizioni*:
+  - Il widget selezionato si trova nella nuova posizione scelta dall'utente.
+- *Scenario principale*:
+  1. L'utente seleziona un widget presente sulla griglia e lo trascina.
+  2. Il sistema mostra un'anteprima della nuova posizione.
+  3. L'utente rilascia il widget.
+  4. Il sistema aggiorna la posizione del widget.
+  5. Il sistema adatta il layout agli altri widget presenti (@uc89).
+- *Scenari di errore*:
+  - @uc86 — Rilascio del widget in una posizione non valida
+- *Inclusioni*:
+  - @uc89 — Adattamento automatico layout su griglia reattiva
+
+==== UC86 — Rilascio del widget in una posizione non valida <uc86>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta trascinando un widget già presente sulla griglia durante il riposizionamento (@uc85).
+- *Post-condizioni*:
+  - Il widget torna nella posizione originale e la dashboard resta invariata.
+- *Scenario principale*:
+  1. Il sistema rileva che il widget è stato rilasciato in una posizione non valida.
+  2. Il sistema annulla il riposizionamento e riporta il widget nella posizione originale.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc85).
+
+==== UC87 — Ridimensionamento widget sulla griglia <uc87>
+
+#figure(
+  image("/src/shared/diagrammi/uc87_uc88_uc89_ridimensionamento_widget.svg", width: 90%),
+  caption: [UC82, UC87, UC88, UC89 — Ridimensionamento widget sulla griglia],
+) <fig:uc87_uc88_uc89_ridimensionamento_widget>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato, si trova nell'editor della dashboard (@uc82) e nella griglia è presente almeno un widget.
+- *Post-condizioni*:
+  - Il widget selezionato ha la larghezza e l'altezza scelte dall'utente.
+- *Scenario principale*:
+  1. L'utente seleziona un widget e trascina uno dei suoi bordi o angoli.
+  2. Il sistema mostra un'anteprima delle nuove dimensioni.
+  3. L'utente rilascia il controllo di ridimensionamento.
+  4. Il sistema aggiorna larghezza e altezza del widget.
+  5. Il sistema adatta il layout agli altri widget presenti (@uc89).
+- *Scenari di errore*:
+  - @uc88 — Dimensioni del widget fuori dai limiti consentiti
+- *Inclusioni*:
+  - @uc89 — Adattamento automatico layout su griglia reattiva
+
+==== UC88 — Dimensioni del widget fuori dai limiti consentiti <uc88>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta ridimensionando un widget presente sulla griglia (@uc87) e le dimensioni richieste superano il limite minimo o massimo consentito.
+- *Post-condizioni*:
+  - Il widget assume la dimensione del limite consentito più vicino a quella richiesta.
+- *Scenario principale*:
+  1. Il sistema rileva che le dimensioni richieste superano il limite minimo o massimo consentito.
+  2. Il sistema applica al widget il limite più vicino alle dimensioni richieste.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc87), che prosegue dal passo 4 con le dimensioni risolte.
+
+==== UC89 — Adattamento automatico layout su griglia reattiva <uc89>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - La dashboard contiene almeno un widget sulla griglia e si è verificato un evento che modifica il layout (aggiunta, spostamento, ridimensionamento, duplicazione o rimozione di un widget, oppure apertura/chiusura del pannello laterale AI o cambio di risoluzione dello schermo).
+- *Post-condizioni*:
+  - I widget sono disposti sulla griglia senza sovrapposizioni e nel rispetto dei vincoli del layout reattivo.
+- *Scenario principale*:
+  1. Il sistema rileva l'evento che modifica il layout.
+  2. Il sistema ricalcola la posizione dei widget interessati.
+  3. Il sistema aggiorna la visualizzazione della griglia.
+
+==== UC90 — Cambio di sorgente dati con configurazione già presente <uc90>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente sta selezionando la sorgente dati di un widget (@uc82_3) e il widget ha già una sorgente associata.
+- *Post-condizioni*:
+  - Il widget è associato alla nuova sorgente e non contiene più metriche, dimensioni e filtri incompatibili con essa.
+- *Scenario principale*:
+  1. Il sistema rileva che il widget ha già una sorgente dati associata e che l'utente ne ha scelto un'altra.
+  2. Il sistema rimuove dal widget le metriche, le dimensioni e i filtri non compatibili con la nuova sorgente.
+  3. Il sistema restituisce il controllo al caso d'uso principale (@uc82_3), che prosegue dal passo 4 con la nuova sorgente.
+
+==== UC91 — Configurazione filtri locali del widget <uc91>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc82_3).
 - *Post-condizioni*:
   - Il widget applica le condizioni di filtro impostate dall'utente; gli altri widget della dashboard non sono influenzati.
 - *Scenario principale*:
@@ -1884,13 +1884,13 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. L'utente conferma il filtro.
   5. Il sistema applica il filtro al widget e aggiorna l'anteprima.
 - *Scenari di errore*:
-  - @uc95 — Valore del filtro non valido per il campo scelto
+  - @uc92 — Valore del filtro non valido per il campo scelto
 
-==== UC95 — Valore del filtro non valido per il campo scelto <uc95>
+==== UC92 — Valore del filtro non valido per il campo scelto <uc92>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente sta configurando un filtro locale del widget (@uc94) e ha confermato un valore non valido per il campo scelto.
+  - L'utente sta configurando un filtro locale del widget (@uc91) e ha confermato un valore non valido per il campo scelto.
 - *Post-condizioni*:
   - Il filtro non viene applicato; il widget resta invariato.
 - *Scenario principale*:
@@ -1898,10 +1898,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema segnala l'errore con un messaggio esplicativo in corrispondenza del valore inserito.
   3. Il sistema mantiene aperta la sezione dei filtri, permettendo all'utente di correggere il valore o di annullare l'operazione.
 
-==== UC96 — Personalizzazione titolo e descrizione del widget <uc96>
+==== UC93 — Personalizzazione titolo e descrizione del widget <uc93>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato un widget presente sulla griglia.
+  - L'utente è autenticato e ha selezionato un widget presente sulla griglia (@uc82).
 - *Post-condizioni*:
   - Il widget mostra il titolo e l'eventuale sottotitolo indicati dall'utente.
 - *Scenario principale*:
@@ -1910,10 +1911,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'utente inserisce o modifica, facoltativamente, il sottotitolo esplicativo.
   4. Il sistema aggiorna l'intestazione del widget.
 
-==== UC97 — Personalizzazione stile e formattazione widget <uc97>
+==== UC94 — Personalizzazione stile e formattazione widget <uc94>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato un widget presente sulla griglia.
+  - L'utente è autenticato e ha selezionato un widget presente sulla griglia (@uc82).
 - *Post-condizioni*:
   - Il widget è visualizzato con lo stile e la formattazione scelti dall'utente.
 - *Scenario principale*:
@@ -1923,10 +1925,11 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   4. L'utente definisce le eventuali soglie visive (es. colore diverso oltre un valore limite).
   5. Il sistema aggiorna l'aspetto del widget.
 
-==== UC98 — Configurazione confronto temporale su scheda KPI <uc98>
+==== UC95 — Configurazione confronto temporale su scheda KPI <uc95>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, ha selezionato una scheda KPI e ha configurato almeno una metrica (@uc92).
+  - L'utente è autenticato, ha selezionato una scheda KPI e ha configurato almeno una metrica (@uc82_4).
 - *Post-condizioni*:
   - La scheda KPI mostra la variazione della metrica rispetto al periodo di confronto scelto.
 - *Scenario principale*:
@@ -1935,91 +1938,96 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il sistema calcola la variazione rispetto al periodo di confronto.
   4. Il sistema mostra la variazione sulla scheda KPI.
 - *Scenari di errore*:
-  - @uc99 — Sorgente dati priva di dimensione temporale
+  - @uc96 — Sorgente dati priva di dimensione temporale
 
-==== UC99 — Sorgente dati priva di dimensione temporale <uc99>
+==== UC96 — Sorgente dati priva di dimensione temporale <uc96>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente sta configurando il confronto temporale di una scheda KPI (@uc98) e la sorgente dati associata al widget non dispone di una dimensione temporale.
+  - L'utente sta configurando il confronto temporale di una scheda KPI (@uc95) e la sorgente dati associata al widget non dispone di una dimensione temporale.
 - *Post-condizioni*:
   - Il confronto temporale non viene abilitato e la scheda KPI resta invariata.
 - *Scenario principale*:
   1. Il sistema rileva che la sorgente dati del widget non dispone di una dimensione temporale.
   2. Il sistema segnala all'utente che il confronto temporale non è disponibile per la sorgente selezionata.
-  3. Il sistema interrompe il caso d'uso di configurazione (@uc98) lasciando la scheda KPI invariata.
+  3. Il sistema interrompe il caso d'uso di configurazione (@uc95) lasciando la scheda KPI invariata.
 
-==== UC100 — Configurazione righe, colonne e valori per tabella pivot <uc100>
+==== UC97 — Configurazione righe, colonne e valori per tabella pivot <uc97>
+
 #figure(
-  image("/src/shared/diagrammi/uc100_uc101_configurazione_tabella_pivot.svg", width: 90%),
-  caption: [UC100None, UC100.1, UC100.2, UC100.3, UC101None — Configurazione righe, colonne e valori per tabella pivot],
-) <fig:uc93_uc94_configurazione_tabella_pivot>
+  image("/src/shared/diagrammi/uc97_uc98_configurazione_tabella_pivot.svg", width: 90%),
+  caption: [UC97, UC97.1, UC97.2, UC97.3, UC98 — Configurazione righe, colonne e valori per tabella pivot],
+) <fig:uc97_uc98_configurazione_tabella_pivot>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Tabella pivot* sulla griglia con una sorgente dati associata (@uc91).
+  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Tabella pivot* sulla griglia con una sorgente dati associata (@uc82_3).
 - *Post-condizioni*:
   - La tabella pivot mostra la matrice multidimensionale con le dimensioni assegnate agli assi di riga/colonna e le misure aggregate nelle celle.
 - *Scenario principale*:
   1. L'Utente apre la sezione di configurazione strutturale del widget *Tabella pivot*.
-  2. L'Utente associa una o più dimensioni analitiche all'asse delle *Righe* (@uc100_1).
-  3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc100_2).
-  4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc100_3).
+  2. L'Utente associa una o più dimensioni analitiche all'asse delle *Righe* (@uc97_1).
+  3. L'Utente associa una o più dimensioni analitiche all'asse delle *Colonne* (@uc97_2).
+  4. L'Utente seleziona una o più metriche con relative funzioni di aggregazione per popolare i *Valori* delle celle (@uc97_3).
   5. Il sistema calcola le aggregazioni incrociate e i totali parziali/generali, aggiornando l'anteprima della tabella pivot.
 - *Scenari di errore*:
-  - @uc101 — Configurazione tabella pivot incompleta
+  - @uc98 — Configurazione tabella pivot incompleta
 - *Inclusioni*:
-  - @uc100_1
-  - @uc100_2
-  - @uc100_3
+  - @uc97_1 — Associazione dimensioni alle righe
+  - @uc97_2 — Associazione dimensioni alle colonne
+  - @uc97_3 — Configurazione metriche e aggregazioni nelle celle
 
-===== UC100.1 — Associazione dimensioni alle righe <uc100_1>
+===== UC97.1 — Associazione dimensioni alle righe <uc97_1>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc100).
+  - L'Utente sta configurando una *Tabella pivot* (@uc97).
 - *Post-condizioni*:
   - Le dimensioni selezionate sono assegnate all'asse delle righe della tabella pivot.
 - *Scenario principale*:
   1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. area geografica, linea di prodotto) e le assegna all'area *Righe*.
 
-===== UC100.2 — Associazione dimensioni alle colonne <uc100_2>
+===== UC97.2 — Associazione dimensioni alle colonne <uc97_2>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc100).
+  - L'Utente sta configurando una *Tabella pivot* (@uc97).
 - *Post-condizioni*:
   - Le dimensioni selezionate sono assegnate all'asse delle colonne della tabella pivot.
 - *Scenario principale*:
   1. L'Utente seleziona una o più dimensioni analitiche dalla sorgente dati (es. anno, trimestre) e le assegna all'area *Colonne*.
 
-===== UC100.3 — Configurazione metriche e aggregazioni nelle celle <uc100_3>
+===== UC97.3 — Configurazione metriche e aggregazioni nelle celle <uc97_3>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc100).
+  - L'Utente sta configurando una *Tabella pivot* (@uc97).
 - *Post-condizioni*:
   - Almeno una metrica con la relativa funzione di aggregazione è associata ai valori delle celle della tabella pivot.
 - *Scenario principale*:
   1. L'Utente seleziona una o più misure numeriche e ne imposta la funzione di aggregazione (es. somma, media, conteggio) nell'area *Valori*.
 
-==== UC101 — Configurazione tabella pivot incompleta <uc101>
+==== UC98 — Configurazione tabella pivot incompleta <uc98>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando una *Tabella pivot* (@uc100) senza aver specificato almeno una metrica o una dimensione di raggruppamento.
+  - L'Utente sta configurando una *Tabella pivot* (@uc97) senza aver specificato almeno una metrica o una dimensione di raggruppamento.
 - *Post-condizioni*:
   - Il sistema non esegue l'interrogazione analitica e segnala i campi obbligatori mancanti.
 - *Scenario principale*:
   1. Il sistema rileva che mancano le metriche o le dimensioni necessarie per costruire la matrice pivot.
   2. Il sistema mostra un messaggio indicativo nell'anteprima del widget invitando a completare la configurazione.
 
-==== UC102 — Configurazione livello geografico per mappa <uc102>
+==== UC99 — Configurazione livello geografico per mappa <uc99>
+
 #figure(
-  image("/src/shared/diagrammi/uc102_uc103_configurazione_livello_geografico_mappa.svg", width: 60%),
-  caption: [UC102None, UC103None — Configurazione livello geografico per mappa],
-) <fig:uc95_uc96_configurazione_livello_geografico_mappa>
+  image("/src/shared/diagrammi/uc99_uc100_configurazione_livello_geografico_mappa.svg", width: 90%),
+  caption: [UC99, UC100 — Configurazione livello geografico per mappa],
+) <fig:uc99_uc100_configurazione_livello_geografico_mappa>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Mappa geografica* sulla griglia con una sorgente dati associata (@uc91).
+  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Mappa geografica* sulla griglia con una sorgente dati associata (@uc82_3).
 - *Post-condizioni*:
   - Il widget *Mappa geografica* visualizza i dati aggregati secondo la granularità territoriale selezionata (nazione, regione o provincia).
 - *Scenario principale*:
@@ -2028,18 +2036,148 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'Utente imposta il livello di granularità territoriale desiderato (*Nazione*, *Regione* o *Provincia*).
   4. Il sistema aggrega la metrica configurata al livello geografico scelto e aggiorna la resa visiva della mappa.
 - *Scenari di errore*:
-  - @uc103 — Sorgente dati priva di attributi geografici compatibili
+  - @uc100 — Sorgente dati priva di attributi geografici compatibili
 
-==== UC103 — Sorgente dati priva di attributi geografici compatibili <uc103>
+==== UC100 — Sorgente dati priva di attributi geografici compatibili <uc100>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente sta configurando un widget *Mappa geografica* (@uc102) su una sorgente dati priva di dimensioni territoriali riconosciute.
+  - L'Utente sta configurando un widget *Mappa geografica* (@uc99) su una sorgente dati priva di dimensioni territoriali riconosciute.
 - *Post-condizioni*:
   - La mappa non viene popolata e il sistema notifica l'incompatibilità della sorgente dati.
 - *Scenario principale*:
   1. Il sistema rileva che la sorgente dati non dispone di campi geografici mappabili.
   2. Il sistema mostra un messaggio di avviso all'interno del pannello di configurazione del widget.
+
+==== UC101 — Duplicazione widget sul canvas <uc101>
+
+#figure(
+  image("/src/shared/diagrammi/uc101_uc103_gestione_canvas.svg", width: 90%),
+  caption: [UC101, UC102, UC103, UC89 — Gestione widget e anteprima dashboard sul canvas],
+) <fig:uc101_uc103_gestione_canvas>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e sulla griglia è presente almeno un widget configurato.
+- *Post-condizioni*:
+  - Un nuovo widget identico per tipologia, sorgente dati, metriche, dimensioni, filtri locali e stile viene aggiunto sulla griglia della stessa dashboard.
+- *Scenario principale*:
+  1. L'Utente apre il menu contestuale di un widget presente sulla griglia.
+  2. L'Utente seleziona il comando di duplicazione (*Duplica widget*).
+  3. Il sistema clona la configurazione completa del widget e inserisce la copia sulla griglia in una posizione libera adiacente.
+  4. Il sistema adatta il layout della griglia reattiva (@uc89).
+- *Inclusioni*:
+  - @uc89 — Adattamento automatico layout su griglia reattiva
+
+==== UC102 — Rimozione widget dal canvas <uc102>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e sulla griglia è presente almeno un widget.
+- *Post-condizioni*:
+  - Il widget selezionato viene rimosso dalla griglia della dashboard e la sua configurazione non è più presente nella sessione di modifica corrente.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di rimozione (es. icona cestino o *Rimuovi widget*) sull'intestazione del widget da eliminare.
+  2. Il sistema rimuove il widget dal canvas della dashboard.
+  3. Il sistema ricalcola la disposizione dei widget rimanenti sulla griglia reattiva (@uc89).
+- *Inclusioni*:
+  - @uc89 — Adattamento automatico layout su griglia reattiva
+
+==== UC103 — Anteprima dashboard in costruzione <uc103>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e si trova in modalità costruzione/modifica (@uc73) di una dashboard.
+- *Post-condizioni*:
+  - L'interfaccia mostra temporaneamente la resa grafica e interattiva della dashboard come apparirebbe in modalità consultazione, senza alterare né persistere definitivamente le modifiche non ancora salvate.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Anteprima* nella barra degli strumenti dell'editor.
+  2. Il sistema nasconde temporaneamente la libreria dei widget e le maniglie di modifica, rendendo attivi i filtri trasversali e le interazioni di consultazione.
+  3. L'Utente verifica l'impaginazione e il comportamento interattivo dei widget.
+  4. L'Utente chiude la modalità anteprima per tornare all'ambiente di modifica.
+
+==== UC104 — Salvataggio configurazione dashboard lato server <uc104>
+
+#figure(
+  image("/src/shared/diagrammi/uc104_uc105_salvataggio_configurazione_dashboard.svg", width: 90%),
+  caption: [UC104, UC105 — Salvataggio configurazione dashboard lato server],
+) <fig:uc104_uc105_salvataggio_configurazione_dashboard>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e ha apportato una o più modifiche alla dashboard.
+- *Post-condizioni*:
+  - La configurazione completa della dashboard (titolo, layout, posizioni, dimensioni, impostazioni dei widget e filtri predefiniti) viene persistita lato server e risulta disponibile alle successive aperture.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Salva* nella barra degli strumenti dell'editor.
+  2. Il sistema serializza lo stato corrente della dashboard e lo invia alle API di backend.
+  3. Il backend valida e salva la configurazione nel database applicativo, aggiornando la data di ultima modifica.
+  4. Il sistema mostra una notifica di avvenuto salvataggio e azzera l'indicatore di modifiche non salvate.
+- *Scenari di errore*:
+  - @uc105 — Errore durante il salvataggio della dashboard
+
+==== UC105 — Errore durante il salvataggio della dashboard <uc105>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha avviato il salvataggio della dashboard (@uc104), ma si verifica un errore di comunicazione o di validazione lato server.
+- *Post-condizioni*:
+  - Le modifiche non vengono perse sul client e l'indicatore di modifiche non salvate rimane attivo.
+- *Scenario principale*:
+  1. Il sistema rileva il fallimento della richiesta di salvataggio verso le API backend.
+  2. Il sistema mostra una notifica di errore all'Utente mantenendo intatto lo stato corrente nell'editor.
+
+==== UC106 — Annullamento modifiche non salvate <uc106>
+
+#figure(
+  image("/src/shared/diagrammi/uc106_annullamento_modifiche_non_salvate.svg", width: 90%),
+  caption: [UC106 — Annullamento modifiche non salvate],
+) <fig:uc106_annullamento_modifiche_non_salvate>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e ha effettuato modifiche non ancora salvate rispetto all'ultima versione persistita.
+- *Post-condizioni*:
+  - Tutte le modifiche apportate nella sessione di editing corrente vengono scartate e la dashboard viene ripristinata all'ultima versione salvata sul server.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando *Annulla modifiche* (o *Ripristina ultima versione*) nella barra degli strumenti dell'editor.
+  2. Il sistema mostra una finestra di dialogo di conferma avvisando che tutte le modifiche non salvate andranno perse.
+  3. L'Utente conferma l'operazione selezionando *Scarta modifiche* (qualora l'Utente annulli l'operazione nella finestra di dialogo, il sistema chiude l'avviso mantenendo intatte le modifiche correnti nell'editor e terminando il caso d'uso).
+  4. Il sistema ricarica l'ultima configurazione salvata lato server e aggiorna il canvas.
+
+==== UC107 — Avviso di uscita con modifiche non salvate <uc107>
+
+#figure(
+  image("/src/shared/diagrammi/uc107_avviso_uscita_modifiche_non_salvate.svg", width: 90%),
+  caption: [UC107 — Avviso di uscita con modifiche non salvate],
+) <fig:uc107_avviso_uscita_modifiche_non_salvate>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc73) e sono presenti modifiche non ancora salvate (@uc104).
+- *Post-condizioni*:
+  - Le modifiche non salvate vengono scartate e il sistema completa la navigazione richiesta dall'Utente abbandonando l'editor.
+- *Scenario principale*:
+  1. L'Utente tenta di uscire dall'editor (es. tornando all'elenco dashboard, chiudendo la scheda del browser o passando alla consultazione senza salvare).
+  2. Il sistema rileva la presenza di modifiche non salvate, blocca temporaneamente la navigazione e mostra una finestra di dialogo di conferma avvisando che le modifiche non salvate andranno perse.
+  3. L'Utente conferma l'uscita senza salvare (qualora l'Utente annulli l'operazione selezionando *Annulla* o *Resta nell'editor*, il sistema chiude la finestra di dialogo mantenendo attiva la sessione di modifica con tutte le modifiche correnti intatte e terminando il caso d'uso).
+  4. Il sistema scarta lo stato temporaneo dell'editor e completa la navigazione verso la destinazione selezionata.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /*
 
 ==== UC104 — Duplicazione widget sul canvas <uc104>
 #figure(

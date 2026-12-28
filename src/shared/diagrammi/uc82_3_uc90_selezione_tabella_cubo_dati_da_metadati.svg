@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="260" viewBox="0 0 1240 260" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1240" height="260" fill="#ffffff" />
+<rect x="175" y="24" width="1035" height="212" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+<text x="692.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<circle cx="78.0" cy="112.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="121.0" x2="78.0" y2="145.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="64.0" y1="130.0" x2="92.0" y2="130.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="145.0" x2="67.0" y2="164.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="145.0" x2="89.0" y2="164.0" stroke="#1e293b" stroke-width="1.4" />
+<text x="78.0" y="180.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
+
+<line x1="102.0" y1="135.0" x2="205.0" y2="135.0" stroke="#334155" stroke-width="1.2" />
+
+<line x1="485.0" y1="135.0" x2="600.0" y2="135.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+<rect x="502.7" y="128.0" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
+<text x="542.5" y="138.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+
+<line x1="940.0" y1="135.0" x2="835.0" y2="135.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+<rect x="851.0" y="128.0" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
+<text x="887.5" y="138.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+
+<ellipse cx="345.0" cy="135.0" rx="140.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="345.0" y="131.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82 — Composizione e personalizzazione</text>
+<text x="345.0" y="145.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget tramite drag &amp; drop</text>
+
+<ellipse cx="717.5" cy="135.0" rx="117.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="717.5" y="131.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82.3 — Selezione tabella/cubo</text>
+<text x="717.5" y="145.4" text-anchor="middle" font-size="10.5" fill="#0f172a">dati dal catalogo metadati</text>
+
+<ellipse cx="1065.0" cy="135.0" rx="125.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="1065.0" y="131.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC90 — Cambio di sorgente dati</text>
+<text x="1065.0" y="145.4" text-anchor="middle" font-size="10.5" fill="#0f172a">con configurazione già presente</text>
+</svg>

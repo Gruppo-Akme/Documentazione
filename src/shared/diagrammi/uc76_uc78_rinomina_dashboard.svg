@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="880" height="430" fill="#ffffff" />
+<rect x="175" y="24" width="675" height="382" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+<text x="512.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<circle cx="78.0" cy="197.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="206.0" x2="78.0" y2="230.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="64.0" y1="215.0" x2="92.0" y2="215.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="230.0" x2="67.0" y2="249.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="230.0" x2="89.0" y2="249.0" stroke="#1e293b" stroke-width="1.4" />
+<text x="78.0" y="265.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
+<line x1="102.0" y1="212.0" x2="355.0" y2="110.0" stroke="#334155" stroke-width="1.2" />
+<line x1="102.0" y1="220.0" x2="340.0" y2="220.0" stroke="#334155" stroke-width="1.2" />
+<line x1="102.0" y1="228.0" x2="340.0" y2="330.0" stroke="#334155" stroke-width="1.2" />
+<ellipse cx="495.0" cy="110.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="495.0" y="113.5" text-anchor="middle" font-size="10.5" fill="#0f172a">UC76 — Rinomina dashboard</text>
+<ellipse cx="495.0" cy="220.0" rx="160.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="495.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC77 — Titolo della dashboard mancante,</text>
+<text x="495.0" y="230.4" text-anchor="middle" font-size="10.5" fill="#0f172a">non valido o già in uso</text>
+<ellipse cx="495.0" cy="330.0" rx="165.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="495.0" y="326.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC78 — Errore di comunicazione con le</text>
+<text x="495.0" y="340.4" text-anchor="middle" font-size="10.5" fill="#0f172a">API di backend durante la rinomina</text>
+</svg>

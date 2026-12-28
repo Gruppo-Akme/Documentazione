@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="980" height="430" fill="#ffffff" />
+<rect x="175" y="24" width="775" height="382" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+<text x="562.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<circle cx="78.0" cy="197.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="206.0" x2="78.0" y2="230.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="64.0" y1="215.0" x2="92.0" y2="215.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="230.0" x2="67.0" y2="249.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="230.0" x2="89.0" y2="249.0" stroke="#1e293b" stroke-width="1.4" />
+<text x="78.0" y="265.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
+<line x1="102.0" y1="212.0" x2="235.0" y2="110.0" stroke="#334155" stroke-width="1.2" />
+<line x1="102.0" y1="220.0" x2="235.0" y2="220.0" stroke="#334155" stroke-width="1.2" />
+<line x1="102.0" y1="228.0" x2="235.0" y2="330.0" stroke="#334155" stroke-width="1.2" />
+
+
+<line x1="487.5" y1="120.8" x2="682.8" y2="152.7" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+<rect x="545.4" y="129.8" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
+<text x="585.1" y="140.0" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+
+
+<line x1="487.5" y1="209.2" x2="682.8" y2="177.3" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+<rect x="545.4" y="186.2" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
+<text x="585.1" y="196.4" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+
+<ellipse cx="360.0" cy="110.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="360.0" y="106.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC101 — Duplicazione</text>
+<text x="360.0" y="120.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget sul canvas</text>
+
+<ellipse cx="360.0" cy="220.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="360.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC102 — Rimozione</text>
+<text x="360.0" y="230.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget dal canvas</text>
+
+<ellipse cx="360.0" cy="330.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="360.0" y="326.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC103 — Anteprima dashboard</text>
+<text x="360.0" y="340.4" text-anchor="middle" font-size="10.5" fill="#0f172a">in costruzione</text>
+
+<ellipse cx="805.0" cy="165.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="805.0" y="161.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC89 — Adattamento automatico</text>
+<text x="805.0" y="175.4" text-anchor="middle" font-size="10.5" fill="#0f172a">layout su griglia reattiva</text>
+</svg>

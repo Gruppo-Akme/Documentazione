@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="360" viewBox="0 0 1240 360" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1240" height="360" fill="#ffffff" />
+<rect x="175" y="24" width="1035" height="312" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+<text x="692.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<circle cx="78.0" cy="157.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="166.0" x2="78.0" y2="190.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="64.0" y1="175.0" x2="92.0" y2="175.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="190.0" x2="67.0" y2="209.0" stroke="#1e293b" stroke-width="1.4" />
+<line x1="78.0" y1="190.0" x2="89.0" y2="209.0" stroke="#1e293b" stroke-width="1.4" />
+<text x="78.0" y="225.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
+
+<line x1="102.0" y1="175.0" x2="205.0" y2="115.0" stroke="#334155" stroke-width="1.2" />
+<line x1="102.0" y1="185.0" x2="215.0" y2="245.0" stroke="#334155" stroke-width="1.2" />
+
+<line x1="600.0" y1="115.0" x2="485.0" y2="115.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+<rect x="506.0" y="108.0" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
+<text x="542.5" y="118.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
+
+<line x1="840.0" y1="115.0" x2="945.0" y2="115.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+<rect x="852.7" y="108.0" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
+<text x="892.5" y="118.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+
+<ellipse cx="345.0" cy="115.0" rx="140.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="345.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82 — Composizione e personalizzazione</text>
+<text x="345.0" y="125.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget tramite drag &amp; drop</text>
+
+<ellipse cx="720.0" cy="115.0" rx="120.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="720.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC85 — Riposizionamento widget</text>
+<text x="720.0" y="125.4" text-anchor="middle" font-size="10.5" fill="#0f172a">sulla griglia</text>
+
+<ellipse cx="1065.0" cy="115.0" rx="120.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="1065.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC89 — Adattamento automatico</text>
+<text x="1065.0" y="125.4" text-anchor="middle" font-size="10.5" fill="#0f172a">layout su griglia reattiva</text>
+
+<ellipse cx="345.0" cy="245.0" rx="130.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
+<text x="345.0" y="241.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC86 — Rilascio del widget in</text>
+<text x="345.0" y="255.4" text-anchor="middle" font-size="10.5" fill="#0f172a">una posizione non valida</text>
+</svg>

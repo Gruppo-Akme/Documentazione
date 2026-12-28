@@ -453,6 +453,61 @@ a:hover {
     word-break: break-all;
 }
 
+.section-doc-count {
+    font-size: 0.9em;
+    font-weight: 400;
+    color: var(--muted-font-color-hex);
+}
+
+.is-collapsed-item {
+    display: none;
+}
+
+.is-expanded-item {
+    animation: dropdownSlideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes dropdownSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toggle-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    align-self: flex-start;
+    margin: 0.1rem 0 0.85rem var(--h4-left-margin);
+    padding: 0.15rem 0;
+    background: none;
+    border: none;
+    color: var(--muted-font-color-hex);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.toggle-all-btn:hover {
+    color: var(--main-font-color-hex);
+}
+
+.toggle-all-chevron {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.25s ease;
+}
+
+.toggle-all-btn[aria-expanded="true"] .toggle-all-chevron {
+    transform: rotate(180deg);
+}
+
 #copyright {
     text-align: center;
     padding: 3rem 1rem 1.5rem 1rem;

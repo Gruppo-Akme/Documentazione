@@ -15,15 +15,9 @@ if (isIndexPage) {
   let currentSectionId = "";
   let isNavClicking = false;
   let navClickTimeout = null;
-  let lastSettledIndex = 0;
-  let scrollSettleTimer = null;
-  let isAutoCentering = false;
 
   const isMainScrollable = () =>
     main && main.scrollHeight > main.clientHeight && window.getComputedStyle(main).overflowY !== "visible";
-
-  const getCurrentScroll = () =>
-    isMainScrollable() ? main.scrollTop : (window.scrollY || document.documentElement.scrollTop);
 
   const getSectionTop = (sec) =>
     isMainScrollable()
@@ -52,12 +46,9 @@ if (isIndexPage) {
   const navigateToSection = (targetSec, pushHistory = true) => {
     if (!targetSec) return;
     const targetId = targetSec.id;
-    const idx = Array.from(sections).indexOf(targetSec);
-    if (idx !== -1) lastSettledIndex = idx;
 
     isNavClicking = true;
     clearTimeout(navClickTimeout);
-    clearTimeout(scrollSettleTimer);
     navClickTimeout = setTimeout(() => {
       isNavClicking = false;
     }, 900);
@@ -122,94 +113,6 @@ if (isIndexPage) {
 
   sections.forEach(sec => sectionObserver.observe(sec));
 
-  // Centra automaticamente la sezione sullo schermo al termine dello scorrimento
-  const centerVisibleSection = () => {
-    if (isNavClicking || isAutoCentering || sections.length === 0) return;
-
-    const mainScrollable = isMainScrollable();
-    const vh = mainScrollable ? main.clientHeight : window.innerHeight;
-    const currentScroll = getCurrentScroll();
-
-    const containerTop = mainScrollable ? main.getBoundingClientRect().top : 0;
-    const containerBottom = mainScrollable ? main.getBoundingClientRect().bottom : window.innerHeight;
-    let mostVisibleSec = null;
-    let maxVisibleHeight = 0;
-    sections.forEach(s => {
-      const rect = s.getBoundingClientRect();
-      const visibleHeight = Math.max(0, Math.min(rect.bottom, containerBottom) - Math.max(rect.top, containerTop));
-      if (visibleHeight > maxVisibleHeight) {
-        maxVisibleHeight = visibleHeight;
-        mostVisibleSec = s;
-      }
-    });
-
-    if (!mostVisibleSec) return;
-
-    const mostVisibleIdx = Array.from(sections).indexOf(mostVisibleSec);
-    const lastSec = sections[lastSettledIndex] || mostVisibleSec;
-    const lastTop = getSectionTop(lastSec);
-    const lastHeight = lastSec.offsetHeight;
-
-    let targetSec = mostVisibleSec;
-
-    // Se l'utente ha fatto un piccolo movimento dalla sezione corrente, interpreta la direzione
-    if (mostVisibleIdx === lastSettledIndex) {
-      if (lastHeight <= vh + 4) {
-        const delta = currentScroll - lastTop;
-        if (delta > 80 && lastSettledIndex < sections.length - 1) {
-          targetSec = sections[lastSettledIndex + 1];
-        } else if (delta < -80 && lastSettledIndex > 0) {
-          targetSec = sections[lastSettledIndex - 1];
-        }
-      } else {
-        // Sezione più alta dello schermo: consenti lo scorrimento interno libero
-        if (currentScroll < lastTop - 80 && lastSettledIndex > 0) {
-          targetSec = sections[lastSettledIndex - 1];
-        } else if (currentScroll + vh > lastTop + lastHeight + 80 && lastSettledIndex < sections.length - 1) {
-          targetSec = sections[lastSettledIndex + 1];
-        } else if (currentScroll >= lastTop && currentScroll + vh <= lastTop + lastHeight) {
-          return;
-        }
-      }
-    }
-
-    const targetIdx = Array.from(sections).indexOf(targetSec);
-    const targetTop = getSectionTop(targetSec);
-    const targetHeight = targetSec.offsetHeight;
-
-    let finalScroll = targetTop;
-    if (targetHeight > vh + 4 && currentScroll > targetTop && currentScroll + vh < targetTop + targetHeight) {
-      lastSettledIndex = targetIdx;
-      return;
-    }
-
-    lastSettledIndex = targetIdx;
-    if (targetSec.id !== currentSectionId) {
-      currentSectionId = targetSec.id;
-      setActiveNav(targetSec.id);
-      history.replaceState(null, "", `#${targetSec.id}`);
-    }
-
-    if (Math.abs(currentScroll - finalScroll) > 2) {
-      isAutoCentering = true;
-      scrollToPosition(finalScroll);
-      setTimeout(() => {
-        isAutoCentering = false;
-      }, 650);
-    }
-  };
-
-  const scheduleCenterSection = () => {
-    if (isNavClicking || isAutoCentering) return;
-    clearTimeout(scrollSettleTimer);
-    scrollSettleTimer = setTimeout(centerVisibleSection, 140);
-  };
-
-  if (main) {
-    main.addEventListener("scroll", scheduleCenterSection, { passive: true });
-  }
-  window.addEventListener("scroll", scheduleCenterSection, { passive: true });
-
   // Gestione click sui link di navigazione della sidebar
   navLinks.forEach(link => {
     link.addEventListener("click", (e) => {
@@ -239,14 +142,76 @@ if (isIndexPage) {
     const hash = window.location.hash?.replace("#", "");
     const sec = document.getElementById(hash) || sections[0];
     if (sec) {
-      const idx = Array.from(sections).indexOf(sec);
-      if (idx !== -1) lastSettledIndex = idx;
       currentSectionId = sec.id;
       sec.classList.add("is-active-section");
       setActiveNav(sec.id);
       scrollToPosition(getSectionTop(sec));
     }
   };
+
+  // Mostra il numero totale di documenti e limita la vista agli ultimi 3 elementi con tendina "Visualizza tutto"
+  const initCollapsibleLists = () => {
+    const MAX_VISIBLE = 3;
+    const headings = document.querySelectorAll("#rtb h3, #diapositive h3");
+
+    headings.forEach(h3 => {
+      const items = [];
+      let sibling = h3.nextElementSibling;
+      while (sibling && sibling.tagName === "H4") {
+        items.push(sibling);
+        sibling = sibling.nextElementSibling;
+      }
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "section-doc-count";
+      countSpan.textContent = ` (${items.length})`;
+      h3.appendChild(countSpan);
+
+      if (h3.closest("#diapositive") || items.length <= MAX_VISIBLE) return;
+
+      const extraItems = items.slice(MAX_VISIBLE);
+      extraItems.forEach(item => item.classList.add("is-collapsed-item"));
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "toggle-all-btn";
+      toggleBtn.setAttribute("aria-expanded", "false");
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "toggle-all-label";
+      labelSpan.textContent = "Visualizza tutto";
+
+      const chevron = document.createElement("span");
+      chevron.className = "toggle-all-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+      toggleBtn.append(labelSpan, chevron);
+
+      toggleBtn.addEventListener("click", () => {
+        const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+        if (isExpanded) {
+          extraItems.forEach(item => {
+            item.classList.add("is-collapsed-item");
+            item.classList.remove("is-expanded-item");
+          });
+          toggleBtn.setAttribute("aria-expanded", "false");
+          labelSpan.textContent = "Visualizza tutto";
+        } else {
+          extraItems.forEach(item => {
+            item.classList.remove("is-collapsed-item");
+            item.classList.add("revealed", "is-expanded-item");
+          });
+          toggleBtn.setAttribute("aria-expanded", "true");
+          labelSpan.textContent = "Mostra meno";
+        }
+      });
+
+      items[items.length - 1].insertAdjacentElement("afterend", toggleBtn);
+    });
+  };
+
+  initCollapsibleLists();
 
   window.addEventListener("hashchange", () => {
     const hash = window.location.hash?.replace("#", "");

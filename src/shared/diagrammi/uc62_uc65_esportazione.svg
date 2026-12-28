@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+  <marker id="genArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="860" height="520" fill="#ffffff"/>
+<rect x="175" y="24" width="655" height="472" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="502.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="261.0" x2="408.0" y2="137.2" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="261.0" x2="357.6" y2="226.5" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="261.0" x2="357.6" y2="295.5" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="261.0" x2="408.0" y2="384.8" stroke="#334155" stroke-width="1.2"/>
+<circle cx="74.0" cy="238.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="247.0" x2="74.0" y2="271.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="60.0" y1="256.0" x2="88.0" y2="256.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="271.0" x2="63.0" y2="290.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="271.0" x2="85.0" y2="290.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="74.0" y="306.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
+<ellipse cx="480.0" cy="108.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="480.0" y="105.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC62 — Esportazione</text>
+<text x="480.0" y="118.5" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard in PDF</text>
+<ellipse cx="480.0" cy="210.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="480.0" y="207.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC63 — Esportazione dati</text>
+<text x="480.0" y="220.6" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard in Excel</text>
+<ellipse cx="480.0" cy="312.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="480.0" y="309.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC64 — Esportazione dati</text>
+<text x="480.0" y="322.6" text-anchor="middle" font-size="10.5" fill="#0f172a">singolo widget</text>
+<ellipse cx="480.0" cy="414.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="480.0" y="411.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC65 — Errore durante</text>
+<text x="480.0" y="424.6" text-anchor="middle" font-size="10.5" fill="#0f172a">l'esportazione</text>
+</svg>

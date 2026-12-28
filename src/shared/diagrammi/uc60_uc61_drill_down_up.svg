@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+  <marker id="genArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="860" height="380" fill="#ffffff"/>
+<rect x="175" y="24" width="655" height="332" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="502.5" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="200.0" x2="360.8" y2="155.5" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="200.0" x2="360.8" y2="244.5" stroke="#334155" stroke-width="1.2"/>
+<circle cx="74.0" cy="177.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="186.0" x2="74.0" y2="210.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="60.0" y1="195.0" x2="88.0" y2="195.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="210.0" x2="63.0" y2="229.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="210.0" x2="85.0" y2="229.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="74.0" y="245.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
+<ellipse cx="480.0" cy="135.0" rx="145.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="480.0" y="132.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC60 — Esplorazione dei dati</text>
+<text x="480.0" y="145.6" text-anchor="middle" font-size="10.5" fill="#0f172a">tramite drill-down</text>
+<ellipse cx="480.0" cy="265.0" rx="145.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="480.0" y="262.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC61 — Risalita gerarchica</text>
+<text x="480.0" y="275.6" text-anchor="middle" font-size="10.5" fill="#0f172a">tramite drill-up</text>
+</svg>

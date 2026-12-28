@@ -3,10 +3,11 @@
 #show: report.with(
   titolo: "Verbale interno 22/12/2026",
   stato: "Bozza",
-  versione: "0.2.0",
+  versione: "1.0.0",
   ora-inizio: "18:00",
   ora-fine: "19:00",
   registro-modifiche: (
+    ("1.0.0", "28/12/2026", "Daxin Chen", "- ", "Firma referente e rilascio ufficiale"),
     ("0.2.0", "27/12/2026", "Roberto Piovesan", "Davide Loparco ", "Aggiornamento e correzioni ortografiche"),
     ("0.1.0", "26/12/2026", "Roberto Piovesan", "Davide Loparco", "Prima stesura del verbale interno del 22/12/2026"),
   ),
@@ -30,7 +31,7 @@
     "Prof. Vardanega Tullio",
   ),
   verificatore-interno: "DaXin Chen",
-  left-signature: "blank.png",
+  left-signature: "firma-Chen.png",
   tipo-verbale: "Interno",
 )
 
@@ -68,13 +69,12 @@ A seguire viene riportata la suddivisione aggiornata delle attività assegnate e
     [A1], [Stesura verbale interno odierno (22/12/2026)], [Roberto Piovesan], [29/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/102")[\#102]],
     [A2], [Correzione e integrazione dell'Analisi dei Requisiti post-15/12], [Pietro Giulio Bassi, Roberto Piovesan], [28/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/89")[\#89]],
     [A3], [Studio individuale delle tecnologie per la fase di PoC], [Tutti], [28/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/90")[\#90]],
-    [A4], [Avanzamento e verifica documento Norme di Progetto (inclusa sezione agenti) e check esiti RTB anni scorsi], [DaXin Chen], [28/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/91")[\#91]],
+    [A4], [Avanzamento e verifica documento Norme di Progetto (inclusa sezione agenti)], [DaXin Chen], [28/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/91")[\#91]],
     [A5], [Avanzamento documento Piano di Qualifica], [Davide Loparco], [28/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/92")[\#92]],
     [A6], [Chiusura Sprint 3 nel Piano di Progetto], [DaXin Chen], [29/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/86")[\#86]],
     [A7], [Verifica documenti e chiusura Sprint 3], [Davide Loparco], [28/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/96")[\#96]],
     [A8], [Inizio stesura dei requisiti funzionali nell'Analisi dei Requisiti], [Davide Loparco, Roberto Piovesan, Pietro Giulio Bassi], [29/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/103")[\#103]],
     [A9], [Studio ed esposizione tecnologie PoC], [Mattia Cadamuro, Marco Giacon], [29/12/2026], [#link("https://github.com/Gruppo-Akme/Documentazione/issues/104")[\#104]],
   ), 
-)
   caption: [Decisioni intraprese e attività conseguenti],
 ) <tab-decisioni>

@@ -7,7 +7,7 @@
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
-    ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 107 a 119 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
+    ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 107 a 125 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
     ("0.8.2", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 59 a 107 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore"),
     ("0.8.1", "27/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 21 a 58 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin"),
     ("0.8.0", "26/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Reintegrazione degli EC come UC, revisione complessiva, correzione della logica degli EC e varie correzioni logiche)"),
@@ -2420,190 +2420,129 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   1. Il backend rileva un errore tecnico del provider LLM#super[G], una risposta non valida rispetto ai controlli di coerenza oppure il superamento del timeout configurato durante l'elaborazione della richiesta.
   2. Il sistema interrompe in sicurezza l'elaborazione corrente e mostra un messaggio di errore informativo nel pannello conversazionale, riabilitando il campo di input per consentire un nuovo tentativo.
 
-/*
-==== UC118 — Invio prompt in linguaggio naturale <uc118>
-#figure(
-  image("/src/shared/diagrammi/uc118_uc122_prompt_e_chiarimenti_ai.svg", width: 90%),
-  caption: [UC118, UC119, UC120, UC121, UC122 — Invio prompt in linguaggio naturale e gestione richieste ambigue],
-) <fig:uc118_uc122_prompt_e_chiarimenti_ai>
 
-- *Attore principale*: Utente autenticato
+==== UC120 — Aggiornamento insight automatici al cambio dei filtri <uc120>
+
+#figure(
+  image("/src/shared/diagrammi/uc120_aggiornamento_insight_filtri.svg", width: 90%),
+  caption: [UC120, UC120.1, UC120.2 — Aggiornamento insight automatici al cambio dei filtri],
+) <fig:uc120_aggiornamento_insight_filtri>
+
+- *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha aperto il pannello conversazionale dell'Assistente AI (@uc108).
+  - L'Utente è autenticato nel sistema e sta consultando una dashboard (@uc27) su cui sono attivi gli insight automatici (@uc66).
+  - L'Utente ha modificato lo stato dei filtri della dashboard (applicando, combinando, rimuovendo o resettando uno o più filtri trasversali @uc47, @uc56, @uc57, @uc58 oppure un filtro contestuale locale @uc54).
 - *Post-condizioni*:
-  - Il prompt testuale dell'Utente viene acquisito, registrato nello storico della conversazione e inoltrato al layer AI unitamente al contesto operativo della dashboard attiva (ruolo utente, sorgenti dati e filtri correnti).
+  - Il riquadro degli *Insight automatici* della dashboard viene aggiornato con i nuovi riassunti narrativi calcolati dal layer AI#super[G] sul sottoinsieme di dati filtrati, includendo l'analisi di anomalie e scostamenti (@uc120_1) e di tendenze e stagionalità (@uc120_2), contestualizzati rispetto alla copertura temporale effettiva dei dati (@uc27_1).
 - *Scenario principale*:
-  1. L'Utente digita una richiesta in linguaggio naturale nel campo di testo del pannello AI (oppure seleziona uno dei suggerimenti proposti).
-  2. L'Utente conferma l'invio del messaggio tramite l'apposito pulsante o il tasto *Invio*.
-  3. Il sistema verifica che il messaggio non sia vuoto, lo aggiunge alla cronologia della chat e mostra un indicatore di elaborazione in corso.
-  4. Il sistema trasmette il prompt e il contesto della dashboard alle API di backend del layer AI.
+  1. A seguito di una variazione dei filtri applicati alla dashboard (@uc47, @uc54, @uc56, @uc57 o @uc58), il sistema rileva il cambiamento del contesto analitico corrente e avvia il ricalcolo degli insight automatici.
+  2. Il sistema interroga il Data Warehouse#super[G] recuperando i dati aggregati coerenti con i filtri attivi e i relativi metadati di copertura temporale (@uc27_1).
+  3. Il layer AI#super[G] analizza il nuovo sottoinsieme di dati eseguendo il rilevamento automatico di anomalie e scostamenti (@uc120_1) e il rilevamento automatico di tendenze e stagionalità (@uc120_2), applicando i controlli di coerenza per evitare falsi allarmi su periodi parziali.
+  4. Il sistema aggiorna il riquadro degli *Insight automatici* (@uc66) mostrando i nuovi riassunti narrativi coerenti con i filtri selezionati.
 - *Scenari alternativi*:
-  - Il prompt inviato risulta ambiguo o incompleto rispetto ai metadati della piattaforma (@uc120).
-- *Scenari di errore*:
-  - @uc119 — Errore di elaborazione o timeout dell'Assistente AI
-- *Estensioni*:
-  - @uc120 — Rilevamento richiesta all'Assistente AI ambigua o incompleta
-
-==== UC119 — Errore di elaborazione o timeout dell'Assistente AI <uc119>
-
-- *Attore principale*: Utente autenticato
-- *Pre-condizioni*:
-  - L'Utente ha inviato un prompt in linguaggio naturale (@uc118), ma il servizio AI restituisce un errore o non risponde entro il tempo limite previsto.
-- *Post-condizioni*:
-  - Il sistema segnala il mancato completamento dell'elaborazione senza alterare lo stato della dashboard e consente di riprovare.
-- *Scenario principale*:
-  1. Il backend rileva un errore tecnico del provider LLM o un timeout durante l'elaborazione della richiesta.
-  2. Il sistema mostra un messaggio di errore informativo nella chat e riabilita il campo di input per permettere un nuovo invio.
-
-==== UC120 — Rilevamento richiesta all'Assistente AI ambigua o incompleta <uc120>
-- *Attore principale*: Utente autenticato
-- *Pre-condizioni*:
-  - L'Utente ha inviato un prompt in linguaggio naturale all'Assistente AI (@uc118).
-  - Il testo della richiesta presenta ambiguità semantiche (es. termini riconducibili a più misure o dimensioni del Data Warehouse) oppure omette parametri essenziali per produrre una risposta o un widget univoco.
-- *Post-condizioni*:
-  - Il sistema sospende l'esecuzione della query o la generazione diretta del widget, evitando assunzioni arbitrarie, e attiva la richiesta di chiarimento verso l'Utente (@uc121).
-- *Scenario principale*:
-  1. Il layer AI analizza il prompt ricevuto rispetto al catalogo metadati e al contesto della dashboard attiva.
-  2. Il sistema rileva che la richiesta è sottospecificata o ammette più interpretazioni valide (es. ambiguità tra *fatturato netto* e *margine lordo*, oppure assenza della dimensione di raggruppamento).
-  3. Il sistema interrompe la generazione diretta e avvia il flusso di chiarimento conversazionale (@uc121).
+  - Qualora i filtri applicati non restituiscano dati sufficienti per l'analisi (@uc59), il riquadro degli insight automatici mostra un messaggio informativo che segnala l'assenza di dati per i criteri selezionati.
 - *Inclusioni*:
-  - @uc121 — Richiesta di chiarimento da parte dell'Assistente AI
+  - @uc120_1 — Rilevamento automatico anomalie e scostamenti (Insight)
+  - @uc120_2 — Rilevamento automatico tendenze e stagionalità (Insight)
 
-==== UC121 — Richiesta di chiarimento da parte dell'Assistente AI <uc121>
-- *Attore principale*: Utente autenticato
+===== UC120.1 — Rilevamento automatico anomalie e scostamenti (Insight) <uc120_1>
+
+- *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - Il sistema ha rilevato un'ambiguità o un'incompletezza nel prompt inviato dall'Utente (@uc120).
+  - È in corso l'aggiornamento degli insight automatici a seguito di una variazione dei filtri sulla dashboard (@uc120).
+  - Il sottoinsieme di dati filtrati contiene record sufficienti per il confronto statistico o temporale.
 - *Post-condizioni*:
-  - L'Assistente AI mostra un messaggio con domande mirate e opzioni suggerite; alla risposta dell'Utente (@uc122), l'elaborazione riprende integrando il contesto chiarito.
+  - Il layer AI#super[G] ha individuato eventuali valori anomali (*outlier*) e scostamenti significativi rispetto ai valori attesi o ai periodi di riferimento e ha prodotto le relative descrizioni sintetiche.
 - *Scenario principale*:
-  1. L'Assistente AI formula nel pannello conversazionale una domanda di chiarimento sintetica che esplicita le alternative disponibili.
-  2. L'Utente risponde selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale (@uc122).
-  3. Il layer AI combina il prompt originario con il chiarimento fornito e completa l'elaborazione richiesta (spiegazione contestuale @uc67 oppure generazione del widget @uc112).
-- *Estensioni*:
-  - @uc122 — Risposta dell'utente alle domande di chiarimento AI
+  1. Il layer AI#super[G] esamina le metriche e le dimensioni del dataset filtrato confrontandole con i valori storici o di riferimento e tenendo conto della copertura temporale (@uc27_1).
+  2. Il sistema identifica eventuali picchi, cali improvvisi o scostamenti rilevanti rispetto all'andamento atteso.
+  3. Il layer AI#super[G] sintetizza in linguaggio naturale le anomalie e gli scostamenti rilevati affinché vengano mostrati nel riquadro degli insight (@uc120).
 
-==== UC122 — Risposta dell'utente alle domande di chiarimento AI <uc122>
-- *Attore principale*: Utente autenticato
+===== UC120.2 — Rilevamento automatico tendenze e stagionalità (Insight) <uc120_2>
+
+- *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Assistente AI ha posto una domanda di chiarimento in chat a fronte di una richiesta ambigua o incompleta (@uc121).
+  - È in corso l'aggiornamento degli insight automatici a seguito di una variazione dei filtri sulla dashboard (@uc120).
+  - Il sottoinsieme di dati filtrati dispone di una dimensione temporale con profondità adeguata all'analisi evolutiva.
 - *Post-condizioni*:
-  - I dettagli forniti dall'Utente vengono acquisiti e associati al contesto del prompt originario, consentendo all'Assistente AI di completare l'interrogazione o generare il widget richiesto.
+  - Il layer AI#super[G] ha individuato eventuali trend evolutivi (crescita, stabilità o flessione) e pattern ciclici o stagionali nel dataset filtrato e ha prodotto le relative sintesi narrative.
 - *Scenario principale*:
-  1. L'Utente legge le domande o le opzioni proposte dall'Assistente AI nel pannello conversazionale (@uc121).
-  2. L'Utente seleziona una delle opzioni suggerite oppure inserisce una risposta testuale con i parametri mancanti (es. periodo temporale, metrica o dimensione di raggruppamento).
-  3. Il sistema trasmette il chiarimento al layer AI, che risolve l'ambiguità e riprende l'esecuzione del flusso richiesto.
+  1. Il layer AI#super[G] analizza la serie temporale delle metriche filtrate escludendo eventuali distorsioni dovute a periodi in corso parziali (@uc27_1).
+  2. Il sistema rileva l'eventuale presenza di tendenze persistenti (crescita o diminuzione) e di ricorrenze stagionali nei dati.
+  3. Il layer AI#super[G] genera i riassunti narrativi relativi a tendenze e stagionalità da esporre nel riquadro degli insight (@uc120).
 
-==== UC123 — Aggiornamento insight automatici al cambio dei filtri <uc123>
+==== UC121 — Proposta proattiva di widget pertinenti (Designer) <uc121>
+
 #figure(
-  image("/src/shared/diagrammi/uc123_uc125_insight_ai.svg", width: 90%),
-  caption: [UC123, UC124, UC125 — Generazione e aggiornamento automatico degli insight AI],
-) <fig:uc123_uc125_insight_ai>
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente sta consultando o modificando una dashboard (@uc27, @uc70 o @uc73) con dati disponibili e riquadro degli insight automatici attivo (@uc66).
-  - Il layer AI e i metadati di copertura temporale (@uc27_1) sono disponibili per la dashboard corrente.
-- *Post-condizioni*:
-  - Gli insight automatici visualizzati nella dashboard risultano riallineati al perimetro filtrato e includono i rilevamenti aggiornati di anomalie/scostamenti (@uc124) e tendenze/stagionalità (@uc125).
-- *Scenario principale*:
-  1. L'Utente applica, modifica o rimuove uno o più filtri sulla dashboard (filtri trasversali @uc47, temporali @uc48, dimensionali @uc50, combinazioni multiple @uc56 o reset @uc58).
-  2. Il sistema rileva l'aggiornamento dei dati visualizzati sui widget compatibili e invoca il layer AI per ricalcolare gli insight sul nuovo set di dati.
-  3. Il sistema esegue il rilevamento automatico di anomalie e scostamenti (@uc124) e di tendenze e stagionalità (@uc125), verificando la coerenza rispetto alla copertura temporale.
-  4. Il sistema aggiorna il riquadro degli insight automatici con i nuovi testi contestualizzati.
-- *Inclusioni*:
-  - @uc124 — Rilevamento automatico anomalie e scostamenti (Insight)
-  - @uc125 — Rilevamento automatico tendenze e stagionalità (Insight)
-
-==== UC124 — Rilevamento automatico anomalie e scostamenti (Insight) <uc124>
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc66 o @uc123).
-  - I dati analitici e i metadati di copertura temporale dei periodi sono accessibili al layer AI.
-- *Post-condizioni*:
-  - Il sistema ha individuato le eventuali anomalie e gli scostamenti significativi nei dati correnti (es. cali di margine, picchi nei tempi di consegna o scostamenti rispetto ai periodi di confronto), tenendo conto dei periodi parziali, rendendoli disponibili per la visualizzazione.
-- *Scenario principale*:
-  1. Il layer AI analizza le metriche e le dimensioni presenti nel set di dati corrente della dashboard.
-  2. Il sistema verifica i metadati di copertura temporale per evitare falsi allarmi su periodi parziali o incompleti.
-  3. Il sistema identifica anomalie o scostamenti rilevanti e genera i relativi riassunti narrativi verificati per coerenza.
-
-==== UC125 — Rilevamento automatico tendenze e stagionalità (Insight) <uc125>
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - È in corso la generazione o l'aggiornamento degli insight automatici sul perimetro dati della dashboard (@uc66 o @uc123).
-  - I dati esaminati presentano una copertura temporale e una granularità idonee all'analisi evolutiva.
-- *Post-condizioni*:
-  - Il sistema ha estratto le principali tendenze evolutive e i pattern stagionali nei dati correnti (es. andamenti di vendita o ciclicità per periodo/linea), rendendoli disponibili per il riquadro degli insight.
-- *Scenario principale*:
-  1. Il layer AI esamina l'evoluzione temporale delle metriche e delle dimensioni attive nel perimetro dati della dashboard.
-  2. Il sistema tiene conto della copertura temporale effettiva dei periodi per non distorcere l'interpretazione di trend e ricorrenze stagionali.
-  3. Il sistema sintetizza tendenze e stagionalità significative in brevi riassunti narrativi coerenti con i dati.
-
-==== UC126 — Proposta proattiva di widget pertinenti (Designer) <uc126>
-#figure(
-  image("/src/shared/diagrammi/uc126_uc130_assistente_designer.svg", width: 90%),
-  caption: [UC126, UC127, UC128, UC129, UC130 — Assistente Designer proattivo],
-) <fig:uc126_uc130_assistente_designer>
+  image("/src/shared/diagrammi/uc121_uc124_assistente_designer.svg", width: 90%),
+  caption: [UC121, UC121.1, UC122, UC123, UC124, UC89 — Assistente Designer proattivo],
+) <fig:uc121_uc124_assistente_designer>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
   - Il *Creatore* è in modalità di costruzione o modifica di una dashboard (@uc70 o @uc73) con il pannello dell'Assistente AI attivo (@uc108).
-  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc128) e il servizio LLM è operativo.
+  - L'Assistente Designer ha completato l'analisi del contesto della dashboard corrente (@uc121_1) e il servizio LLM#super[G] è operativo.
 - *Post-condizioni*:
-  - All'interno del pannello di chat viene mostrato un suggerimento contestuale con la proposta di uno o più widget pertinenti (es. margine per linea di prodotto, monitoraggio ordini in calo, tempi di consegna o stato magazzino), in attesa di conferma (@uc129) o rifiuto (@uc130) da parte del *Creatore*.
+  - L'interazione relativa alla proposta proattiva del widget si conclude con esito certo, determinando alternativamente l'accettazione e l'inserimento del widget nella dashboard (@uc123) oppure il rifiuto della proposta (@uc124).
 - *Scenario principale*:
-  1. A seguito dell'analisi del contesto della dashboard (@uc128), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
+  1. A seguito dell'analisi del contesto della dashboard (@uc121_1), l'Assistente Designer individua una visualizzazione complementare rilevante per completare l'analisi.
   2. Il sistema presenta nel pannello conversazionale una proposta chiara che spiega il valore del widget suggerito rispetto ai contenuti già presenti.
-  3. Il *Creatore* valuta la proposta e può accettarla per l'inserimento automatico (@uc129) oppure declinarla (@uc130).
+  3. Il *Creatore* valuta la proposta e il flusso converge alternativamente verso l'accettazione del suggerimento (@uc123) oppure verso il rifiuto del suggerimento (@uc124).
 - *Scenari di errore*:
-  - @uc127 — Gestione errore o timeout del servizio LLM
+  - @uc122 — Gestione errore o timeout del servizio LLM
 - *Inclusioni*:
-  - @uc128 — Analisi contesto dashboard da parte dell'Assistente Designer
-- *Estensioni*:
-  - @uc129 — Accettazione suggerimento dell'Assistente Designer
-  - @uc130 — Rifiuto suggerimento dell'Assistente Designer
+  - @uc121_1 — Analisi contesto dashboard da parte dell'Assistente Designer
+- *Generalizzazioni*:
+  - @uc123 — Proposta proattiva di widget pertinenti (Designer) accettata
+  - @uc124 — Proposta proattiva di widget pertinenti (Designer) rifiutata
 
-==== UC127 — Gestione errore o timeout del servizio LLM <uc127>
+===== UC121.1 — Analisi contesto dashboard da parte dell'Assistente Designer <uc121_1>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - È in corso un'elaborazione del layer AI legata all'Assistente Designer (@uc126 o @uc128).
-  - Il servizio LLM non è raggiungibile, va in timeout oppure la risposta generata non supera i controlli di coerenza sintattica o semantica.
+  - Il *Creatore* sta componendo o modificando una dashboard (@uc70 o @uc73) e ha attivato il supporto dell'Assistente AI (@uc108).
+  - I metadati del catalogo del Data Warehouse#super[G] (tabelle dei fatti e dimensioni come vendite, margini, ordini, spedizioni, magazzino, prodotti, clienti e copertura temporale @uc27_1) sono accessibili al layer AI#super[G].
+- *Post-condizioni*:
+  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc121).
+- *Scenario principale*:
+  1. Il sistema legge la configurazione della dashboard corrente, includendo i widget già posizionati sul canvas e i relativi campi/filtri attivi.
+  2. L'Assistente Designer incrocia tali informazioni con i metadati delle sorgenti disponibili nel Data Warehouse#super[G] e con la copertura temporale dei dati.
+  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc121).
+
+==== UC122 — Gestione errore o timeout del servizio LLM <uc122>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - È in corso un'elaborazione del layer AI#super[G] legata all'Assistente Designer (@uc121 o @uc121_1).
+  - Il servizio LLM#super[G] non è raggiungibile, va in timeout oppure la risposta generata non supera i controlli di coerenza sintattica o semantica.
 - *Post-condizioni*:
   - Il sistema gestisce l'anomalia in modo non bloccante, preservando lo stato della dashboard e della sessione utente.
   - Il *Creatore* riceve una segnalazione chiara dell'errore e può riprovare o procedere manualmente.
 - *Scenario principale*:
-  1. Il sistema rileva l'indisponibilità del servizio LLM, il superamento del timeout configurato o l'esito negativo dei controlli di coerenza sulla risposta.
+  1. Il sistema rileva l'indisponibilità del servizio LLM#super[G], il superamento del timeout configurato o l'esito negativo dei controlli di coerenza sulla risposta.
   2. Il sistema interrompe in sicurezza l'elaborazione AI e impedisce l'applicazione di configurazioni non valide o incoerenti.
   3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare tramite l'editor *drag & drop* (@uc82).
 
-==== UC128 — Analisi contesto dashboard da parte dell'Assistente Designer <uc128>
-- *Attore principale*: Creatore
-- *Pre-condizioni*:
-  - Il *Creatore* sta componendo o modificando una dashboard (@uc70 o @uc73) e ha attivato il supporto dell'Assistente AI (@uc108).
-  - I metadati del catalogo del Data Warehouse (tabelle dei fatti e dimensioni come vendite, margini, ordini, spedizioni, magazzino, prodotti, clienti e copertura temporale @uc27_1) sono accessibili al layer AI.
-- *Post-condizioni*:
-  - Il sistema ha determinato il perimetro informativo della dashboard corrente (widget già presenti, metriche e dimensioni già trattate, eventuali lacune o aree complementari) e ha prodotto una base contestuale coerente per formulare proposte (@uc126).
-- *Scenario principale*:
-  1. Il sistema legge la configurazione della dashboard corrente, includendo i widget già posizionati sul canvas e i relativi campi/filtri attivi.
-  2. L'Assistente Designer incrocia tali informazioni con i metadati delle sorgenti disponibili nel Data Warehouse e con la copertura temporale dei dati.
-  3. Il sistema individua metriche, dimensioni o viste correlate non ancora rappresentate e prepara il contesto per la proposta proattiva (@uc126).
+==== UC123 — Proposta proattiva di widget pertinenti (Designer) accettata <uc123>
 
-==== UC129 — Accettazione suggerimento dell'Assistente Designer <uc129>
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Assistente Designer ha formulato una proposta proattiva di widget nella chat (@uc128).
+  - L'Assistente Designer ha formulato una proposta proattiva di widget nella chat (@uc121).
   - Il *Creatore* conferma l'inserimento nella dashboard del widget proposto.
 - *Post-condizioni*:
   - Il widget suggerito viene generato e aggiunto direttamente nella dashboard senza richiedere *drag & drop* manuale, adattando il layout della griglia reattiva (@uc89) e restando in attesa del salvataggio della dashboard (@uc104).
 - *Scenario principale*:
   1. Il *Creatore* conferma esplicitamente il suggerimento proposto dall'Assistente Designer nella chat.
-  2. Il sistema valida la configurazione del widget rispetto ai dati e ai metadati del Data Warehouse ed esegue l'interrogazione tramite il backend.
+  2. Il sistema valida la configurazione del widget rispetto ai dati e ai metadati del Data Warehouse#super[G] ed esegue l'interrogazione tramite il backend.
   3. Il sistema inserisce automaticamente il widget nella dashboard, aggiorna la griglia reattiva (@uc89) e mostra la nuova visualizzazione popolata.
+- *Inclusioni*:
+  - @uc89 — Adattamento automatico layout su griglia reattiva
 
-==== UC130 — Rifiuto suggerimento dell'Assistente Designer <uc130>
+==== UC124 — Proposta proattiva di widget pertinenti (Designer) rifiutata <uc124>
+
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Assistente Designer ha mostrato una proposta proattiva di widget nella chat (@uc128).
+  - L'Assistente Designer ha mostrato una proposta proattiva di widget nella chat (@uc121).
   - Il *Creatore* declina la proposta dell'Assistente Designer.
 - *Post-condizioni*:
   - Il widget suggerito non viene inserito nella dashboard e la configurazione corrente rimane invariata.
@@ -2611,406 +2550,394 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. Il *Creatore* seleziona l'opzione di rifiuto o ignora la proposta presentata dall'Assistente Designer nella chat.
   2. Il sistema chiude o archivia il suggerimento corrente senza apportare modifiche al canvas o ai widget della dashboard.
-  3. Il *Creatore* può continuare la costruzione della dashboard o inviare nuove richieste all'Assistente AI (@uc118).
+  3. Il *Creatore* può continuare la costruzione della dashboard o inviare nuove richieste all'Assistente AI (@uc112).
 
+  /*
 === Attore principale — Amministratore di Sistema (Tecnico IT) <sec:uc_amministratore_di_sistema>
 
 L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi per la gestione delle utenze e dei ruoli, la configurazione sicura delle chiavi API del layer AI, l'amministrazione delle sorgenti dati e del motore analitico, la supervisione delle pipeline ETL#super[G] e il monitoraggio degli audit log e dello stato della piattaforma. Oltre a tali funzionalità amministrative e tecniche, eredita le capacità di consultazione e fruizione previste per l'*Utente autenticato* e il *Visualizzatore*.
 
-==== UC131 — Visualizzazione dashboard amministrativa <uc131>
+==== UC126 — Visualizzazione dashboard amministrativa <uc126>
 #figure(
-  image("/src/shared/diagrammi/uc131_uc134_dashboard_lista_utenti.svg", width: 90%),
-  caption: [UC131, UC132, UC133, UC133.1, UC133.2, UC133.3, UC134 — Dashboard#super[G] amministrativa e gestione lista utenti],
-) <fig:uc131_uc134_dashboard_lista_utenti>
+  image("/src/shared/diagrammi/uc126_uc129_dashboard_lista_utenti.svg", width: 90%),
+  caption: [UC126, UC127, UC128, UC128.1, UC128.2, UC128.3, UC129 — Dashboard#super[G] amministrativa e gestione lista utenti],
+) <fig:uc126_uc129_dashboard_lista_utenti>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo.
 - *Post-condizioni*:
-  - L'*Amministratore di Sistema* visualizza la vista di sintesi sullo stato della piattaforma (utenti attivi, sorgenti dati, configurazione chiavi API del layer AI, esecuzioni ETL e stato di sistema).
+  - L'*Amministratore di Sistema* visualizza l'area di amministrazione con la panoramica dello stato del sistema e i collegamenti alle sezioni operative (gestione utenti, configurazione Layer AI, sorgenti dati ed ETL).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* accede alla sezione amministrativa della web application.
-  2. Il sistema recupera tramite API backend i dati di sintesi su utenze, connettività verso il gestionale ERP e il Data Warehouse, stato delle pipeline ETL, configurazione del layer AI e attività recenti.
-  3. Il sistema presenta la dashboard amministrativa aggiornata.
+  1. L'*Amministratore di Sistema* accede all'area amministrativa della piattaforma.
+  2. Il sistema verifica i privilegi amministrativi e carica la dashboard di amministrazione.
+  3. Il sistema presenta gli indicatori sintetici dello stato dei servizi (backend, database, Layer AI, ultime esecuzioni ETL) e il menu delle funzioni di gestione.
 
-==== UC132 — Visualizzazione lista utenti <uc132>
+==== UC127 — Visualizzazione lista utenti <uc127>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo.
 - *Post-condizioni*:
-  - L'*Amministratore di Sistema* visualizza l'elenco degli account registrati sulla piattaforma con le relative informazioni sintetiche (@uc133).
+  - L'*Amministratore di Sistema* visualizza l'elenco degli account registrati sulla piattaforma con le relative informazioni sintetiche (@uc128).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* accede alla sezione di gestione utenti.
-  2. Il sistema interroga il backend e carica l'elenco degli utenti registrati salvati nel database relazionale di servizio.
-  3. Il sistema mostra la lista utenti, includendo per ciascun account i dettagli sintetici (@uc133).
+  1. L'*Amministratore di Sistema* seleziona la sezione *Gestione Utenti* dal pannello amministrativo.
+  2. Il sistema recupera dal database relazionale di servizio l'elenco degli account utente configurati.
+  3. Il sistema mostra la lista utenti, includendo per ciascun account i dettagli sintetici (@uc128).
 - *Inclusioni*:
-  - @uc133 — Visualizzazione singolo utente in lista
+  - @uc128 — Visualizzazione singolo utente in lista
 
-==== UC133 — Visualizzazione singolo utente in lista <uc133>
+==== UC128 — Visualizzazione singolo utente in lista <uc128>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc132) ed è presente almeno un account registrato.
+  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc127) ed è presente almeno un account registrato.
 - *Post-condizioni*:
-  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc133_1), ruolo assegnato (@uc133_2) e stato dell'account (@uc133_3).
+  - Per ciascun utente presente in elenco sono visibili indirizzo email (@uc128_1), ruolo assegnato (@uc128_2) e stato dell'account (@uc128_3).
 - *Scenario principale*:
-  1. Il sistema renderizza ciascuna riga o scheda dell'elenco utenti a partire dai dati restituiti dal backend.
-  2. Il sistema espone l'indirizzo email dell'utente (@uc133_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc133_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc133_3).
+  1. Il sistema renderizza la riga relativa al singolo account nella lista utenti.
+  2. Il sistema espone l'indirizzo email dell'utente (@uc128_1), il ruolo ricoperto tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc128_2) e lo stato corrente dell'account (*attivo* o *sospeso*, @uc128_3).
 - *Inclusioni*:
-  - @uc133_1 — Visualizzazione email utente
-  - @uc133_2 — Visualizzazione ruolo utente
-  - @uc133_3 — Visualizzazione stato account
+  - @uc128_1 — Visualizzazione email utente
+  - @uc128_2 — Visualizzazione ruolo utente
+  - @uc128_3 — Visualizzazione stato account
 
-===== UC133.1 — Visualizzazione email utente <uc133_1>
+===== UC128.1 — Visualizzazione email utente <uc128_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc133).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc128).
 - *Post-condizioni*:
-  - L'indirizzo email associato all'account dell'utente è visibile all'*Amministratore di Sistema*.
+  - L'indirizzo email associato all'account utente viene mostrato nella vista elenco.
 - *Scenario principale*:
-  1. Il sistema legge l'indirizzo email dell'account dal record utente.
-  2. Il sistema mostra l'indirizzo email nel dettaglio sintetico dell'utente in elenco.
+  1. Il sistema estrae e visualizza l'indirizzo email identificativo dell'account utente nella colonna dedicata.
 
-===== UC133.2 — Visualizzazione ruolo utente <uc133_2>
+===== UC128.2 — Visualizzazione ruolo utente <uc128_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc133).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc128).
 - *Post-condizioni*:
-  - Il ruolo assegnato all'account (*Visualizzatore*, *Creatore* o *Amministratore*) è visibile all'*Amministratore di Sistema*.
+  - Il ruolo assegnato all'utente (*Visualizzatore*, *Creatore* o *Amministratore*) viene mostrato nella vista elenco.
 - *Scenario principale*:
-  1. Il sistema legge il ruolo assegnato all'account dell'utente.
-  2. Il sistema mostra il ruolo corrispondente (*Visualizzatore*, *Creatore* o *Amministratore*) nel dettaglio dell'utente in elenco.
+  1. Il sistema legge il profilo autorizzativo dell'account e visualizza il ruolo attualmente associato all'utente.
 
-===== UC133.3 — Visualizzazione stato account <uc133_3>
+===== UC128.3 — Visualizzazione stato account <uc128_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc133).
+  - È in corso la visualizzazione di un singolo utente all'interno della lista utenti (@uc128).
 - *Post-condizioni*:
-  - Lo stato corrente dell'account (*attivo* o *sospeso*) è visibile all'*Amministratore di Sistema*.
+  - Lo stato operativo corrente dell'account (*attivo* o *sospeso*) viene mostrato nella vista elenco.
 - *Scenario principale*:
-  1. Il sistema legge lo stato operativo dell'account dell'utente.
-  2. Il sistema mostra l'indicazione dello stato (*attivo* o *sospeso*) nel dettaglio dell'utente in elenco.
+  1. Il sistema verifica lo stato di abilitazione dell'account e mostra un indicatore visivo corrispondente allo stato (*attivo* o *sospeso*).
 
-==== UC134 — Ricerca e filtraggio lista utenti <uc134>
+==== UC129 — Ricerca e filtraggio lista utenti <uc129>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc132).
+  - L'*Amministratore di Sistema* sta consultando la lista utenti (@uc127).
 - *Post-condizioni*:
-  - L'elenco visualizzato mostra esclusivamente gli utenti che soddisfano i criteri di ricerca testuale o i filtri impostati (per email, ruolo o stato dell'account).
+  - La lista utenti visualizzata risulta filtrata in base ai criteri testuali (email o nominativo) o ai filtri per ruolo/stato impostati dall'Amministratore.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* inserisce una parola chiave di ricerca (es. sull'email) oppure seleziona uno o più filtri per ruolo (*Visualizzatore*, *Creatore*, *Amministratore*) o stato (*attivo*, *sospeso*).
-  2. Il sistema filtra i record in base ai criteri indicati e aggiorna l'elenco degli utenti mostrati.
-  3. L'*Amministratore di Sistema* consulta i risultati filtrati o reimposta i criteri per tornare all'elenco completo.
+  1. L'*Amministratore di Sistema* inserisce una stringa di ricerca oppure seleziona un filtro per ruolo o stato account.
+  2. Il sistema aggiorna dinamicamente l'elenco mostrando esclusivamente gli account che soddisfano i criteri selezionati.
 
-==== UC135 — Creazione nuovo account utente <uc135>
+==== UC130 — Creazione nuovo account utente <uc130>
 #figure(
-  image("/src/shared/diagrammi/uc135_uc137_creazione_ruoli_utente.svg", width: 90%),
-  caption: [UC135, UC135.1, UC135.2, UC136, UC137 — Creazione account e gestione ruoli utente],
-) <fig:uc135_uc137_creazione_ruoli_utente>
+  image("/src/shared/diagrammi/uc130_uc132_creazione_ruoli_utente.svg", width: 90%),
+  caption: [UC130, UC130.1, UC130.2, UC131, UC132 — Creazione account e gestione ruoli utente],
+) <fig:uc130_uc132_creazione_ruoli_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
 - *Post-condizioni*:
   - Viene creato un nuovo account utente nel sistema con indirizzo email e ruolo assegnato (*Visualizzatore*, *Creatore* o *Amministratore*), in attesa dell'impostazione della password iniziale tramite email (@uc9) e con invio della relativa notifica/link.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* avvia la procedura di creazione di un nuovo account utente.
-  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc135_1).
-  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc135_2).
+  1. L'*Amministratore di Sistema* avvia la creazione di un nuovo account selezionando l'apposito comando.
+  2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc130_1).
+  3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc130_2).
   4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc9).
 - *Scenari di errore*:
-  - @uc136 — Email già utilizzata in creazione utente
+  - @uc131 — Email già utilizzata in creazione utente
 - *Inclusioni*:
-  - @uc135_1 — Inserimento email nuovo utente
-  - @uc135_2 — Assegnazione ruolo nuovo utente
+  - @uc130_1 — Inserimento email nuovo utente
+  - @uc130_2 — Assegnazione ruolo nuovo utente
 
-===== UC135.1 — Inserimento email nuovo utente <uc135_1>
+===== UC130.1 — Inserimento email nuovo utente <uc130_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la creazione di un nuovo account utente (@uc135).
+  - È in corso la creazione di un nuovo account utente (@uc130).
 - *Post-condizioni*:
-  - L'indirizzo email del nuovo utente è acquisito e validato formalmente per la registrazione dell'account.
+  - L'indirizzo email del nuovo utente è stato inserito e validato sintatticamente ed è risultato univoco nel sistema.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* digita l'indirizzo email da associare al nuovo account.
-  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@uc136).
+  1. L'*Amministratore di Sistema* digita l'indirizzo email del nuovo utente nel modulo di registrazione.
+  2. Il sistema verifica il formato dell'indirizzo email e controlla che non risulti già associato a un altro account (@uc131).
 
-===== UC135.2 — Assegnazione ruolo nuovo utente <uc135_2>
+===== UC130.2 — Assegnazione ruolo nuovo utente <uc130_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - È in corso la creazione di un nuovo account utente (@uc135).
+  - È in corso la creazione di un nuovo account utente (@uc130).
 - *Post-condizioni*:
-  - Il ruolo selezionato (*Visualizzatore*, *Creatore* o *Amministratore*) è associato al nuovo account per determinarne i permessi sulla piattaforma.
+  - Al nuovo account risulta associato uno dei ruoli previsti dalla piattaforma (*Visualizzatore*, *Creatore* o *Amministratore*).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona il ruolo da attribuire al nuovo utente tra *Visualizzatore* (sola consultazione, filtri, esportazioni e interrogazione in sola lettura dell'assistente AI), *Creatore* (consultazione più creazione, modifica ed eliminazione dashboard e uso dell'Assistente AI per generare/inserire widget) o *Amministratore* (gestione utenze, configurazione chiavi API AI, sorgenti dati, ETL e audit).
-  2. Il sistema associa il ruolo scelto alla configurazione del nuovo account.
+  1. L'*Amministratore di Sistema* seleziona il ruolo da assegnare al nuovo account dall'elenco dei profili disponibili.
+  2. Il sistema associa il ruolo selezionato alla richiesta di creazione dell'account.
 
-==== UC136 — Email già utilizzata in creazione utente <uc136>
-
+==== UC131 — Email già utilizzata in creazione utente <uc131>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc135) e ha inserito un indirizzo email (@uc135_1).
-  - L'indirizzo email inserito è già associato a un altro account registrato sulla piattaforma.
+  - L'*Amministratore di Sistema* sta creando un nuovo account utente (@uc130) e ha inserito un indirizzo email (@uc130_1).
+  - L'indirizzo email inserito è già associato a un account esistente nel database della piattaforma.
 - *Post-condizioni*:
-  - La registrazione del nuovo account viene bloccata e l'account esistente resta invariato.
-  - L'*Amministratore di Sistema* riceve una segnalazione chiara del conflitto sull'indirizzo email.
+  - La creazione del nuovo account viene bloccata senza generare duplicati e l'Amministratore viene informato del conflitto.
 - *Scenario principale*:
-  1. Il sistema rileva che l'indirizzo email inserito corrisponde già a un account presente nel database relazionale di servizio.
-  2. Il sistema blocca la creazione del nuovo utente.
-  3. Il sistema mostra un messaggio di errore che informa che l'indirizzo email è già in uso, consentendo di indicarne uno differente.
+  1. Durante la validazione dell'indirizzo email inserito, il sistema rileva la presenza di un account già registrato con lo stesso indirizzo.
+  2. Il sistema impedisce il salvataggio del nuovo account e mostra un messaggio di errore chiaro invitando a inserire un indirizzo email differente.
 
-==== UC137 — Modifica ruolo e permessi utente <uc137>
+==== UC132 — Modifica ruolo e permessi utente <uc132>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed ha individuato un account esistente nella lista utenti (@uc132).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed ha individuato un account esistente nella lista utenti (@uc127).
 - *Post-condizioni*:
-  - Il ruolo dell'utente selezionato viene aggiornato tra *Visualizzatore*, *Creatore* e *Amministratore* e i relativi permessi applicativi risultano effettivi sulle successive operazioni e richieste API.
+  - Il ruolo e i relativi permessi dell'account selezionato risultano aggiornati nel database relazionale di servizio.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un utente registrato e accede alla modifica del ruolo assegnato.
+  1. L'*Amministratore di Sistema* seleziona un account dalla lista utenti e apre la funzione di modifica profilo/ruolo.
   2. L'*Amministratore di Sistema* sceglie il nuovo ruolo tra *Visualizzatore*, *Creatore* o *Amministratore* e conferma l'aggiornamento.
-  3. Il sistema aggiorna il ruolo dell'utente sul server e applica i permessi corrispondenti alle sue sessioni e richieste API.
+  3. Il sistema salva la modifica, aggiorna i permessi associati all'account e mostra conferma dell'operazione.
 
-==== UC138 — Reset password utente da parte dell'Amministratore <uc138>
+==== UC133 — Reset password utente da parte dell'Amministratore <uc133>
 #figure(
-  image("/src/shared/diagrammi/uc138_uc139_reset_sospensione_utente.svg", width: 90%),
-  caption: [UC138, UC138.1, UC139, UC139.1 — Reset password e sospensione account utente],
-) <fig:uc138_uc139_reset_sospensione_utente>
+  image("/src/shared/diagrammi/uc133_uc134_reset_sospensione_utente.svg", width: 90%),
+  caption: [UC133, UC133.1, UC134, UC134.1 — Reset password e sospensione account utente],
+) <fig:uc133_uc134_reset_sospensione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
 - *Post-condizioni*:
-  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc138_1).
+  - Viene avviato il ripristino della password per l'account utente selezionato (tramite invio di un link di reimpostazione o generazione di una password temporanea), previa conferma esplicita (@uc133_1).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc132) e avvia la procedura di reset della password.
-  2. Il sistema richiede conferma dell'operazione di reset (@uc138_1).
-  3. L'*Amministratore di Sistema* conferma il reset della password (@uc138_1).
-  4. Il sistema avvia il ripristino della password per l'account selezionato (inviando il link di reimpostazione o generando la password temporanea) e aggiorna lo stato delle credenziali sul server.
+  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc127) e avvia la procedura di reset della password.
+  2. Il sistema richiede conferma dell'operazione di reset (@uc133_1).
+  3. L'*Amministratore di Sistema* conferma il reset della password (@uc133_1).
+  4. Il sistema invalida le credenziali correnti o genera il token di reimpostazione e invia all'utente le istruzioni per impostare una nuova password.
 - *Inclusioni*:
-  - @uc138_1 — Conferma reset password utente
+  - @uc133_1 — Conferma reset password utente
 
-===== UC138.1 — Conferma reset password utente <uc138_1>
+===== UC133.1 — Conferma reset password utente <uc133_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato il reset della password per un account utente selezionato (@uc138).
+  - L'*Amministratore di Sistema* ha avviato il reset della password per un account utente selezionato (@uc133).
 - *Post-condizioni*:
-  - L'operazione di reset della password è confermata e viene eseguita sul sistema.
+  - L'intenzione di eseguire il reset della password è confermata esplicitamente dall'Amministratore.
 - *Scenario principale*:
-  1. Il sistema espone una richiesta di conferma esplicita per il reset della password dell'utente selezionato.
-  2. L'*Amministratore di Sistema* conferma l'operazione, consentendo al sistema di procedere con il ripristino della password.
+  1. Il sistema visualizza una finestra di conferma riepilogando l'account interessato dal reset della password.
+  2. L'*Amministratore di Sistema* conferma l'operazione per autorizzarne l'esecuzione.
 
-==== UC139 — Sospensione account utente <uc139>
+==== UC134 — Sospensione account utente <uc134>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
-  - L'account utente selezionato non risulta già sospeso.
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
+  - L'account utente selezionato risulta attualmente in stato *attivo*.
 - *Post-condizioni*:
-  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc133_3), impedendo nuovi accessi (@uc3).
+  - L'accesso dell'utente selezionato viene temporaneamente disabilitato e lo stato dell'account risulta *sospeso* (@uc128_3), impedendo nuovi accessi (@uc3).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente attivo dalla lista utenti (@uc132) e avvia la sospensione dell'account.
-  2. Il sistema richiede conferma della sospensione dell'account (@uc139_1).
-  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc139_1).
-  4. Il sistema imposta lo stato dell'account su *sospeso* nel database relazionale di servizio e disabilita temporaneamente l'accesso dell'utente.
+  1. L'*Amministratore di Sistema* seleziona un account utente attivo dalla lista utenti (@uc127) e avvia la sospensione dell'account.
+  2. Il sistema richiede conferma della sospensione dell'account (@uc134_1).
+  3. L'*Amministratore di Sistema* conferma la sospensione dell'account (@uc134_1).
+  4. Il sistema aggiorna lo stato dell'account a *sospeso*, revoca eventuali sessioni attive e mostra notifica di avvenuta sospensione.
 - *Inclusioni*:
-  - @uc139_1 — Conferma sospensione utente
+  - @uc134_1 — Conferma sospensione utente
 
-===== UC139.1 — Conferma sospensione utente <uc139_1>
+===== UC134.1 — Conferma sospensione utente <uc134_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato la sospensione di un account utente selezionato (@uc139).
+  - L'*Amministratore di Sistema* ha avviato la sospensione di un account utente selezionato (@uc134).
 - *Post-condizioni*:
-  - La sospensione dell'account utente è confermata e il sistema procede a disabilitare temporaneamente l'accesso.
+  - La sospensione dell'account è confermata esplicitamente dall'Amministratore.
 - *Scenario principale*:
-  1. Il sistema richiede conferma esplicita prima di sospendere l'account utente selezionato.
-  2. L'*Amministratore di Sistema* conferma la sospensione, permettendo al sistema di aggiornare lo stato dell'account a *sospeso*.
+  1. Il sistema mostra una finestra di conferma indicando che l'utente non potrà più accedere finché l'account resterà sospeso.
+  2. L'*Amministratore di Sistema* conferma la sospensione per procedere.
 
-==== UC140 — Riattivazione account utente <uc140>
+==== UC135 — Riattivazione account utente <uc135>
 #figure(
-  image("/src/shared/diagrammi/uc140_uc141_riattivazione_eliminazione_utente.svg", width: 90%),
-  caption: [UC140, UC140.1, UC141, UC141.1 — Riattivazione ed eliminazione account utente],
-) <fig:uc140_uc141_riattivazione_eliminazione_utente>
+  image("/src/shared/diagrammi/uc135_uc136_riattivazione_eliminazione_utente.svg", width: 90%),
+  caption: [UC135, UC135.1, UC136, UC136.1 — Riattivazione ed eliminazione account utente],
+) <fig:uc135_uc136_riattivazione_eliminazione_utente>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
-  - L'account utente selezionato risulta in stato *sospeso* (@uc133_3).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
+  - L'account utente selezionato risulta in stato *sospeso* (@uc128_3).
 - *Post-condizioni*:
-  - L'account utente selezionato torna allo stato *attivo* (@uc133_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
+  - L'account utente selezionato torna allo stato *attivo* (@uc128_3) e l'utente può nuovamente autenticarsi e accedere alla piattaforma secondo il proprio ruolo (@uc1).
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente sospeso dalla lista utenti (@uc132) e avvia la riattivazione dell'account.
-  2. Il sistema richiede conferma della riattivazione dell'account (@uc140_1).
-  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc140_1).
-  4. Il sistema imposta lo stato dell'account su *attivo* nel database relazionale di servizio e riabilita l'accesso dell'utente.
+  1. L'*Amministratore di Sistema* seleziona un account utente sospeso dalla lista utenti (@uc127) e avvia la riattivazione dell'account.
+  2. Il sistema richiede conferma della riattivazione dell'account (@uc135_1).
+  3. L'*Amministratore di Sistema* conferma la riattivazione dell'account (@uc135_1).
+  4. Il sistema imposta lo stato dell'account su *attivo* e mostra conferma dell'operazione.
 - *Inclusioni*:
-  - @uc140_1 — Conferma riattivazione utente
+  - @uc135_1 — Conferma riattivazione utente
 
-===== UC140.1 — Conferma riattivazione utente <uc140_1>
+===== UC135.1 — Conferma riattivazione utente <uc135_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato la riattivazione di un account utente sospeso (@uc140).
+  - L'*Amministratore di Sistema* ha avviato la riattivazione di un account utente sospeso (@uc135).
 - *Post-condizioni*:
-  - La riattivazione dell'account utente è confermata e il sistema procede a ripristinare l'accesso.
+  - La riattivazione dell'account è confermata esplicitamente dall'Amministratore.
 - *Scenario principale*:
-  1. Il sistema richiede conferma esplicita prima di riattivare l'account utente selezionato.
-  2. L'*Amministratore di Sistema* conferma la riattivazione, permettendo al sistema di aggiornare lo stato dell'account ad *attivo*.
+  1. Il sistema mostra una finestra di conferma riepilogando l'account da riattivare.
+  2. L'*Amministratore di Sistema* conferma la riattivazione per ripristinare l'accesso dell'utente.
 
-==== UC141 — Eliminazione account utente <uc141>
+==== UC136 — Eliminazione account utente <uc136>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc132).
-  - Esiste un account utente selezionato da rimuovere definitivamente.
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc127).
 - *Post-condizioni*:
-  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc141_1), e non può più accedere alla piattaforma.
+  - L'account utente selezionato viene rimosso definitivamente dal sistema, previa conferma esplicita (@uc136_1), e non può più accedere alla piattaforma.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc132) e avvia l'eliminazione definitiva dell'account.
-  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc141_1).
-  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc141_1).
-  4. Il sistema rimuove definitivamente l'account dal database relazionale di servizio e invalida eventuali sessioni attive associate.
+  1. L'*Amministratore di Sistema* seleziona un account utente dalla lista utenti (@uc127) e avvia l'eliminazione definitiva dell'account.
+  2. Il sistema richiede conferma dell'eliminazione dell'account (@uc136_1).
+  3. L'*Amministratore di Sistema* conferma l'eliminazione dell'account (@uc136_1).
+  4. Il sistema elimina l'account dal database relazionale di servizio, revoca eventuali sessioni attive e conferma l'avvenuta rimozione.
 - *Inclusioni*:
-  - @uc141_1 — Conferma eliminazione utente
+  - @uc136_1 — Conferma eliminazione utente
 
-===== UC141.1 — Conferma eliminazione utente <uc141_1>
+===== UC136.1 — Conferma eliminazione utente <uc136_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* ha avviato l'eliminazione di un account utente selezionato (@uc141).
+  - L'*Amministratore di Sistema* ha avviato l'eliminazione di un account utente selezionato (@uc136).
 - *Post-condizioni*:
-  - L'eliminazione definitiva dell'account utente è confermata e il sistema procede alla rimozione.
+  - L'eliminazione definitiva dell'account è confermata esplicitamente dall'Amministratore.
 - *Scenario principale*:
-  1. Il sistema richiede conferma esplicita prima di eliminare definitivamente l'account utente selezionato.
-  2. L'*Amministratore di Sistema* conferma l'eliminazione, permettendo al sistema di procedere con la rimozione dell'account.
+  1. Il sistema mostra un avviso di conferma evidenziando la natura irreversibile dell'eliminazione dell'account.
+  2. L'*Amministratore di Sistema* conferma esplicitamente l'eliminazione per completare l'operazione.
 
-==== UC142 — Configurazione chiavi API per l'Intelligenza Artificiale <uc142>
+==== UC137 — Configurazione chiavi API per l'Intelligenza Artificiale <uc137>
 #figure(
-  image("/src/shared/diagrammi/uc142_uc145_configurazione_layer_ai.svg", width: 90%),
-  caption: [UC142, UC143, UC144, UC145 — Configurazione e verifica del Layer AI],
-) <fig:uc142_uc145_configurazione_layer_ai>
+  image("/src/shared/diagrammi/uc137_uc140_configurazione_layer_ai.svg", width: 90%),
+  caption: [UC137, UC138, UC139, UC140 — Configurazione e verifica del Layer AI],
+) <fig:uc137_uc140_configurazione_layer_ai>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del sistema o del Layer AI (@uc131).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del sistema o del Layer AI#super[G] (@uc126).
 - *Post-condizioni*:
-  - La chiave API del provider LLM commerciale selezionato viene salvata o ruotata in sicurezza sul lato server senza esporla al frontend o nei repository, risultando disponibile per le successive chiamate del Layer AI.
+  - Le chiavi API per i provider LLM#super[G] vengono memorizzate in modo cifrato lato server (senza mai essere esposte in chiaro al frontend) e sono disponibili per i moduli di Intelligenza Artificiale.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* accede alla sezione di configurazione del Layer AI e seleziona l'inserimento, l'aggiornamento o la rotazione della chiave API per il provider LLM.
-  2. L'*Amministratore di Sistema* inserisce la chiave API richiesta e avvia il salvataggio.
-  3. Il sistema memorizza la chiave in modo sicuro sul server e conferma l'avvenuta configurazione.
+  1. L'*Amministratore di Sistema* accede alla sezione *Configurazione Layer AI*.
+  2. L'*Amministratore di Sistema* seleziona il provider LLM e inserisce o aggiorna la relativa chiave API segreta.
+  3. Il sistema valida il formato della chiave, la cifra tramite le chiavi di sicurezza del backend e la salva nella configurazione protetta.
+  4. Il sistema conferma il salvataggio mascherando il valore della chiave nell'interfaccia utente.
 - *Scenari di errore*:
-  - @uc145 — Errore o chiave API AI non valida
+  - @uc140 — Errore o chiave API AI non valida
 
-==== UC143 — Test connettività API Layer AI <uc143>
+==== UC138 — Test connettività API Layer AI <uc138>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc131).
-  - Risulta configurata almeno una chiave API per il provider LLM selezionato (@uc142).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI#super[G] (@uc126).
+  - Risulta configurata almeno una chiave API per il provider LLM#super[G] selezionato (@uc137).
 - *Post-condizioni*:
-  - Il sistema notifica all'*Amministratore di Sistema* l'esito della verifica di raggiungibilità e autenticazione verso il servizio LLM.
+  - Il sistema verifica l'effettiva raggiungibilità del servizio LLM e la validità delle credenziali API configurate, mostrando l'esito del test.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* avvia il test di connettività verso l'API del Layer AI.
-  2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc144).
-  3. Il sistema riceve riscontro positivo dal servizio LLM e mostra l'esito favorevole del test.
+  1. L'*Amministratore di Sistema* avvia il test di connettività dal pannello di configurazione del Layer AI.
+  2. Il sistema effettua una chiamata di verifica utilizzando la chiave API configurata e i parametri operativi attivi (@uc139).
+  3. Il provider AI risponde correttamente e il sistema mostra un messaggio di esito positivo con i tempi di risposta rilevati.
 - *Scenari di errore*:
-  - @uc145 — Errore o chiave API AI non valida
+  - @uc140 — Errore o chiave API AI non valida
 
-==== UC144 — Configurazione parametri operativi Layer AI <uc144>
+==== UC139 — Configurazione parametri operativi Layer AI <uc139>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI (@uc131).
+  - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc1) con ruolo amministrativo ed è nella sezione di configurazione del Layer AI#super[G] (@uc126).
 - *Post-condizioni*:
-  - I parametri operativi del Layer AI (modello LLM selezionato, timeout delle richieste e limiti di utilizzo) vengono salvati sul server e applicati alle successive elaborazioni dell'assistente.
+  - I parametri operativi del Layer AI (modello LLM#super[G] selezionato, timeout massimo di risposta, temperatura o limiti di token/richieste) risultano salvati e applicati alle successive elaborazioni AI.
 - *Scenario principale*:
-  1. L'*Amministratore di Sistema* accede alla configurazione dei parametri operativi del Layer AI.
-  2. L'*Amministratore di Sistema* imposta il modello LLM da utilizzare, il timeout delle richieste e gli eventuali limiti di utilizzo.
-  3. Il sistema valida i parametri inseriti, li salva lato server e conferma l'aggiornamento della configurazione.
+  1. L'*Amministratore di Sistema* modifica i parametri operativi del modulo AI (es. modello da utilizzare, timeout e vincoli di generazione).
+  2. Il sistema verifica che i valori rientrino negli intervalli consentiti.
+  3. Il sistema salva i nuovi parametri di configurazione e conferma l'aggiornamento.
 
-==== UC145 — Errore o chiave API AI non valida <uc145>
-
+==== UC140 — Errore o chiave API AI non valida <uc140>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'*Amministratore di Sistema* sta salvando una chiave API (@uc142) oppure eseguendo un test di connettività API del Layer AI (@uc143).
-  - La chiave API inserita o configurata è scaduta, errata o priva di quota (oppure la verifica del servizio LLM non va a buon fine).
+  - L'*Amministratore di Sistema* sta salvando una chiave API (@uc137) oppure eseguendo un test di connettività API del Layer AI#super[G] (@uc138).
+  - La chiave API inserita è vuota, revocata, priva di autorizzazioni o il servizio LLM#super[G] risulta irraggiungibile.
 - *Post-condizioni*:
-  - Il sistema impedisce l'attivazione di una configurazione non valida o segnala l'anomalia senza esporre la chiave in chiaro o bloccare la piattaforma.
+  - Il sistema segnala il problema riscontrato con un messaggio diagnostico chiaro e impedisce l'attivazione di una configurazione non funzionante.
 - *Scenario principale*:
-  1. Il sistema rileva che la chiave API è scaduta, errata, priva di quota o non supera la verifica con il provider LLM.
-  2. Il sistema blocca l'operazione o registra l'esito negativo del test.
-  3. Il sistema notifica all'*Amministratore di Sistema* l'errore riscontrato.
+  1. Il sistema rileva un errore di autenticazione (es. HTTP 401/403), un formato non valido della chiave oppure un errore di rete/timeout durante la verifica con il provider LLM.
+  2. Il sistema interrompe la validazione e visualizza il dettaglio dell'errore nel pannello amministrativo senza compromettere l'operatività generale della piattaforma.
 
-==== UC146 — Configurazione connessione al Gestionale ERP <uc146>
+==== UC141 — Configurazione connessione al Gestionale ERP <uc141>
 #figure(
-  image("/src/shared/diagrammi/uc146_uc148_connessione_erp.svg", width: 90%),
-  caption: [UC146, UC147, UC148 — Configurazione e test connessione al Gestionale ERP],
-) <fig:uc146_uc148_connessione_erp>
+  image("/src/shared/diagrammi/uc141_uc143_connessione_erp.svg", width: 90%),
+  caption: [UC141, UC142, UC143 — Configurazione e test connessione al Gestionale ERP],
+) <fig:uc141_uc143_connessione_erp>
 
 - *Attore principale*: Amministratore di Sistema
-- *Attore secondario*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - L'Amministratore è autenticato nel sistema con privilegi amministrativi.
+  - L'*Amministratore di Sistema* è autenticato nel sistema con privilegi amministrativi.
 - *Post-condizioni*:
-  - I parametri di connessione al gestionale ERP (connettore ODBC o endpoint del middleware JSON#super[G], credenziali e intervallo di sincronizzazione) vengono salvati lato server in forma sicura.
+  - I parametri di connessione al gestionale ERP#super[G] (modalità ODBC#super[G] con stringa/credenziali cifrate oppure endpoint/token per middleware JSON#super[G]) sono salvati in modo sicuro nel database di servizio.
 - *Scenario principale*:
-  1. L'Amministratore accede alla sezione di configurazione delle sorgenti dati.
-  2. L'Amministratore seleziona la modalità di integrazione con il gestionale ERP (connettore ODBC oppure middleware JSON).
-  3. L'Amministratore inserisce o aggiorna i parametri di connessione e le relative credenziali.
-  4. L'Amministratore salva la configurazione.
+  1. L'Amministratore accede alla sezione *Sorgenti Dati & Integrazioni* del pannello amministrativo.
+  2. Seleziona il connettore verso il gestionale ERP e sceglie la modalità di integrazione (*ODBC* oppure *middleware JSON*).
+  3. Compila i parametri richiesti (host, porta, nome database, credenziali di accesso in sola lettura o endpoint/chiave API del middleware).
+  4. Conferma il salvataggio; il sistema cifra le credenziali sensibili e registra la configurazione.
 
-==== UC147 — Test connessione al Gestionale ERP <uc147>
+==== UC142 — Test connessione al Gestionale ERP <uc142>
 - *Attore principale*: Amministratore di Sistema
-- *Attore secondario*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - L'Amministratore è autenticato nel sistema.
-  - I parametri di connessione al gestionale ERP sono stati inseriti o salvati (@uc146).
+  - L'*Amministratore di Sistema* è autenticato nel sistema.
+  - I parametri di connessione al gestionale ERP#super[G] sono stati inseriti o salvati (@uc141).
 - *Post-condizioni*:
-  - Il sistema verifica la raggiungibilità della sorgente ERP e mostra l'esito positivo della connessione.
+  - L'Amministratore riceve conferma dell'esito positivo della connessione e della raggiungibilità delle tabelle/endpoint sorgente.
 - *Scenario principale*:
-  1. L'Amministratore seleziona il comando di verifica della connessione verso il gestionale ERP.
-  2. Il backend tenta l'handshake e l'autenticazione verso il connettore ODBC o il middleware JSON configurato.
-  3. Il sistema conferma che la sorgente ERP è raggiungibile e operativa.
+  1. L'Amministratore seleziona l'azione *Test connessione* nella schermata di configurazione del connettore ERP.
+  2. Il backend tenta di instaurare una sessione di verifica verso il gestionale ERP (via driver ODBC o chiamata al middleware JSON).
+  3. Il sistema verifica la corretta autenticazione e la visibilità delle viste/entità esposte e mostra un messaggio di conferma.
 - *Scenari di errore*:
-  - @uc148 — Errore di connessione al Gestionale ERP
+  - @uc143 — Errore di connessione al Gestionale ERP
 
-==== UC148 — Errore di connessione al Gestionale ERP <uc148>
-
+==== UC143 — Errore di connessione al Gestionale ERP <uc143>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore ha avviato un test di connessione verso il gestionale ERP (@uc147).
-  - La connessione non è riuscita per irraggiungibilità dell'host, timeout o credenziali non valide.
+  - L'Amministratore ha avviato un test di connessione verso il gestionale ERP#super[G] (@uc142).
+  - I parametri di rete o le credenziali sono errati, oppure l'host ERP/middleware non è raggiungibile.
 - *Post-condizioni*:
-  - Il sistema segnala il fallimento del test mostrando i dettagli diagnostici dell'errore.
+  - La configurazione non viene marcata come attiva e viene mostrato un messaggio diagnostico dettagliato.
 - *Scenario principale*:
-  1. Il sistema rileva il fallimento del tentativo di connessione verso l'ERP.
-  2. L'Amministratore visualizza il messaggio di errore con la causa diagnostica rilevata.
+  1. Il tentativo di connessione verso il gestionale ERP fallisce per timeout, host irraggiungibile o credenziali non valide.
+  2. Il sistema intercetta l'eccezione, registra l'evento nei log di sistema e mostra all'Amministratore il dettaglio dell'errore riscontrato.
 
-==== UC149 — Configurazione database relazionale di servizio (Raw Data Store) <uc149>
+==== UC144 — Configurazione database relazionale di servizio (Raw Data Store) <uc144>
 #figure(
-  image("/src/shared/diagrammi/uc149_uc151_database_dw.svg", width: 90%),
-  caption: [UC149, UC150, UC151 — Configurazione Raw Data Store e Data Warehouse],
-) <fig:uc149_uc151_database_dw>
+  image("/src/shared/diagrammi/uc144_uc146_database_dw.svg", width: 90%),
+  caption: [UC144, UC145, UC146 — Configurazione Raw Data Store e Data Warehouse],
+) <fig:uc144_uc146_database_dw>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore è autenticato nel sistema.
+  - L'*Amministratore di Sistema* è autenticato nel sistema con privilegi amministrativi.
 - *Post-condizioni*:
-  - La configurazione del database relazionale di servizio (es. PostgreSQL#super[G], MySQL o MariaDB#super[G]) destinato al *Raw Data Store* e alla persistenza delle configurazioni utente viene salvata lato server.
+  - I parametri di connessione al database relazionale di servizio (*Raw Data Store*#super[G]) sono salvati in modo cifrato e validati.
 - *Scenario principale*:
-  1. L'Amministratore accede alle impostazioni di persistenza dati.
-  2. L'Amministratore seleziona il DBMS relazionale e inserisce host, porta, nome del database e credenziali di accesso.
-  3. L'Amministratore conferma e salva la configurazione.
+  1. L'Amministratore accede alla sezione *Architettura Dati & Storage* del pannello amministrativo.
+  2. Inserisce i parametri di connessione al *Raw Data Store* (host, porta, schema/database, credenziali cifrate, pool di connessioni).
+  3. Il sistema verifica la raggiunta del database relazionale di servizio e salva la configurazione.
 
-==== UC150 — Selezione e configurazione motore analitico (Supporto Multi-Database) <uc150>
+==== UC145 — Selezione e configurazione motore analitico (Supporto Multi-Database) <uc145>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore è autenticato nel sistema.
+  - L'*Amministratore di Sistema* è autenticato nel sistema con privilegi amministrativi.
 - *Post-condizioni*:
-  - Il motore analitico del Data Warehouse#super[G] viene configurato tramite il livello di astrazione multi-database (*sorgente pluggable*), impostando DuckDB#super[G] come motore predefinito oppure un motore alternativo supportato.
+  - Il motore analitico del Data Warehouse#super[G] (es. PostgreSQL#super[G], ClickHouse#super[G] o altro DBMS#super[G] supportato dal livello di astrazione) è selezionato, configurato e pronto per le interrogazioni analitiche e i caricamenti ETL#super[G].
 - *Scenario principale*:
-  1. L'Amministratore accede alla sezione di configurazione del Data Warehouse.
-  2. L'Amministratore sceglie il motore analitico desiderato tra quelli supportati dall'astrazione *pluggable* (DuckDB predefinito o database alternativi quali PostgreSQL, MySQL/MariaDB, ClickHouse).
-  3. L'Amministratore inserisce il percorso del file analitico o i parametri di connessione del database selezionato.
-  4. L'Amministratore salva la configurazione.
+  1. L'Amministratore accede alla configurazione del *Data Warehouse* nel pannello amministrativo.
+  2. Seleziona il driver del motore analitico desiderato tra quelli supportati dal livello di astrazione multi-database.
+  3. Inserisce stringa di connessione, credenziali e parametri specifici del motore scelto e salva la configurazione.
 
-==== UC151 — Test connessione al Data Warehouse <uc151>
+==== UC146 — Test connessione al Data Warehouse <uc146>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - Il motore analitico del Data Warehouse#super[G] è stato configurato (@uc150).
+  - Il motore analitico del Data Warehouse#super[G] è stato configurato (@uc145).
 - *Post-condizioni*:
   - Il sistema verifica l'operatività del motore analitico selezionato e restituisce l'esito del controllo.
 - *Scenario principale*:
@@ -3020,145 +2947,144 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Scenari di errore*:
   - Il motore analitico non è raggiungibile o i parametri sono errati: il sistema mostra un messaggio di errore diagnostico senza alterare la configurazione salvata.
 
-==== UC152 — Visualizzazione catalogo metadati dello Star Schema#super[G] <uc152>
+==== UC147 — Visualizzazione catalogo metadati dello Star Schema#super[G] <uc147>
 #figure(
-  image("/src/shared/diagrammi/uc152_uc153_catalogo_metadati.svg", width: 90%),
-  caption: [UC152, UC153 — Consultazione e aggiornamento catalogo metadati],
-) <fig:uc152_uc153_catalogo_metadati>
+  image("/src/shared/diagrammi/uc147_uc148_catalogo_metadati.svg", width: 90%),
+  caption: [UC147, UC148 — Consultazione e aggiornamento catalogo metadati],
+) <fig:uc147_uc148_catalogo_metadati>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore è autenticato nel sistema.
-  - Il Data Warehouse#super[G] è connesso e contiene lo schema dimensionale (*star schema*).
+  - L'Amministratore è autenticato nel sistema e il Data Warehouse#super[G] è configurato e raggiungibile.
 - *Post-condizioni*:
-  - Il sistema mostra l'elenco delle tabelle dei fatti (es. vendite, ordini, consegne), delle tabelle dimensione (es. clienti, articoli, agenti, tempo) e dei relativi campi.
+  - L'Amministratore visualizza la struttura delle tabelle dei fatti, delle dimensioni e delle gerarchie esposte dal modello dimensionale (*Star Schema*#super[G]).
 - *Scenario principale*:
-  1. L'Amministratore accede alla sezione dedicata al catalogo dei metadati.
-  2. Il sistema interroga lo schema del Data Warehouse e visualizza le tabelle, le relazioni e i tipi di dato disponibili.
+  1. L'Amministratore accede alla sezione *Catalogo Metadati & Modello Dimensionale*.
+  2. Il sistema interroga lo schema del Data Warehouse e presenta l'elenco delle tabelle dei fatti, delle dimensioni, delle colonne, dei tipi di dato e delle descrizioni semantiche.
 
-==== UC153 — Aggiornamento catalogo metadati per il layer AI <uc153>
+==== UC148 — Aggiornamento catalogo metadati per il layer AI <uc148>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore è autenticato nel sistema e il Data Warehouse#super[G] è connesso e contiene lo schema dimensionale (*star schema*).
+  - L'Amministratore sta consultando il catalogo metadati (@uc147).
 - *Post-condizioni*:
-  - Le descrizioni semantiche e gli alias dei campi e delle tabelle dello *star schema* vengono aggiornati e resi disponibili al layer AI#super[G] per migliorare l'interpretazione delle richieste in linguaggio naturale.
+  - Le descrizioni semantiche, gli alias e la visibilità delle metriche/dimensioni sono aggiornati e sincronizzati con il contesto del layer AI#super[G].
 - *Scenario principale*:
-  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc152).
-  2. L'Amministratore inserisce o modifica la descrizione semantica di dominio (es. vendite, margini, tempi di sosta, stato magazzino).
-  3. L'Amministratore salva l'aggiornamento dei metadati.
+  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc147).
+  2. Modifica la descrizione semantica, gli eventuali sinonimi o l'abilitazione alla consultazione da parte del layer AI e dei widget.
+  3. Salva le modifiche; il sistema aggiorna il catalogo metadati utilizzato per il grounding delle richieste AI.
 - *Inclusioni*:
-  - @uc152
+  - @uc147 — Visualizzazione catalogo metadati dello Star Schema#super[G]
 
-==== UC154 — Configurazione pianificazione automatica ETL <uc154>
+==== UC149 — Configurazione pianificazione automatica ETL <uc149>
 #figure(
-  image("/src/shared/diagrammi/uc154_uc158_gestione_etl.svg", width: 90%),
-  caption: [UC154, UC155, UC156, UC157, UC157.1, UC157.2, UC157.3, UC158 — Gestione e monitoraggio pipeline ETL],
-) <fig:uc154_uc158_gestione_etl>
+  image("/src/shared/diagrammi/uc149_uc153_gestione_etl.svg", width: 90%),
+  caption: [UC149, UC150, UC151, UC152, UC152.1, UC152.2, UC152.3, UC153 — Gestione e monitoraggio pipeline ETL],
+) <fig:uc149_uc153_gestione_etl>
 
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - Le connessioni al *Raw Data Store* (@uc149) e al Data Warehouse#super[G] (@uc150) sono configurate.
+  - Le connessioni al *Raw Data Store*#super[G] (@uc144) e al Data Warehouse#super[G] (@uc145) sono configurate.
 - *Post-condizioni*:
-  - La schedulazione automatica della pipeline ETL#super[G] viene salvata e attivata secondo la frequenza impostata.
+  - La pianificazione temporale (frequenza e finestra oraria) della pipeline ETL#super[G] di trasformazione dal *Raw Data Store* allo *Star Schema*#super[G] è salvata nello scheduler di sistema.
 - *Scenario principale*:
-  1. L'Amministratore accede alla sezione di gestione della pipeline ETL.
-  2. L'Amministratore imposta l'intervallo o l'orario di esecuzione automatica dei flussi di trasformazione.
-  3. L'Amministratore salva la pianificazione.
+  1. L'Amministratore accede alla sezione *Pipeline ETL & Sincronizzazione*.
+  2. Imposta l'intervallo o l'espressione di pianificazione periodica (es. ogni ora o esecuzione notturna) e attiva il job automatico.
+  3. Il sistema salva la pianificazione e aggiorna la prossima esecuzione programmata.
 
-==== UC155 — Avvio manuale pipeline ETL <uc155>
+==== UC150 — Avvio manuale pipeline ETL <uc150>
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore è autenticato nel sistema e non vi è già un'esecuzione ETL#super[G] in corso.
+- *Post-condizioni*:
+  - Viene avviato immediatamente un ciclo di esecuzione ETL#super[G] dal *Raw Data Store*#super[G] verso il Data Warehouse#super[G] e l'esecuzione viene registrata nello storico.
+- *Scenario principale*:
+  1. L'Amministratore seleziona il comando *Avvia ETL ora* nella sezione di gestione delle pipeline.
+  2. Il sistema accoda e avvia in background il job di estrazione, pulizia, normalizzazione e caricamento nello *Star Schema*#super[G].
+  3. L'interfaccia mostra lo stato *In esecuzione* e aggiorna lo storico al completamento.
+
+==== UC151 — Visualizzazione storico esecuzioni ETL <uc151>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
   - L'Amministratore è autenticato nel sistema.
-  - Non è già in corso un'esecuzione bloccante della stessa pipeline ETL#super[G].
 - *Post-condizioni*:
-  - Il sistema avvia immediatamente un job ETL di estrazione, pulizia, normalizzazione e caricamento nel Data Warehouse#super[G].
+  - L'Amministratore visualizza la lista cronologica delle esecuzioni ETL#super[G] passate e in corso, con possibilità di ispezionare ciascun job (@uc152).
 - *Scenario principale*:
-  1. L'Amministratore seleziona il comando di esecuzione immediata della pipeline ETL.
-  2. Il sistema accoda e avvia il processo ETL mostrando lo stato di avanzamento.
-
-==== UC156 — Visualizzazione storico esecuzioni ETL <uc156>
-- *Attore principale*: Amministratore di Sistema
-- *Pre-condizioni*:
-  - L'Amministratore è autenticato nel sistema.
-- *Post-condizioni*:
-  - Il sistema mostra l'elenco cronologico delle esecuzioni della pipeline ETL#super[G] con le informazioni sintetiche di ciascun job.
-- *Scenario principale*:
-  1. L'Amministratore accede alla sezione dedicata allo storico delle esecuzioni ETL.
-  2. Il sistema recupera e visualizza la lista dei job eseguiti ordinati dal più recente al meno recente.
+  1. L'Amministratore accede al registro *Storico Esecuzioni ETL*.
+  2. Il sistema recupera e mostra l'elenco ordinato delle esecuzioni (pianificate e manuali), includendo per ciascuna voce i dettagli sintetici (@uc152).
 - *Inclusioni*:
-  - @uc157
+  - @uc152 — Visualizzazione dettagli singola esecuzione ETL
 
-==== UC157 — Visualizzazione dettagli singola esecuzione ETL <uc157>
+==== UC152 — Visualizzazione dettagli singola esecuzione ETL <uc152>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta consultando lo storico delle esecuzioni ETL (@uc156) ed è presente almeno un job eseguito.
+  - L'Amministratore sta consultando lo storico delle esecuzioni ETL#super[G] (@uc151) ed è presente almeno un job eseguito.
 - *Post-condizioni*:
-  - Per ogni esecuzione ETL mostrata (o selezionata) nello storico, il sistema espone i dettagli completi relativi a timestamp, esito e numero di record elaborati.
+  - Sono visualizzati in modo chiaro timestamp di avvio e fine (@uc152_1), esito complessivo (@uc152_2) e numero di record elaborati (@uc152_3).
 - *Scenario principale*:
-  1. Il sistema recupera i dettagli riepilogativi dell'esecuzione ETL dalla lista storica.
-  2. Il sistema visualizza timestamp di avvio e fine (@uc157_1), esito (@uc157_2) e conteggio dei record elaborati (@uc157_3).
+  1. Il sistema renderizza i dettagli della singola esecuzione ETL selezionata o elencata.
+  2. Il sistema visualizza timestamp di avvio e fine (@uc152_1), esito (@uc152_2) e conteggio dei record elaborati (@uc152_3).
 - *Scenari di errore*:
-  - @uc158 — Visualizzazione log errori ETL
+  - @uc153 — Visualizzazione log errori ETL
 - *Inclusioni*:
-  - @uc157_1
-  - @uc157_2
-  - @uc157_3
+  - @uc152_1 — Visualizzazione timestamp avvio e fine ETL
+  - @uc152_2 — Visualizzazione esito esecuzione ETL
+  - @uc152_3 — Visualizzazione numero record elaborati
 
-===== UC157.1 — Visualizzazione timestamp avvio e fine ETL <uc157_1>
+===== UC152.1 — Visualizzazione timestamp avvio e fine ETL <uc152_1>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc157).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL#super[G] (@uc152).
 - *Post-condizioni*:
-  - Il sistema mostra data e ora di avvio e di conclusione (o durata) del job selezionato.
+  - Data/ora di inizio, data/ora di completamento e durata complessiva del job sono visibili all'Amministratore.
 - *Scenario principale*:
-  1. L'Amministratore visualizza gli istanti temporali di esecuzione del job ETL.
+  1. Il sistema mostra i timestamp di avvio e fine (o lo stato in corso) dell'esecuzione ETL selezionata.
 
-===== UC157.2 — Visualizzazione esito esecuzione ETL <uc157_2>
+===== UC152.2 — Visualizzazione esito esecuzione ETL <uc152_2>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc157).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL#super[G] (@uc152).
 - *Post-condizioni*:
-  - Il sistema mostra lo stato finale o corrente dell'esecuzione (*completato*, *in corso* o *fallito*).
+  - Lo stato finale dell'esecuzione (*Completato*, *Completato con avvisi* o *Fallito*) è chiaramente evidenziato.
 - *Scenario principale*:
-  1. L'Amministratore visualizza l'esito del job ETL.
+  1. Il sistema espone l'indicatore di esito del job ETL mediante apposita etichetta di stato.
 
-===== UC157.3 — Visualizzazione numero record elaborati <uc157_3>
+===== UC152.3 — Visualizzazione numero record elaborati <uc152_3>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL (@uc157).
+  - L'Amministratore sta visualizzando i dettagli di un'esecuzione ETL#super[G] (@uc152).
 - *Post-condizioni*:
-  - Il sistema mostra il numero di record estratti dal *Raw Data Store*, trasformati e caricati nel Data Warehouse#super[G].
+  - Il conteggio dei record letti dal *Raw Data Store*#super[G] e caricati/aggiornati nel Data Warehouse#super[G] è visibile.
 - *Scenario principale*:
-  1. L'Amministratore visualizza i contatori dei record elaborati dal job ETL.
+  1. Il sistema visualizza le metriche quantitative di elaborazione (record estratti, inseriti, aggiornati o scartati).
 
-==== UC158 — Visualizzazione log errori ETL <uc158>
-
+==== UC153 — Visualizzazione log errori ETL <uc153>
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta visualizzando un'esecuzione ETL fallita (@uc157).
+  - L'Amministratore sta visualizzando un'esecuzione ETL#super[G] fallita (@uc152).
+  - Durante l'esecuzione si sono verificati errori di connessione, violazioni di vincoli o anomalie nei dati sorgente.
 - *Post-condizioni*:
-  - Il sistema mostra il registro dettagliato degli errori e degli eventuali record anomali rilevati durante l'esecuzione.
+  - L'Amministratore visualizza il log diagnostico dettagliato con lo step fallito e la causa dell'errore.
 - *Scenario principale*:
-  1. L'Amministratore seleziona la visualizzazione dei log di errore del job fallito.
-  2. Il sistema mostra le segnalazioni tecniche e i riferimenti ai record che hanno causato l'anomalia.
+  1. L'Amministratore apre il dettaglio degli errori associato a un'esecuzione ETL fallita.
+  2. Il sistema mostra lo stack diagnostico, la tabella/fase interessata e la descrizione dell'anomalia per consentire l'intervento correttivo.
 
 === Attori esterni e automatici — Gestionale ERP e Timer di sistema <sec:uc_gestionale_erp>
 
-Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Data Store*: in modalità *pull* (ODBC) il flusso è avviato periodicamente dal *Timer di sistema (Scheduler)* con il *Gestionale ERP* come attore secondario, mentre in modalità *push* (middleware JSON) l'interazione è avviata dal *Gestionale ERP*.
+Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Data Store*#super[G]: in modalità *pull* (ODBC#super[G]) il flusso è avviato periodicamente dal *Timer di sistema (Scheduler)* con il *Gestionale ERP*#super[G] come attore secondario, mentre in modalità *push* (middleware JSON#super[G]) l'interazione è avviata dal *Gestionale ERP*.
 
-==== UC159 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc159>
+==== UC154 — Estrazione dati grezzi da Gestionale ERP via ODBC <uc154>
 #figure(
-  image("/src/shared/diagrammi/uc159_uc160_estrazione_erp.svg", width: 90%),
-  caption: [UC159, UC160 — Acquisizione dati grezzi dal Gestionale ERP],
-) <fig:uc159_uc160_estrazione_erp>
+  image("/src/shared/diagrammi/uc154_uc155_estrazione_erp.svg", width: 90%),
+  caption: [UC154, UC155 — Acquisizione dati grezzi dal Gestionale ERP],
+) <fig:uc154_uc155_estrazione_erp>
 
 - *Attore principale*: Timer di sistema (Scheduler)
 - *Attore secondario*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - La connessione ODBC verso il gestionale ERP e il relativo intervallo di sincronizzazione sono configurati e attivi (@uc146).
+  - La connessione ODBC#super[G] verso il gestionale ERP#super[G] e il relativo intervallo di sincronizzazione sono configurati e attivi (@uc141).
 - *Post-condizioni*:
-  - I dati operativi grezzi estratti dal gestionale vengono acquisiti dal livello di ingestione e storicizzati fedelmente nel *Raw Data Store*.
+  - I dati operativi grezzi estratti dal gestionale vengono acquisiti dal livello di ingestione e storicizzati fedelmente nel *Raw Data Store*#super[G].
 - *Scenario principale*:
   1. Al raggiungimento dell'intervallo pianificato, il *Timer di sistema* avvia il modulo di ingestione per interrogare il gestionale ERP tramite il connettore ODBC configurato.
   2. Il gestionale ERP espone i record operativi richiesti (ordini, vendite, movimenti di magazzino, tempi di consegna).
@@ -3166,15 +3092,15 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 - *Scenari di errore*:
   - La sorgente ERP non è raggiungibile o restituisce un errore: il ciclo di estrazione viene interrotto in sicurezza e l'errore viene registrato nei log di sistema.
 
-==== UC160 — Ricezione dati grezzi da Gestionale ERP via middleware JSON <uc160>
+==== UC155 — Ricezione dati grezzi da Gestionale ERP via middleware JSON <uc155>
 - *Attore principale*: Gestionale ERP#super[G]
 - *Pre-condizioni*:
-  - L'integrazione tramite middleware JSON è configurata e attiva (@uc146).
+  - L'integrazione tramite middleware JSON#super[G] è configurata e attiva (@uc141).
 - *Post-condizioni*:
-  - I payload JSON ricevuti dal middleware vengono validati sintatticamente e storicizzati fedelmente nel *Raw Data Store*.
+  - I payload JSON ricevuti dal middleware vengono validati sintatticamente e storicizzati fedelmente nel *Raw Data Store*#super[G].
 - *Scenario principale*:
   1. Il gestionale ERP, attraverso il middleware dedicato, trasmette i dati operativi in formato JSON verso l'endpoint di ingestione della piattaforma.
-  2. Il sistema riceve i flussi JSON e li archivia fedelmente nel database relazionale di servizio (*Raw Data Store*).
+  2. Il sistema riceve i flussi JSON e li archivia fedelmente nel database relazionale di servizio (*Raw Data Store*#super[G]).
 - *Scenari di errore*:
   - Il payload ricevuto risulta malformato o incompleto: il sistema rifiuta il pacchetto anomalo e registra l'errore per l'Amministratore.
 */

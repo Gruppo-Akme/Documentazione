@@ -2,7 +2,7 @@
 
 #show: report.with(
   titolo: "Verbale interno 22/12/2026",
-  stato: "Bozza",
+  stato: "Approvato",
   versione: "1.0.0",
   ora-inizio: "18:00",
   ora-fine: "19:00",

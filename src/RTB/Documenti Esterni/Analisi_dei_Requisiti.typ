@@ -7,10 +7,11 @@
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
+    ("0.8.4", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Rinumerazione e correzione dettagli UC da 125 a 154 + Revisione finale"),
     ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 107 a 125 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
     ("0.8.2", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 59 a 107 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore"),
     ("0.8.1", "27/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 21 a 58 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin"),
-    ("0.8.0", "26/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Reintegrazione degli EC come UC, revisione complessiva, correzione della logica degli EC e varie correzioni logiche)"),
+    ("0.8.0", "26/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Reintegrazione degli EC come UC, revisione complessiva, correzione della logica degli EC e varie correzioni logiche"),
     ("0.7.0", "16/12/2026", "Roberto Piovesan", "Pietro Giulio Bassi", "Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC)"),
     ("0.6.1", "13/12/2026", "Roberto Piovesan", "Mattia Cadamuro", "Correzioni e controllo dell'integrità del documento."),
     ("0.6.0", "11/12/2026", "DaXin Chen", "Mattia Cadamuro", "Stesura casi d'uso UC125–UC139 con relativi diagrammi UML."),

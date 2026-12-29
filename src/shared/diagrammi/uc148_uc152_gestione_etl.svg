@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="480" viewBox="0 0 1160 480" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+  <marker id="genArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1160" height="480" fill="#ffffff"/>
+<rect x="165" y="24" width="970" height="432" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="650.0" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="237.0" x2="268.9" y2="130.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="237.0" x2="238.7" y2="207.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="237.0" x2="239.8" y2="268.5" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="237.0" x2="281.4" y2="364.1" stroke="#334155" stroke-width="1.2"/>
+<line x1="429.0" y1="288.0" x2="538.9" y2="288.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="446.9" y="267.8" width="74.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="483.9" y="278.0" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="735.2" y1="257.6" x2="909.8" y2="191.5" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="765.5" y="203.4" width="74.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="802.5" y="213.6" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="771.1" y1="288.0" x2="871.5" y2="288.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="784.3" y="267.8" width="74.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="821.3" y="278.0" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<line x1="737.3" y1="317.6" x2="908.8" y2="379.4" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="766.0" y="353.3" width="74.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="803.0" y="363.5" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<circle cx="78.0" cy="215.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="224.0" x2="78.0" y2="248.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="64.0" y1="233.0" x2="92.0" y2="233.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="248.0" x2="67.0" y2="267.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="248.0" x2="89.0" y2="267.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="78.0" y="283.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Amministratore</text>
+<text x="78.0" y="296.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">di Sistema</text>
+<ellipse cx="325.0" cy="94.0" rx="108.5" ry="42.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="325.0" y="84.3" text-anchor="middle" font-size="10.5" fill="#0f172a">UC148 — Configurazione</text>
+<text x="325.0" y="97.8" text-anchor="middle" font-size="10.5" fill="#0f172a">pianificazione automatica</text>
+<text x="325.0" y="111.3" text-anchor="middle" font-size="10.5" fill="#0f172a">ETL</text>
+<ellipse cx="325.0" cy="188.0" rx="104.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="325.0" y="185.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC149 — Avvio manuale</text>
+<text x="325.0" y="198.6" text-anchor="middle" font-size="10.5" fill="#0f172a">pipeline ETL</text>
+<ellipse cx="325.0" cy="288.0" rx="104.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="325.0" y="285.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC150 — Visualizzazione</text>
+<text x="325.0" y="298.6" text-anchor="middle" font-size="10.5" fill="#0f172a">storico esecuzioni ETL</text>
+<ellipse cx="325.0" cy="395.0" rx="104.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="325.0" y="392.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC152 — Visualizzazione</text>
+<text x="325.0" y="405.6" text-anchor="middle" font-size="10.5" fill="#0f172a">log errori ETL</text>
+<ellipse cx="655.0" cy="288.0" rx="116.1" ry="42.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="655.0" y="278.3" text-anchor="middle" font-size="10.5" fill="#0f172a">UC151 — Visualizzazione</text>
+<text x="655.0" y="291.8" text-anchor="middle" font-size="10.5" fill="#0f172a">dettagli singola esecuzione</text>
+<text x="655.0" y="305.3" text-anchor="middle" font-size="10.5" fill="#0f172a">ETL</text>
+<ellipse cx="980.0" cy="165.0" rx="112.3" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="980.0" y="162.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC151.1 — Visualizzazione</text>
+<text x="980.0" y="175.6" text-anchor="middle" font-size="10.5" fill="#0f172a">timestamp avvio e fine ETL</text>
+<ellipse cx="980.0" cy="288.0" rx="108.5" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="980.0" y="285.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC151.2 — Visualizzazione</text>
+<text x="980.0" y="298.6" text-anchor="middle" font-size="10.5" fill="#0f172a">esito esecuzione ETL</text>
+<ellipse cx="980.0" cy="405.0" rx="108.5" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="980.0" y="402.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC151.3 — Visualizzazione</text>
+<text x="980.0" y="415.6" text-anchor="middle" font-size="10.5" fill="#0f172a">numero record elaborati</text>
+</svg>

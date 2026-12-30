@@ -5,12 +5,11 @@
 #show: report.with(
   titolo: "Analisi dei Requisiti",
   stato: "In verifica",
-  versione: "0.8.4",
+  versione: "0.8.5",
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
-
-    ("0.8.5", "30/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Risoluzione circolarità UC155/UC156, ricollocazione UC21–UC24 e UC72, aggiunta Extension Points, nuovi UC condivisione dashboard e Undo/Redo, uniformazione errori ERP/DW/ETL e allineamento diagrammi UML"),
+    ("0.8.5", "30/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Risoluzione contraddizione circolare UC148/UC149, rimozione passo 4 in UC110, ricollocazione UC110–UC113 in Utente autenticato e UC122–UC122.2 in Visualizzatore, correzione refusi Typst, aggiunta Extension Points formali, aggiornamento attore UC68.1 e rimozione riferimento improprio UC9 in UC131, inserimento UC99 e UC101 in UC86, correzione terminazione UC85/UC88, uniformazione scenari di errore ERP/DW/ETL e aggiunta UC condivisione dashboard e Undo/Redo"),
     ("0.8.4", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Rinumerazione e correzione dettagli UC da 125 a 154 + Revisione finale"),
     ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Ristrutturazione totale degli UC da 107 a 125 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
     ("0.8.2", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Ristrutturazione totale degli UC da 59 a 107 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore"),
@@ -298,7 +297,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   - @uc_codice_2fa_errato — Codice 2FA errato
   - @uc_codice_2fa_scaduto — Codice 2FA scaduto
 - *Estensioni*:
-  - @uc_re_invio_codice_2fa
+  - @uc_re_invio_codice_2fa — Re-invio codice 2FA *(Punto di estensione: durante il passo 2, qualora l'Utente non abbia ricevuto il codice o richieda l'invio di un nuovo codice di verifica)*
 
 #uc("uc_re_invio_codice_2fa", [Re-invio codice 2FA])
 
@@ -614,6 +613,64 @@ L'utente autenticato è chiunque abbia eseguito con successo l'accesso alla piat
   2. Il sistema applica immediatamente il tema scelto (chiaro o scuro) a tutti i componenti visivi.
   3. Il sistema persiste la preferenza associata al profilo dell'Utente.
 
+#uc("uc_apertura_pannello_conversazionale_dell_assistente_ai", [Apertura pannello conversazionale dell'Assistente AI])
+
+#figure(
+  uc-diagram("/src/shared/diagrammi/uc108_uc111_gestione_pannello_ai.svg", width: 90%),
+  caption: [@uc_apertura_pannello_conversazionale_dell_assistente_ai, @uc_errore_nell_apertura_del_pannello_conversazionale, @uc_consultazione_storico_messaggi_con_l_assistente_ai, @uc_azzeramento_contesto_conversazione_ai, @uc_adattamento_automatico_layout_su_griglia_reattiva — Gestione pannello conversazionale dell'Assistente AI],
+) <fig:uc108_uc111_gestione_pannello_ai>
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione (@uc_visualizzazione_dashboard_in_modalita_consultazione) o modifica (@uc_passaggio_alla_modalita_costruzione_modifica_edit).
+- *Post-condizioni*:
+  - Il pannello laterale dell'Assistente AI è visibile e pronto a ricevere richieste in linguaggio naturale contestualizzate alla dashboard corrente.
+- *Scenario principale*:
+  1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
+  2. Il sistema apre il pannello conversazionale affiancato al canvas, determinando l'adattamento automatico della griglia reattiva (@uc_adattamento_automatico_layout_su_griglia_reattiva).
+  3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.
+- *Scenari di errore*:
+  - @uc_errore_nell_apertura_del_pannello_conversazionale — Errore nell'apertura del pannello conversazionale
+- *Inclusioni*:
+  - @uc_adattamento_automatico_layout_su_griglia_reattiva — Adattamento automatico layout su griglia reattiva
+
+#uc("uc_errore_nell_apertura_del_pannello_conversazionale", [Errore nell'apertura del pannello conversazionale])
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e sta visualizzando una dashboard in modalità consultazione (@uc_visualizzazione_dashboard_in_modalita_consultazione) o modifica (@uc_passaggio_alla_modalita_costruzione_modifica_edit).
+  - È stata avviata la procedura di apertura del pannello laterale dell'Assistente AI (passo 1 di @uc_apertura_pannello_conversazionale_dell_assistente_ai).
+- *Post-condizioni*:
+  - Non viene effettuata l'apertura del pannello conversazionale e compare un messaggio di errore non bloccante.
+- *Scenario principale*:
+  1. Dopo la selezione del pulsante di apertura del pannello conversazionale, il sistema rileva l'indisponibilità dell'Assistente AI nel prendere in carico la conversazione.
+  2. Il sistema non apre il pannello conversazionale e mostra un messaggio di errore non bloccante in cui viene specificata la ragione dell'indisponibilità dell'assistente (eccessivo traffico temporaneo, aggiornamento in corso, server fuori uso).
+
+#uc("uc_consultazione_storico_messaggi_con_l_assistente_ai", [Consultazione storico messaggi con l'Assistente AI])
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, ha aperto una dashboard e il pannello dell'Assistente AI#super[G] è visibile (@uc_apertura_pannello_conversazionale_dell_assistente_ai).
+  - Nella sessione conversazionale attiva sono presenti messaggi scambiati in precedenza tra l'Utente e l'Assistente AI.
+- *Post-condizioni*:
+  - L'Utente visualizza in ordine cronologico i prompt inviati, le risposte testuali e le eventuali anteprime o riferimenti ai widget generati nella sessione.
+- *Scenario principale*:
+  1. L'Utente accede o scorre l'area della cronologia all'interno del pannello conversazionale dell'Assistente AI.
+  2. Il sistema visualizza in sequenza cronologica i messaggi dell'Utente e le relative risposte dell'Assistente AI, distinguendo mittente, contenuto e riferimento temporale.
+  3. L'Utente consulta i messaggi precedenti per rivedere le analisi già eseguite o proseguire l'interazione.
+
+#uc("uc_azzeramento_contesto_conversazione_ai", [Azzeramento contesto conversazione AI])
+
+- *Attore principale*: Utente autenticato
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema, ha aperto il pannello dell'Assistente AI#super[G] (@uc_apertura_pannello_conversazionale_dell_assistente_ai) ed è presente una conversazione attiva con almeno un messaggio scambiato.
+- *Post-condizioni*:
+  - La cronologia dei messaggi nella vista corrente viene ripulita e il contesto conversazionale dell'LLM#super[G] viene reinizializzato, lasciando invariati i widget già presenti sulla dashboard.
+- *Scenario principale*:
+  1. L'Utente seleziona il comando di azzeramento della conversazione (es. *Nuova chat* o *Azzera contesto*) nell'intestazione del pannello AI.
+  2. Il sistema svuota l'area dei messaggi della sessione corrente e azzera la memoria dei turni precedenti inoltrata al layer AI.
+  3. Il sistema ripresenta la vista iniziale del pannello con i suggerimenti contestualizzati alla dashboard attiva, senza alterare i widget già inseriti o salvati sul canvas.
+
 #pagebreak()
 
 === Attore principale — Visualizzatore (Viewer) <sec:uc_visualizzatore>
@@ -658,8 +715,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Inclusioni*:
   - @uc_visualizzazione_singola_dashboard_in_lista — Visualizzazione singola dashboard in lista
 - *Estensioni*:
-  - @uc_ricerca_dashboard_per_titolo — Ricerca dashboard per titolo
-  - @uc_ordinamento_lista_dashboard — Ordinamento lista dashboard
+  - @uc_ricerca_dashboard_per_titolo — Ricerca dashboard per titolo *(Punto di estensione: al termine del passo 1, qualora l'Utente inserisca una parola chiave nel campo di ricerca per filtrare l'elenco delle dashboard)*
+  - @uc_ordinamento_lista_dashboard — Ordinamento lista dashboard *(Punto di estensione: al termine del passo 1, qualora l'Utente selezioni un criterio di ordinamento alfabetico o cronologico per riordinare l'elenco)*
 
 #uc("uc_visualizzazione_singola_dashboard_in_lista", [Visualizzazione singola dashboard in lista])
 
@@ -764,8 +821,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - @uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse — Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse
   - @uc_visualizzazione_singolo_widget — Visualizzazione singolo widget
 - *Estensioni*:
-  - @uc_consultazione_dashboard_da_dispositivo_mobile — Consultazione dashboard da dispositivo mobile
-  - @uc_aggiornamento_manuale_dati_dashboard_refresh — Aggiornamento manuale dati dashboard (Refresh)
+  - @uc_consultazione_dashboard_da_dispositivo_mobile — Consultazione dashboard da dispositivo mobile *(Punto di estensione: durante i passi 2–3, qualora l'Utente acceda alla dashboard tramite browser di un dispositivo mobile con schermo ridotto)*
+  - @uc_aggiornamento_manuale_dati_dashboard_refresh — Aggiornamento manuale dati dashboard (Refresh) *(Punto di estensione: al termine del passo 3, qualora l'Utente selezioni il comando di aggiornamento manuale nella barra degli strumenti della dashboard)*
 
 #uc("uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse", [Visualizzazione data ultimo aggiornamento e copertura dati Data Warehouse], sub: true)
 
@@ -862,7 +919,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - @uc_visualizzazione_widget_tabella_pivot — Visualizzazione widget Tabella pivot
   - @uc_visualizzazione_widget_mappa_geografica — Visualizzazione widget Mappa geografica
 - *Estensioni*:
-  - @uc_visualizzazione_widget_a_schermo_intero_focus — Visualizzazione widget a schermo intero (Focus)
+  - @uc_visualizzazione_widget_a_schermo_intero_focus — Visualizzazione widget a schermo intero (Focus) *(Punto di estensione: al termine del passo 2, qualora l'Utente selezioni il comando di espansione a schermo intero sull'intestazione del widget popolato)*
 
 #uc("uc_visualizzazione_widget_scheda_kpi", [Visualizzazione widget Scheda KPI])
 
@@ -883,7 +940,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Inclusioni*:
   - @uc_visualizzazione_valore_sintetico_kpi — Visualizzazione valore sintetico KPI
 - *Estensioni*:
-  - @uc_visualizzazione_variazione_rispetto_al_periodo_precedente — Visualizzazione variazione rispetto al periodo precedente
+  - @uc_visualizzazione_variazione_rispetto_al_periodo_precedente — Visualizzazione variazione rispetto al periodo precedente *(Punto di estensione: durante il passo 1, qualora il confronto temporale sia abilitato sulla Scheda KPI)*
 
 #uc("uc_visualizzazione_valore_sintetico_kpi", [Visualizzazione valore sintetico KPI], sub: true)
 
@@ -907,7 +964,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenari alternativi*:
   - L'Utente ispeziona i valori puntuali delle singole barre o dei punti lungo la serie tramite tooltip (@uc_ispezione_valori_o_punti_temporali_tramite_tooltip).
 - *Estensioni*:
-  - @uc_ispezione_valori_o_punti_temporali_tramite_tooltip — Ispezione valori o punti temporali tramite tooltip
+  - @uc_ispezione_valori_o_punti_temporali_tramite_tooltip — Ispezione valori o punti temporali tramite tooltip *(Punto di estensione: al termine del passo 1, qualora l'Utente posizioni il puntatore o tocchi una barra o un punto lungo la serie del grafico)*
 
 #uc("uc_visualizzazione_widget_grafico_a_torta", [Visualizzazione widget Grafico a torta])
 
@@ -960,8 +1017,8 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   - L'Utente ordina i record cliccando sull'intestazione di una colonna (@uc_ordinamento_colonne_tabella).
   - L'Utente naviga tra le pagine dei record restituiti nella tabella (@uc_paginazione_tabella).
 - *Estensioni*:
-  - @uc_ordinamento_colonne_tabella — Ordinamento colonne tabella
-  - @uc_paginazione_tabella — Paginazione tabella
+  - @uc_ordinamento_colonne_tabella — Ordinamento colonne tabella *(Punto di estensione: al termine del passo 1, qualora l'Utente clicchi sull'intestazione di una colonna per ordinare i record)*
+  - @uc_paginazione_tabella — Paginazione tabella *(Punto di estensione: al termine del passo 1, qualora il numero di record superi il limite per pagina e l'Utente utilizzi i controlli di paginazione)*
 
 #uc("uc_visualizzazione_widget_tabella_pivot", [Visualizzazione widget Tabella pivot])
 
@@ -975,7 +1032,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenari alternativi*:
   - L'Utente espande o comprime i raggruppamenti gerarchici della tabella pivot (@uc_espansione_e_compressione_livelli_pivot).
 - *Estensioni*:
-  - @uc_espansione_e_compressione_livelli_pivot — Espansione e compressione livelli pivot
+  - @uc_espansione_e_compressione_livelli_pivot — Espansione e compressione livelli pivot *(Punto di estensione: al termine del passo 1, qualora l'Utente clicchi sul controllo di espansione o compressione accanto a un raggruppamento gerarchico)*
 
 #uc("uc_visualizzazione_widget_mappa_geografica", [Visualizzazione widget Mappa geografica])
 
@@ -989,7 +1046,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenari alternativi*:
   - L'Utente ispeziona i valori associati a una specifica area territoriale (@uc_ispezione_area_geografica_su_mappa).
 - *Estensioni*:
-  - @uc_ispezione_area_geografica_su_mappa — Ispezione area geografica su mappa
+  - @uc_ispezione_area_geografica_su_mappa — Ispezione area geografica su mappa *(Punto di estensione: al termine del passo 1, qualora l'Utente posizioni il cursore o selezioni un'area territoriale sulla mappa)*
 
 #uc("uc_visualizzazione_widget_a_schermo_intero_focus", [Visualizzazione widget a schermo intero (Focus)])
 
@@ -1407,11 +1464,11 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenari alternativi*:
   - La domanda formulata dall'Utente risulta ambigua o priva di parametri essenziali per identificare univocamente l'indicatore, la dimensione o il periodo di riferimento (@uc_disambiguazione_del_prompt_tramite_chat_con_l_assistente_ai).
 - *Estensioni*:
-  - @uc_disambiguazione_del_prompt_tramite_chat_con_l_assistente_ai — Disambiguazione del prompt tramite chat con l'Assistente AI
+  - @uc_disambiguazione_del_prompt_tramite_chat_con_l_assistente_ai — Disambiguazione del prompt tramite chat con l'Assistente AI *(Punto di estensione: tra il passo 2 e il passo 3, qualora il layer AI rilevi che la domanda formulata dall'Utente presenta ambiguità semantiche o omette parametri essenziali)*
 
 #uc("uc_disambiguazione_del_prompt_tramite_chat_con_l_assistente_ai", [Disambiguazione del prompt tramite chat con l'Assistente AI], sub: true)
 
-- *Attore principale*: Visualizzatore
+- *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
   - L'Utente ha aperto il pannello conversazionale dell'Assistente AI (@uc_apertura_pannello_conversazionale_dell_assistente_ai) e ha inviato un prompt in linguaggio naturale che presenta ambiguità semantiche (es. termini riconducibili a più misure o dimensioni del Data Warehouse#super[G]) oppure omette parametri essenziali (es. metrica, dimensione di raggruppamento o intervallo temporale) per produrre una risposta o una configurazione univoca (@uc_richiesta_spiegazione_contestuale_su_un_kpi_o_grafico oppure @uc_invio_prompt_in_linguaggio_naturale_ambiguo).
 - *Post-condizioni*:
@@ -1421,6 +1478,56 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. L'Assistente AI sospende la generazione diretta (evitando assunzioni arbitrarie) e formula nel pannello conversazionale una domanda di chiarimento sintetica che esplicita le opzioni o i parametri disponibili.
   3. L'Utente risponde in chat selezionando una delle opzioni suggerite o digitando la precisazione in linguaggio naturale.
   4. Il sistema combina il prompt originario con il chiarimento fornito dall'Utente e restituisce il contesto disambiguato al flusso chiamante (@uc_richiesta_spiegazione_contestuale_su_un_kpi_o_grafico oppure @uc_invio_prompt_in_linguaggio_naturale_ambiguo) per completare l'elaborazione.
+
+#uc("uc_aggiornamento_insight_automatici_al_cambio_dei_filtri", [Aggiornamento insight automatici al cambio dei filtri])
+
+#figure(
+  uc-diagram("/src/shared/diagrammi/uc120_aggiornamento_insight_filtri.svg", width: 90%),
+  caption: [@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri, @uc_rilevamento_automatico_anomalie_e_scostamenti_insight, @uc_rilevamento_automatico_tendenze_e_stagionalita_insight — Aggiornamento insight automatici al cambio dei filtri],
+) <fig:uc120_aggiornamento_insight_filtri>
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente è autenticato nel sistema e sta consultando una dashboard (@uc_visualizzazione_dashboard_in_modalita_consultazione) su cui sono attivi gli insight automatici (@uc_consultazione_insight_automatici_sulla_dashboard).
+  - L'Utente ha modificato lo stato dei filtri della dashboard (applicando, combinando, rimuovendo o resettando uno o più filtri trasversali @uc_applicazione_filtro_trasversale_alla_dashboard, @uc_combinazione_multipla_di_filtri_trasversali, @uc_rimozione_singolo_filtro_trasversale, @uc_reset_completo_dei_filtri_trasversali oppure un filtro contestuale locale @uc_filtro_contestuale_locale_su_singolo_widget).
+- *Post-condizioni*:
+  - Il riquadro degli *Insight automatici* della dashboard viene aggiornato con i nuovi riassunti narrativi calcolati dal layer AI#super[G] sul sottoinsieme di dati filtrati, includendo l'analisi di anomalie e scostamenti (@uc_rilevamento_automatico_anomalie_e_scostamenti_insight) e di tendenze e stagionalità (@uc_rilevamento_automatico_tendenze_e_stagionalita_insight), contestualizzati rispetto alla copertura temporale effettiva dei dati (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
+- *Scenario principale*:
+  1. A seguito di una variazione dei filtri applicati alla dashboard (@uc_applicazione_filtro_trasversale_alla_dashboard, @uc_filtro_contestuale_locale_su_singolo_widget, @uc_combinazione_multipla_di_filtri_trasversali, @uc_rimozione_singolo_filtro_trasversale o @uc_reset_completo_dei_filtri_trasversali), il sistema rileva il cambiamento del contesto analitico corrente e avvia il ricalcolo degli insight automatici.
+  2. Il sistema interroga il Data Warehouse#super[G] recuperando i dati aggregati coerenti con i filtri attivi e i relativi metadati di copertura temporale (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
+  3. Il layer AI#super[G] analizza il nuovo sottoinsieme di dati eseguendo il rilevamento automatico di anomalie e scostamenti (@uc_rilevamento_automatico_anomalie_e_scostamenti_insight) e il rilevamento automatico di tendenze e stagionalità (@uc_rilevamento_automatico_tendenze_e_stagionalita_insight), applicando i controlli di coerenza per evitare falsi allarmi su periodi parziali.
+  4. Il sistema aggiorna il riquadro degli *Insight automatici* (@uc_consultazione_insight_automatici_sulla_dashboard) mostrando i nuovi riassunti narrativi coerenti con i filtri selezionati.
+- *Scenari alternativi*:
+  - Qualora i filtri applicati non restituiscano dati sufficienti per l'analisi (@uc_nessun_dato_disponibile_per_il_filtro_selezionato oppure @uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato), il riquadro degli insight automatici mostra un messaggio informativo che segnala l'assenza di dati per i criteri selezionati.
+- *Inclusioni*:
+  - @uc_rilevamento_automatico_anomalie_e_scostamenti_insight — Rilevamento automatico anomalie e scostamenti (Insight)
+  - @uc_rilevamento_automatico_tendenze_e_stagionalita_insight — Rilevamento automatico tendenze e stagionalità (Insight)
+
+#uc("uc_rilevamento_automatico_anomalie_e_scostamenti_insight", [Rilevamento automatico anomalie e scostamenti (Insight)], sub: true)
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - È in corso l'aggiornamento degli insight automatici a seguito di una variazione dei filtri sulla dashboard (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
+  - Il sottoinsieme di dati filtrati contiene record sufficienti per il confronto statistico o temporale.
+- *Post-condizioni*:
+  - Il layer AI#super[G] ha individuato eventuali valori anomali (*outlier*) e scostamenti significativi rispetto ai valori attesi o ai periodi di riferimento e ha prodotto le relative descrizioni sintetiche.
+- *Scenario principale*:
+  1. Il layer AI#super[G] esamina le metriche e le dimensioni del dataset filtrato confrontandole con i valori storici o di riferimento e tenendo conto della copertura temporale (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
+  2. Il sistema identifica eventuali picchi, cali improvvisi o scostamenti rilevanti rispetto all'andamento atteso.
+  3. Il layer AI#super[G] sintetizza in linguaggio naturale le anomalie e gli scostamenti rilevati affinché vengano mostrati nel riquadro degli insight (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
+
+#uc("uc_rilevamento_automatico_tendenze_e_stagionalita_insight", [Rilevamento automatico tendenze e stagionalità (Insight)], sub: true)
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - È in corso l'aggiornamento degli insight automatici a seguito di una variazione dei filtri sulla dashboard (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
+  - Il sottoinsieme di dati filtrati dispone di una dimensione temporale con profondità adeguata all'analisi evolutiva.
+- *Post-condizioni*:
+  - Il layer AI#super[G] ha individuato eventuali trend evolutivi (crescita, stabilità o flessione) e pattern ciclici o stagionali nel dataset filtrato e ha prodotto le relative sintesi narrative.
+- *Scenario principale*:
+  1. Il layer AI#super[G] analizza la serie temporale delle metriche filtrate escludendo eventuali distorsioni dovute a periodi in corso parziali (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
+  2. Il sistema rileva l'eventuale presenza di tendenze persistenti (crescita o diminuzione) e di ricorrenze stagionali nei dati.
+  3. Il layer AI#super[G] genera i riassunti narrativi relativi a tendenze e stagionalità da esporre nel riquadro degli insight (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
 
 #uc("uc_pianificazione_invio_automatico_reportistica", [Pianificazione invio automatico reportistica])
 
@@ -1536,7 +1643,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   1. L'utente seleziona il pulsante per attivare la modalità di modifica (es. "Edit" / "Modifica" nella barra degli strumenti della dashboard).
   2. Il sistema attiva l'ambiente di composizione, rendendo visibili sulla griglia reattiva le maniglie di trascinamento e ridimensionamento sui widget presenti.
   3. Il sistema apre il pannello laterale contenente il catalogo/libreria dei widget disponibili per l'inserimento.
-  4. Il sistema abilita i comandi di gestione della dashboard (pulsanti di salvataggio, Undo/Redo e l'Assistente AI in modalità designer).
+  4. Il sistema abilita i comandi di gestione della dashboard (pulsanti di salvataggio @uc_salvataggio_configurazione_dashboard_lato_server, Undo/Redo @uc_annullamento_ultima_azione_di_modifica_undo e @uc_ripristino_azione_di_modifica_annullata_redo e l'Assistente AI in modalità designer).
 - *Scenari di errore*:
   - @uc_l_utente_non_dispone_dei_permessi_di_modifica_sulla_dashboard_selezionata — L'utente non dispone dei permessi di modifica sulla dashboard selezionata
   - @uc_errore_nell_inizializzazione_dell_ambiente_di_modifica — Errore nell'inizializzazione dell'ambiente di modifica
@@ -1632,7 +1739,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenari alternativi*:
   - Al passo 3, il titolo generato è già in uso per un'altra dashboard dello stesso utente (@uc_risoluzione_automatica_del_conflitto_di_titolo).
 - *Estensioni*:
-  - @uc_risoluzione_automatica_del_conflitto_di_titolo — Risoluzione automatica del conflitto di titolo
+  - @uc_risoluzione_automatica_del_conflitto_di_titolo — Risoluzione automatica del conflitto di titolo *(Punto di estensione: al passo 3, qualora il titolo generato risulti già in uso per un'altra dashboard dello stesso utente)*
 
 #uc("uc_risoluzione_automatica_del_conflitto_di_titolo", [Risoluzione automatica del conflitto di titolo])
 
@@ -1711,7 +1818,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenari alternativi*:
   - L'utente cerca o filtra i widget nella libreria (@uc_ricerca_o_filtraggio_widget_nella_libreria).
 - *Estensioni*:
-  - @uc_ricerca_o_filtraggio_widget_nella_libreria — Ricerca o filtraggio widget nella libreria
+  - @uc_ricerca_o_filtraggio_widget_nella_libreria — Ricerca o filtraggio widget nella libreria *(Punto di estensione: durante il passo 3, qualora l'utente inserisca un testo di ricerca o selezioni un filtro per tipologia nella libreria)*
 
 #uc("uc_aggiunta_widget_tramite_drag_drop_sul_canvas", [Aggiunta widget tramite drag & drop sul canvas], sub: true)
 
@@ -1756,7 +1863,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenari alternativi*:
   - Al passo 3, il widget ha già una sorgente associata e l'utente ne sceglie un'altra (@uc_cambio_di_sorgente_dati_con_configurazione_gia_presente).
 - *Estensioni*:
-  - @uc_cambio_di_sorgente_dati_con_configurazione_gia_presente — Cambio di sorgente dati con configurazione già presente
+  - @uc_cambio_di_sorgente_dati_con_configurazione_gia_presente — Cambio di sorgente dati con configurazione già presente *(Punto di estensione: al passo 3, qualora il widget disponga già di una sorgente dati associata e l'utente ne selezioni una diversa)*
 
 #uc("uc_configurazione_metriche_e_funzioni_di_aggregazione", [Configurazione metriche e funzioni di aggregazione], sub: true)
 
@@ -1806,14 +1913,14 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   - Nessun widget viene aggiunto e la dashboard resta invariata.
 - *Scenario principale*:
   1. Il sistema rileva che il widget è stato rilasciato fuori dall'area della griglia.
-  2. Il sistema annulla l'operazione di inserimento.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc_aggiunta_widget_tramite_drag_drop_sul_canvas), lasciando la dashboard invariata.
+  2. Il sistema annulla l'operazione di inserimento e notifica visivamente l'invalidità dell'area di rilascio.
+  3. Il sistema termina l'operazione lasciando la dashboard invariata.
 
 #uc("uc_modifica_widget_esistente", [Modifica widget esistente])
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc_modifica_widget_esistente.svg", width: 90%),
-  caption: [@uc_modifica_widget_esistente, @uc_riposizionamento_widget_sulla_griglia, @uc_ridimensionamento_widget_sulla_griglia, @uc_configurazione_filtri_locali_del_widget, @uc_personalizzazione_titolo_e_descrizione_del_widget, @uc_personalizzazione_stile_e_formattazione_widget, @uc_configurazione_confronto_temporale_su_scheda_kpi — Modifica widget esistente],
+  caption: [@uc_modifica_widget_esistente, @uc_riposizionamento_widget_sulla_griglia, @uc_ridimensionamento_widget_sulla_griglia, @uc_configurazione_filtri_locali_del_widget, @uc_personalizzazione_titolo_e_descrizione_del_widget, @uc_personalizzazione_stile_e_formattazione_widget, @uc_configurazione_confronto_temporale_su_scheda_kpi, @uc_configurazione_righe_colonne_e_valori_per_tabella_pivot, @uc_configurazione_livello_geografico_per_mappa — Modifica widget esistente],
 ) <fig:uc_modifica_widget_esistente>
 
 - *Attore principale*: Creatore
@@ -1823,7 +1930,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   - Il widget selezionato viene aggiornato sul canvas secondo l'intervento di modifica o personalizzazione applicato dall'utente.
 - *Scenario principale*:
   1. L'utente seleziona un widget già presente sul canvas della dashboard in modalità costruzione/modifica.
-  2. L'utente applica l'intervento di modifica o personalizzazione desiderato (mediante manipolazione diretta sul canvas oppure configurazione nel pannello laterale), specializzato alternativamente come riposizionamento sulla griglia (@uc_riposizionamento_widget_sulla_griglia), ridimensionamento sulla griglia (@uc_ridimensionamento_widget_sulla_griglia), configurazione dei filtri locali (@uc_configurazione_filtri_locali_del_widget), personalizzazione di titolo e descrizione (@uc_personalizzazione_titolo_e_descrizione_del_widget), personalizzazione di stile e formattazione (@uc_personalizzazione_stile_e_formattazione_widget) oppure configurazione del confronto temporale su scheda KPI (@uc_configurazione_confronto_temporale_su_scheda_kpi).
+  2. L'utente applica l'intervento di modifica o personalizzazione desiderato (mediante manipolazione diretta sul canvas oppure configurazione nel pannello laterale), specializzato alternativamente come riposizionamento sulla griglia (@uc_riposizionamento_widget_sulla_griglia), ridimensionamento sulla griglia (@uc_ridimensionamento_widget_sulla_griglia), configurazione dei filtri locali (@uc_configurazione_filtri_locali_del_widget), personalizzazione di titolo e descrizione (@uc_personalizzazione_titolo_e_descrizione_del_widget), personalizzazione di stile e formattazione (@uc_personalizzazione_stile_e_formattazione_widget), configurazione del confronto temporale su scheda KPI (@uc_configurazione_confronto_temporale_su_scheda_kpi), configurazione di righe, colonne e valori per tabella pivot (@uc_configurazione_righe_colonne_e_valori_per_tabella_pivot) oppure configurazione del livello geografico per mappa (@uc_configurazione_livello_geografico_per_mappa).
   3. Il sistema applica la modifica al widget selezionato e aggiorna la visualizzazione sul canvas.
 - *Generalizzazioni*:
   - @uc_riposizionamento_widget_sulla_griglia — Riposizionamento widget sulla griglia
@@ -1832,6 +1939,8 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   - @uc_personalizzazione_titolo_e_descrizione_del_widget — Personalizzazione titolo e descrizione del widget
   - @uc_personalizzazione_stile_e_formattazione_widget — Personalizzazione stile e formattazione widget
   - @uc_configurazione_confronto_temporale_su_scheda_kpi — Configurazione confronto temporale su scheda KPI
+  - @uc_configurazione_righe_colonne_e_valori_per_tabella_pivot — Configurazione righe, colonne e valori per tabella pivot
+  - @uc_configurazione_livello_geografico_per_mappa — Configurazione livello geografico per mappa
 
 #uc("uc_riposizionamento_widget_sulla_griglia", [Riposizionamento widget sulla griglia])
 
@@ -1866,7 +1975,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. Il sistema rileva che il widget è stato rilasciato in una posizione non valida.
   2. Il sistema annulla il riposizionamento e riporta il widget nella posizione originale.
-  3. Il sistema restituisce il controllo al caso d'uso principale (@uc_riposizionamento_widget_sulla_griglia).
+  3. Il sistema termina l'operazione lasciando il widget nella posizione originale e la dashboard invariata.
 
 #uc("uc_ridimensionamento_widget_sulla_griglia", [Ridimensionamento widget sulla griglia])
 
@@ -2018,7 +2127,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Tabella pivot* sulla griglia con una sorgente dati associata (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
+  - L'Utente è autenticato nel sistema, sta modificando un widget di tipo *Tabella pivot* esistente sulla griglia (@uc_modifica_widget_esistente) e ha associato una sorgente dati (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
 - *Post-condizioni*:
   - La tabella pivot mostra la matrice multidimensionale con le dimensioni assegnate agli assi di riga/colonna e le misure aggregate nelle celle.
 - *Scenario principale*:
@@ -2084,7 +2193,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha selezionato un widget di tipo *Mappa geografica* sulla griglia con una sorgente dati associata (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
+  - L'Utente è autenticato nel sistema, sta modificando un widget di tipo *Mappa geografica* esistente sulla griglia (@uc_modifica_widget_esistente) e ha associato una sorgente dati (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
 - *Post-condizioni*:
   - Il widget *Mappa geografica* visualizza i dati aggregati secondo la granularità territoriale selezionata (nazione, regione o provincia).
 - *Scenario principale*:
@@ -2220,66 +2329,82 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'Utente conferma l'uscita senza salvare (qualora l'Utente annulli l'operazione selezionando *Annulla* o *Resta nell'editor*, il sistema chiude la finestra di dialogo mantenendo attiva la sessione di modifica con tutte le modifiche correnti intatte e terminando il caso d'uso).
   4. Il sistema scarta lo stato temporaneo dell'editor e completa la navigazione verso la destinazione selezionata.
 
-#uc("uc_apertura_pannello_conversazionale_dell_assistente_ai", [Apertura pannello conversazionale dell'Assistente AI])
+#uc("uc_annullamento_ultima_azione_di_modifica_undo", [Annullamento ultima azione di modifica (Undo)])
 
 #figure(
+  uc-diagram("/src/shared/diagrammi/uc_undo_redo_dashboard.svg", width: 90%),
+  caption: [@uc_annullamento_ultima_azione_di_modifica_undo, @uc_ripristino_azione_di_modifica_annullata_redo, @uc_adattamento_automatico_layout_su_griglia_reattiva — Annullamento e ripristino delle azioni di modifica nell'editor (Undo/Redo)],
+) <fig:uc_undo_redo_dashboard>
 
-  uc-diagram("/src/shared/diagrammi/uc108_uc111_gestione_pannello_ai.svg", width: 90%),
-  caption: [@uc_apertura_pannello_conversazionale_dell_assistente_ai, @uc_errore_nell_apertura_del_pannello_conversazionale, @uc_consultazione_storico_messaggi_con_l_assistente_ai, @uc_azzeramento_contesto_conversazione_ai, @uc_adattamento_automatico_layout_su_griglia_reattiva — Gestione pannello conversazionale dell'Assistente AI],
-) <fig:uc108_uc111_gestione_pannello_ai>
-
-- *Attore principale*: Utente autenticato
+- *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione (@uc_visualizzazione_dashboard_in_modalita_consultazione) o modifica (@uc_passaggio_alla_modalita_costruzione_modifica_edit). 
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc_passaggio_alla_modalita_costruzione_modifica_edit) e ha eseguito almeno un'azione di modifica nella sessione corrente presente nello storico delle operazioni annullabili.
 - *Post-condizioni*:
-  - Il pannello laterale dell'Assistente AI è visibile e pronto a ricevere richieste in linguaggio naturale contestualizzate alla dashboard corrente.
+  - Lo stato del canvas e della configurazione dei widget viene riportato al passo immediatamente precedente l'ultima modifica eseguita, l'operazione annullata viene registrata nello storico di ripristino (*Redo*) e il layout della griglia viene aggiornato (@uc_adattamento_automatico_layout_su_griglia_reattiva).
 - *Scenario principale*:
-  1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
-  2. Il sistema apre il pannello conversazionale affiancato al canvas, di conseguenza si ha un adattamento automatico della griglia reattiva (@uc_adattamento_automatico_layout_su_griglia_reattiva).
-  3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.
-  4. L'utente al termine della conversazione chiude il pannello conversazionale, di conseguenza si ha un adattamento automatico della griglia reattiva (@uc_adattamento_automatico_layout_su_griglia_reattiva).
+  1. L'Utente seleziona il comando *Undo* (Annulla ultima azione) nella barra degli strumenti dell'editor.
+  2. Il sistema recupera dallo storico locale della sessione lo stato precedente all'ultima modifica effettuata e lo ripristina sul canvas.
+  3. Il sistema aggiorna lo stato di abilitazione dei comandi *Undo* e *Redo* e adatta automaticamente la disposizione dei widget sulla griglia reattiva (@uc_adattamento_automatico_layout_su_griglia_reattiva).
 - *Inclusioni*:
   - @uc_adattamento_automatico_layout_su_griglia_reattiva — Adattamento automatico layout su griglia reattiva
-- *Scenari di errore*
-  - @uc_errore_nell_apertura_del_pannello_conversazionale - Errore nell'apertura del pannello conversazionale 
 
+#uc("uc_ripristino_azione_di_modifica_annullata_redo", [Ripristino azione di modifica annullata (Redo)])
 
-#uc("uc_errore_nell_apertura_del_pannello_conversazionale", [Errore nell'apertura del pannello conversazionale])
-
-- *Attore principale*: Utente autenticato
+- *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e sta visualizzando una dashboard in modalità consultazione (@uc_visualizzazione_dashboard_in_modalita_consultazione) o modifica (@uc_passaggio_alla_modalita_costruzione_modifica_edit).
-  - Si effettua l'inizio della procedura di apertura del pannello laterale dell'Assistente (punto 1 di @uc_apertura_pannello_conversazionale_dell_assistente_ai).
+  - L'Utente è autenticato nel sistema, si trova in modalità costruzione/modifica (@uc_passaggio_alla_modalita_costruzione_modifica_edit) e ha precedentemente annullato almeno un'azione tramite *Undo* (@uc_annullamento_ultima_azione_di_modifica_undo) senza aver eseguito nuove modifiche successive che abbiano invalidato lo storico di ripristino.
 - *Post-condizioni*:
-  - Non viene effettuata l'apertura del pannello conversazionale e compare un messaggio di errore non bloccante .  
+  - L'ultima azione annullata viene riapplicata al canvas e alla configurazione dei widget, aggiornando lo storico delle operazioni e la disposizione della griglia reattiva (@uc_adattamento_automatico_layout_su_griglia_reattiva).
 - *Scenario principale*:
-  1. Dopo la selezione del pulsante di apertura del pannello conversazionale il sistema rileva l'indisponibilità dell'Assistente AI nel prendere a carico la conversazione.
-  2. Il sistema non apre il pannello conversazionale ma invia un messaggio di errore non bloccante in cui viene specificata la ragione dell'indisponibilità dell'assistente (eccessivo traffico temporaneo, aggiornamento in corso, server fuori uso, etc).
+  1. L'Utente seleziona il comando *Redo* (Ripristina azione) nella barra degli strumenti dell'editor.
+  2. Il sistema recupera l'ultima modifica annullata dallo storico di ripristino e la riapplica al canvas della dashboard.
+  3. Il sistema aggiorna la disponibilità dei comandi *Undo* e *Redo* e adatta automaticamente il layout sulla griglia reattiva (@uc_adattamento_automatico_layout_su_griglia_reattiva).
+- *Inclusioni*:
+  - @uc_adattamento_automatico_layout_su_griglia_reattiva — Adattamento automatico layout su griglia reattiva
 
-#uc("uc_consultazione_storico_messaggi_con_l_assistente_ai", [Consultazione storico messaggi con l'Assistente AI])
+#uc("uc_condivisione_e_pubblicazione_dashboard_verso_i_visualizzatori", [Condivisione e pubblicazione dashboard verso i Visualizzatori])
 
-- *Attore principale*: Utente autenticato
+#figure(
+  uc-diagram("/src/shared/diagrammi/uc_condivisione_pubblicazione_dashboard.svg", width: 90%),
+  caption: [@uc_condivisione_e_pubblicazione_dashboard_verso_i_visualizzatori, @uc_selezione_destinatari_e_permessi_di_consultazione_dashboard, @uc_errore_nella_condivisione_o_pubblicazione_della_dashboard — Condivisione e pubblicazione dashboard verso i Visualizzatori],
+) <fig:uc_condivisione_pubblicazione_dashboard>
+
+- *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, ha aperto una dashboard e il pannello dell'Assistente AI#super[G] è visibile (@uc_apertura_pannello_conversazionale_dell_assistente_ai).
-  - Nella sessione conversazionale attiva sono presenti messaggi scambiati in precedenza tra l'Utente e l'Assistente AI.
+  - L'Utente è autenticato nel sistema con ruolo *Creatore* (o *Amministratore di Sistema*) e dispone di una dashboard salvata lato server (@uc_salvataggio_configurazione_dashboard_lato_server) di cui detiene i diritti di gestione.
 - *Post-condizioni*:
-  - L'Utente visualizza in ordine cronologico i prompt inviati, le risposte testuali e le eventuali anteprime o riferimenti ai widget generati nella sessione.
+  - La dashboard risulta pubblicata e condivisa in sola lettura con i *Visualizzatori* o i profili autorizzati selezionati, diventando accessibile nel loro elenco delle dashboard (@uc_consultazione_lista_delle_dashboard_accessibili).
 - *Scenario principale*:
-  1. L'Utente accede o scorre l'area della cronologia all'interno del pannello conversazionale dell'Assistente AI.
-  2. Il sistema visualizza in sequenza cronologica i messaggi dell'Utente e le relative risposte dell'Assistente AI, distinguendo mittente, contenuto e riferimento temporale.
-  3. L'Utente consulta i messaggi precedenti per rivedere le analisi già eseguite o proseguire l'interazione.
+  1. L'Utente seleziona il comando *Condividi / Pubblica* nella barra degli strumenti della dashboard o dal menu opzioni nell'elenco delle dashboard.
+  2. Il sistema apre la finestra di configurazione della pubblicazione e della visibilità della dashboard.
+  3. L'Utente imposta lo stato di pubblicazione e seleziona i destinatari autorizzati alla consultazione in sola lettura (@uc_selezione_destinatari_e_permessi_di_consultazione_dashboard).
+  4. L'Utente conferma l'operazione; il sistema valida i destinatari, aggiorna le politiche di accesso lato server e rende la dashboard consultabile (@uc_visualizzazione_dashboard_in_modalita_consultazione) ai *Visualizzatori* abilitati.
+- *Scenari di errore*:
+  - @uc_errore_nella_condivisione_o_pubblicazione_della_dashboard — Errore nella condivisione o pubblicazione della dashboard
+- *Inclusioni*:
+  - @uc_selezione_destinatari_e_permessi_di_consultazione_dashboard — Selezione destinatari e permessi di consultazione dashboard
 
-#uc("uc_azzeramento_contesto_conversazione_ai", [Azzeramento contesto conversazione AI])
+#uc("uc_selezione_destinatari_e_permessi_di_consultazione_dashboard", [Selezione destinatari e permessi di consultazione dashboard], sub: true)
 
-- *Attore principale*: Utente autenticato
+- *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema, ha aperto il pannello dell'Assistente AI#super[G] (@uc_apertura_pannello_conversazionale_dell_assistente_ai) ed è presente una conversazione attiva con almeno un messaggio scambiato.
+  - L'Utente ha aperto la finestra di condivisione e pubblicazione di una propria dashboard (@uc_condivisione_e_pubblicazione_dashboard_verso_i_visualizzatori).
 - *Post-condizioni*:
-  - La cronologia dei messaggi nella vista corrente viene ripulita e il contesto conversazionale dell'LLM#super[G] viene reinizializzato, lasciando invariati i widget già presenti sulla dashboard.
+  - Il sistema acquisisce l'elenco degli utenti con ruolo *Visualizzatore* o dei gruppi/profili aziendali abilitati alla consultazione in sola lettura (oppure l'eventuale revoca dell'accesso).
 - *Scenario principale*:
-  1. L'Utente seleziona il comando di azzeramento della conversazione (es. *Nuova chat* o *Azzera contesto*) nell'intestazione del pannello AI.
-  2. Il sistema svuota l'area dei messaggi della sessione corrente e azzera la memoria dei turni precedenti inoltrata al layer AI.
-  3. Il sistema ripresenta la vista iniziale del pannello con i suggerimenti contestualizzati alla dashboard attiva, senza alterare i widget già inseriti o salvati sul canvas.
+  1. L'Utente seleziona dall'elenco degli utenti o profili disponibili i *Visualizzatori* autorizzati ad accedere alla dashboard in modalità di sola lettura (oppure rimuove eventuali condivisioni precedentemente attive).
+  2. Il sistema registra la selezione dei destinatari nella maschera di condivisione.
+
+#uc("uc_errore_nella_condivisione_o_pubblicazione_della_dashboard", [Errore nella condivisione o pubblicazione della dashboard])
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'Utente ha confermato la condivisione o pubblicazione di una dashboard (@uc_condivisione_e_pubblicazione_dashboard_verso_i_visualizzatori), ma non ha selezionato alcun destinatario valido oppure si verifica un errore di comunicazione con le API di backend.
+- *Post-condizioni*:
+  - Le politiche di visibilità della dashboard non vengono alterate e il sistema mostra un messaggio di errore esplicativo.
+- *Scenario principale*:
+  1. Il sistema rileva l'assenza di destinatari selezionati per la pubblicazione oppure un fallimento nell'aggiornamento delle autorizzazioni lato server.
+  2. Il sistema interrompe l'operazione lasciando invariata la visibilità precedente della dashboard e notifica l'errore all'Utente.
 
 #uc("uc_conversazione_con_l_ai_per_la_generazione_di_widget", [Conversazione con l'AI per la generazione di widget])
 
@@ -2439,56 +2564,6 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   1. Il backend rileva un errore tecnico del provider LLM#super[G], una risposta non valida rispetto ai controlli di coerenza oppure il superamento del timeout configurato durante l'elaborazione della richiesta.
   2. Il sistema interrompe in sicurezza l'elaborazione corrente e mostra un messaggio di errore informativo nel pannello conversazionale, riabilitando il campo di input per consentire un nuovo tentativo.
 
-
-#uc("uc_aggiornamento_insight_automatici_al_cambio_dei_filtri", [Aggiornamento insight automatici al cambio dei filtri])
-
-#figure(
-  uc-diagram("/src/shared/diagrammi/uc120_aggiornamento_insight_filtri.svg", width: 90%),
-  caption: [@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri, @uc_rilevamento_automatico_anomalie_e_scostamenti_insight, @uc_rilevamento_automatico_tendenze_e_stagionalita_insight — Aggiornamento insight automatici al cambio dei filtri],
-) <fig:uc120_aggiornamento_insight_filtri>
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e sta consultando una dashboard (@uc_visualizzazione_dashboard_in_modalita_consultazione) su cui sono attivi gli insight automatici (@uc_consultazione_insight_automatici_sulla_dashboard).
-  - L'Utente ha modificato lo stato dei filtri della dashboard (applicando, combinando, rimuovendo o resettando uno o più filtri trasversali @uc_applicazione_filtro_trasversale_alla_dashboard, @uc_combinazione_multipla_di_filtri_trasversali, @uc_rimozione_singolo_filtro_trasversale, @uc_reset_completo_dei_filtri_trasversali oppure un filtro contestuale locale @uc_filtro_contestuale_locale_su_singolo_widget).
-- *Post-condizioni*:
-  - Il riquadro degli *Insight automatici* della dashboard viene aggiornato con i nuovi riassunti narrativi calcolati dal layer AI#super[G] sul sottoinsieme di dati filtrati, includendo l'analisi di anomalie e scostamenti (@uc_rilevamento_automatico_anomalie_e_scostamenti_insight) e di tendenze e stagionalità (@uc_rilevamento_automatico_tendenze_e_stagionalita_insight), contestualizzati rispetto alla copertura temporale effettiva dei dati (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
-- *Scenario principale*:
-  1. A seguito di una variazione dei filtri applicati alla dashboard (@uc_applicazione_filtro_trasversale_alla_dashboard, @uc_filtro_contestuale_locale_su_singolo_widget, @uc_combinazione_multipla_di_filtri_trasversali, @uc_rimozione_singolo_filtro_trasversale o @uc_reset_completo_dei_filtri_trasversali), il sistema rileva il cambiamento del contesto analitico corrente e avvia il ricalcolo degli insight automatici.
-  2. Il sistema interroga il Data Warehouse#super[G] recuperando i dati aggregati coerenti con i filtri attivi e i relativi metadati di copertura temporale (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
-  3. Il layer AI#super[G] analizza il nuovo sottoinsieme di dati eseguendo il rilevamento automatico di anomalie e scostamenti (@uc_rilevamento_automatico_anomalie_e_scostamenti_insight) e il rilevamento automatico di tendenze e stagionalità (@uc_rilevamento_automatico_tendenze_e_stagionalita_insight), applicando i controlli di coerenza per evitare falsi allarmi su periodi parziali.
-  4. Il sistema aggiorna il riquadro degli *Insight automatici* (@uc_consultazione_insight_automatici_sulla_dashboard) mostrando i nuovi riassunti narrativi coerenti con i filtri selezionati.
-- *Scenari alternativi*:
-  - Qualora i filtri applicati non restituiscano dati sufficienti per l'analisi (@uc_nessun_dato_disponibile_per_il_filtro_selezionato oppure @uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato), il riquadro degli insight automatici mostra un messaggio informativo che segnala l'assenza di dati per i criteri selezionati.
-- *Inclusioni*:
-  - @uc_rilevamento_automatico_anomalie_e_scostamenti_insight — Rilevamento automatico anomalie e scostamenti (Insight)
-  - @uc_rilevamento_automatico_tendenze_e_stagionalita_insight — Rilevamento automatico tendenze e stagionalità (Insight)
-
-#uc("uc_rilevamento_automatico_anomalie_e_scostamenti_insight", [Rilevamento automatico anomalie e scostamenti (Insight)], sub: true)
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - È in corso l'aggiornamento degli insight automatici a seguito di una variazione dei filtri sulla dashboard (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
-  - Il sottoinsieme di dati filtrati contiene record sufficienti per il confronto statistico o temporale.
-- *Post-condizioni*:
-  - Il layer AI#super[G] ha individuato eventuali valori anomali (*outlier*) e scostamenti significativi rispetto ai valori attesi o ai periodi di riferimento e ha prodotto le relative descrizioni sintetiche.
-- *Scenario principale*:
-  1. Il layer AI#super[G] esamina le metriche e le dimensioni del dataset filtrato confrontandole con i valori storici o di riferimento e tenendo conto della copertura temporale (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
-  2. Il sistema identifica eventuali picchi, cali improvvisi o scostamenti rilevanti rispetto all'andamento atteso.
-  3. Il layer AI#super[G] sintetizza in linguaggio naturale le anomalie e gli scostamenti rilevati affinché vengano mostrati nel riquadro degli insight (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
-
-#uc("uc_rilevamento_automatico_tendenze_e_stagionalita_insight", [Rilevamento automatico tendenze e stagionalità (Insight)], sub: true)
-
-- *Attore principale*: Visualizzatore
-- *Pre-condizioni*:
-  - È in corso l'aggiornamento degli insight automatici a seguito di una variazione dei filtri sulla dashboard (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
-  - Il sottoinsieme di dati filtrati dispone di una dimensione temporale con profondità adeguata all'analisi evolutiva.
-- *Post-condizioni*:
-  - Il layer AI#super[G] ha individuato eventuali trend evolutivi (crescita, stabilità o flessione) e pattern ciclici o stagionali nel dataset filtrato e ha prodotto le relative sintesi narrative.
-- *Scenario principale*:
-  1. Il layer AI#super[G] analizza la serie temporale delle metriche filtrate escludendo eventuali distorsioni dovute a periodi in corso parziali (@uc_visualizzazione_data_ultimo_aggiornamento_e_copertura_dati_data_warehouse).
-  2. Il sistema rileva l'eventuale presenza di tendenze persistenti (crescita o diminuzione) e di ricorrenze stagionali nei dati.
-  3. Il layer AI#super[G] genera i riassunti narrativi relativi a tendenze e stagionalità da esporre nel riquadro degli insight (@uc_aggiornamento_insight_automatici_al_cambio_dei_filtri).
 
 #uc("uc_proposta_proattiva_di_widget_pertinenti_designer", [Proposta proattiva di widget pertinenti (Designer)])
 
@@ -2667,12 +2742,12 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Pre-condizioni*:
   - L'*Amministratore di Sistema* è autenticato sulla piattaforma (@uc_autenticazione_utente) con ruolo amministrativo ed è nella sezione di gestione utenti (@uc_visualizzazione_lista_utenti).
 - *Post-condizioni*:
-  - Viene creato un nuovo account utente nel sistema con indirizzo email e ruolo assegnato (*Visualizzatore*, *Creatore* o *Amministratore*), in attesa dell'impostazione della password iniziale tramite email (@uc_impostazione_prima_password) e con invio della relativa notifica/link.
+  - Viene creato un nuovo account utente nel sistema con indirizzo email e ruolo assegnato (*Visualizzatore*, *Creatore* o *Amministratore*) e viene inviata all'utente l'email contenente il link temporaneo di attivazione per la successiva impostazione della prima password.
 - *Scenario principale*:
   1. L'*Amministratore di Sistema* avvia la creazione di un nuovo account selezionando l'apposito comando.
   2. L'*Amministratore di Sistema* inserisce l'indirizzo email del nuovo utente (@uc_inserimento_email_nuovo_utente).
   3. L'*Amministratore di Sistema* assegna il ruolo da attribuire all'account tra *Visualizzatore*, *Creatore* o *Amministratore* (@uc_assegnazione_ruolo_nuovo_utente).
-  4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia l'email per l'impostazione della prima password (@uc_impostazione_prima_password).
+  4. Il sistema valida i dati, registra il nuovo account nel database relazionale di servizio e invia all'indirizzo indicato l'email contenente il link temporaneo per l'impostazione della prima password.
 - *Scenari di errore*:
   - @uc_email_gia_utilizzata_in_creazione_utente — Email già utilizzata in creazione utente
 - *Inclusioni*:
@@ -2839,7 +2914,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 #uc("uc_configurazione_connessione_al_gestionale_erp", [Configurazione connessione al Gestionale ERP])
 #figure(
   uc-diagram("/src/shared/diagrammi/uc140_uc142_connessione_erp.svg", width: 90%),
-  caption: [@uc_configurazione_connessione_al_gestionale_erp, @uc_test_connessione_al_gestionale_erp, @uc_errore_di_connessione_al_gestionale_erp — Configurazione e test connessione al Gestionale ERP],
+  caption: [@uc_configurazione_connessione_al_gestionale_erp, @uc_parametri_di_connessione_al_gestionale_erp_non_validi, @uc_test_connessione_al_gestionale_erp, @uc_errore_di_connessione_al_gestionale_erp — Configurazione e test connessione al Gestionale ERP],
 ) <fig:uc140_uc142_connessione_erp>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2852,7 +2927,19 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore accede alla sezione *Sorgenti Dati & Integrazioni* del pannello amministrativo.
   2. Seleziona il connettore verso il gestionale ERP e sceglie la modalità di integrazione (*ODBC* oppure *middleware JSON*).
   3. Compila i parametri richiesti (host, porta, nome database, credenziali di accesso in sola lettura o endpoint/chiave API del middleware).
-  4. Conferma il salvataggio; il sistema cifra le credenziali sensibili e registra la configurazione.
+  4. Conferma il salvataggio; il sistema valida i parametri, cifra le credenziali sensibili e registra la configurazione.
+- *Scenari di errore*:
+  - @uc_parametri_di_connessione_al_gestionale_erp_non_validi — Parametri di connessione al Gestionale ERP non validi
+
+#uc("uc_parametri_di_connessione_al_gestionale_erp_non_validi", [Parametri di connessione al Gestionale ERP non validi])
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'*Amministratore di Sistema* sta configurando la connessione al gestionale ERP#super[G] (@uc_configurazione_connessione_al_gestionale_erp) e ha confermato parametri obbligatori mancanti o sintatticamente non validi (es. host, porta, stringa ODBC#super[G] o endpoint middleware errati).
+- *Post-condizioni*:
+  - La configurazione non viene salvata, i parametri precedentemente memorizzati restano invariati e il sistema evidenzia i campi errati.
+- *Scenario principale*:
+  1. Il sistema rileva che almeno un parametro obbligatorio della connessione ERP#super[G] risulta mancante o non conforme al formato atteso.
+  2. Il sistema blocca il salvataggio della configurazione e mostra un messaggio di errore esplicativo in corrispondenza dei campi non validi.
 
 #uc("uc_test_connessione_al_gestionale_erp", [Test connessione al Gestionale ERP])
 - *Attore principale*: Amministratore di Sistema
@@ -2883,7 +2970,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 #uc("uc_configurazione_database_relazionale_di_servizio_raw_data_store", [Configurazione database relazionale di servizio (Raw Data Store)])
 #figure(
   uc-diagram("/src/shared/diagrammi/uc143_uc145_database_dw.svg", width: 90%),
-  caption: [@uc_configurazione_database_relazionale_di_servizio_raw_data_store, @uc_selezione_e_configurazione_motore_analitico_supporto_multi_database, @uc_test_connessione_al_data_warehouse — Configurazione Raw Data Store e Data Warehouse],
+  caption: [@uc_configurazione_database_relazionale_di_servizio_raw_data_store, @uc_errore_di_configurazione_o_connessione_al_raw_data_store, @uc_selezione_e_configurazione_motore_analitico_supporto_multi_database, @uc_parametri_di_configurazione_del_motore_analitico_non_validi, @uc_test_connessione_al_data_warehouse, @uc_errore_di_connessione_al_data_warehouse — Configurazione Raw Data Store e Data Warehouse],
 ) <fig:uc143_uc145_database_dw>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2894,7 +2981,19 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
 - *Scenario principale*:
   1. L'Amministratore accede alla sezione *Architettura Dati & Storage* del pannello amministrativo.
   2. Inserisce i parametri di connessione al *Raw Data Store* (host, porta, schema/database, credenziali cifrate, pool di connessioni).
-  3. Il sistema verifica la raggiunta del database relazionale di servizio e salva la configurazione.
+  3. Il sistema verifica la raggiungibilità del database relazionale di servizio e salva la configurazione.
+- *Scenari di errore*:
+  - @uc_errore_di_configurazione_o_connessione_al_raw_data_store — Errore di configurazione o connessione al Raw Data Store
+
+#uc("uc_errore_di_configurazione_o_connessione_al_raw_data_store", [Errore di configurazione o connessione al Raw Data Store])
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'*Amministratore di Sistema* ha confermato i parametri di configurazione del *Raw Data Store*#super[G] (@uc_configurazione_database_relazionale_di_servizio_raw_data_store), ma i parametri risultano non validi oppure il database relazionale non è raggiungibile.
+- *Post-condizioni*:
+  - La configurazione non viene salvata, la precedente configurazione valida resta invariata e il sistema mostra un messaggio diagnostico dettagliato.
+- *Scenario principale*:
+  1. Il sistema rileva parametri di connessione non validi oppure l'impossibilità di stabilire la connessione verso il *Raw Data Store*#super[G].
+  2. Il sistema annulla il salvataggio, registra l'evento nei log di sistema e mostra all'Amministratore il dettaglio dell'errore riscontrato.
 
 #uc("uc_selezione_e_configurazione_motore_analitico_supporto_multi_database", [Selezione e configurazione motore analitico (Supporto Multi-Database)])
 - *Attore principale*: Amministratore di Sistema
@@ -2906,6 +3005,18 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore accede alla configurazione del *Data Warehouse* nel pannello amministrativo.
   2. Seleziona il driver del motore analitico desiderato tra quelli supportati dal livello di astrazione multi-database.
   3. Inserisce stringa di connessione, credenziali e parametri specifici del motore scelto e salva la configurazione.
+- *Scenari di errore*:
+  - @uc_parametri_di_configurazione_del_motore_analitico_non_validi — Parametri di configurazione del motore analitico non validi
+
+#uc("uc_parametri_di_configurazione_del_motore_analitico_non_validi", [Parametri di configurazione del motore analitico non validi])
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'*Amministratore di Sistema* sta configurando il motore analitico del Data Warehouse#super[G] (@uc_selezione_e_configurazione_motore_analitico_supporto_multi_database) e ha inserito una stringa di connessione o parametri specifici mancanti o non validi per il driver selezionato.
+- *Post-condizioni*:
+  - La configurazione del motore analitico non viene salvata e il sistema segnala i parametri non validi.
+- *Scenario principale*:
+  1. Il sistema valida i parametri inseriti rispetto ai requisiti del driver analitico selezionato e rileva valori mancanti o sintatticamente errati.
+  2. Il sistema impedisce il salvataggio e mostra un messaggio di errore esplicativo evidenziando i campi da correggere.
 
 #uc("uc_test_connessione_al_data_warehouse", [Test connessione al Data Warehouse])
 - *Attore principale*: Amministratore di Sistema
@@ -2919,7 +3030,17 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   2. Il backend esegue una query di verifica attraverso il livello di astrazione multi-database.
   3. Il sistema notifica all'Amministratore il corretto funzionamento della connessione.
 - *Scenari di errore*:
-  - Il motore analitico non è raggiungibile o i parametri sono errati: il sistema mostra un messaggio di errore diagnostico senza alterare la configurazione salvata.
+  - @uc_errore_di_connessione_al_data_warehouse — Errore di connessione al Data Warehouse
+
+#uc("uc_errore_di_connessione_al_data_warehouse", [Errore di connessione al Data Warehouse])
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'Amministratore ha avviato un test di connessione verso il Data Warehouse#super[G] (@uc_test_connessione_al_data_warehouse), ma il motore analitico non è raggiungibile oppure le credenziali o i parametri configurati risultano errati.
+- *Post-condizioni*:
+  - Il sistema mostra un messaggio di errore diagnostico dettagliato senza alterare la configurazione salvata.
+- *Scenario principale*:
+  1. Il tentativo di esecuzione della query di verifica verso il Data Warehouse#super[G] fallisce per timeout, host irraggiungibile o errore di autenticazione/driver.
+  2. Il sistema intercetta l'eccezione, registra l'evento nei log di sistema e mostra all'Amministratore il dettaglio diagnostico dell'errore.
 
 #uc("uc_visualizzazione_catalogo_metadati_dello_star_schema_super_g", [Visualizzazione catalogo metadati dello Star Schema#super[G]])
 #figure(
@@ -2934,25 +3055,27 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - L'Amministratore visualizza la struttura delle tabelle dei fatti, delle dimensioni e delle gerarchie esposte dal modello dimensionale (*Star Schema*#super[G]).
 - *Scenario principale*:
   1. L'Amministratore accede alla sezione *Catalogo Metadati & Modello Dimensionale*.
-  2. Il sistema attua l'aggiornamento automatico dei metadati (@uc_aggiornamento_catalogo_metadati_per_il_layer_ai).
-  3. Il sistema interroga lo schema del Data Warehouse e presenta l'elenco delle tabelle dei fatti, delle dimensioni, delle colonne, dei tipi di dato e delle descrizioni semantiche.
-- *Inclusioni*:
-  - @uc_aggiornamento_catalogo_metadati_per_il_layer_ai -Aggiornamento catalogo metadati per il layer AI
+  2. Il sistema interroga lo schema del Data Warehouse#super[G] e presenta l'elenco delle tabelle dei fatti, delle dimensioni, delle colonne, dei tipi di dato e delle descrizioni semantiche.
+- *Scenari alternativi*:
+  - L'Amministratore seleziona una tabella o colonna del catalogo per aggiornarne i metadati semantici destinati al layer AI#super[G] (@uc_aggiornamento_catalogo_metadati_per_il_layer_ai).
+- *Estensioni*:
+  - @uc_aggiornamento_catalogo_metadati_per_il_layer_ai — Aggiornamento catalogo metadati per il layer AI *(Punto di estensione: al termine del passo 2, qualora l'Amministratore selezioni una tabella o colonna dal catalogo per aggiornarne le descrizioni semantiche, gli alias o la visibilità per il layer AI)*
 
 #uc("uc_aggiornamento_catalogo_metadati_per_il_layer_ai", [Aggiornamento catalogo metadati per il layer AI])
 - *Attore principale*: Amministratore di Sistema
 - *Pre-condizioni*:
-  - L'Amministratore sta consultando il catalogo metadati (@uc_visualizzazione_catalogo_metadati_dello_star_schema_super_g).
+  - L'Amministratore sta consultando il catalogo metadati dello Star Schema#super[G] (@uc_visualizzazione_catalogo_metadati_dello_star_schema_super_g).
 - *Post-condizioni*:
   - Le descrizioni semantiche, gli alias e la visibilità delle metriche/dimensioni sono aggiornati e sincronizzati con il contesto del layer AI#super[G].
 - *Scenario principale*:
-  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc_visualizzazione_catalogo_metadati_dello_star_schema_super_g).
-  2. Il sistema aggiorna automaticamente il catalogo metadati utilizzato per il grounding delle richieste AI, la descrizione semantica, gli eventuali sinonimi o l'abilitazione alla consultazione da parte del layer AI e dei widget.
+  1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati per modificarne le proprietà semantiche.
+  2. L'Amministratore aggiorna la descrizione semantica, gli eventuali sinonimi/alias o l'abilitazione alla consultazione da parte del layer AI#super[G] e dei widget.
+  3. Il sistema salva e sincronizza i metadati aggiornati nel catalogo utilizzato per il *grounding* delle richieste AI.
 
 #uc("uc_configurazione_pianificazione_automatica_etl", [Configurazione pianificazione automatica ETL])
 #figure(
   uc-diagram("/src/shared/diagrammi/uc148_uc152_gestione_etl.svg", width: 90%),
-  caption: [@uc_configurazione_pianificazione_automatica_etl, @uc_avvio_manuale_pipeline_etl, @uc_visualizzazione_storico_esecuzioni_etl, @uc_visualizzazione_dettagli_singola_esecuzione_etl, @uc_visualizzazione_timestamp_avvio_e_fine_etl, @uc_visualizzazione_esito_esecuzione_etl, @uc_visualizzazione_numero_record_elaborati, @uc_visualizzazione_log_errori_etl — Gestione e monitoraggio pipeline ETL],
+  caption: [@uc_configurazione_pianificazione_automatica_etl, @uc_avvio_manuale_pipeline_etl, @uc_pipeline_etl_gia_in_esecuzione_o_errore_di_avvio, @uc_visualizzazione_storico_esecuzioni_etl, @uc_visualizzazione_dettagli_singola_esecuzione_etl, @uc_visualizzazione_timestamp_avvio_e_fine_etl, @uc_visualizzazione_esito_esecuzione_etl, @uc_visualizzazione_numero_record_elaborati, @uc_visualizzazione_log_errori_etl — Gestione e monitoraggio pipeline ETL],
 ) <fig:uc148_uc152_gestione_etl>
 
 - *Attore principale*: Amministratore di Sistema
@@ -2976,6 +3099,18 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   1. L'Amministratore seleziona il comando *Avvia ETL ora* nella sezione di gestione delle pipeline.
   2. Il sistema accoda e avvia in background il job di estrazione, pulizia, normalizzazione e caricamento nello *Star Schema*#super[G].
   3. L'interfaccia mostra lo stato *In esecuzione* e aggiorna lo storico al completamento.
+- *Scenari di errore*:
+  - @uc_pipeline_etl_gia_in_esecuzione_o_errore_di_avvio — Pipeline ETL già in esecuzione o errore di avvio
+
+#uc("uc_pipeline_etl_gia_in_esecuzione_o_errore_di_avvio", [Pipeline ETL già in esecuzione o errore di avvio])
+- *Attore principale*: Amministratore di Sistema
+- *Pre-condizioni*:
+  - L'*Amministratore di Sistema* ha richiesto l'avvio manuale della pipeline ETL#super[G] (@uc_avvio_manuale_pipeline_etl), ma è già attivo un altro ciclo di esecuzione ETL oppure il servizio di orchestrazione non è disponibile.
+- *Post-condizioni*:
+  - Non viene avviato alcun job duplicato, lo stato delle esecuzioni attive resta integro e il sistema notifica l'impossibilità di avviare la pipeline.
+- *Scenario principale*:
+  1. Il sistema verifica lo stato della coda ETL#super[G] e rileva che un'esecuzione è già in corso oppure che lo scheduler/worker non risponde.
+  2. Il sistema blocca l'accodamento del nuovo job e mostra un messaggio informativo che segnala il conflitto o l'indisponibilità del servizio.
 
 #uc("uc_visualizzazione_storico_esecuzioni_etl", [Visualizzazione storico esecuzioni ETL])
 - *Attore principale*: Amministratore di Sistema
@@ -3050,7 +3185,7 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
 #uc("uc_estrazione_dati_grezzi_da_gestionale_erp_via_odbc", [Estrazione dati grezzi da Gestionale ERP via ODBC])
 #figure(
   uc-diagram("/src/shared/diagrammi/uc153_uc154_estrazione_erp.svg", width: 90%),
-  caption: [@uc_estrazione_dati_grezzi_da_gestionale_erp_via_odbc, @uc_ricezione_dati_grezzi_da_gestionale_erp_via_middleware_json — Acquisizione dati grezzi dal Gestionale ERP],
+  caption: [@uc_estrazione_dati_grezzi_da_gestionale_erp_via_odbc, @uc_errore_durante_l_estrazione_dati_grezzi_da_gestionale_erp_via_odbc, @uc_ricezione_dati_grezzi_da_gestionale_erp_via_middleware_json, @uc_payload_json_malformato_o_incompleto_da_gestionale_erp — Acquisizione dati grezzi dal Gestionale ERP],
 ) <fig:uc153_uc154_estrazione_erp>
 
 - *Attore principale*: Timer di sistema (Scheduler)
@@ -3064,7 +3199,19 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   2. Il gestionale ERP espone i record operativi richiesti (ordini, vendite, movimenti di magazzino, tempi di consegna).
   3. Il sistema acquisisce i dati grezzi mantenendo traccia fedele di quanto ricevuto dall'ERP.
 - *Scenari di errore*:
-  - La sorgente ERP non è raggiungibile o restituisce un errore: il ciclo di estrazione viene interrotto in sicurezza e l'errore viene registrato nei log di sistema.
+  - @uc_errore_durante_l_estrazione_dati_grezzi_da_gestionale_erp_via_odbc — Errore durante l'estrazione dati grezzi da Gestionale ERP via ODBC
+
+#uc("uc_errore_durante_l_estrazione_dati_grezzi_da_gestionale_erp_via_odbc", [Errore durante l'estrazione dati grezzi da Gestionale ERP via ODBC])
+- *Attore principale*: Timer di sistema (Scheduler)
+- *Attore secondario*: Gestionale ERP#super[G]
+- *Pre-condizioni*:
+  - È stato avviato un ciclo programmato di estrazione dati via ODBC#super[G] (@uc_estrazione_dati_grezzi_da_gestionale_erp_via_odbc), ma la sorgente ERP#super[G] non è raggiungibile, va in timeout oppure restituisce un errore di interrogazione.
+- *Post-condizioni*:
+  - Il ciclo di estrazione viene interrotto in sicurezza senza alterare o corrompere i dati già storicizzati nel *Raw Data Store*#super[G] e l'anomalia viene registrata nei log di sistema.
+- *Scenario principale*:
+  1. Durante il tentativo di connessione o interrogazione via driver ODBC#super[G], il sistema rileva l'irraggiungibilità del gestionale ERP#super[G] o un'eccezione SQL/di rete.
+  2. Il sistema interrompe in sicurezza il ciclo di ingestione corrente preservando l'integrità del *Raw Data Store*#super[G].
+  3. Il sistema registra i dettagli tecnici dell'errore nei log di sistema per la diagnostica dell'Amministratore.
 
 #uc("uc_ricezione_dati_grezzi_da_gestionale_erp_via_middleware_json", [Ricezione dati grezzi da Gestionale ERP via middleware JSON])
 - *Attore principale*: Gestionale ERP#super[G]
@@ -3076,4 +3223,15 @@ Questa sezione raccoglie i casi d'uso di ingestione automatica verso il *Raw Dat
   1. Il gestionale ERP, attraverso il middleware dedicato, trasmette i dati operativi in formato JSON verso l'endpoint di ingestione della piattaforma.
   2. Il sistema riceve i flussi JSON e li archivia fedelmente nel database relazionale di servizio (*Raw Data Store*#super[G]).
 - *Scenari di errore*:
-  - Il payload ricevuto risulta malformato o incompleto: il sistema rifiuta il pacchetto anomalo e registra l'errore per l'Amministratore.
+  - @uc_payload_json_malformato_o_incompleto_da_gestionale_erp — Payload JSON malformato o incompleto da Gestionale ERP
+
+#uc("uc_payload_json_malformato_o_incompleto_da_gestionale_erp", [Payload JSON malformato o incompleto da Gestionale ERP])
+- *Attore principale*: Gestionale ERP#super[G]
+- *Pre-condizioni*:
+  - Il gestionale ERP#super[G] ha inviato un pacchetto dati tramite middleware JSON#super[G] (@uc_ricezione_dati_grezzi_da_gestionale_erp_via_middleware_json), ma il payload risulta sintatticamente malformato, privo di campi obbligatori o non conforme allo schema atteso.
+- *Post-condizioni*:
+  - Il pacchetto anomalo viene rifiutato senza alterare i dati validi nel *Raw Data Store*#super[G], viene restituita una risposta di errore al middleware e l'evento viene registrato nei log di sistema.
+- *Scenario principale*:
+  1. Durante la validazione sintattica e strutturale del payload JSON#super[G] ricevuto, il sistema rileva anomalie di formato o campi obbligatori mancanti.
+  2. Il sistema scarta il pacchetto non conforme impedendone la scrittura nel *Raw Data Store*#super[G] e restituisce un esito di errore HTTP al middleware chiamante.
+  3. Il sistema registra l'anomalia nei log di sistema affinché sia consultabile dall'Amministratore.

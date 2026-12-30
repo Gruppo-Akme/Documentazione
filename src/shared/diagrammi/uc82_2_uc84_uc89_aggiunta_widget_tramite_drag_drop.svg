@@ -25,18 +25,18 @@
 <line x1="74.0" y1="225.0" x2="85.0" y2="244.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="260.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
 <ellipse cx="315.0" cy="135.0" rx="112.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="315.0" y="132.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83 - Aggiunta widget</text>
+<text x="315.0" y="132.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiunta_widget_alla_dashboard}} - Aggiunta widget</text>
 <text x="315.0" y="145.6" text-anchor="middle" font-size="10.5" fill="#0f172a">alla dashboard</text>
 <ellipse cx="655.0" cy="135.0" rx="132.0" ry="40.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="655.0" y="125.3" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83.2 - Aggiunta widget</text>
+<text x="655.0" y="125.3" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiunta_widget_tramite_drag_drop_sul_canvas}} - Aggiunta widget</text>
 <text x="655.0" y="138.8" text-anchor="middle" font-size="10.5" fill="#0f172a">tramite drag &amp; drop sul</text>
 <text x="655.0" y="152.3" text-anchor="middle" font-size="10.5" fill="#0f172a">canvas</text>
 <ellipse cx="655.0" cy="310.0" rx="132.0" ry="40.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="655.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC91 - Adattamento</text>
+<text x="655.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_adattamento_automatico_layout_su_griglia_reattiva}} - Adattamento</text>
 <text x="655.0" y="313.9" text-anchor="middle" font-size="10.5" fill="#0f172a">automatico layout su</text>
 <text x="655.0" y="327.4" text-anchor="middle" font-size="10.5" fill="#0f172a">griglia reattiva</text>
 <ellipse cx="315.0" cy="310.0" rx="118.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="315.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC85 - Rilascio del</text>
+<text x="315.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_rilascio_del_widget_fuori_dalla_griglia}} - Rilascio del</text>
 <text x="315.0" y="313.9" text-anchor="middle" font-size="10.5" fill="#0f172a">widget fuori dalla</text>
 <text x="315.0" y="327.4" text-anchor="middle" font-size="10.5" fill="#0f172a">griglia</text>
 </svg>

@@ -33,25 +33,25 @@
 <line x1="74.0" y1="320.0" x2="85.0" y2="339.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="355.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
 <ellipse cx="315.0" cy="310.0" rx="112.0" ry="40.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="315.0" y="307.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83 - Aggiunta widget</text>
+<text x="315.0" y="307.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiunta_widget_alla_dashboard}} - Aggiunta widget</text>
 <text x="315.0" y="320.6" text-anchor="middle" font-size="10.5" fill="#0f172a">alla dashboard</text>
 <ellipse cx="640.0" cy="95.0" rx="128.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="640.0" y="92.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83.1 - Consultazione</text>
+<text x="640.0" y="92.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_consultazione_libreria_dei_widget}} - Consultazione</text>
 <text x="640.0" y="105.6" text-anchor="middle" font-size="10.5" fill="#0f172a">libreria dei widget</text>
 <ellipse cx="640.0" cy="202.0" rx="132.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="640.0" y="192.3" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83.2 - Aggiunta widget</text>
+<text x="640.0" y="192.3" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiunta_widget_tramite_drag_drop_sul_canvas}} - Aggiunta widget</text>
 <text x="640.0" y="205.8" text-anchor="middle" font-size="10.5" fill="#0f172a">tramite drag &amp; drop sul</text>
 <text x="640.0" y="219.3" text-anchor="middle" font-size="10.5" fill="#0f172a">canvas</text>
 <ellipse cx="640.0" cy="310.0" rx="132.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="640.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83.3 - Selezione</text>
+<text x="640.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_selezione_tabella_cubo_dati_dal_catalogo_metadati}} - Selezione</text>
 <text x="640.0" y="313.9" text-anchor="middle" font-size="10.5" fill="#0f172a">tabella/cubo dati dal</text>
 <text x="640.0" y="327.4" text-anchor="middle" font-size="10.5" fill="#0f172a">catalogo metadati</text>
 <ellipse cx="640.0" cy="418.0" rx="132.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="640.0" y="408.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83.4 - Configurazione</text>
+<text x="640.0" y="408.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_metriche_e_funzioni_di_aggregazione}} - Configurazione</text>
 <text x="640.0" y="421.9" text-anchor="middle" font-size="10.5" fill="#0f172a">metriche e funzioni di</text>
 <text x="640.0" y="435.4" text-anchor="middle" font-size="10.5" fill="#0f172a">aggregazione</text>
 <ellipse cx="640.0" cy="525.0" rx="128.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="640.0" y="515.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC83.5 - Configurazione</text>
+<text x="640.0" y="515.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_dimensioni_di_raggruppamento}} - Configurazione</text>
 <text x="640.0" y="528.9" text-anchor="middle" font-size="10.5" fill="#0f172a">dimensioni di</text>
 <text x="640.0" y="542.4" text-anchor="middle" font-size="10.5" fill="#0f172a">raggruppamento</text>
 </svg>

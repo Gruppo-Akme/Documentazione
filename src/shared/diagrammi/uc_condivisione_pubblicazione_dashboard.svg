@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+  <marker id="genArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="980" height="520" fill="#ffffff"/>
+<rect x="175" y="24" width="760" height="472" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="555.0" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="265.0" x2="280.7" y2="193.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="102.0" y1="265.0" x2="283.1" y2="338.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="520.0" y1="155.0" x2="615.0" y2="155.0" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+<rect x="527.8" y="148.0" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
+<text x="567.5" y="158.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
+<circle cx="78.0" cy="242.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="251.0" x2="78.0" y2="275.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="64.0" y1="260.0" x2="92.0" y2="260.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="275.0" x2="67.0" y2="294.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="78.0" y1="275.0" x2="89.0" y2="294.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="78.0" y="310.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
+<ellipse cx="375.0" cy="155.0" rx="145.0" ry="50.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="375.0" y="145.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_condivisione_e_pubblicazione_dashboard_verso_i_visualizzatori}} — Condivisione e</text>
+<text x="375.0" y="158.6" text-anchor="middle" font-size="10.5" fill="#0f172a">pubblicazione dashboard verso i</text>
+<text x="375.0" y="172.1" text-anchor="middle" font-size="10.5" fill="#0f172a">Visualizzatori</text>
+<ellipse cx="770.0" cy="155.0" rx="155.0" ry="50.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="770.0" y="145.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_selezione_destinatari_e_permessi_di_consultazione_dashboard}} — Selezione</text>
+<text x="770.0" y="158.6" text-anchor="middle" font-size="10.5" fill="#0f172a">destinatari e permessi di consultazione</text>
+<text x="770.0" y="172.1" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard</text>
+<ellipse cx="375.0" cy="375.0" rx="155.0" ry="46.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="375.0" y="365.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_errore_nella_condivisione_o_pubblicazione_della_dashboard}} — Errore nella</text>
+<text x="375.0" y="378.6" text-anchor="middle" font-size="10.5" fill="#0f172a">condivisione o pubblicazione della</text>
+<text x="375.0" y="392.1" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard</text>
+</svg>

@@ -23,17 +23,17 @@
 <line x1="74.0" y1="225.0" x2="85.0" y2="244.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="260.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
 <ellipse cx="315.0" cy="135.0" rx="112.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="315.0" y="132.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC86 - Modifica widget</text>
+<text x="315.0" y="132.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_modifica_widget_esistente}} - Modifica widget</text>
 <text x="315.0" y="145.6" text-anchor="middle" font-size="10.5" fill="#0f172a">esistente</text>
 <ellipse cx="655.0" cy="135.0" rx="132.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="655.0" y="132.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC87 - Riposizionamento</text>
+<text x="655.0" y="132.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_riposizionamento_widget_sulla_griglia}} - Riposizionamento</text>
 <text x="655.0" y="145.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget sulla griglia</text>
 <ellipse cx="655.0" cy="310.0" rx="132.0" ry="40.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="655.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC91 - Adattamento</text>
+<text x="655.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_adattamento_automatico_layout_su_griglia_reattiva}} - Adattamento</text>
 <text x="655.0" y="313.9" text-anchor="middle" font-size="10.5" fill="#0f172a">automatico layout su</text>
 <text x="655.0" y="327.4" text-anchor="middle" font-size="10.5" fill="#0f172a">griglia reattiva</text>
 <ellipse cx="315.0" cy="310.0" rx="120.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="315.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC88 - Rilascio del</text>
+<text x="315.0" y="300.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_rilascio_del_widget_in_una_posizione_non_valida}} - Rilascio del</text>
 <text x="315.0" y="313.9" text-anchor="middle" font-size="10.5" fill="#0f172a">widget in una posizione</text>
 <text x="315.0" y="327.4" text-anchor="middle" font-size="10.5" fill="#0f172a">non valida</text>
 </svg>

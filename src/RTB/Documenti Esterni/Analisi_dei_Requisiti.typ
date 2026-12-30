@@ -9,6 +9,8 @@
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
+
+    ("0.8.5", "30/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Risoluzione circolarità UC155/UC156, ricollocazione UC21–UC24 e UC72, aggiunta Extension Points, nuovi UC condivisione dashboard e Undo/Redo, uniformazione errori ERP/DW/ETL e allineamento diagrammi UML"),
     ("0.8.4", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Rinumerazione e correzione dettagli UC da 125 a 154 + Revisione finale"),
     ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Ristrutturazione totale degli UC da 107 a 125 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
     ("0.8.2", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Ristrutturazione totale degli UC da 59 a 107 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore"),
@@ -635,13 +637,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
   2. Il sistema recupera dal server le dashboard visibili per il profilo dell'Utente.
   3. Se è presente almeno una dashboard accessibile, il sistema visualizza l'elenco popolato (@uc_visualizzazione_lista_dashboard_popolata); altrimenti mostra lo stato di lista vuota (@uc_visualizzazione_stato_lista_dashboard_vuota).
 - *Scenari alternativi*:
-  - L'Utente filtra l'elenco tramite ricerca per titolo (@uc_ricerca_dashboard_per_titolo).
   - Non sono presenti dashboard salvate o accessibili all'Utente (@uc_visualizzazione_stato_lista_dashboard_vuota).
 - *Generalizzazioni*:
   - @uc_visualizzazione_lista_dashboard_popolata — Visualizzazione lista dashboard popolata
   - @uc_visualizzazione_stato_lista_dashboard_vuota — Visualizzazione stato lista dashboard vuota
-- *Estensioni*:
-  - @uc_ricerca_dashboard_per_titolo — Ricerca dashboard per titolo
 
 #uc("uc_visualizzazione_lista_dashboard_popolata", [Visualizzazione lista dashboard popolata])
 
@@ -654,10 +653,12 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema renderizza l'elenco delle dashboard accessibili visualizzando ciascuna dashboard in lista (@uc_visualizzazione_singola_dashboard_in_lista).
 - *Scenari alternativi*:
+  - L'Utente filtra l'elenco tramite ricerca per titolo (@uc_ricerca_dashboard_per_titolo).
   - L'Utente modifica il criterio di ordinamento dell'elenco (@uc_ordinamento_lista_dashboard).
 - *Inclusioni*:
   - @uc_visualizzazione_singola_dashboard_in_lista — Visualizzazione singola dashboard in lista
 - *Estensioni*:
+  - @uc_ricerca_dashboard_per_titolo — Ricerca dashboard per titolo
   - @uc_ordinamento_lista_dashboard — Ordinamento lista dashboard
 
 #uc("uc_visualizzazione_singola_dashboard_in_lista", [Visualizzazione singola dashboard in lista])
@@ -709,7 +710,7 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente sta consultando l'elenco delle dashboard accessibili (@uc_consultazione_lista_delle_dashboard_accessibili).
+  - L'Utente sta consultando la lista delle dashboard popolata (@uc_visualizzazione_lista_dashboard_popolata).
 - *Post-condizioni*:
   - L'elenco visualizzato viene filtrato mostrando esclusivamente le dashboard il cui titolo corrisponde ai criteri inseriti (ricadendo nello stato vuoto @uc_visualizzazione_stato_lista_dashboard_vuota qualora nessuna dashboard soddisfi il filtro).
 - *Scenario principale*:
@@ -1185,21 +1186,21 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc54_filtro_singolo.svg", width: 90%),
-  caption: [@uc_filtro_contestuale_locale_su_singolo_widget, @uc_aggiornamento_widget_con_dati_filtrati_localmente, @uc_nessun_dato_disponibile_per_il_filtro_selezionato — Filtro contestuale locale su singolo widget],
+  caption: [@uc_filtro_contestuale_locale_su_singolo_widget, @uc_aggiornamento_widget_con_dati_filtrati_localmente, @uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato — Filtro contestuale locale su singolo widget],
 ) <fig:uc54_filtro_singolo>
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc_visualizzazione_dashboard_in_modalita_consultazione) contenente almeno un widget dotato di controlli di filtro locale, soglie sui valori o selettore dinamico di dimensione/misura esposta dal widget stesso.
 - *Post-condizioni*:
-  - Il singolo widget selezionato viene aggiornato con i dati filtrati localmente (@uc_aggiornamento_widget_con_dati_filtrati_localmente) oppure, in assenza di record corrispondenti, mostra uno stato informativo di assenza dati (@uc_nessun_dato_disponibile_per_il_filtro_selezionato), lasciando inalterati tutti gli altri widget della dashboard.
+  - Il singolo widget selezionato viene aggiornato con i dati filtrati localmente (@uc_aggiornamento_widget_con_dati_filtrati_localmente) oppure, in assenza di record corrispondenti, mostra uno stato informativo di assenza dati (@uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato), lasciando inalterati tutti gli altri widget della dashboard.
 - *Scenario principale*:
   1. L'Utente individua su uno specifico widget i controlli locali disponibili (es. selettore dinamico di dimensione, filtro su attributi propri del widget o soglie sulle metriche).
   2. L'Utente imposta i criteri o seleziona la dimensione/valori di interesse direttamente sul widget.
-  3. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato, aggiornandolo con i dati filtrati localmente (@uc_aggiornamento_widget_con_dati_filtrati_localmente) oppure mostrando lo stato informativo di assenza dati (@uc_nessun_dato_disponibile_per_il_filtro_selezionato).
+  3. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato, aggiornandolo con i dati filtrati localmente (@uc_aggiornamento_widget_con_dati_filtrati_localmente) oppure mostrando lo stato informativo di assenza dati (@uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato).
 - *Generalizzazioni*:
   - @uc_aggiornamento_widget_con_dati_filtrati_localmente — Aggiornamento widget con dati filtrati localmente
-  - @uc_nessun_dato_disponibile_per_il_filtro_selezionato — Nessun dato disponibile per il filtro selezionato
+  - @uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato — Nessun dato disponibile per il filtro locale selezionato
 
 #uc("uc_aggiornamento_widget_con_dati_filtrati_localmente", [Aggiornamento widget con dati filtrati localmente])
 
@@ -1211,6 +1212,20 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Scenario principale*:
   1. Il sistema riceve dal Data Warehouse#super[G] i record corrispondenti al filtro locale impostato.
   2. Il sistema renderizza il singolo widget con i dati filtrati localmente.
+
+#uc("uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato", [Nessun dato disponibile per il filtro locale selezionato])
+
+- *Attore principale*: Visualizzatore
+- *Pre-condizioni*:
+  - L'Utente ha applicato un filtro contestuale locale su un singolo widget (@uc_filtro_contestuale_locale_su_singolo_widget).
+  - I criteri locali selezionati non restituiscono alcun record dal Data Warehouse#super[G] nel widget interessato.
+- *Post-condizioni*:
+  - Il sistema mostra uno stato informativo nel widget privo di risultati senza generare errori bloccanti, lasciando inalterati gli altri widget della dashboard.
+  - I controlli di filtro locale del widget restano attivi per consentire modifiche.
+- *Scenario principale*:
+  1. Il sistema interroga il Data Warehouse#super[G] limitatamente ai dati del widget selezionato con il filtro locale impostato e rileva l'assenza di record corrispondenti.
+  2. Il sistema mostra nel widget un messaggio informativo che segnala l'assenza di dati per il criterio locale selezionato.
+  3. L'Utente può modificare o rimuovere il filtro locale applicato.
 
 #uc("uc_combinazione_multipla_di_filtri_trasversali", [Combinazione multipla di filtri trasversali])
 
@@ -1259,15 +1274,15 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 
 - *Attore principale*: Visualizzatore
 - *Pre-condizioni*:
-  - L'Utente ha applicato un filtro trasversale compatibile (@uc_applicazione_filtro_trasversale_compatibile_al_widget, anche nell'ambito di una combinazione multipla @uc_combinazione_multipla_di_filtri_trasversali) oppure un filtro contestuale locale (@uc_filtro_contestuale_locale_su_singolo_widget).
+  - L'Utente ha applicato un filtro trasversale compatibile (@uc_applicazione_filtro_trasversale_compatibile_al_widget, anche nell'ambito di una combinazione multipla @uc_combinazione_multipla_di_filtri_trasversali).
   - I criteri selezionati non restituiscono alcun record dal Data Warehouse#super[G] nei widget interessati.
 - *Post-condizioni*:
   - Il sistema mostra uno stato informativo nei widget privi di risultati senza generare errori bloccanti.
-  - La barra dei filtri e i selettori locali restano attivi per consentire modifiche.
+  - La barra dei filtri trasversali resta attiva per consentire modifiche.
 - *Scenario principale*:
-  1. Il sistema interroga il Data Warehouse#super[G] con il filtro selezionato e rileva l'assenza di record corrispondenti nel widget interessato.
+  1. Il sistema interroga il Data Warehouse#super[G] con il filtro trasversale selezionato e rileva l'assenza di record corrispondenti nel widget interessato.
   2. Il sistema mostra nel widget un messaggio informativo che segnala l'assenza di dati per il criterio selezionato.
-  3. L'Utente può modificare o rimuovere i filtri applicati.
+  3. L'Utente può modificare o rimuovere i filtri trasversali applicati.
 
 #uc("uc_esplorazione_dei_dati_tramite_drill_down", [Esplorazione dei dati tramite drill-down])
 
@@ -1649,49 +1664,44 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'utente conferma l'eliminazione selezionando il pulsante di conferma (qualora l'utente annulli l'operazione o chiuda la finestra di dialogo, il sistema chiude l'avviso mantenendo invariata la dashboard e terminando il caso d'uso).
   4. Il sistema rimuove definitivamente la dashboard e aggiorna l'elenco mostrando una conferma dell'avvenuta eliminazione.
 
-#uc("uc_composizione_e_personalizzazione_widget_tramite_drag_drop", [Composizione e personalizzazione widget tramite drag & drop])
+#uc("uc_aggiunta_widget_alla_dashboard", [Aggiunta widget alla dashboard])
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc82_uc95_composizione_personalizzazione_widget_drag_drop.svg", width: 90%),
-  caption: [@uc_composizione_e_personalizzazione_widget_tramite_drag_drop, @uc_consultazione_libreria_dei_widget, @uc_aggiunta_widget_tramite_drag_drop_sul_canvas, @uc_selezione_tabella_cubo_dati_dal_catalogo_metadati, @uc_configurazione_metriche_e_funzioni_di_aggregazione, @uc_configurazione_dimensioni_di_raggruppamento, @uc_riposizionamento_widget_sulla_griglia, @uc_ridimensionamento_widget_sulla_griglia, @uc_configurazione_filtri_locali_del_widget, @uc_personalizzazione_titolo_e_descrizione_del_widget, @uc_personalizzazione_stile_e_formattazione_widget, @uc_configurazione_confronto_temporale_su_scheda_kpi — Composizione e personalizzazione widget tramite drag & drop],
+  caption: [@uc_aggiunta_widget_alla_dashboard, @uc_consultazione_libreria_dei_widget, @uc_aggiunta_widget_tramite_drag_drop_sul_canvas, @uc_selezione_tabella_cubo_dati_dal_catalogo_metadati, @uc_configurazione_metriche_e_funzioni_di_aggregazione, @uc_configurazione_dimensioni_di_raggruppamento — Aggiunta widget alla dashboard],
 ) <fig:uc82_uc95_composizione_personalizzazione_widget_drag_drop>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato presso il sistema e ha aperto l'editor di una propria dashboard (@uc_creazione_di_una_nuova_dashboard_self_service o @uc_passaggio_alla_modalita_costruzione_modifica_edit).
+  - L'utente è autenticato presso il sistema e si trova nella modalità di costruzione o modifica di una propria dashboard (@uc_creazione_di_una_nuova_dashboard_self_service o @uc_passaggio_alla_modalita_costruzione_modifica_edit).
 - *Post-condizioni*:
-  - La dashboard contiene uno o più widget posizionati sulla griglia e configurati secondo le scelte dell'utente.
+  - Un nuovo widget è posizionato sulla griglia reattiva della dashboard e configurato con sorgente dati, metriche e dimensioni secondo le scelte dell'utente.
 - *Scenario principale*:
   1. L'utente consulta la libreria dei widget (@uc_consultazione_libreria_dei_widget).
-  2. L'utente trascina un widget dalla libreria sulla griglia (@uc_aggiunta_widget_tramite_drag_drop_sul_canvas).
-  3. L'utente seleziona la sorgente dati del widget (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
-  4. L'utente configura le metriche e le relative aggregazioni (@uc_configurazione_metriche_e_funzioni_di_aggregazione).
+  2. L'utente trascina il widget selezionato dalla libreria sulla griglia reattiva (@uc_aggiunta_widget_tramite_drag_drop_sul_canvas).
+  3. L'utente seleziona la sorgente dati del widget dal catalogo metadati (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
+  4. L'utente configura le metriche e le relative funzioni di aggregazione (@uc_configurazione_metriche_e_funzioni_di_aggregazione).
   5. L'utente configura le dimensioni di raggruppamento (@uc_configurazione_dimensioni_di_raggruppamento).
-  6. Il sistema mostra il widget configurato nella griglia.
+  6. Il sistema renderizza il nuovo widget configurato sulla griglia della dashboard.
+- *Scenari di errore*:
+  - @uc_rilascio_del_widget_fuori_dalla_griglia — Rilascio del widget fuori dalla griglia
 - *Inclusioni*:
   - @uc_consultazione_libreria_dei_widget — Consultazione libreria dei widget
   - @uc_aggiunta_widget_tramite_drag_drop_sul_canvas — Aggiunta widget tramite drag & drop sul canvas
   - @uc_selezione_tabella_cubo_dati_dal_catalogo_metadati — Selezione tabella/cubo dati dal catalogo metadati
   - @uc_configurazione_metriche_e_funzioni_di_aggregazione — Configurazione metriche e funzioni di aggregazione
   - @uc_configurazione_dimensioni_di_raggruppamento — Configurazione dimensioni di raggruppamento
-- *Estensioni*:
-  - @uc_riposizionamento_widget_sulla_griglia — Riposizionamento widget sulla griglia
-  - @uc_ridimensionamento_widget_sulla_griglia — Ridimensionamento widget sulla griglia
-  - @uc_configurazione_filtri_locali_del_widget — Configurazione filtri locali del widget
-  - @uc_personalizzazione_titolo_e_descrizione_del_widget — Personalizzazione titolo e descrizione del widget
-  - @uc_personalizzazione_stile_e_formattazione_widget — Personalizzazione stile e formattazione widget
-  - @uc_configurazione_confronto_temporale_su_scheda_kpi — Configurazione confronto temporale su scheda KPI
 
 #uc("uc_consultazione_libreria_dei_widget", [Consultazione libreria dei widget], sub: true)
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc82_1_uc83_consultazione_libreria_widget.svg", width: 90%),
-  caption: [@uc_composizione_e_personalizzazione_widget_tramite_drag_drop, @uc_consultazione_libreria_dei_widget, @uc_ricerca_o_filtraggio_widget_nella_libreria — Consultazione e filtraggio della libreria dei widget],
+  caption: [@uc_aggiunta_widget_alla_dashboard, @uc_consultazione_libreria_dei_widget, @uc_ricerca_o_filtraggio_widget_nella_libreria — Consultazione e filtraggio della libreria dei widget],
 ) <fig:uc82_1_uc83_consultazione_libreria_widget>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e si trova nell'editor di una propria dashboard (@uc_composizione_e_personalizzazione_widget_tramite_drag_drop).
+  - L'utente è autenticato e si trova nell'editor di una propria dashboard durante l'aggiunta di un widget (@uc_aggiunta_widget_alla_dashboard).
 - *Post-condizioni*:
   - L'utente visualizza l'elenco dei widget disponibili nella libreria.
 - *Scenario principale*:
@@ -1707,7 +1717,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc82_2_uc84_uc89_aggiunta_widget_tramite_drag_drop.svg", width: 90%),
-  caption: [@uc_composizione_e_personalizzazione_widget_tramite_drag_drop, @uc_aggiunta_widget_tramite_drag_drop_sul_canvas, @uc_rilascio_del_widget_fuori_dalla_griglia, @uc_adattamento_automatico_layout_su_griglia_reattiva — Aggiunta widget tramite drag & drop sul canvas],
+  caption: [@uc_aggiunta_widget_alla_dashboard, @uc_aggiunta_widget_tramite_drag_drop_sul_canvas, @uc_rilascio_del_widget_fuori_dalla_griglia, @uc_adattamento_automatico_layout_su_griglia_reattiva — Aggiunta widget tramite drag & drop sul canvas],
 ) <fig:uc82_2_uc84_uc89_aggiunta_widget_tramite_drag_drop>
 
 - *Attore principale*: Creatore
@@ -1730,12 +1740,12 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc82_3_uc90_selezione_tabella_cubo_dati_da_metadati.svg", width: 90%),
-  caption: [@uc_composizione_e_personalizzazione_widget_tramite_drag_drop, @uc_selezione_tabella_cubo_dati_dal_catalogo_metadati, @uc_cambio_di_sorgente_dati_con_configurazione_gia_presente — Selezione tabella/cubo dati dal catalogo metadati],
+  caption: [@uc_aggiunta_widget_alla_dashboard, @uc_selezione_tabella_cubo_dati_dal_catalogo_metadati, @uc_cambio_di_sorgente_dati_con_configurazione_gia_presente — Selezione tabella/cubo dati dal catalogo metadati],
 ) <fig:uc82_3_uc90_selezione_tabella_cubo_dati_da_metadati>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato un widget presente sulla griglia (@uc_composizione_e_personalizzazione_widget_tramite_drag_drop).
+  - L'utente è autenticato e ha posizionato un widget sulla griglia (@uc_aggiunta_widget_alla_dashboard).
 - *Post-condizioni*:
   - Il widget è associato alla sorgente dati scelta e le relative metriche e dimensioni sono disponibili per la configurazione.
 - *Scenario principale*:
@@ -1799,16 +1809,40 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   2. Il sistema annulla l'operazione di inserimento.
   3. Il sistema restituisce il controllo al caso d'uso principale (@uc_aggiunta_widget_tramite_drag_drop_sul_canvas), lasciando la dashboard invariata.
 
+#uc("uc_modifica_widget_esistente", [Modifica widget esistente])
+
+#figure(
+  uc-diagram("/src/shared/diagrammi/uc_modifica_widget_esistente.svg", width: 90%),
+  caption: [@uc_modifica_widget_esistente, @uc_riposizionamento_widget_sulla_griglia, @uc_ridimensionamento_widget_sulla_griglia, @uc_configurazione_filtri_locali_del_widget, @uc_personalizzazione_titolo_e_descrizione_del_widget, @uc_personalizzazione_stile_e_formattazione_widget, @uc_configurazione_confronto_temporale_su_scheda_kpi — Modifica widget esistente],
+) <fig:uc_modifica_widget_esistente>
+
+- *Attore principale*: Creatore
+- *Pre-condizioni*:
+  - L'utente è autenticato presso il sistema, si trova in modalità costruzione o modifica di una propria dashboard (@uc_creazione_di_una_nuova_dashboard_self_service o @uc_passaggio_alla_modalita_costruzione_modifica_edit) e sulla griglia è presente almeno un widget.
+- *Post-condizioni*:
+  - Il widget selezionato viene aggiornato sul canvas secondo l'intervento di modifica o personalizzazione applicato dall'utente.
+- *Scenario principale*:
+  1. L'utente seleziona un widget già presente sul canvas della dashboard in modalità costruzione/modifica.
+  2. L'utente applica l'intervento di modifica o personalizzazione desiderato (mediante manipolazione diretta sul canvas oppure configurazione nel pannello laterale), specializzato alternativamente come riposizionamento sulla griglia (@uc_riposizionamento_widget_sulla_griglia), ridimensionamento sulla griglia (@uc_ridimensionamento_widget_sulla_griglia), configurazione dei filtri locali (@uc_configurazione_filtri_locali_del_widget), personalizzazione di titolo e descrizione (@uc_personalizzazione_titolo_e_descrizione_del_widget), personalizzazione di stile e formattazione (@uc_personalizzazione_stile_e_formattazione_widget) oppure configurazione del confronto temporale su scheda KPI (@uc_configurazione_confronto_temporale_su_scheda_kpi).
+  3. Il sistema applica la modifica al widget selezionato e aggiorna la visualizzazione sul canvas.
+- *Generalizzazioni*:
+  - @uc_riposizionamento_widget_sulla_griglia — Riposizionamento widget sulla griglia
+  - @uc_ridimensionamento_widget_sulla_griglia — Ridimensionamento widget sulla griglia
+  - @uc_configurazione_filtri_locali_del_widget — Configurazione filtri locali del widget
+  - @uc_personalizzazione_titolo_e_descrizione_del_widget — Personalizzazione titolo e descrizione del widget
+  - @uc_personalizzazione_stile_e_formattazione_widget — Personalizzazione stile e formattazione widget
+  - @uc_configurazione_confronto_temporale_su_scheda_kpi — Configurazione confronto temporale su scheda KPI
+
 #uc("uc_riposizionamento_widget_sulla_griglia", [Riposizionamento widget sulla griglia])
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc85_uc86_uc89_riposizionamento_widget_sulla_griglia_reattiva.svg", width: 90%),
-  caption: [@uc_composizione_e_personalizzazione_widget_tramite_drag_drop, @uc_riposizionamento_widget_sulla_griglia, @uc_rilascio_del_widget_in_una_posizione_non_valida, @uc_adattamento_automatico_layout_su_griglia_reattiva — Riposizionamento widget sulla griglia],
+  caption: [@uc_modifica_widget_esistente, @uc_riposizionamento_widget_sulla_griglia, @uc_rilascio_del_widget_in_una_posizione_non_valida, @uc_adattamento_automatico_layout_su_griglia_reattiva — Riposizionamento widget sulla griglia],
 ) <fig:uc85_uc86_uc89_riposizionamento_widget_sulla_griglia_reattiva>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, si trova nell'editor della dashboard (@uc_composizione_e_personalizzazione_widget_tramite_drag_drop) e nella griglia è presente almeno un widget.
+  - L'utente è autenticato, si trova nell'editor della dashboard (@uc_creazione_di_una_nuova_dashboard_self_service o @uc_passaggio_alla_modalita_costruzione_modifica_edit), nella griglia è presente almeno un widget e l'utente ha avviato la modifica di un widget esistente (@uc_modifica_widget_esistente).
 - *Post-condizioni*:
   - Il widget selezionato si trova nella nuova posizione scelta dall'utente.
 - *Scenario principale*:
@@ -1838,12 +1872,12 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 #figure(
   uc-diagram("/src/shared/diagrammi/uc87_uc88_uc89_ridimensionamento_widget.svg", width: 90%),
-  caption: [@uc_composizione_e_personalizzazione_widget_tramite_drag_drop, @uc_ridimensionamento_widget_sulla_griglia, @uc_dimensioni_del_widget_fuori_dai_limiti_consentiti, @uc_adattamento_automatico_layout_su_griglia_reattiva — Ridimensionamento widget sulla griglia],
+  caption: [@uc_modifica_widget_esistente, @uc_ridimensionamento_widget_sulla_griglia, @uc_dimensioni_del_widget_fuori_dai_limiti_consentiti, @uc_adattamento_automatico_layout_su_griglia_reattiva — Ridimensionamento widget sulla griglia],
 ) <fig:uc87_uc88_uc89_ridimensionamento_widget>
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, si trova nell'editor della dashboard (@uc_composizione_e_personalizzazione_widget_tramite_drag_drop) e nella griglia è presente almeno un widget.
+  - L'utente è autenticato, si trova nell'editor della dashboard (@uc_creazione_di_una_nuova_dashboard_self_service o @uc_passaggio_alla_modalita_costruzione_modifica_edit), nella griglia è presente almeno un widget e l'utente ha avviato la modifica di un widget esistente (@uc_modifica_widget_esistente).
 - *Post-condizioni*:
   - Il widget selezionato ha la larghezza e l'altezza scelte dall'utente.
 - *Scenario principale*:
@@ -1897,7 +1931,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha associato una sorgente dati al widget (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
+  - L'utente è autenticato, sta modificando un widget esistente sulla griglia (@uc_modifica_widget_esistente) e il widget dispone di una sorgente dati associata (@uc_selezione_tabella_cubo_dati_dal_catalogo_metadati).
 - *Post-condizioni*:
   - Il widget applica le condizioni di filtro impostate dall'utente; gli altri widget della dashboard non sono influenzati.
 - *Scenario principale*:
@@ -1925,7 +1959,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato un widget presente sulla griglia (@uc_composizione_e_personalizzazione_widget_tramite_drag_drop).
+  - L'utente è autenticato e ha selezionato un widget esistente presente sulla griglia per modificarlo (@uc_modifica_widget_esistente).
 - *Post-condizioni*:
   - Il widget mostra il titolo e l'eventuale sottotitolo indicati dall'utente.
 - *Scenario principale*:
@@ -1938,7 +1972,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato e ha selezionato un widget presente sulla griglia (@uc_composizione_e_personalizzazione_widget_tramite_drag_drop).
+  - L'utente è autenticato e ha selezionato un widget esistente presente sulla griglia per modificarlo (@uc_modifica_widget_esistente).
 - *Post-condizioni*:
   - Il widget è visualizzato con lo stile e la formattazione scelti dall'utente.
 - *Scenario principale*:
@@ -1952,7 +1986,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 
 - *Attore principale*: Creatore
 - *Pre-condizioni*:
-  - L'utente è autenticato, ha selezionato una scheda KPI e ha configurato almeno una metrica (@uc_configurazione_metriche_e_funzioni_di_aggregazione).
+  - L'utente è autenticato, sta modificando una scheda KPI esistente sulla griglia (@uc_modifica_widget_esistente) e ha configurato almeno una metrica (@uc_configurazione_metriche_e_funzioni_di_aggregazione).
 - *Post-condizioni*:
   - La scheda KPI mostra la variazione della metrica rispetto al periodo di confronto scelto.
 - *Scenario principale*:
@@ -2425,7 +2459,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. Il layer AI#super[G] analizza il nuovo sottoinsieme di dati eseguendo il rilevamento automatico di anomalie e scostamenti (@uc_rilevamento_automatico_anomalie_e_scostamenti_insight) e il rilevamento automatico di tendenze e stagionalità (@uc_rilevamento_automatico_tendenze_e_stagionalita_insight), applicando i controlli di coerenza per evitare falsi allarmi su periodi parziali.
   4. Il sistema aggiorna il riquadro degli *Insight automatici* (@uc_consultazione_insight_automatici_sulla_dashboard) mostrando i nuovi riassunti narrativi coerenti con i filtri selezionati.
 - *Scenari alternativi*:
-  - Qualora i filtri applicati non restituiscano dati sufficienti per l'analisi (@uc_nessun_dato_disponibile_per_il_filtro_selezionato), il riquadro degli insight automatici mostra un messaggio informativo che segnala l'assenza di dati per i criteri selezionati.
+  - Qualora i filtri applicati non restituiscano dati sufficienti per l'analisi (@uc_nessun_dato_disponibile_per_il_filtro_selezionato oppure @uc_nessun_dato_disponibile_per_il_filtro_locale_selezionato), il riquadro degli insight automatici mostra un messaggio informativo che segnala l'assenza di dati per i criteri selezionati.
 - *Inclusioni*:
   - @uc_rilevamento_automatico_anomalie_e_scostamenti_insight — Rilevamento automatico anomalie e scostamenti (Insight)
   - @uc_rilevamento_automatico_tendenze_e_stagionalita_insight — Rilevamento automatico tendenze e stagionalità (Insight)
@@ -2506,7 +2540,7 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
 - *Scenario principale*:
   1. Il sistema rileva l'indisponibilità del servizio LLM#super[G], il superamento del timeout configurato o l'esito negativo dei controlli di coerenza sulla risposta.
   2. Il sistema interrompe in sicurezza l'elaborazione AI e impedisce l'applicazione di configurazioni non valide o incoerenti.
-  3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare tramite l'editor *drag & drop* (@uc_composizione_e_personalizzazione_widget_tramite_drag_drop).
+  3. Il sistema mostra nel pannello dell'Assistente AI un messaggio di errore comprensibile e non bloccante, consentendo al *Creatore* di riprovare o operare manualmente tramite l'aggiunta o la modifica dei widget sull'editor (@uc_aggiunta_widget_alla_dashboard o @uc_modifica_widget_esistente).
 
 #uc("uc_proposta_proattiva_di_widget_pertinenti_designer_accettata", [Proposta proattiva di widget pertinenti (Designer) accettata])
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="855" height="690" viewBox="0 0 855 690" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+  <marker id="openArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+  <marker id="genArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="855" height="690" fill="#ffffff"/>
+<rect x="175" y="24" width="650" height="642" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="500.0" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SmartDashboard</text>
+<line x1="102.0" y1="345.0" x2="197.0" y2="345.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="604.3" y1="123.8" x2="363.9" y2="301.4" stroke="#334155" stroke-width="1.2" marker-end="url(#genArrow)"/>
+<line x1="580.9" y1="222.7" x2="384.4" y2="309.8" stroke="#334155" stroke-width="1.2" marker-end="url(#genArrow)"/>
+<line x1="534.0" y1="311.2" x2="408.2" y2="329.7" stroke="#334155" stroke-width="1.2" marker-end="url(#genArrow)"/>
+<line x1="534.0" y1="378.8" x2="408.2" y2="360.3" stroke="#334155" stroke-width="1.2" marker-end="url(#genArrow)"/>
+<line x1="580.9" y1="467.3" x2="384.4" y2="380.2" stroke="#334155" stroke-width="1.2" marker-end="url(#genArrow)"/>
+<line x1="604.3" y1="566.2" x2="363.9" y2="388.6" stroke="#334155" stroke-width="1.2" marker-end="url(#genArrow)"/>
+<circle cx="74.0" cy="322.0" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="331.0" x2="74.0" y2="355.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="60.0" y1="340.0" x2="88.0" y2="340.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="355.0" x2="63.0" y2="374.0" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="74.0" y1="355.0" x2="85.0" y2="374.0" stroke="#1e293b" stroke-width="1.4"/>
+<text x="74.0" y="390.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Creatore</text>
+<ellipse cx="305.0" cy="345.0" rx="108.0" ry="52.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="305.0" y="342.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC86 - Modifica</text>
+<text x="305.0" y="355.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget esistente</text>
+<ellipse cx="650.0" cy="90.0" rx="132.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="650.0" y="87.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC87 - Riposizionamento</text>
+<text x="650.0" y="100.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget sulla griglia</text>
+<ellipse cx="650.0" cy="192.0" rx="132.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="650.0" y="189.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC89 - Ridimensionamento</text>
+<text x="650.0" y="202.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget sulla griglia</text>
+<ellipse cx="650.0" cy="294.0" rx="132.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="650.0" y="291.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC93 - Configurazione</text>
+<text x="650.0" y="304.6" text-anchor="middle" font-size="10.5" fill="#0f172a">filtri locali del widget</text>
+<ellipse cx="650.0" cy="396.0" rx="132.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="650.0" y="386.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC95 - Personalizzazione</text>
+<text x="650.0" y="399.9" text-anchor="middle" font-size="10.5" fill="#0f172a">titolo e descrizione del</text>
+<text x="650.0" y="413.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget</text>
+<ellipse cx="650.0" cy="498.0" rx="132.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="650.0" y="488.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC96 - Personalizzazione</text>
+<text x="650.0" y="501.9" text-anchor="middle" font-size="10.5" fill="#0f172a">stile e formattazione</text>
+<text x="650.0" y="515.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget</text>
+<ellipse cx="650.0" cy="600.0" rx="132.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+<text x="650.0" y="590.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC97 - Configurazione</text>
+<text x="650.0" y="603.9" text-anchor="middle" font-size="10.5" fill="#0f172a">confronto temporale su</text>
+<text x="650.0" y="617.4" text-anchor="middle" font-size="10.5" fill="#0f172a">scheda KPI</text>
+</svg>

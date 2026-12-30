@@ -28,18 +28,18 @@
 <text x="585.1" y="196.4" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
 
 <ellipse cx="360.0" cy="110.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="360.0" y="106.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC101 — Duplicazione</text>
+<text x="360.0" y="106.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_duplicazione_widget_sul_canvas}} — Duplicazione</text>
 <text x="360.0" y="120.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget sul canvas</text>
 
 <ellipse cx="360.0" cy="220.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="360.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC102 — Rimozione</text>
+<text x="360.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_rimozione_widget_dal_canvas}} — Rimozione</text>
 <text x="360.0" y="230.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget dal canvas</text>
 
 <ellipse cx="360.0" cy="330.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="360.0" y="326.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC103 — Anteprima dashboard</text>
+<text x="360.0" y="326.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_anteprima_dashboard_in_costruzione}} — Anteprima dashboard</text>
 <text x="360.0" y="340.4" text-anchor="middle" font-size="10.5" fill="#0f172a">in costruzione</text>
 
 <ellipse cx="805.0" cy="165.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="805.0" y="161.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC89 — Adattamento automatico</text>
+<text x="805.0" y="161.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_adattamento_automatico_layout_su_griglia_reattiva}} — Adattamento automatico</text>
 <text x="805.0" y="175.4" text-anchor="middle" font-size="10.5" fill="#0f172a">layout su griglia reattiva</text>
 </svg>

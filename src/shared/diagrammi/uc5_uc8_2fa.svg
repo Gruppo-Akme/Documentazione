@@ -21,12 +21,12 @@
 <text x="78.0" y="255.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Utente non</text>
 <text x="78.0" y="268.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">autenticato</text>
 <ellipse cx="342.5" cy="108.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="342.5" y="105.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC5 — Autenticazione a due</text>
+<text x="342.5" y="105.2" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_autenticazione_a_due_fattori_2fa}} — Autenticazione a due</text>
 <text x="342.5" y="118.8" text-anchor="middle" font-size="10.5" fill="#0f172a">fattori (2FA)</text>
 <ellipse cx="342.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="342.5" y="214.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC7 — Codice 2FA errato</text>
+<text x="342.5" y="214.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_codice_2fa_errato}} — Codice 2FA errato</text>
 <ellipse cx="342.5" cy="312.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="342.5" y="316.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC8 — Codice 2FA scaduto</text>
+<text x="342.5" y="316.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_codice_2fa_scaduto}} — Codice 2FA scaduto</text>
 <ellipse cx="742.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="742.5" y="214.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC6 — Re-invio codice 2FA</text>
+<text x="742.5" y="214.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_re_invio_codice_2fa}} — Re-invio codice 2FA</text>
 </svg>

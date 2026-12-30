@@ -32,24 +32,24 @@
 <line x1="74.0" y1="345.0" x2="85.0" y2="364.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="380.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
 <ellipse cx="355.0" cy="160.0" rx="120.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="355.0" y="157.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC33 — Visualizzazione</text>
+<text x="355.0" y="157.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_widget_scheda_kpi}} — Visualizzazione</text>
 <text x="355.0" y="170.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget Scheda KPI</text>
 <ellipse cx="765.0" cy="100.0" rx="135.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="97.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC33.1 — Visualizzazione</text>
+<text x="765.0" y="97.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_valore_sintetico_kpi}} — Visualizzazione</text>
 <text x="765.0" y="110.5" text-anchor="middle" font-size="10.5" fill="#0f172a">valore sintetico KPI</text>
 <ellipse cx="765.0" cy="215.0" rx="140.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="212.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC41 — Visualizzazione variazione</text>
+<text x="765.0" y="212.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_variazione_rispetto_al_periodo_precedente}} — Visualizzazione variazione</text>
 <text x="765.0" y="225.6" text-anchor="middle" font-size="10.5" fill="#0f172a">rispetto al periodo precedente</text>
 <ellipse cx="355.0" cy="335.0" rx="125.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="355.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC34 — Visualizzazione widget</text>
+<text x="355.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_widget_grafico_a_barre_o_a_linee}} — Visualizzazione widget</text>
 <text x="355.0" y="345.6" text-anchor="middle" font-size="10.5" fill="#0f172a">Grafico a barre o a linee</text>
 <ellipse cx="765.0" cy="335.0" rx="140.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC42 — Ispezione valori o punti</text>
+<text x="765.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_ispezione_valori_o_punti_temporali_tramite_tooltip}} — Ispezione valori o punti</text>
 <text x="765.0" y="345.6" text-anchor="middle" font-size="10.5" fill="#0f172a">temporali tramite tooltip</text>
 <ellipse cx="355.0" cy="495.0" rx="120.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="355.0" y="492.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC35 — Visualizzazione</text>
+<text x="355.0" y="492.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_widget_grafico_a_torta}} — Visualizzazione</text>
 <text x="355.0" y="505.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget Grafico a torta</text>
 <ellipse cx="765.0" cy="495.0" rx="135.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="492.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC35.1 — Visualizzazione</text>
+<text x="765.0" y="492.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_legenda_e_percentuali}} — Visualizzazione</text>
 <text x="765.0" y="505.6" text-anchor="middle" font-size="10.5" fill="#0f172a">legenda e percentuali</text>
 </svg>

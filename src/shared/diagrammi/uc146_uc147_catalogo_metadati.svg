@@ -22,10 +22,10 @@
 <text x="78.0" y="198.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Amministratore</text>
 <text x="78.0" y="211.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">di Sistema</text>
 <ellipse cx="345.0" cy="202.0" rx="119.9" ry="42.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="345.0" y="192.3" text-anchor="middle" font-size="10.5" fill="#0f172a">UC146 — Visualizzazione</text>
+<text x="345.0" y="192.3" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_catalogo_metadati_dello_star_schema_super_g}} — Visualizzazione</text>
 <text x="345.0" y="205.8" text-anchor="middle" font-size="10.5" fill="#0f172a">catalogo metadati dello Star</text>
 <text x="345.0" y="219.3" text-anchor="middle" font-size="10.5" fill="#0f172a">Schema</text>
 <ellipse cx="700.0" cy="96.0" rx="127.5" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="700.0" y="93.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC147 — Aggiornamento catalogo</text>
+<text x="700.0" y="93.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiornamento_catalogo_metadati_per_il_layer_ai}} — Aggiornamento catalogo</text>
 <text x="700.0" y="106.5" text-anchor="middle" font-size="10.5" fill="#0f172a">metadati per il layer AI</text>
 </svg>

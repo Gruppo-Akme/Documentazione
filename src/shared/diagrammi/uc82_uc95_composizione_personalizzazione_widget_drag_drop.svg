@@ -74,52 +74,52 @@
 
 
 <ellipse cx="370.0" cy="540.0" rx="155.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="370.0" y="536.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82 — Composizione e personalizzazione</text>
+<text x="370.0" y="536.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_composizione_e_personalizzazione_widget_tramite_drag_drop}} — Composizione e personalizzazione</text>
 <text x="370.0" y="550.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget tramite drag &amp; drop</text>
 
 
 <ellipse cx="905.0" cy="95.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="91.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82.1 — Consultazione libreria</text>
+<text x="905.0" y="91.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_consultazione_libreria_dei_widget}} — Consultazione libreria</text>
 <text x="905.0" y="105.4" text-anchor="middle" font-size="10.5" fill="#0f172a">dei widget</text>
 
 <ellipse cx="905.0" cy="180.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="176.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82.2 — Aggiunta widget tramite</text>
+<text x="905.0" y="176.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiunta_widget_tramite_drag_drop_sul_canvas}} — Aggiunta widget tramite</text>
 <text x="905.0" y="190.4" text-anchor="middle" font-size="10.5" fill="#0f172a">drag &amp; drop sul canvas</text>
 
 <ellipse cx="905.0" cy="265.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="261.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82.3 — Selezione tabella/cubo</text>
+<text x="905.0" y="261.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_selezione_tabella_cubo_dati_dal_catalogo_metadati}} — Selezione tabella/cubo</text>
 <text x="905.0" y="275.4" text-anchor="middle" font-size="10.5" fill="#0f172a">dati dal catalogo metadati</text>
 
 <ellipse cx="905.0" cy="350.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="346.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82.4 — Configurazione metriche</text>
+<text x="905.0" y="346.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_metriche_e_funzioni_di_aggregazione}} — Configurazione metriche</text>
 <text x="905.0" y="360.4" text-anchor="middle" font-size="10.5" fill="#0f172a">e funzioni di aggregazione</text>
 
 <ellipse cx="905.0" cy="435.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="431.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82.5 — Configurazione dimensioni</text>
+<text x="905.0" y="431.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_dimensioni_di_raggruppamento}} — Configurazione dimensioni</text>
 <text x="905.0" y="445.4" text-anchor="middle" font-size="10.5" fill="#0f172a">di raggruppamento</text>
 
 
 <ellipse cx="905.0" cy="525.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="521.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC85 — Riposizionamento widget</text>
+<text x="905.0" y="521.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_riposizionamento_widget_sulla_griglia}} — Riposizionamento widget</text>
 <text x="905.0" y="535.4" text-anchor="middle" font-size="10.5" fill="#0f172a">sulla griglia</text>
 
 <ellipse cx="905.0" cy="612.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="608.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC87 — Ridimensionamento widget</text>
+<text x="905.0" y="608.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_ridimensionamento_widget_sulla_griglia}} — Ridimensionamento widget</text>
 <text x="905.0" y="622.4" text-anchor="middle" font-size="10.5" fill="#0f172a">sulla griglia</text>
 
 <ellipse cx="905.0" cy="699.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="695.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC91 — Configurazione filtri locali</text>
+<text x="905.0" y="695.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_filtri_locali_del_widget}} — Configurazione filtri locali</text>
 <text x="905.0" y="709.4" text-anchor="middle" font-size="10.5" fill="#0f172a">del widget</text>
 
 <ellipse cx="905.0" cy="786.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="782.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC93 — Personalizzazione titolo e</text>
+<text x="905.0" y="782.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_personalizzazione_titolo_e_descrizione_del_widget}} — Personalizzazione titolo e</text>
 <text x="905.0" y="796.4" text-anchor="middle" font-size="10.5" fill="#0f172a">descrizione del widget</text>
 
 <ellipse cx="905.0" cy="873.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="869.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC94 — Personalizzazione stile e</text>
+<text x="905.0" y="869.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_personalizzazione_stile_e_formattazione_widget}} — Personalizzazione stile e</text>
 <text x="905.0" y="883.4" text-anchor="middle" font-size="10.5" fill="#0f172a">formattazione widget</text>
 
 <ellipse cx="905.0" cy="960.0" rx="155.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="905.0" y="956.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC95 — Configurazione confronto</text>
+<text x="905.0" y="956.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_confronto_temporale_su_scheda_kpi}} — Configurazione confronto</text>
 <text x="905.0" y="970.4" text-anchor="middle" font-size="10.5" fill="#0f172a">temporale su scheda KPI</text>
 </svg>

@@ -22,13 +22,13 @@
 <line x1="74.0" y1="205.0" x2="85.0" y2="224.0" stroke="#1e293b" stroke-width="1.4" />
 <text x="74.0" y="240.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
 <ellipse cx="380.0" cy="125.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="380.0" y="122.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC66 — Consultazione insight</text>
+<text x="380.0" y="122.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_consultazione_insight_automatici_sulla_dashboard}} — Consultazione insight</text>
 <text x="380.0" y="135.6" text-anchor="middle" font-size="10.5" fill="#0f172a">automatici sulla dashboard</text>
 <ellipse cx="380.0" cy="265.0" rx="140.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="380.0" y="262.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC67 — Richiesta spiegazione</text>
+<text x="380.0" y="262.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_richiesta_spiegazione_contestuale_su_un_kpi_o_grafico}} — Richiesta spiegazione</text>
 <text x="380.0" y="275.6" text-anchor="middle" font-size="10.5" fill="#0f172a">contestuale su un KPI o grafico</text>
 <ellipse cx="755.0" cy="265.0" rx="145.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="755.0" y="255.4" text-anchor="middle" font-size="10.5" fill="#0f172a">UC67.1 — Disambiguazione del</text>
+<text x="755.0" y="255.4" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_disambiguazione_del_prompt_tramite_chat_con_l_assistente_ai}} — Disambiguazione del</text>
 <text x="755.0" y="268.9" text-anchor="middle" font-size="10.5" fill="#0f172a">prompt tramite chat con</text>
 <text x="755.0" y="282.4" text-anchor="middle" font-size="10.5" fill="#0f172a">l'Assistente AI</text>
 </svg>

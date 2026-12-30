@@ -32,22 +32,22 @@
 <text x="588.4" y="245.0" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
 
 <ellipse cx="370.0" cy="155.0" rx="140.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="370.0" y="151.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC97 — Configurazione righe,</text>
+<text x="370.0" y="151.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_righe_colonne_e_valori_per_tabella_pivot}} — Configurazione righe,</text>
 <text x="370.0" y="165.4" text-anchor="middle" font-size="10.5" fill="#0f172a">colonne e valori per tabella pivot</text>
 
 <ellipse cx="835.0" cy="105.0" rx="145.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="835.0" y="101.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC97.1 — Associazione dimensioni</text>
+<text x="835.0" y="101.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_associazione_dimensioni_alle_righe}} — Associazione dimensioni</text>
 <text x="835.0" y="115.4" text-anchor="middle" font-size="10.5" fill="#0f172a">alle righe</text>
 
 <ellipse cx="835.0" cy="215.0" rx="145.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="835.0" y="211.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC97.2 — Associazione dimensioni</text>
+<text x="835.0" y="211.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_associazione_dimensioni_alle_colonne}} — Associazione dimensioni</text>
 <text x="835.0" y="225.4" text-anchor="middle" font-size="10.5" fill="#0f172a">alle colonne</text>
 
 <ellipse cx="835.0" cy="325.0" rx="145.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="835.0" y="321.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC97.3 — Configurazione metriche</text>
+<text x="835.0" y="321.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_metriche_e_aggregazioni_nelle_celle}} — Configurazione metriche</text>
 <text x="835.0" y="335.4" text-anchor="middle" font-size="10.5" fill="#0f172a">e aggregazioni nelle celle</text>
 
 <ellipse cx="370.0" cy="295.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="370.0" y="291.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC98 — Configurazione tabella</text>
+<text x="370.0" y="291.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_tabella_pivot_incompleta}} — Configurazione tabella</text>
 <text x="370.0" y="305.4" text-anchor="middle" font-size="10.5" fill="#0f172a">pivot incompleta</text>
 </svg>

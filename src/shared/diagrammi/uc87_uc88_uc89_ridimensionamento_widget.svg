@@ -26,18 +26,18 @@
 <text x="892.5" y="118.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
 
 <ellipse cx="345.0" cy="115.0" rx="140.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="345.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC82 — Composizione e personalizzazione</text>
+<text x="345.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_composizione_e_personalizzazione_widget_tramite_drag_drop}} — Composizione e personalizzazione</text>
 <text x="345.0" y="125.4" text-anchor="middle" font-size="10.5" fill="#0f172a">widget tramite drag &amp; drop</text>
 
 <ellipse cx="720.0" cy="115.0" rx="120.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="720.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC87 — Ridimensionamento widget</text>
+<text x="720.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_ridimensionamento_widget_sulla_griglia}} — Ridimensionamento widget</text>
 <text x="720.0" y="125.4" text-anchor="middle" font-size="10.5" fill="#0f172a">sulla griglia</text>
 
 <ellipse cx="1065.0" cy="115.0" rx="120.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="1065.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC89 — Adattamento automatico</text>
+<text x="1065.0" y="111.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_adattamento_automatico_layout_su_griglia_reattiva}} — Adattamento automatico</text>
 <text x="1065.0" y="125.4" text-anchor="middle" font-size="10.5" fill="#0f172a">layout su griglia reattiva</text>
 
 <ellipse cx="345.0" cy="245.0" rx="130.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="345.0" y="241.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC88 — Dimensioni del widget</text>
+<text x="345.0" y="241.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_dimensioni_del_widget_fuori_dai_limiti_consentiti}} — Dimensioni del widget</text>
 <text x="345.0" y="255.4" text-anchor="middle" font-size="10.5" fill="#0f172a">fuori dai limiti consentiti</text>
 </svg>

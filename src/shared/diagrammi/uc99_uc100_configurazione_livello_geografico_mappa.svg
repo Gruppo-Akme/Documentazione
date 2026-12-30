@@ -11,9 +11,9 @@
 <line x1="102.0" y1="168.0" x2="335.0" y2="112.0" stroke="#334155" stroke-width="1.2" />
 <line x1="102.0" y1="172.0" x2="335.0" y2="228.0" stroke="#334155" stroke-width="1.2" />
 <ellipse cx="485.0" cy="112.0" rx="150.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="485.0" y="108.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC99 — Configurazione livello</text>
+<text x="485.0" y="108.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_configurazione_livello_geografico_per_mappa}} — Configurazione livello</text>
 <text x="485.0" y="122.4" text-anchor="middle" font-size="10.5" fill="#0f172a">geografico per mappa</text>
 <ellipse cx="485.0" cy="228.0" rx="150.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="485.0" y="224.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC100 — Sorgente dati priva di</text>
+<text x="485.0" y="224.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_sorgente_dati_priva_di_attributi_geografici_compatibili}} — Sorgente dati priva di</text>
 <text x="485.0" y="238.4" text-anchor="middle" font-size="10.5" fill="#0f172a">attributi geografici compatibili</text>
 </svg>

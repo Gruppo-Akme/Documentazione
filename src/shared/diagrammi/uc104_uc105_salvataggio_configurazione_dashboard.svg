@@ -11,9 +11,9 @@
 <line x1="102.0" y1="168.0" x2="335.0" y2="112.0" stroke="#334155" stroke-width="1.2" />
 <line x1="102.0" y1="172.0" x2="335.0" y2="228.0" stroke="#334155" stroke-width="1.2" />
 <ellipse cx="485.0" cy="112.0" rx="150.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="485.0" y="108.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC104 — Salvataggio configurazione</text>
+<text x="485.0" y="108.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_salvataggio_configurazione_dashboard_lato_server}} — Salvataggio configurazione</text>
 <text x="485.0" y="122.4" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard lato server</text>
 <ellipse cx="485.0" cy="228.0" rx="150.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="485.0" y="224.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC105 — Errore durante il</text>
+<text x="485.0" y="224.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_errore_durante_il_salvataggio_della_dashboard}} — Errore durante il</text>
 <text x="485.0" y="238.4" text-anchor="middle" font-size="10.5" fill="#0f172a">salvataggio della dashboard</text>
 </svg>

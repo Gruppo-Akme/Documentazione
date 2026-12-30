@@ -28,30 +28,30 @@
 <line x1="74.0" y1="340.0" x2="85.0" y2="359.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="375.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
 <ellipse cx="365.0" cy="165.0" rx="130.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="365.0" y="162.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC47 — Applicazione filtro</text>
+<text x="365.0" y="162.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_applicazione_filtro_trasversale_alla_dashboard}} — Applicazione filtro</text>
 <text x="365.0" y="175.6" text-anchor="middle" font-size="10.5" fill="#0f172a">trasversale alla dashboard</text>
 <ellipse cx="295.0" cy="335.0" rx="115.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="295.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC48 — Filtro trasversale per</text>
+<text x="295.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_filtro_trasversale_per_intervallo_o_granularita_temporale}} — Filtro trasversale per</text>
 <text x="295.0" y="345.6" text-anchor="middle" font-size="10.5" fill="#0f172a">intervallo o granularità temporale</text>
 <ellipse cx="295.0" cy="485.0" rx="115.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="295.0" y="482.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC49 — Intervallo temporale</text>
+<text x="295.0" y="482.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_intervallo_temporale_non_valido}} — Intervallo temporale</text>
 <text x="295.0" y="495.6" text-anchor="middle" font-size="10.5" fill="#0f172a">non valido</text>
 <ellipse cx="525.0" cy="335.0" rx="115.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="525.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC50 — Filtro trasversale dinamico</text>
+<text x="525.0" y="332.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_filtro_trasversale_dinamico_su_dimensione_o_attributo_disponibile}} — Filtro trasversale dinamico</text>
 <text x="525.0" y="345.6" text-anchor="middle" font-size="10.5" fill="#0f172a">su dimensione o attributo</text>
 <ellipse cx="790.0" cy="165.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="790.0" y="162.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC47.1 — Applicazione filtro</text>
+<text x="790.0" y="162.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_applicazione_filtro_trasversale_al_singolo_widget}} — Applicazione filtro</text>
 <text x="790.0" y="175.6" text-anchor="middle" font-size="10.5" fill="#0f172a">trasversale al singolo widget</text>
 <ellipse cx="665.0" cy="500.0" rx="115.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="665.0" y="497.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC53 — Adattamento widget a</text>
+<text x="665.0" y="497.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_adattamento_del_widget_a_filtro_trasversale_non_compatibile}} — Adattamento widget a</text>
 <text x="665.0" y="510.6" text-anchor="middle" font-size="10.5" fill="#0f172a">filtro non compatibile</text>
 <ellipse cx="885.0" cy="365.0" rx="115.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="885.0" y="362.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC51 — Applicazione filtro</text>
+<text x="885.0" y="362.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_applicazione_filtro_trasversale_compatibile_al_widget}} — Applicazione filtro</text>
 <text x="885.0" y="375.6" text-anchor="middle" font-size="10.5" fill="#0f172a">compatibile al widget</text>
 <ellipse cx="765.0" cy="640.0" rx="112.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="637.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC52 — Aggiornamento widget</text>
+<text x="765.0" y="637.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiornamento_widget_con_dati_filtrati}} — Aggiornamento widget</text>
 <text x="765.0" y="650.5" text-anchor="middle" font-size="10.5" fill="#0f172a">con dati filtrati</text>
 <ellipse cx="935.0" cy="555.0" rx="100.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="935.0" y="552.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC59 — Nessun dato</text>
+<text x="935.0" y="552.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_nessun_dato_disponibile_per_il_filtro_selezionato}} — Nessun dato</text>
 <text x="935.0" y="565.5" text-anchor="middle" font-size="10.5" fill="#0f172a">disponibile per il filtro</text>
 </svg>

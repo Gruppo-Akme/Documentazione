@@ -18,9 +18,9 @@
 <rect x="518.5" y="123.0" width="73.0" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" />
 <text x="555.0" y="133.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;extend&gt;&gt;</text>
 <ellipse cx="360.0" cy="130.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="360.0" y="126.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC79 — Duplicazione</text>
+<text x="360.0" y="126.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_duplicazione_dashboard_esistente}} — Duplicazione</text>
 <text x="360.0" y="140.4" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard esistente</text>
 <ellipse cx="755.0" cy="130.0" rx="140.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3" />
-<text x="755.0" y="126.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC80 — Risoluzione automatica</text>
+<text x="755.0" y="126.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_risoluzione_automatica_del_conflitto_di_titolo}} — Risoluzione automatica</text>
 <text x="755.0" y="140.4" text-anchor="middle" font-size="10.5" fill="#0f172a">del conflitto di titolo</text>
 </svg>

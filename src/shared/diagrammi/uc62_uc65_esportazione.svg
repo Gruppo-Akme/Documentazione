@@ -21,15 +21,15 @@
 <line x1="74.0" y1="271.0" x2="85.0" y2="290.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="306.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
 <ellipse cx="480.0" cy="108.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="480.0" y="105.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC62 — Esportazione</text>
+<text x="480.0" y="105.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_esportazione_dashboard_in_pdf}} — Esportazione</text>
 <text x="480.0" y="118.5" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard in PDF</text>
 <ellipse cx="480.0" cy="210.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="480.0" y="207.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC63 — Esportazione dati</text>
+<text x="480.0" y="207.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_esportazione_dati_dashboard_in_excel}} — Esportazione dati</text>
 <text x="480.0" y="220.6" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard in Excel</text>
 <ellipse cx="480.0" cy="312.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="480.0" y="309.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC64 — Esportazione dati</text>
+<text x="480.0" y="309.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_esportazione_dati_singolo_widget}} — Esportazione dati</text>
 <text x="480.0" y="322.6" text-anchor="middle" font-size="10.5" fill="#0f172a">singolo widget</text>
 <ellipse cx="480.0" cy="414.0" rx="140.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="480.0" y="411.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC65 — Errore durante</text>
+<text x="480.0" y="411.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_errore_durante_l_esportazione}} — Errore durante</text>
 <text x="480.0" y="424.6" text-anchor="middle" font-size="10.5" fill="#0f172a">l'esportazione</text>
 </svg>

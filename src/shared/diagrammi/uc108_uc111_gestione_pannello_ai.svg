@@ -101,35 +101,35 @@
   
   <g id="uc108">
     <ellipse cx="420" cy="112" rx="160" ry="36" class="uc-ellipse" />
-    <text x="420" y="107" text-anchor="middle" class="uc-text">UC108 — Apertura pannello</text>
+    <text x="420" y="107" text-anchor="middle" class="uc-text">{{uc_apertura_pannello_conversazionale_dell_assistente_ai}} — Apertura pannello</text>
     <text x="420" y="124" text-anchor="middle" class="uc-text">conversazionale dell'Assistente AI</text>
   </g>
 
   
   <g id="uc109">
     <ellipse cx="420" cy="212" rx="160" ry="36" class="uc-ellipse" />
-    <text x="420" y="207" text-anchor="middle" class="uc-text">UC109 — Errore nell'apertura</text>
+    <text x="420" y="207" text-anchor="middle" class="uc-text">{{uc_errore_nell_apertura_del_pannello_conversazionale}} — Errore nell'apertura</text>
     <text x="420" y="224" text-anchor="middle" class="uc-text">del pannello conversazionale</text>
   </g>
 
   
   <g id="uc110">
     <ellipse cx="420" cy="312" rx="160" ry="36" class="uc-ellipse" />
-    <text x="420" y="307" text-anchor="middle" class="uc-text">UC110 — Consultazione storico</text>
+    <text x="420" y="307" text-anchor="middle" class="uc-text">{{uc_consultazione_storico_messaggi_con_l_assistente_ai}} — Consultazione storico</text>
     <text x="420" y="324" text-anchor="middle" class="uc-text">messaggi con l'Assistente AI</text>
   </g>
 
   
   <g id="uc111">
     <ellipse cx="420" cy="412" rx="160" ry="36" class="uc-ellipse" />
-    <text x="420" y="407" text-anchor="middle" class="uc-text">UC111 — Azzeramento contesto</text>
+    <text x="420" y="407" text-anchor="middle" class="uc-text">{{uc_azzeramento_contesto_conversazione_ai}} — Azzeramento contesto</text>
     <text x="420" y="424" text-anchor="middle" class="uc-text">conversazione AI</text>
   </g>
 
   
   <g id="uc89">
     <ellipse cx="905" cy="112" rx="158" ry="36" class="uc-ellipse" />
-    <text x="905" y="107" text-anchor="middle" class="uc-text">UC89 — Adattamento automatico</text>
+    <text x="905" y="107" text-anchor="middle" class="uc-text">{{uc_adattamento_automatico_layout_su_griglia_reattiva}} — Adattamento automatico</text>
     <text x="905" y="124" text-anchor="middle" class="uc-text">layout su griglia reattiva</text>
   </g>
 </svg>

@@ -20,12 +20,12 @@
 <line x1="74.0" y1="230.0" x2="85.0" y2="249.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="265.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
 <ellipse cx="360.0" cy="220.0" rx="130.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="360.0" y="217.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC54 — Filtro contestuale locale</text>
+<text x="360.0" y="217.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_filtro_contestuale_locale_su_singolo_widget}} — Filtro contestuale locale</text>
 <text x="360.0" y="230.6" text-anchor="middle" font-size="10.5" fill="#0f172a">su singolo widget</text>
 <ellipse cx="730.0" cy="140.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="730.0" y="137.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC55 — Aggiornamento widget</text>
+<text x="730.0" y="137.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_aggiornamento_widget_con_dati_filtrati_localmente}} — Aggiornamento widget</text>
 <text x="730.0" y="150.6" text-anchor="middle" font-size="10.5" fill="#0f172a">con dati filtrati localmente</text>
 <ellipse cx="730.0" cy="300.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="730.0" y="297.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC59 — Nessun dato disponibile</text>
+<text x="730.0" y="297.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_nessun_dato_disponibile_per_il_filtro_selezionato}} — Nessun dato disponibile</text>
 <text x="730.0" y="310.6" text-anchor="middle" font-size="10.5" fill="#0f172a">per il filtro selezionato</text>
 </svg>

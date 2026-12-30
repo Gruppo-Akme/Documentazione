@@ -33,27 +33,27 @@
 <line x1="74.0" y1="355.0" x2="85.0" y2="374.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="74.0" y="390.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Visualizzatore</text>
 <ellipse cx="355.0" cy="105.0" rx="125.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="355.0" y="102.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC36 — Visualizzazione widget</text>
+<text x="355.0" y="102.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_widget_indicatore_a_quadrante_gauge}} — Visualizzazione widget</text>
 <text x="355.0" y="115.5" text-anchor="middle" font-size="10.5" fill="#0f172a">Indicatore a quadrante (Gauge)</text>
 <ellipse cx="355.0" cy="265.0" rx="120.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="355.0" y="262.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC37 — Visualizzazione</text>
+<text x="355.0" y="262.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_widget_tabella_standard}} — Visualizzazione</text>
 <text x="355.0" y="275.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget Tabella standard</text>
 <ellipse cx="765.0" cy="205.0" rx="130.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="202.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC43 — Ordinamento</text>
+<text x="765.0" y="202.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_ordinamento_colonne_tabella}} — Ordinamento</text>
 <text x="765.0" y="215.6" text-anchor="middle" font-size="10.5" fill="#0f172a">colonne tabella</text>
 <ellipse cx="765.0" cy="315.0" rx="130.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="312.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC44 — Paginazione</text>
+<text x="765.0" y="312.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_paginazione_tabella}} — Paginazione</text>
 <text x="765.0" y="325.6" text-anchor="middle" font-size="10.5" fill="#0f172a">tabella</text>
 <ellipse cx="355.0" cy="435.0" rx="120.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="355.0" y="432.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC38 — Visualizzazione</text>
+<text x="355.0" y="432.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_widget_tabella_pivot}} — Visualizzazione</text>
 <text x="355.0" y="445.6" text-anchor="middle" font-size="10.5" fill="#0f172a">widget Tabella pivot</text>
 <ellipse cx="765.0" cy="435.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="432.1" text-anchor="middle" font-size="10.5" fill="#0f172a">UC45 — Espansione e</text>
+<text x="765.0" y="432.1" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_espansione_e_compressione_livelli_pivot}} — Espansione e</text>
 <text x="765.0" y="445.6" text-anchor="middle" font-size="10.5" fill="#0f172a">compressione livelli pivot</text>
 <ellipse cx="355.0" cy="580.0" rx="120.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="355.0" y="577.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC39 — Visualizzazione</text>
+<text x="355.0" y="577.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_widget_mappa_geografica}} — Visualizzazione</text>
 <text x="355.0" y="590.5" text-anchor="middle" font-size="10.5" fill="#0f172a">widget Mappa geografica</text>
 <ellipse cx="765.0" cy="580.0" rx="135.0" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="765.0" y="577.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC46 — Ispezione area</text>
+<text x="765.0" y="577.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_ispezione_area_geografica_su_mappa}} — Ispezione area</text>
 <text x="765.0" y="590.5" text-anchor="middle" font-size="10.5" fill="#0f172a">geografica su mappa</text>
 </svg>

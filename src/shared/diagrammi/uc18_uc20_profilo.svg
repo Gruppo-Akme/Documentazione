@@ -17,11 +17,11 @@
 <line x1="78.0" y1="220.0" x2="89.0" y2="239.0" stroke="#1e293b" stroke-width="1.4"/>
 <text x="78.0" y="255.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Utente autenticato</text>
 <ellipse cx="342.5" cy="108.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="342.5" y="112.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC18 — Disconnessione (Logout)</text>
+<text x="342.5" y="112.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_disconnessione_logout}} — Disconnessione (Logout)</text>
 <ellipse cx="342.5" cy="210.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="342.5" y="207.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC19 — Visualizzazione profilo</text>
+<text x="342.5" y="207.2" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_profilo_utente}} — Visualizzazione profilo</text>
 <text x="342.5" y="220.8" text-anchor="middle" font-size="10.5" fill="#0f172a">utente</text>
 <ellipse cx="342.5" cy="312.0" rx="122.5" ry="36.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="342.5" y="309.2" text-anchor="middle" font-size="10.5" fill="#0f172a">UC20 — Selezione tema</text>
+<text x="342.5" y="309.2" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_selezione_tema_dell_interfaccia_chiaro_scuro}} — Selezione tema</text>
 <text x="342.5" y="322.8" text-anchor="middle" font-size="10.5" fill="#0f172a">dell&#x27;interfaccia (Chiaro/Scuro)</text>
 </svg>

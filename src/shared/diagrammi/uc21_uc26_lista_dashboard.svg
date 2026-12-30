@@ -38,30 +38,30 @@
 <rect x="868.2" y="471.0" width="79.5" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5"/>
 <text x="907.9" y="481.2" text-anchor="middle" font-size="10" fill="#1e293b">&lt;&lt;include&gt;&gt;</text>
 <ellipse cx="330.0" cy="340.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="330.0" y="336.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC21 — Consultazione lista</text>
+<text x="330.0" y="336.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_consultazione_lista_delle_dashboard_accessibili}} — Consultazione lista</text>
 <text x="330.0" y="350.4" text-anchor="middle" font-size="10.5" fill="#0f172a">delle dashboard accessibili</text>
 <ellipse cx="320.0" cy="120.0" rx="118.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="320.0" y="117.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC24 — Ricerca dashboard</text>
+<text x="320.0" y="117.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_ricerca_dashboard_per_titolo}} — Ricerca dashboard</text>
 <text x="320.0" y="130.4" text-anchor="middle" font-size="10.5" fill="#0f172a">per titolo</text>
 <ellipse cx="640.0" cy="220.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="640.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC22 — Visualizzazione lista</text>
+<text x="640.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_lista_dashboard_popolata}} — Visualizzazione lista</text>
 <text x="640.0" y="230.4" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard popolata</text>
 <ellipse cx="620.0" cy="560.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="620.0" y="557.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC26 — Visualizzazione stato</text>
+<text x="620.0" y="557.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_stato_lista_dashboard_vuota}} — Visualizzazione stato</text>
 <text x="620.0" y="570.5" text-anchor="middle" font-size="10.5" fill="#0f172a">lista dashboard vuota</text>
 <ellipse cx="1020.0" cy="110.0" rx="118.0" ry="34.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="1020.0" y="107.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC25 — Ordinamento lista</text>
+<text x="1020.0" y="107.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_ordinamento_lista_dashboard}} — Ordinamento lista</text>
 <text x="1020.0" y="120.5" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard</text>
 <ellipse cx="900.0" cy="340.0" rx="125.0" ry="38.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="900.0" y="336.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC23 — Visualizzazione singola</text>
+<text x="900.0" y="336.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_singola_dashboard_in_lista}} — Visualizzazione singola</text>
 <text x="900.0" y="350.4" text-anchor="middle" font-size="10.5" fill="#0f172a">dashboard in lista</text>
 <ellipse cx="1085.0" cy="220.0" rx="105.0" ry="32.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="1085.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC23.1 — Visualizzazione</text>
+<text x="1085.0" y="216.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_titolo_dashboard}} — Visualizzazione</text>
 <text x="1085.0" y="230.4" text-anchor="middle" font-size="10.5" fill="#0f172a">titolo dashboard</text>
 <ellipse cx="1075.0" cy="465.0" rx="108.0" ry="32.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="1075.0" y="461.9" text-anchor="middle" font-size="10.5" fill="#0f172a">UC23.2 — Visualizzazione data</text>
+<text x="1075.0" y="461.9" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_data_ultimo_aggiornamento}} — Visualizzazione data</text>
 <text x="1075.0" y="475.4" text-anchor="middle" font-size="10.5" fill="#0f172a">ultimo aggiornamento</text>
 <ellipse cx="930.0" cy="610.0" rx="108.0" ry="32.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
-<text x="930.0" y="607.0" text-anchor="middle" font-size="10.5" fill="#0f172a">UC23.3 — Visualizzazione numero</text>
+<text x="930.0" y="607.0" text-anchor="middle" font-size="10.5" fill="#0f172a">{{uc_visualizzazione_numero_widget_contenuti}} — Visualizzazione numero</text>
 <text x="930.0" y="620.5" text-anchor="middle" font-size="10.5" fill="#0f172a">widget contenuti</text>
 </svg>

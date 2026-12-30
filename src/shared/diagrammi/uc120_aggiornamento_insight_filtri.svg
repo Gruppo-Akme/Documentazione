@@ -31,19 +31,19 @@
   <line x1="517.8" y1="187.7" x2="597.4" y2="236.5" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#open-arrow)" />
   <rect x="519.6" y="216.1" width="68" height="15" rx="3" fill="#f8fafc" />
   <text x="553.6" y="228.1" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#334155">«include»</text>
-  <g id="UC120">
+  <g id="{{uc_aggiornamento_insight_automatici_al_cambio_dei_filtri}}">
     <ellipse cx="370" cy="180" rx="150" ry="44" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
-    <text x="370" y="176.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">UC120 — Aggiornamento insight</text>
+    <text x="370" y="176.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">{{uc_aggiornamento_insight_automatici_al_cambio_dei_filtri}} — Aggiornamento insight</text>
     <text x="370" y="191.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#0f172a">automatici al cambio dei filtri</text>
   </g>
-  <g id="UC120.1">
+  <g id="{{uc_rilevamento_automatico_anomalie_e_scostamenti_insight}}">
     <ellipse cx="760" cy="115" rx="165" ry="44" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
-    <text x="760" y="111.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">UC120.1 — Rilevamento automatico</text>
+    <text x="760" y="111.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">{{uc_rilevamento_automatico_anomalie_e_scostamenti_insight}} — Rilevamento automatico</text>
     <text x="760" y="126.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#0f172a">anomalie e scostamenti (Insight)</text>
   </g>
-  <g id="UC120.2">
+  <g id="{{uc_rilevamento_automatico_tendenze_e_stagionalita_insight}}">
     <ellipse cx="760" cy="245" rx="165" ry="44" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
-    <text x="760" y="241.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">UC120.2 — Rilevamento automatico</text>
+    <text x="760" y="241.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">{{uc_rilevamento_automatico_tendenze_e_stagionalita_insight}} — Rilevamento automatico</text>
     <text x="760" y="256.5" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#0f172a">tendenze e stagionalità (Insight)</text>
   </g>
 </svg>

@@ -40,10 +40,9 @@ Con il presente verbale si certifica che Akme Group si è riunito in data 29/12/
 = Resoconto
 
 == Chiusura Sprint 3 e avvio dello Sprint 4
-Lo Sprint 3 si è conluso mettendo in evidenza la necessità di aggiungere nuovi ruoli a partire dallo Sprint 4: dal 30 dicembre entrano quindi in vigore anche i ruoli del programmatore e dell'amministratore IT.
-È stato inoltre deciso di raddoppiare le ore lavorative in previsione  
+Lo Sprint 3 si è conluso mettendo in evidenza la necessità di aggiungere nuovi ruoli a partire dallo Sprint 4: dal 30 dicembre entrano quindi in vigore anche i ruoli del programmatore (per iniziare a sviluppare concretamente il PoC) e dell'amministratore IT (Per gestire le nuove repository). È stato inoltre deciso di raddoppiare le ore lavorative in previsione della sessione di esami invernale, così da poter rallentare un po' il ritmo lavorativo durante lo sprint 5.
 
-== Flusso di lavoro per Pull Request e ruolo del Verificatore
+== Commento e revisione UC corretti
 Durante l'incontro è stato chiarito il comportamento atteso sul repository GitHub per quanto riguarda l'apertura e la gestione delle Pull Request (PR): il *Verificatore* non apre Pull Request, ma si occupa di accettare o rifiutare le PR aperte ed eventualmente apportare piccole modifiche direttamente sul branch interessato; qualora invece siano necessari interventi più consistenti, sarà l'*Analista* a doverli effettuare seguendo le indicazioni del Verificatore. L'apertura delle Pull Request rimane di competenza esclusiva degli Analisti.
 
 == Collegamento degli Use Case d'errore nei diagrammi

@@ -3,13 +3,13 @@
 #show: report.with(
   titolo: "Analisi dei Requisiti",
   stato: "In verifica",
-  versione: "0.7.0",
+  versione: "0.8.4",
   tipo-documento: "Documento Esterno",
   indice-depth: 5,
   registro-modifiche: (
     ("0.8.4", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Rinumerazione e correzione dettagli UC da 125 a 154 + Revisione finale"),
-    ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 107 a 125 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
-    ("0.8.2", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 59 a 107 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore"),
+    ("0.8.3", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Ristrutturazione totale degli UC da 107 a 125 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore, le inclusioni e le estensioni"),
+    ("0.8.2", "28/12/2026", "Pietro Giulio Bassi", "Davide Loparco", "Ristrutturazione totale degli UC da 59 a 107 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin e per gestire correttamente gli scenari di errore"),
     ("0.8.1", "27/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Ristrutturazione totale degli UC da 21 a 58 per adattarsi alle richieste sulla generalizzazione come mutua esclusione del professor Cardin"),
     ("0.8.0", "26/12/2026", "Pietro Giulio Bassi", "Davide Loparco", " Reintegrazione degli EC come UC, revisione complessiva, correzione della logica degli EC e varie correzioni logiche"),
     ("0.7.0", "16/12/2026", "Roberto Piovesan", "Pietro Giulio Bassi", "Distinzione tra Casi d'Uso (UC) e Scenari d'Errore (EC)"),
@@ -199,8 +199,8 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   - L'Utente accede alla propria area personale della web application.
 - *Scenario principale*:
   1. L'Utente accede alla pagina di autenticazione della piattaforma.
-  2. L'Utente inserisce il proprio identificativo (indirizzo email o nome utente).
-  3. L'Utente inserisce la propria password.
+  2. L'Utente inserisce il proprio identificativo (indirizzo email o nome utente) @uc1_1.
+  3. L'Utente inserisce la propria password @uc1_2.
   4. L'Utente conferma l'invio delle credenziali e il sistema avvia la sessione autenticata.
 - *Scenari alternativi*:
   - L'account richiede la verifica tramite autenticazione a due fattori (@uc5).
@@ -209,8 +209,8 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
   - @uc3 — Accesso con account sospeso
   - @uc4 — Sessione scaduta o token non valido
 - *Inclusioni*:
-  - @uc1_1
-  - @uc1_2
+  - @uc1_1 — Inserimento identificativo 
+  - @uc1_2 — Inserimento password
 
 ===== UC1.1 — Inserimento identificativo (email/username) <uc1_1>
 
@@ -460,6 +460,7 @@ L'utente non autenticato è chiunque non abbia ancora effettuato l'accesso alla 
 - *Attore principale*: Utente non autenticato
 - *Pre-condizioni*:
   - L'Utente non è autenticato nel sistema.
+  - L'Utente ha effettuato la richiesta di recupero della password dimenticata (@uc13).
   - L'Utente ha ricevuto l'email di reimpostazione password (@uc13_1).
 - *Post-condizioni*:
   - La password dell'Utente viene reimpostata in forma sicura.
@@ -2183,60 +2184,41 @@ Il *Creatore (Editor)* è l'utente autenticato abilitato alla creazione, modific
   3. L'Utente conferma l'uscita senza salvare (qualora l'Utente annulli l'operazione selezionando *Annulla* o *Resta nell'editor*, il sistema chiude la finestra di dialogo mantenendo attiva la sessione di modifica con tutte le modifiche correnti intatte e terminando il caso d'uso).
   4. Il sistema scarta lo stato temporaneo dell'editor e completa la navigazione verso la destinazione selezionata.
 
-
-
-
-
-
-
-
-
-
-
-
-
 ==== UC108 — Apertura pannello conversazionale dell'Assistente AI <uc108>
 
 #figure(
+
   image("/src/shared/diagrammi/uc108_uc111_gestione_pannello_ai.svg", width: 90%),
   caption: [UC108, UC109, UC110, UC111, UC89 — Gestione pannello conversazionale dell'Assistente AI],
 ) <fig:uc108_uc111_gestione_pannello_ai>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
-  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione (@uc27) o modifica (@uc73).
+  - L'Utente è autenticato nel sistema e ha aperto una dashboard in modalità consultazione (@uc27) o modifica (@uc73). 
 - *Post-condizioni*:
   - Il pannello laterale dell'Assistente AI è visibile e pronto a ricevere richieste in linguaggio naturale contestualizzate alla dashboard corrente.
 - *Scenario principale*:
   1. L'Utente seleziona il pulsante di attivazione dell'*Assistente AI* nella barra degli strumenti della dashboard.
-  2. Il sistema apre il pannello conversazionale affiancato al canvas.
+  2. Il sistema apre il pannello conversazionale affiancato al canvas, di conseguenza si ha un adattamento automatico della giglia reattiva (@uc89).
   3. Il sistema inizializza la sessione conversazionale associandola al contesto della dashboard attiva (sorgenti dati e filtri correnti) e mostra eventuali suggerimenti di domande iniziali.
-- *Scenari alternativi*:
-  - L'apertura o la chiusura del pannello ridimensiona l'area disponibile del canvas, attivando l'adattamento automatico del layout sulla griglia reattiva (@uc89).
-  - L'Utente chiude il pannello conversazionale dell'Assistente AI (@uc109).
-  - L'Utente consulta lo storico dei messaggi scambiati nella sessione (@uc110).
-  - L'Utente azzera il contesto della conversazione AI (@uc111).
-- *Estensioni*:
+  4. L'utente al termine della conversazione chiude il pannello conversazionale, di conseguenza si ha un adattamento automatico della giglia reattiva (@uc89).
+- *Inclusioni*:
   - @uc89 — Adattamento automatico layout su griglia reattiva
-  - @uc109 — Chiusura pannello conversazionale dell'Assistente AI
-  - @uc110 — Consultazione storico messaggi con l'Assistente AI
-  - @uc111 — Azzeramento contesto conversazione AI
+- *Scenari di errore*
+  - @uc109 - Errore nell'apertura del pannello conversazionale 
 
-==== UC109 — Chiusura pannello conversazionale dell'Assistente AI <uc109>
+
+==== UC109 — Errore nell'apertura del pannello conversazionale <uc109>
 
 - *Attore principale*: Utente autenticato
 - *Pre-condizioni*:
   - L'Utente è autenticato nel sistema e sta visualizzando una dashboard in modalità consultazione (@uc27) o modifica (@uc73).
-  - Il pannello laterale dell'Assistente AI risulta attualmente aperto (@uc108).
+  - Si effettua l'inizio della procedura di apertura del pannello laterale dell'Assistente (punto 1 di @uc108).
 - *Post-condizioni*:
-  - Il pannello conversazionale dell'Assistente AI viene chiuso e il canvas della dashboard riacquista l'intera larghezza disponibile, adattando il layout dei widget (@uc89).
-  - Lo storico dei messaggi della sessione corrente rimane conservato per un'eventuale riapertura successiva (@uc108).
+  - Non viene effettuata l'apertura del pannello conversazionale e l'attore è rimandato a una pagina di errore.  
 - *Scenario principale*:
-  1. L'Utente seleziona il comando di chiusura (es. icona *Chiudi* o pulsante *Assistente AI*) sull'intestazione del pannello conversazionale o nella barra degli strumenti.
-  2. Il sistema chiude il pannello laterale preservando in memoria lo stato della sessione conversazionale attiva.
-  3. Il sistema espande il canvas della dashboard alla larghezza completa e ridispone i widget sulla griglia reattiva (@uc89).
-- *Inclusioni*:
-  - @uc89 — Adattamento automatico layout su griglia reattiva
+  1. Dopo la selezione del pulsante di apertura del pannello conversazionale il sistema rivela l'indisponibilità dell'Assistente AI nel prendere a carico la conversazione.
+  2. Il sistema non apre il pannello conversazionale ma fa visualizzare una pagina di errore in cui viene specificata la ragione dell'indisponibilità dell'assistente (eccessivo traffico temporaneo, aggiornamento in corso, server fuori uso, etc).
 
 ==== UC110 — Consultazione storico messaggi con l'Assistente AI <uc110>
 
@@ -2926,10 +2908,7 @@ L'*Amministratore di Sistema* (Tecnico IT) dispone dei permessi amministrativi p
   - Le descrizioni semantiche, gli alias e la visibilità delle metriche/dimensioni sono aggiornati e sincronizzati con il contesto del layer AI#super[G].
 - *Scenario principale*:
   1. L'Amministratore seleziona una tabella o colonna dal catalogo metadati (@uc146).
-  2. Modifica la descrizione semantica, gli eventuali sinonimi o l'abilitazione alla consultazione da parte del layer AI e dei widget.
-  3. Salva le modifiche; il sistema aggiorna il catalogo metadati utilizzato per il grounding delle richieste AI.
-- *Inclusioni*:
-  - @uc146 — Visualizzazione catalogo metadati dello Star Schema#super[G]
+  2.  il sistema aggiorna automaticamente il catalogo metadati utilizzato per il grounding delle richieste AI, la descrizione semantica, gli eventuali sinonimi o l'abilitazione alla consultazione da parte del layer AI e dei widget.
 
 ==== UC148 — Configurazione pianificazione automatica ETL <uc148>
 #figure(

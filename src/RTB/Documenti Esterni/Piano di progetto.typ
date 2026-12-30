@@ -24,13 +24,39 @@
   mostra-indice: true,
 )
 
+#set table(
+  stroke: (x, y) => if y == 0 { (bottom: 1.2pt + black) } else { (bottom: 0.6pt + black) },
+  fill: none,
+  inset: (y: 7pt, x: 6pt),
+)
+
 #let gantt-sprint(titolo-sprint, giorni, attivita) = {
   let num-giorni = giorni.len()
-  let cols = (36%,) + (1fr,) * num-giorni
+  let cols = (32%,) + (1fr,) * num-giorni
+  let nomi-mesi = (
+    "01": "Gennaio", "02": "Febbraio", "03": "Marzo", "04": "Aprile",
+    "05": "Maggio", "06": "Giugno", "07": "Luglio", "08": "Agosto",
+    "09": "Settembre", "10": "Ottobre", "11": "Novembre", "12": "Dicembre",
+  )
+
+  // Raggruppa i giorni consecutivi per mese per l'intestazione superiore
+  let gruppi-mesi = ()
+  for g in giorni {
+    let parts = g.split("/")
+    let m = if parts.len() == 2 { parts.at(1) } else { "" }
+    if gruppi-mesi.len() > 0 and gruppi-mesi.last().mese == m {
+      let ultimo = gruppi-mesi.pop()
+      ultimo.count += 1
+      gruppi-mesi.push(ultimo)
+    } else {
+      gruppi-mesi.push((mese: m, count: 1))
+    }
+  }
+
   align(center)[
     #block(
       fill: rgb("#f8f9fa"),
-      inset: 12pt,
+      inset: 10pt,
       radius: 6pt,
       stroke: 0.5pt + luma(200),
       [
@@ -41,19 +67,40 @@
         #table(
           columns: cols,
           align: (left + horizon,) + (center + horizon,) * num-giorni,
-          stroke: 0.4pt + luma(210),
-          inset: (x: 2pt, y: 4pt),
-          fill: (x, y) => if y == 0 { rgb("#e9ecef") } else { white },
-          [*Attività / Task*],
-          ..giorni.map(g => text(size: 6.5pt, weight: "bold")[#g]),
+          stroke: (x, y) => if y < 2 {
+            0.4pt + luma(190)
+          } else {
+            (x: 0.35pt + luma(225), y: 0.4pt + luma(215))
+          },
+          inset: (x, y) => if x == 0 { (x: 5pt, y: 4pt) } else if y < 2 { (x: 1pt, y: 4pt) } else { (x: 0pt, y: 4pt) },
+          fill: (x, y) => if y == 0 { rgb("#dee2e6") } else if y == 1 { rgb("#e9ecef") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
+          table.header(
+            table.cell(rowspan: 2)[*Attività / Task*],
+            ..gruppi-mesi.map(gm => {
+              let nome-mese = nomi-mesi.at(gm.mese, default: gm.mese)
+              table.cell(colspan: gm.count)[#text(size: 8pt, weight: "bold", fill: rgb("#1a2a3a"))[#nome-mese]]
+            }),
+            ..giorni.map(g => {
+              let parts = g.split("/")
+              let giorno = if parts.len() == 2 { parts.at(0) } else { g }
+              text(size: 8pt, weight: "bold", fill: rgb("#1a2a3a"))[#giorno]
+            }),
+          ),
           ..attivita.map(item => {
             let (nome, inizio, fine, colore) = item
             (
-              text(size: 7.5pt)[#nome],
+              text(size: 7.2pt)[#nome],
               ..range(num-giorni).map(i => {
                 let giorno-corrente = i + 1
                 if giorno-corrente >= inizio and giorno-corrente <= fine {
-                  rect(width: 100%, height: 8pt, fill: colore, radius: 1.5pt)
+                  let r-left = if giorno-corrente == inizio { 2pt } else { 0pt }
+                  let r-right = if giorno-corrente == fine { 2pt } else { 0pt }
+                  rect(
+                    width: 100%,
+                    height: 9pt,
+                    fill: colore,
+                    radius: (top-left: r-left, bottom-left: r-left, top-right: r-right, bottom-right: r-right),
+                  )
                 } else {
                   []
                 }
@@ -311,7 +358,7 @@ Di seguito viene illustrata la rete delle dipendenze logiche e temporali tra le 
         
         nodeTask("01", "Avvio & WoW Setup"), [#text(12pt)[$-->$]], nodeTask("02", "Analisi ETL & DWH"), [#text(12pt)[$-->$]], nodeTask("03", "Studio Tech DuckDB"),
         grid.cell(colspan: 5)[#v(-0.2em)],
-        nodeTask("04", "Progettazione P.o.C."), [#text(12pt)[$-->$]], nodeTask("05", "Sviluppo Pipeline BI"), [#text(12pt)[$-->$]], nodeMilestone("RTB", "Milestone#super[G] RTB"),
+        nodeTask("04", "Progettazione P.o.C."), [#text(12pt)[$-->$]], nodeTask("05", "Sviluppo Pipeline BI"), [#text(12pt)[$-->$]], nodeMilestone("RTB", "Milestone RTB"),
         
         grid.cell(colspan: 5)[#v(0.5em) #line(length: 80%, stroke: 0.5pt + luma(200)) #v(0.5em)],
         
@@ -534,18 +581,11 @@ Di seguito viene illustrata la ripartizione percentuale dei costi preventivati p
   )
 ]
 
-==== Retrospettiva
-Il gruppo ha svolto la *Sprint Retrospective* in data 24/11/2026 (come attestato dal relativo #link("https://gruppo-akme.github.io/Documentazione/output/RTB/Verbali%20Interni/2026-11-24.pdf")[verbale interno]), analizzando con particolare attenzione l'impiego effettivo del tempo e l'efficacia dell'organizzazione interna durante questo primo ciclo operativo.
+==== Consuntivo di periodo
+Al termine dello Sprint 1, il gruppo ha completato le prime stesure dei documenti fondamentali (*Norme di Progetto*, *Piano di Qualifica*, *Piano di Progetto* e *Analisi dei Requisiti*), aggiornato il sito web per il passaggio alla fase RTB e avviato i contatti con *Ergon Informatica S.r.l.* fissando il primo colloquio tecnico.
 
-Nel complesso, il team si ritiene ampiamente soddisfatto dei risultati conseguiti: le prime stesure dei documenti fondamentali (*Norme di Progetto*, *Piano di Qualifica*, *Piano di Progetto* e *Analisi dei Requisiti*) sono state avviate secondo le scadenze previste, il sito web è stato aggiornato per il passaggio alla fase RTB e sono stati avviati i contatti con Ergon Informatica S.r.l. fissando il colloquio di allineamento.
-
-L'analisi sull'uso del tempo ha tuttavia evidenziato tre aspetti chiave su cui il gruppo ha ritenuto necessario intervenire per ottimizzare i flussi futuri:
-- *Ambiguità e sottoutilizzo del ruolo di Verificatore*: in questa prima fase, caratterizzata prevalentemente dalla stesura iniziale dei documenti, è emersa una certa incertezza nella definizione puntuale delle attività di competenza del Verificatore, portando a un consumo orario sensibilmente inferiore rispetto a quanto preventivato. Per superare tale criticità, il gruppo ha deliberato che il Verificatore sia direttamente responsabile dell'aggiornamento della propria colonna nel registro delle modifiche al momento della validazione degli artefatti;
-- *Chiarimento delle responsabilità del Responsabile*: a seguito di alcuni dubbi operativi emersi in corso d'opera, si è formalizzato che il Responsabile di periodo curi sia l'apertura dello Sprint (con l'assegnazione concordata dei ruoli) sia la sua chiusura con la relativa retrospettiva, e che ogni rilascio ufficiale di versione (`x.0.0`) avvenga esclusivamente previa sua approvazione finale e apposizione della firma;
-- *Allineamento sulle procedure Git*: durante la riunione conclusiva è stato affrontato e chiarito il legame tra chiusura delle GitHub Issues e operazioni di _merge_ dei _branch_, garantendo una tracciabilità più pulita e ordinata delle attività.
-
-==== Diagramma di Gantt consuntivo — Sprint 1
-A valle della chiusura dello Sprint 1, si riporta il Diagramma di Gantt convalidato che riflette l'andamento temporale effettivo delle attività. Rispetto alla previsione iniziale, si osservano lievi variazioni di durata dovute alla redistribuzione dello studio tecnico e al posticipo di alcune attività di verifica verso la chiusura del periodo:
+===== Diagramma di Gantt consuntivo — Sprint 1
+Si riporta il Diagramma di Gantt consuntivo che riflette l'andamento temporale effettivo delle attività. Rispetto alla previsione iniziale, si osservano lievi variazioni di durata dovute alla redistribuzione dello studio tecnico e al posticipo di alcune attività di verifica verso la chiusura del periodo:
 
 #gantt-sprint(
   "Diagramma di Gantt Consuntivo — Sprint 1 (10/11/2026 – 24/11/2026)",
@@ -565,15 +605,7 @@ A valle della chiusura dello Sprint 1, si riporta il Diagramma di Gantt convalid
   )
 )
 
-==== Valutazione dei rischi occorsi
-Confrontando i rischi preventivati all'inizio dello Sprint 1 con quanto effettivamente accaduto durante le due settimane di lavoro, si rileva quanto segue:
-- *RO1 (Sottostima o sovrastima dell'impegno orario)* — **Occorso (impatto basso)**: la stima delle ore per il ruolo di Verificatore si è rivelata sovradimensionata rispetto al carico documentale effettivamente maturato nei primi giorni (6 ore consuntivate contro le 10 previste), mentre l'attività di analisi iniziale ha richiesto un leggero incremento (+3 ore complessivamente) per impostare correttamente la struttura dei documenti. Lo scostamento è stato gestito tempestivamente senza alterare il monte ore complessivo dello Sprint;
-- *RP3 (Incomprensioni operative)* — **Occorso (impatto basso)**: si sono verificati lievi dubbi procedurali riguardanti le competenze esatte del Verificatore sui registri delle modifiche, la gestione dei rilasci da parte del Responsabile e la correlazione tra _merge_ dei branch e chiusura delle issue. Tali criticità sono state risolte efficacemente durante la riunione del 24/11/2026 mediante la formalizzazione delle relative regole operative;
-- *RO2 (Ambiguità nell'interpretazione dei requisiti)* — **Non occorso**: l'impostazione iniziale dell'Analisi dei Requisiti ha proceduto in modo esplorativo senza blocchi, rimandando il consolidamento dei casi d'uso al confronto tecnico già fissato con Ergon per l'inizio dello Sprint 2;
-- *RP1 (Impegni universitari)* — **Non occorso**: gli impegni accademici dei membri del gruppo non hanno generato ritardi né impedito il completamento delle task assegnate nel periodo.
-
-==== Consuntivo di periodo
-Al termine dello Sprint 1, il monte ore totale effettivamente erogato dal gruppo è risultato pari a *30 ore*, in linea con la previsione complessiva ma con una lieve riallocazione interna tra i ruoli:
+Il monte ore totale effettivamente erogato dal gruppo è risultato pari a *30 ore*, in linea con la previsione complessiva ma con una lieve riallocazione interna tra i ruoli:
 - il ruolo di *Verificatore* ha impiegato complessivamente *6 ore* (-4 ore rispetto al preventivo), a causa della ridotta mole di artefatti stabili pronti per la verifica nella prima settimana;
 - il ruolo di *Analista* ha richiesto *18 ore* (+3 ore rispetto al preventivo), necessarie per approfondire la struttura dell'Analisi dei Requisiti e del Piano di Qualifica;
 - il ruolo di *Responsabile* ha impiegato *6 ore* (+1 ora rispetto al preventivo), dovute al coordinamento aggiuntivo per l'organizzazione del colloquio con il proponente e la definizione delle procedure interne.
@@ -690,6 +722,31 @@ Di seguito viene illustrata la ripartizione percentuale dei costi effettivamente
     ]
   )
 ]
+
+==== Retrospettiva
+Il gruppo ha svolto la *Sprint Retrospective* in data 24/11/2026 (come attestato dal relativo #link("https://gruppo-akme.github.io/Documentazione/output/RTB/Verbali%20Interni/2026-11-24.pdf")[verbale interno]), analizzando gli obiettivi raggiunti, le criticità incontrate e l'impiego effettivo del tempo.
+
+*Obiettivi raggiunti*: tutte le prime stesure dei documenti RTB (*Norme di Progetto*, *Piano di Qualifica*, *Piano di Progetto* e *Analisi dei Requisiti*) sono state avviate secondo le scadenze, il sito web è stato aggiornato per la nuova fase e il colloquio con *Ergon Informatica S.r.l.* è stato pianificato senza ritardi.
+
+*Criticità emerse*:
+- *Ambiguità e sottoutilizzo del ruolo di Verificatore*: la scarsa quantità di artefatti maturi nella prima settimana e la definizione ancora imprecisa dei compiti di verifica hanno comportato un impiego di 6 ore contro le 10 preventivate;
+- *Incertezze operative sul ruolo di Responsabile e sul flusso Git*: sono emersi dubbi sulla gestione dei rilasci ufficiali (`x.0.0`), sull'aggiornamento del registro delle modifiche e sulla corrispondenza tra _merge_ dei branch e chiusura delle issue.
+
+==== Misure correttive e aggiornamento dell'analisi dei rischi
+A valle della retrospettiva, si valuta l'occorrenza dei rischi attesi e si definiscono le conseguenti azioni correttive:
+- *RO1 (Sottostima o sovrastima dell'impegno orario)* — *Occorso (impatto basso)*: lo scostamento interno (-4 ore Verificatore, +3 Analista, +1 Responsabile) è stato assorbito mantenendo invariato il monte ore totale di 30 ore;
+- *RP3 (Incomprensioni operative)* — *Occorso (impatto basso)*: i dubbi procedurali sui ruoli e sul workflow Git sono stati risolti nella riunione del 24/11/2026;
+- *RO2 (Ambiguità nell'interpretazione dei requisiti)* — *Non occorso*: l'impostazione esplorativa dell'Analisi dei Requisiti ha proceduto senza blocchi in attesa del confronto con Ergon;
+- *RP1 (Impegni universitari)* — *Non occorso*: nessun ritardo registrato per impegni accademici.
+
+*Misure correttive deliberate*:
+- formalizzazione nelle *Norme di Progetto* della responsabilità del Verificatore sull'aggiornamento diretto della propria colonna nel registro delle modifiche;
+- attribuzione esclusiva al Responsabile dell'apertura/chiusura di ogni Sprint e dell'approvazione finale (con firma) dei rilasci ufficiali (`x.0.0`);
+- adozione di una procedura uniforme di tracciamento tra *Pull Request*, *merge* su branch documentali e chiusura delle *GitHub Issues*.
+
+==== Miglioramento della pianificazione futura
+- *Pianificazione a breve termine (Sprint 2)*: ricalibrazione delle ore assegnate al ruolo di Verificatore (ridotte da 10 a 6 ore con un solo verificatore dedicato) a favore del potenziamento del team di Analisti (4 componenti, 22 ore) per accelerare la stesura sistematica dei casi d'uso a valle del colloquio con Ergon;
+- *Pianificazione a lungo termine*: il rispetto delle 30 ore complessive conferma la sostenibilità della milestone RTB; i lievi saldi negativi individuali sul ruolo di Analista verranno riassorbiti orizzontalmente nelle iterazioni successive preservando il vincolo di 93 ore pro capite.
 
 ==== Preventivo a finire
 
@@ -910,18 +967,11 @@ Di seguito viene illustrata la ripartizione percentuale dei costi preventivati p
   )
 ]
 
-==== Retrospettiva
-Al termine del secondo ciclo di sviluppo, il gruppo si è riunito per analizzare l'andamento complessivo dell'iterazione, focalizzando la riflessione sull'*impiego effettivo del tempo*, sull'efficacia del coordinamento asincrono e sull'impatto del primo confronto tecnico con l'azienda proponente.
+==== Consuntivo di periodo
+Al termine dello Sprint 2, il team ha svolto il primo colloquio tecnico con il referente aziendale di *Ergon Informatica S.r.l.* (01/12/2026) ricevendo il dataset di riferimento, ha completato la modellazione modulare di oltre 150 casi d'uso nell'*Analisi dei Requisiti* e ha consolidato gli aggiornamenti alle *Norme di Progetto* e ai verbali del periodo.
 
-Il bilancio complessivo dello Sprint 2 è decisamente positivo: l'incontro del 01/12/2026 con il referente aziendale di Ergon Informatica S.r.l., Gianluca Carlesso, ha permesso di chiarire dubbi interpretativi rilevanti e di correggere tempestivamente l'impostazione di alcuni casi d'uso già abbozzati. Inoltre, la consegna ufficiale del dataset di riferimento da parte dell'azienda fornisce ora al team una base concreta per avviare l'esplorazione dei dati e la prototipazione tecnica del Proof of Concept negli Sprint successivi.
-
-L'analisi sull'uso del tempo e sui processi interni ha messo in luce tre aspetti determinanti:
-- *Ottimizzazione della sincronizzazione interna tramite Google Calendar*: con l'aumento del volume documentale e la gestione parallela di oltre cento casi d'uso, i soli canali di messaggistica istantanea si sono rivelati insufficienti per coordinare le disponibilità individuali e prevenire sovrapposizioni con gli impegni universitari. Come deliberato nella riunione interna del 01/12/2026, l'adozione di un calendario condiviso su Google Calendar ha permesso di rendere trasparenti riunioni, scadenze e finestre di disponibilità, riducendo i tempi morti organizzativi;
-- *Maggiore efficienza del ruolo di Verificatore e gestione del picco di revisione*: l'introduzione delle nuove regole sul registro delle modifiche ha reso immediatamente più chiaro ed efficace il lavoro di verifica. Tuttavia, la mole consistente di casi d'uso prodotti nella seconda metà dello Sprint (oltre 150 use case suddivisi in blocchi tematici) ha richiesto un impegno di revisione superiore alle 6 ore inizialmente preventivate, compensato riducendo leggermente il tempo dedicato al coordinamento e bilanciando i carichi tra gli Analisti;
-- *Efficacia della suddivisione modulare dell'Analisi dei Requisiti*: la ripartizione dei casi d'uso in range numerici e macro-aree funzionali (Dashboard Builder, Assistente AI, Sicurezza e Utenze, Configurazione Sorgenti/ETL e Pipeline Backend) ha consentito a quattro Analisti di lavorare in parallelo senza conflitti sui file Typst, accelerando sensibilmente la copertura dei requisiti.
-
-==== Diagramma di Gantt consuntivo — Sprint 2
-A valle della chiusura dello Sprint 2, si riporta il Diagramma di Gantt convalidato che riflette l'andamento temporale effettivo delle attività. Rispetto alla pianificazione iniziale, si osserva un leggero anticipo nella chiusura dei verbali e delle modifiche alle Norme di Progetto, a fronte di un'estensione fino all'ultimo giorno dello Sprint delle attività di raffinamento dei casi d'uso post-Ergon e della conseguente verifica documentale:
+===== Diagramma di Gantt consuntivo — Sprint 2
+Si riporta il Diagramma di Gantt consuntivo che riflette l'andamento temporale effettivo delle attività. Rispetto alla pianificazione iniziale, si osserva un leggero anticipo nella chiusura dei verbali e delle modifiche alle Norme di Progetto, a fronte di un'estensione fino all'ultimo giorno dello Sprint delle attività di raffinamento dei casi d'uso post-Ergon e della conseguente verifica documentale:
 
 #gantt-sprint(
   "Diagramma di Gantt Consuntivo — Sprint 2 (25/11/2026 – 09/12/2026)",
@@ -946,15 +996,7 @@ A valle della chiusura dello Sprint 2, si riporta il Diagramma di Gantt convalid
   )
 )
 
-==== Valutazione dei rischi occorsi
-Confrontando i rischi preventivati all'inizio dello Sprint 2 con quanto effettivamente accaduto durante le due settimane di lavoro, si rileva quanto segue:
-- *RO2 (Ambiguità nell'interpretazione dei requisiti di capitolato)* — **Occorso (impatto medio)**: durante il colloquio del 01/12/2026 il referente aziendale Gianluca Carlesso ha rilevato alcune imprecisioni nella strutturazione e nel livello di dettaglio di alcuni casi d'uso già impostati. Grazie alla tempestività del confronto, tali rilievi sono stati recepiti immediatamente nella seconda settimana senza compromettere la tabella di marcia;
-- *RO3 (Assegnazione non ottimale delle risorse nel team)* — **Occorso (impatto basso)**: la presenza di un solo Verificatore a fronte di quattro Analisti impegnati simultaneamente su cinque blocchi di casi d'uso ha generato un lieve sovraccarico nella fase finale di revisione (+2 ore per il Verificatore rispetto alle 6 preventivate), assorbito efficacemente riallocando le ore interne dello Sprint;
-- *RO1 (Sottostima o sovrastima dell'impegno orario)* — **Occorso (impatto basso)**: si sono verificati lievi scostamenti individuali tra gli Analisti (alcuni blocchi di use case hanno richiesto maggiore approfondimento rispetto ad altri) e un leggero risparmio sul ruolo di Responsabile (-1 ora grazie all'introduzione di Google Calendar), mantenendo invariato il totale complessivo di 32 ore;
-- *RP1 (Impegni universitari e sessioni d'esame)* — **Occorso (impatto basso)**: la sovrapposizione degli impegni accademici ha inizialmente rallentato la pianificazione asincrona delle riunioni, ma l'adozione del calendario condiviso deliberata il 01/12/2026 ha neutralizzato il rischio prima che causasse ritardi sulle consegne.
-
-==== Consuntivo di periodo
-Al termine dello Sprint 2, il monte ore totale effettivamente erogato dal gruppo è risultato pari a *32 ore*, perfettamente in linea con il monte ore preventivato, ma con un lieve bilanciamento interno tra ruoli e componenti:
+Il monte ore totale effettivamente erogato dal gruppo è risultato pari a *32 ore*, perfettamente in linea con il monte ore preventivato, ma con un lieve bilanciamento interno tra ruoli e componenti:
 - il ruolo di *Responsabile* ha impiegato *3 ore* (-1 ora rispetto al preventivo), beneficiando della semplificazione organizzativa introdotta da Google Calendar;
 - il ruolo di *Analista* ha richiesto complessivamente *21 ore* (-1 ora rispetto al preventivo), con una lieve ridistribuzione tra i quattro incaricati per riflettere il diverso carico dei blocchi di casi d'uso assegnati (Roberto Piovesan ha svolto 1 ora in più per coprire le modifiche alle Norme di Progetto e i range assegnati, mentre Marco Giacon ha impiegato 2 ore in meno);
 - il ruolo di *Verificatore* ha impiegato *8 ore* (+2 ore rispetto al preventivo), necessarie per revisionare accuratamente l'intero corpus dei nuovi casi d'uso, i verbali del 24/11 e del 01/12 e gli aggiornamenti al Piano di Progetto e alle Norme di Progetto.
@@ -1072,6 +1114,30 @@ Di seguito viene illustrata la ripartizione percentuale dei costi effettivamente
   )
 ]
 
+==== Retrospettiva
+Al termine del secondo ciclo di sviluppo, il gruppo si è riunito per valutare gli obiettivi raggiunti, l'efficacia del coordinamento asincrono e l'impatto del primo confronto tecnico con l'azienda proponente.
+
+*Obiettivi raggiunti*: l'incontro del 01/12/2026 con Gianluca Carlesso (*Ergon Informatica S.r.l.*) ha chiarito i dubbi interpretativi principali e portato alla consegna ufficiale del dataset di riferimento; la suddivisione modulare dell'*Analisi dei Requisiti* in macro-aree e range numerici ha permesso ai quattro Analisti di lavorare in parallelo senza conflitti, completando oltre 150 casi d'uso nei tempi previsti.
+
+*Criticità emerse*:
+- *Sovraccarico sul singolo Verificatore*: l'elevata mole di casi d'uso prodotta nella seconda settimana ha generato un picco di revisione (+2 ore rispetto alle 6 preventivate) concentrato su una sola persona;
+- *Coordinamento asincrono iniziale*: i soli canali di messaggistica si erano rivelati insufficienti a gestire le disponibilità individuali in concomitanza con gli impegni universitari.
+
+==== Misure correttive e aggiornamento dell'analisi dei rischi
+Confrontando i rischi preventivati con quanto accaduto nello Sprint 2:
+- *RO2 (Ambiguità nell'interpretazione dei requisiti di capitolato)* — *Occorso (impatto medio)*: i rilievi emersi nel colloquio del 01/12/2026 sono stati recepiti nella seconda settimana senza compromettere la scadenza;
+- *RO3 (Assegnazione non ottimale delle risorse nel team)* — *Occorso (impatto basso)*: la presenza di un solo Verificatore a fronte di quattro Analisti ha causato un lieve collo di bottiglia finale (+2 ore), assorbito internamente;
+- *RO1 (Sottostima o sovrastima dell'impegno orario)* — *Occorso (impatto basso)*: lievi scostamenti individuali compensati entro il totale di 32 ore (-25,00 € di spesa rispetto al preventivo);
+- *RP1 (Impegni universitari e sessioni d'esame)* — *Occorso (impatto basso)*: neutralizzato prima che causasse ritardi.
+
+*Misure correttive adottate*:
+- introduzione stabile di *Google Calendar* condiviso (deliberata il 01/12/2026) per sincronizzare riunioni, scadenze e disponibilità;
+- raddoppio della capacità di verifica per gli Sprint ad alto carico documentale.
+
+==== Miglioramento della pianificazione futura
+- *Pianificazione a breve termine (Sprint 3)*: assegnazione di *due Verificatori* (10 ore complessive) per eliminare colli di bottiglia in chiusura e avvio della transizione dai ruoli di pura analisi (ormai prossimi all'esaurimento del budget orario, con sole 10 ore residue) verso i ruoli di *Progettista* e *Programmatore* in vista del PoC#super[G];
+- *Pianificazione a lungo termine*: il completamento della prima stesura integrale degli use case e la disponibilità del dataset aziendale consentono di mantenere inalterata la tabella di marcia verso la milestone RTB, anticipando lo studio tecnico del PoC#super[G] nello Sprint 3.
+
 ==== Preventivo a finire
 
 ===== Aggiornamento ore rimanenti
@@ -1116,8 +1182,8 @@ In base alle ore residue calcolate al termine dello Sprint 2, il budget rimanent
   align: (left, left),
   [*Data di inizio*], [10/12/2026],
   [*Data di fine prevista*], [23/12/2026],
-  [*Data di fine reale*], [In corso],
-  [*Giorni di ritardo*], [—],
+  [*Data di fine reale*], [23/12/2026],
+  [*Giorni di ritardo*], [0],
 )
 
 Il terzo Sprint della fase di *Requirements and Technology Baseline* si apre a seguito della riunione interna del 08/12/2026 e del completamento della stesura dei casi d'uso. L'obiettivo centrale dell'iterazione è validare con *Ergon Informatica S.r.l.* la seconda parte finale dei casi d'uso durante l'incontro fissato per il *15/12/2026 alle ore 17:00*, recepire tempestivamente eventuali correzioni o integrazioni nell'*Analisi dei Requisiti*, far avanzare la documentazione di supporto (*Norme di Progetto* e *Piano di Qualifica*) e avviare lo studio individuale delle tecnologie in preparazione alla fase di *Proof of Concept* (PoC#super[G]).
@@ -1152,7 +1218,7 @@ Di seguito viene riportata la pianificazione temporale delle attività previste 
     ("Avanzamento Norme di Progetto (#91)", 2, 11, rgb("#B8E986")),
     ("Avanzamento Piano di Qualifica (#92)", 2, 11, rgb("#B8E986")),
     ("Chiusura Sprint 3 nel PdP (#86)", 12, 14, rgb("#9013FE")),
-    ("Verifica documenti e chiusura Sprint (#96)", 11, 15, rgb("#50E3C2")),
+    ("Verifica documenti e chiusura Sprint (#96)", 11, 14, rgb("#50E3C2")),
 
 
   )
@@ -1161,37 +1227,38 @@ Di seguito viene riportata la pianificazione temporale delle attività previste 
 ==== Rischi attesi
 Per questa terza iterazione si evidenziano i seguenti fattori di rischio specifici:
 - *RO2 (Ambiguità nell'interpretazione dei requisiti)*: il confronto del 15/12/2026 con *Ergon Informatica S.r.l.* sulla seconda parte degli use case potrebbe far emergere necessità di ristrutturazione o approfondimento di alcuni scenari, richiedendo un lavoro aggiuntivo di allineamento sull'*Analisi dei Requisiti*;
-- *RT1 (Inesperienza con le tecnologie selezionate)*: l'avvio dello studio individuale per il PoC#super[G] introduce il rischio di incontrare curve di apprendimento più ripide del previsto nell'integrazione tra motore analitico (DuckDB#super[G]), backend API e layer AI;
+- *RT3 (Curva di apprendimento dello stack tecnologico)*: l'avvio dello studio individuale per il PoC#super[G] introduce il rischio di incontrare curve di apprendimento più ripide del previsto nell'integrazione tra motore analitico (DuckDB#super[G]), backend API e layer AI;
 - *RO1 (Sottostima o sovrastima dell'impegno orario)*: il monte ore residuo dedicato al ruolo di *Analista* è ormai prossimo all'esaurimento a seguito dell'intenso sforzo analitico degli Sprint 1 e 2; sarà quindi necessario monitorare attentamente le ore impiegate per preservare l'equilibrio complessivo del budget;
 - *RP1 (Impegni universitari e festività)*: la concomitanza con la chiusura del periodo didattico e l'avvicinarsi della pausa natalizia potrebbe ridurre le finestre di disponibilità sincrona del team, rendendo fondamentale il rispetto delle scadenze intermedie.
 
 ==== Preventivo
 In accordo con la rotazione bisettimanale dei ruoli deliberata nella riunione del 08/12/2026, per lo Sprint 3 si preventivano *30 ore produttive* complessive, equamente distribuite tra tutti i componenti del gruppo (5 ore ciascuno):
 - *Responsabile* (DaXin Chen): *5 ore* dedicate alla chiusura formale dello Sprint 2, alla pianificazione dello Sprint 3, al coordinamento della riunione del 15/12 con il proponente e alla supervisione dei rilasci;
-- *Analista* (Mattia Cadamuro, Marco Giacon, Roberto Piovesan): *15 ore* complessive (5 ore ciascuno) dedicate alla redazione del verbale interno del 08/12 e del verbale esterno del 15/12, alle correzioni/integrazioni dell'*Analisi dei Requisiti* post-colloquio, all'avanzamento di *Norme di Progetto* e *Piano di Qualifica* e allo studio individuale delle tecnologie per il PoC#super[G];
+- *Progettista* (Marco Giacon, Roberto Piovesan): *10 ore* complessive (5 ore ciascuno) dedicate alla definizione e revisione dell'architettura, alle correzioni/integrazioni dell'*Analisi dei Requisiti* post-colloquio, alla redazione dei verbali e all'avanzamento di *Norme di Progetto* e *Piano di Qualifica*;
+- *Programmatore* (Mattia Cadamuro): *5 ore* dedicate all'avvio della prototipazione e allo studio operativo delle tecnologie previste per il PoC#super[G];
 - *Verificatore* (Pietro Giulio Bassi, Davide Loparco): *10 ore* complessive (5 ore ciascuno) dedicate alla revisione puntuale dell'*Analisi dei Requisiti*, di *Norme di Progetto*, *Piano di Qualifica* e *Piano di Progetto*, rafforzando la capacità di verifica rispetto allo Sprint 2 per evitare colli di bottiglia in chiusura.
 
-Nessuna ora è ancora allocata ai ruoli di Amministratore, Progettista e Programmatore, la cui attivazione operativa è prevista con l'avvio dell'implementazione del PoC#super[G].
+Nessuna ora è allocata ai ruoli di Amministratore e Analista per questa iterazione.
 
 #table(
   columns: (28%, 10%, 10%, 10%, 10%, 11%, 10%, 11%),
   align: (left, center, center, center, center, center, center, center),
   table.header([*Componente*], [*Resp.*], [*Amm.*], [*Anal.*], [*Prog.*], [*Progr.*], [*Verif.*], [*Totale*]),
   [Pietro Giulio Bassi], [—], [—], [—], [—], [—], [5], [5],
-  [Roberto Piovesan], [—], [—], [5], [—], [—], [—], [5],
-  [Marco Giacon], [—], [—], [5], [—], [—], [—], [5],
+  [Roberto Piovesan], [—], [—], [—], [5], [—], [—], [5],
+  [Marco Giacon], [—], [—], [—], [5], [—], [—], [5],
   [DaXin Chen], [5], [—], [—], [—], [—], [—], [5],
-  [Mattia Cadamuro], [—], [—], [5], [—], [—], [—], [5],
+  [Mattia Cadamuro], [—], [—], [—], [—], [5], [—], [5],
   [Davide Loparco], [—], [—], [—], [—], [—], [5], [5],
-  [*Totale Ore*], [*5*], [*0*], [*15*], [*0*], [*0*], [*10*], [*30*],
+  [*Totale Ore*], [*5*], [*0*], [*0*], [*10*], [*5*], [*10*], [*30*],
 )
 
-Il costo totale preventivato per lo Sprint 3 ammonta a *675,00 €*, così ripartito per ruolo:
+Il costo totale preventivato per lo Sprint 3 ammonta a *625,00 €*, così ripartito per ruolo:
 - *Responsabile*: 5 ore × 30,00 €/h = 150,00 €
 - *Amministratore*: 0 ore × 20,00 €/h = 0,00 €
-- *Analista*: 15 ore × 25,00 €/h = 375,00 €
-- *Progettista*: 0 ore × 25,00 €/h = 0,00 €
-- *Programmatore*: 0 ore × 15,00 €/h = 0,00 €
+- *Analista*: 0 ore × 25,00 €/h = 0,00 €
+- *Progettista*: 10 ore × 25,00 €/h = 250,00 €
+- *Programmatore*: 5 ore × 15,00 €/h = 75,00 €
 - *Verificatore*: 10 ore × 15,00 €/h = 150,00 €
 
 ===== Grafico della Suddivisione Oraria Preventiva per Ruolo — Sprint 3
@@ -1212,9 +1279,10 @@ Di seguito viene illustrata la distribuzione visiva delle ore preventivate per l
       #v(6pt)
       #stack(
         dir: ltr,
-        rect(width: 50.00%, height: 12pt, fill: rgb("#B8E986")), // Analista (15h)
+        rect(width: 33.33%, height: 12pt, fill: rgb("#F5A623")), // Progettista (10h)
         rect(width: 33.33%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (10h)
         rect(width: 16.67%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (5h)
+        rect(width: 16.67%, height: 12pt, fill: rgb("#4A90E2")), // Programmatore (5h)
       )
       #v(10pt)
       #grid(
@@ -1222,16 +1290,16 @@ Di seguito viene illustrata la distribuzione visiva delle ore preventivate per l
         gutter: 15pt,
         [
           #align(left)[
-            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 15h (50.00%) \
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 10h (33.33%) \
             #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 10h (33.33%) \
             #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 5h (16.67%)
           ]
         ],
         [
           #align(left)[
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 5h (16.67%) \
             #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0h (0.0%) \
-            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 0h (0.0%) \
-            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 0h (0.0%)
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 0h (0.0%)
           ]
         ]
       )
@@ -1240,7 +1308,7 @@ Di seguito viene illustrata la distribuzione visiva delle ore preventivate per l
 ]
 
 ===== Grafico della Distribuzione dei Costi Preventivi — Sprint 3
-Di seguito viene illustrata la ripartizione percentuale dei costi preventivati per lo Sprint 3 ($675,00€$ complessivi):
+Di seguito viene illustrata la ripartizione percentuale dei costi preventivati per lo Sprint 3 ($625,00€$ complessivi):
 
 #align(center)[
   #block(
@@ -1257,9 +1325,10 @@ Di seguito viene illustrata la ripartizione percentuale dei costi preventivati p
       #v(6pt)
       #stack(
         dir: ltr,
-        rect(width: 55.56%, height: 12pt, fill: rgb("#B8E986")), // Analista (375,00 €)
-        rect(width: 22.22%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (150,00 €)
-        rect(width: 22.22%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (150,00 €)
+        rect(width: 40.00%, height: 12pt, fill: rgb("#F5A623")), // Progettista (250,00 €)
+        rect(width: 24.00%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (150,00 €)
+        rect(width: 24.00%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (150,00 €)
+        rect(width: 12.00%, height: 12pt, fill: rgb("#4A90E2")), // Programmatore (75,00 €)
       )
       #v(10pt)
       #grid(
@@ -1267,19 +1336,221 @@ Di seguito viene illustrata la ripartizione percentuale dei costi preventivati p
         gutter: 15pt,
         [
           #align(left)[
-            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 375,00 € (55.56%) \
-            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 150,00 € (22.22%) \
-            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 150,00 € (22.22%)
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 250,00 € (40.00%) \
+            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 150,00 € (24.00%) \
+            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 150,00 € (24.00%)
           ]
         ],
         [
           #align(left)[
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 75,00 € (12.00%) \
             #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0,00 € (0.0%) \
-            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 0,00 € (0.0%) \
-            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 0,00 € (0.0%)
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 0,00 € (0.0%)
           ]
         ]
       )
     ]
   )
 ]
+
+==== Consuntivo di periodo
+Al termine dello Sprint 3, concluso puntualmente il *23/12/2026*, il gruppo ha svolto l'incontro esterno del 15/12/2026 con *Ergon Informatica S.r.l.* sulla seconda parte dei casi d'uso, ha recepito integralmente le correzioni indicate dal Prof. Cardin nell'*Analisi dei Requisiti*, ha fatto avanzare *Norme di Progetto* e *Piano di Qualifica* e ha avviato lo studio operativo delle tecnologie per il *Proof of Concept* (PoC#super[G]).
+
+===== Diagramma di Gantt consuntivo — Sprint 3
+Si riporta il Diagramma di Gantt consuntivo relativo alle attività effettivamente svolte nello Sprint 3, concluso il 23/12/2026 (14 giorni effettivi):
+
+#gantt-sprint(
+  "Diagramma di Gantt Consuntivo — Sprint 3 (10/12/2026 – 23/12/2026)",
+  ("10/12", "11/12", "12/12", "13/12", "14/12", "15/12", "16/12", "17/12", "18/12", "19/12", "20/12", "21/12", "22/12", "23/12"),
+  (
+    ("Chiusura Sprint 2 e avvio Sprint 3 PdP (#84)", 1, 3, rgb("#9013FE")),
+    ("Stesura verbale interno 08/12 (#87)", 1, 2, rgb("#B8E986")),
+    ("Org. riunione esterna Ergon 15/12 (#85)", 2, 6, rgb("#9013FE")),
+    ("Incontro con Ergon Informatica (15/12)", 6, 6, rgb("#9013FE")),
+    ("Stesura verbale esterno 15/12 (#88)", 7, 9, rgb("#B8E986")),
+    ("Revisione/correzioni UC post-Cardin ed Ergon (#89)", 7, 13, rgb("#B8E986")),
+    ("Avvio studio tecnologie PoC (#90)", 1, 14, rgb("#B8E986")),
+    ("Avanzamento Norme di Progetto (#91)", 2, 11, rgb("#B8E986")),
+    ("Avanzamento Piano di Qualifica (#92)", 2, 11, rgb("#B8E986")),
+    ("Verifica documenti e chiusura Sprint (#96)", 10, 14, rgb("#50E3C2")),
+    ("Chiusura Sprint 3 nel PdP (#86)", 12, 14, rgb("#9013FE")),
+  )
+)
+
+Il monte ore effettivamente erogato dal gruppo è risultato pari a *35 ore* (+5 ore rispetto alle 30 preventivate), così distribuite:
+- il ruolo di *Responsabile* (DaXin Chen) ha rispettato il preventivo di *5 ore*;
+- il ruolo di *Progettista* (Roberto Piovesan, Marco Giacon) ha impiegato *12 ore* complessive (+2 ore rispetto alle 10 preventivate, 6 ore ciascuno) per recepire integralmente le correzioni del Prof. Cardin sugli use case oltre agli aggiornamenti documentali;
+- il ruolo di *Programmatore* (Mattia Cadamuro) ha rispettato il preventivo di *5 ore*, avviando lo studio e i primi test delle tecnologie per il PoC#super[G];
+- il ruolo di *Verificatore* (Pietro Giulio Bassi, Davide Loparco) ha impiegato *13 ore* complessive (+3 ore rispetto alle 10 preventivate: 7 ore Pietro Giulio Bassi e 6 ore Davide Loparco) per revisionare tutto il lavoro corretto sui casi d'uso e assicurare la chiusura puntuale dei documenti.
+
+La ripartizione consuntiva delle ore per ciascun componente è dettagliata nella tabella seguente (tra parentesi gli scostamenti rispetto al preventivo):
+
+#table(
+  columns: (28%, 10%, 10%, 10%, 10%, 11%, 10%, 11%),
+  align: (left, center, center, center, center, center, center, center),
+  table.header([*Componente*], [*Resp.*], [*Amm.*], [*Anal.*], [*Prog.*], [*Progr.*], [*Verif.*], [*Totale*]),
+  [Pietro Giulio Bassi], [—], [—], [—], [—], [—], [7 (+2)], [7 (+2)],
+  [Roberto Piovesan], [—], [—], [—], [6 (+1)], [—], [—], [6 (+1)],
+  [Marco Giacon], [—], [—], [—], [6 (+1)], [—], [—], [6 (+1)],
+  [DaXin Chen], [5 (0)], [—], [—], [—], [—], [—], [5 (0)],
+  [Mattia Cadamuro], [—], [—], [—], [—], [5 (0)], [—], [5 (0)],
+  [Davide Loparco], [—], [—], [—], [—], [—], [6 (+1)], [6 (+1)],
+  [*Totale Ore*], [*5 (0)*], [*0*], [*0*], [*12 (+2)*], [*5 (0)*], [*13 (+3)*], [*35 (+5)*],
+)
+
+Il costo totale consuntivato per lo Sprint 3 ammonta a *720,00 €* (+95,00 € rispetto ai 625,00 € preventivati), così ripartito per ruolo:
+- *Responsabile*: 5 ore × 30,00 €/h = 150,00 € (0,00 €)
+- *Amministratore*: 0 ore × 20,00 €/h = 0,00 € (0,00 €)
+- *Analista*: 0 ore × 25,00 €/h = 0,00 € (0,00 €)
+- *Progettista*: 12 ore × 25,00 €/h = 300,00 € (+50,00 €)
+- *Programmatore*: 5 ore × 15,00 €/h = 75,00 € (0,00 €)
+- *Verificatore*: 13 ore × 15,00 €/h = 195,00 € (+45,00 €)
+
+===== Grafico della Suddivisione Oraria Effettiva per Ruolo — Sprint 3
+Di seguito viene illustrata la distribuzione visiva delle ore effettivamente consuntivate nello Sprint 3 ($35h$ complessive):
+
+#align(center)[
+  #block(
+    fill: rgb("#f8f9fa"),
+    inset: 14pt,
+    radius: 6pt,
+    stroke: 0.5pt + luma(200),
+    [
+      #grid(
+        columns: (1fr, auto),
+        align: (left, right),
+        [*Distribuzione Ore Ruoli (Consuntivo) — Sprint 3*], [*Totale: 100%*]
+      )
+      #v(6pt)
+      #stack(
+        dir: ltr,
+        rect(width: 37.14%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (13h)
+        rect(width: 34.28%, height: 12pt, fill: rgb("#F5A623")), // Progettista (12h)
+        rect(width: 14.29%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (5h)
+        rect(width: 14.29%, height: 12pt, fill: rgb("#4A90E2")), // Programmatore (5h)
+      )
+      #v(10pt)
+      #grid(
+        columns: (1fr, 1fr),
+        gutter: 15pt,
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 13h (37.14%) \
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 12h (34.29%) \
+            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 5h (14.29%)
+          ]
+        ],
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 5h (14.29%) \
+            #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0h (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 0h (0.0%)
+          ]
+        ]
+      )
+    ]
+  )
+]
+
+===== Grafico della Distribuzione dei Costi Effettivi — Sprint 3
+Di seguito viene illustrata la ripartizione percentuale dei costi effettivamente sostenuti nello Sprint 3 ($720,00€$ complessivi):
+
+#align(center)[
+  #block(
+    fill: rgb("#f8f9fa"),
+    inset: 14pt,
+    radius: 6pt,
+    stroke: 0.5pt + luma(200),
+    [
+      #grid(
+        columns: (1fr, auto),
+        align: (left, right),
+        [*Distribuzione Costi per Ruolo (Consuntivo) — Sprint 3*], [*Totale: 100%*]
+      )
+      #v(6pt)
+      #stack(
+        dir: ltr,
+        rect(width: 41.67%, height: 12pt, fill: rgb("#F5A623")), // Progettista (300,00 €)
+        rect(width: 27.08%, height: 12pt, fill: rgb("#50E3C2")), // Verificatore (195,00 €)
+        rect(width: 20.83%, height: 12pt, fill: rgb("#9013FE")), // Responsabile (150,00 €)
+        rect(width: 10.42%, height: 12pt, fill: rgb("#4A90E2")), // Programmatore (75,00 €)
+      )
+      #v(10pt)
+      #grid(
+        columns: (1fr, 1fr),
+        gutter: 15pt,
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#F5A623"))) *Progettista:* 300,00 € (41.67%) \
+            #box(square(size: 8pt, fill: rgb("#50E3C2"))) *Verificatore:* 195,00 € (27.08%) \
+            #box(square(size: 8pt, fill: rgb("#9013FE"))) *Responsabile:* 150,00 € (20.83%)
+          ]
+        ],
+        [
+          #align(left)[
+            #box(square(size: 8pt, fill: rgb("#4A90E2"))) *Programmatore:* 75,00 € (10.42%) \
+            #box(square(size: 8pt, fill: rgb("#BD10E0"))) *Amministratore:* 0,00 € (0.0%) \
+            #box(square(size: 8pt, fill: rgb("#B8E986"))) *Analista:* 0,00 € (0.0%)
+          ]
+        ]
+      )
+    ]
+  )
+]
+
+==== Retrospettiva
+Al termine dello Sprint 3, concluso puntualmente il *23/12/2026*, il gruppo ha valutato gli obiettivi raggiunti e le criticità riscontrate durante le due settimane.
+
+*Obiettivi raggiunti*: completata la validazione della seconda parte dei casi d'uso con *Ergon Informatica S.r.l.* (15/12/2026), allineata l'*Analisi dei Requisiti* ai rilievi del Prof. Cardin, fatti avanzare *Norme di Progetto* e *Piano di Qualifica* e avviato lo studio individuale delle tecnologie (Python, DuckDB#super[G], backend API e layer AI) per il PoC#super[G].
+
+*Criticità emerse*:
+- *Revisione estesa degli use case*: i rilievi metodologici ricevuti dal Prof. Cardin hanno imposto una rilettura e correzione integrale degli use case prodotti dai Progettisti, causando uno sforamento di *+5 ore* (+2 Progettisti, +3 Verificatori) rispetto alle 30 ore preventivate pur di rispettare la scadenza del 23/12/2026 e non ritardare l'avvio del PoC#super[G].
+
+==== Misure correttive e aggiornamento dell'analisi dei rischi
+Confrontando i rischi attesi con quanto verificatosi nello Sprint 3:
+- *RO2 (Ambiguità nell'interpretazione dei requisiti)* — *Occorso (impatto alto)*: le osservazioni fornite dal Prof. Cardin e i chiarimenti emersi con *Ergon Informatica S.r.l.* hanno richiesto una revisione approfondita degli use case già redatti, generando un surplus di lavoro di riscrittura e verifica;
+- *RO1 (Sottostima o sovrastima dell'impegno orario)* — *Occorso (impatto basso)*: lo sforzo straordinario di revisione sugli use case per rispettare le scadenze e avviare lo studio del PoC#super[G] ha causato uno sforamento contenuto di *+5 ore* rispetto alle 30 preventivate (+2 ore sui Progettisti e +3 ore sui Verificatori);
+- *RT3 (Curva di apprendimento dello stack tecnologico)* — *Parzialmente occorso (impatto basso)*: l'avvio dello studio individuale per il PoC#super[G] ha proceduto regolarmente senza blocchi critici, confermando tuttavia la necessità di dedicare tempo pratico mirato nello Sprint successivo;
+- *RP1 (Impegni universitari e festività)* — *Non occorso*: grazie alla riorganizzazione interna e al rispetto delle scadenze fino al 23/12/2026, le festività natalizie non hanno provocato ritardi sulle consegne previste.
+
+*Misure correttive deliberate*:
+- applicazione sistematica della checklist di verifica metodologica (ispezione dei casi d'uso, precondizioni/postcondizioni e granularità) prima di ogni revisione con i docenti o con la proponente, per evitare rilavorazioni massive;
+- monitoraggio più stretto del rischio *RT3* in ingresso alla fase di sviluppo del PoC#super[G] tramite sessioni di allineamento tecnico su Discord.
+
+==== Miglioramento della pianificazione futura
+- *Pianificazione a breve termine (Sprint 4)*: spostamento del focus operativo sull'implementazione del *Proof of Concept* e sul completamento del *Piano di Qualifica*, allocando maggiormente i ruoli di *Programmatore* e *Progettista* e pianificando finestre asincrone flessibili per gestire la pausa festiva;
+- *Pianificazione a lungo termine*: lo sforamento contenuto di +5 ore (+95,00 €) è ampiamente assorbibile dal margine residuo di *461 ore* (*8.955,00 €*) e non compromette la data obiettivo della milestone RTB né il vincolo complessivo di budget.
+
+==== Preventivo a finire
+
+===== Aggiornamento ore rimanenti
+Sottraendo le ore effettivamente erogate nello Sprint 3 (35 ore) dal monte ore residuo al termine dello Sprint 2 (496 ore, su 558 totali di progetto), si ottiene il prospetto aggiornato delle ore rimanenti per ciascun componente e ruolo:
+
+#table(
+  columns: (28%, 10%, 10%, 10%, 10%, 11%, 10%, 11%),
+  align: (left, center, center, center, center, center, center, center),
+  table.header([*Componente*], [*Resp.*], [*Amm.*], [*Anal.*], [*Prog.*], [*Progr.*], [*Verif.*], [*Totale*]),
+  [Pietro Giulio Bassi], [10], [7], [-1], [20], [19], [22 (-7)], [77 (-7)],
+  [Roberto Piovesan], [7], [8], [-6], [19 (-6)], [30], [18], [76 (-6)],
+  [Marco Giacon], [9], [14], [6], [8 (-6)], [36], [7], [80 (-6)],
+  [DaXin Chen], [7 (-5)], [3], [4], [11], [33], [21], [79 (-5)],
+  [Mattia Cadamuro], [15], [11], [3], [10], [23 (-5)], [12], [74 (-5)],
+  [Davide Loparco], [2], [9], [4], [25], [28], [7 (-6)], [75 (-6)],
+  [*Totale Ore Rimanenti*], [*50 (-5)*], [*52 (0)*], [*10 (0)*], [*93 (-12)*], [*169 (-5)*], [*87 (-13)*], [*461 (-35)*],
+)
+
+===== Aggiornamento costi
+In base alle ore residue calcolate al termine dello Sprint 3, il budget rimanente per il completamento del progetto ammonta a *8.955,00 €*, così ripartito per ruolo:
+
+#table(
+  columns: (34%, 22%, 22%, 22%),
+  align: (left, center, center, right),
+  table.header([*Ruolo*], [*Ore Rimanenti*], [*Costo Orario*], [*Costo Rimanente*]),
+  [Responsabile], [50 (-5)], [30,00 €/h], [1.500,00 € (-150,00 €)],
+  [Amministratore], [52 (0)], [20,00 €/h], [1.040,00 € (0,00 €)],
+  [Analista], [10 (0)], [25,00 €/h], [250,00 € (0,00 €)],
+  [Progettista], [93 (-12)], [25,00 €/h], [2.325,00 € (-300,00 €)],
+  [Programmatore], [169 (-5)], [15,00 €/h], [2.535,00 € (-75,00 €)],
+  [Verificatore], [87 (-13)], [15,00 €/h], [1.305,00 € (-195,00 €)],
+  [*Totale Rimanente*], [*461 (-35)*], [—], [*8.955,00 € (-720,00 €)*],
+)

@@ -688,11 +688,11 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Pre-condizioni*:
   - L'Utente è autenticato nel sistema con ruolo *Visualizzatore*, *Creatore* o *Amministratore di Sistema*.
 - *Post-condizioni*:
-  - Il sistema mostra l'elenco delle dashboard salvate accessibili all'Utente (@uc_visualizzazione_lista_dashboard_popolata) oppure, in assenza di dashboard disponibili, una schermata informativa di stato vuoto (@uc_visualizzazione_stato_lista_dashboard_vuota).
+  - Il sistema mostra l'elenco delle dashboard salvate accessibili all'Utente.
 - *Scenario principale*:
   1. L'Utente accede alla sezione principale dedicata all'elenco delle dashboard.
   2. Il sistema recupera dal server le dashboard visibili per il profilo dell'Utente.
-  3. Se è presente almeno una dashboard accessibile, il sistema visualizza l'elenco popolato (@uc_visualizzazione_lista_dashboard_popolata); altrimenti mostra lo stato di lista vuota (@uc_visualizzazione_stato_lista_dashboard_vuota).
+  3. Il sistema visualizza l'elenco delle dashboard visibili.
 - *Scenari alternativi*:
   - Non sono presenti dashboard salvate o accessibili all'Utente (@uc_visualizzazione_stato_lista_dashboard_vuota).
 - *Generalizzazioni*:
@@ -841,10 +841,10 @@ Il *Visualizzatore* dispone dei permessi di sola consultazione delle dashboard, 
 - *Pre-condizioni*:
   - L'Utente sta consultando una dashboard (@uc_visualizzazione_dashboard_in_modalita_consultazione) contenente almeno un widget configurato.
 - *Post-condizioni*:
-  - Il singolo widget viene renderizzato in base alla disponibilità dei dati nel Data Warehouse#super[G]: mostrando lo stato vuoto informativo se privo di record (@uc_visualizzazione_stato_vuoto_su_widget_privo_di_dati), oppure visualizzando i dati secondo la tipologia di widget configurata (@uc_visualizzazione_singolo_widget_popolato_con_dati).
+  - Il singolo widget viene renderizzato in base alla disponibilità dei dati nel Data Warehouse#super[G], mostrando i dati presenti.
 - *Scenario principale*:
   1. Il sistema verifica l'esito dell'interrogazione al Data Warehouse#super[G] per il singolo widget.
-  2. Se la query non restituisce alcun record, il sistema mostra lo stato vuoto informativo (@uc_visualizzazione_stato_vuoto_su_widget_privo_di_dati); altrimenti renderizza il widget popolato con i dati (@uc_visualizzazione_singolo_widget_popolato_con_dati).
+  2. Il sistema mostra lo stato vuoto informativo renderizza il widget popolato con i suoi dati.
 - *Generalizzazioni*:
   - @uc_visualizzazione_stato_vuoto_su_widget_privo_di_dati — Visualizzazione stato vuoto su widget privo di dati
   - @uc_visualizzazione_singolo_widget_popolato_con_dati — Visualizzazione singolo widget popolato con dati

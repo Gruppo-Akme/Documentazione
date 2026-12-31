@@ -80,7 +80,7 @@ Le domande sono formulate in ordine progressivo e organizzate per tema, con l'ob
 
 = Domanda 1 — Gerarchia degli attori e assegnazione dei casi d'uso di consultazione
 
-Nella gerarchia degli attori abbiamo definito *Utente autenticato* come attore astratto, partizionato in tre ruoli concreti e mutuamente esclusivi: *Visualizzatore*, *Creatore* e *Amministratore di Sistema*. Poiché i casi d'uso di sola consultazione (UC25–UC75) sono comuni a tutti e tre i ruoli, mentre *Creatore* e *Amministratore di Sistema* aggiungono soltanto le rispettive funzionalità di modifica e amministrazione, per evitare di specializzare un attore concreto (*Visualizzatore*), quale soluzione è la più adatta secondo lo standard UML?
+Nella gerarchia degli attori abbiamo definito *Utente autenticato* come attore astratto, partizionato in tre ruoli concreti e mutuamente esclusivi: *Visualizzatore*, *Creatore* e *Amministratore#super[G] di Sistema*. Poiché i casi d'uso di sola consultazione (UC25–UC75) sono comuni a tutti e tre i ruoli, mentre *Creatore* e *Amministratore di Sistema* aggiungono soltanto le rispettive funzionalità di modifica e amministrazione, per evitare di specializzare un attore concreto (*Visualizzatore*), quale soluzione è la più adatta secondo lo standard UML?
 
 + Associare tutti i casi d'uso di consultazione direttamente al padre astratto *Utente autenticato*, lasciando *Visualizzatore* come foglia concreta che non aggiunge casi d'uso propri ma istanzia il profilo base; oppure
 
